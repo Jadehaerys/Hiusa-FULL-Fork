@@ -2042,7 +2042,7 @@ export default function FinancePage({ initialTab = 'transactions', startBudgetPr
                             <div><dt className="text-ink-muted">Expenses</dt><dd className="mt-0.5 text-sm font-semibold tabular-nums text-danger-strong">{fmt(f.predicted_expense)}</dd></div>
                             <div><dt className="text-ink-muted">Balance</dt><dd className="mt-0.5 text-sm font-semibold tabular-nums text-ink">{fmt(f.predicted_balance)}</dd></div>
                             {f.model_details?.current_available_budget != null && <div><dt className="text-ink-muted">Left in approved budgets</dt><dd className="mt-0.5 text-sm font-semibold tabular-nums text-ink">{fmt(f.model_details.current_available_budget)}</dd></div>}
-                            <div><dt className="text-ink-muted">Safe spend</dt><dd className="mt-0.5 text-sm font-semibold tabular-nums text-ink">{fmt(f.safe_spending_limit)}</dd></div>
+                            <div><dt className="text-ink-muted">Safe spend before budgets</dt><dd className="mt-0.5 text-sm font-semibold tabular-nums text-ink">{fmt(f.safe_spending_limit)}</dd></div>
                             {f.model_details?.risk && <div><dt className="text-ink-muted">Risk</dt><dd className="mt-0.5 text-sm font-semibold text-ink">{FORECAST_RISK_LABELS[f.model_details.risk] || sentence(f.model_details.risk)}</dd></div>}
                           </dl>
                         ) : (

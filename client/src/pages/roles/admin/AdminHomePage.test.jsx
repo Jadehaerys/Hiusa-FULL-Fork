@@ -45,7 +45,7 @@ describe('AdminHomePage', () => {
     expect(balance).toHaveAttribute('href', '/dashboard/finance/financial-ledger');
     const forecast = screen.getByText('Safe to spend').closest('a');
     expect(forecast).toHaveTextContent('₱3,200.00');
-    expect(forecast).toHaveTextContent('December 2026, from the forecast');
+    expect(forecast).toHaveTextContent('December 2026 forecast, after approved and pending budgets');
     expect(forecast).not.toHaveTextContent(/next month/i);
     expect(forecast).toHaveTextContent('Spending may outrun income');
     expect(forecast).toHaveAttribute('href', '/dashboard/finance/financial-insights');

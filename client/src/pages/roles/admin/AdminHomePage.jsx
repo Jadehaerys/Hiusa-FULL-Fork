@@ -74,7 +74,7 @@ function summaryCards(data, loading) {
       key: 'forecast',
       label: 'Safe to spend',
       value: value((d) => (d.forecast ? peso(d.forecast.safe_spending_limit) : 'No forecast yet')),
-      context: loading || !data ? undefined : data.forecast ? <>{`${forecastMonth(data.forecast.period)}, from the forecast`} {risk && <StatusBadge tone={risk.tone} label={risk.label} />}</> : 'Generate one to see the risk',
+      context: loading || !data ? undefined : data.forecast ? <>{`${forecastMonth(data.forecast.period)} forecast, after approved and pending budgets`} {risk && <StatusBadge tone={risk.tone} label={risk.label} />}</> : 'Generate one to see the risk',
       to: '/dashboard/finance/financial-insights',
     },
     { key: 'payments', label: 'Payments to verify', value: value((d) => Number(d.payments_to_verify).toLocaleString()), to: '/dashboard/merchandise/manage-orders' },
