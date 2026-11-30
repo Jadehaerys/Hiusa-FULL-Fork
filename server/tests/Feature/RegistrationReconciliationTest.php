@@ -29,6 +29,7 @@ class RegistrationReconciliationTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
+        $this->travelTo('2026-10-15 09:00:00');
         Storage::fake('local');
         $this->sao = User::factory()->superAdmin()->create();
         $year = AcademicYear::create(['label' => '2026-2027', 'starts_on' => '2026-08-01', 'ends_on' => '2027-05-31', 'is_current' => true]);

@@ -160,6 +160,7 @@ class FinancialReportController extends Controller
                 ->whereDate('transaction_date', '>=', $start)
                 ->whereDate('transaction_date', '<=', $end))
             ->orderBy('transaction_date')
+            ->orderBy('id')
             ->get();
 
         $cashAdvanceKinds = Transaction::cashAdvanceKinds($transactions->pluck('id'));
