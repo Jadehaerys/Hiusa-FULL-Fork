@@ -782,7 +782,7 @@ describe('FinancePage forecast explainability', () => {
     render(<FinancePage initialTab="forecasting" />);
 
     expect(await screen.findByText(/Treat this projection as directional only/i)).toBeInTheDocument();
-    expect(screen.getByText('Safe spend before budgets')).toBeInTheDocument();
+    expect(screen.getByText('Safe spend when generated')).toBeInTheDocument();
     expect(screen.queryByText('Engine not reported')).not.toBeInTheDocument();
     expect(screen.queryByText(/R²/)).not.toBeInTheDocument();
   });
@@ -843,7 +843,7 @@ describe('FinancePage forecast explainability', () => {
     render(<FinancePage initialTab="forecasting" />);
 
     expect(await screen.findByText(/Not enough ledger history to project this period/)).toBeInTheDocument();
-    expect(screen.queryByText('Safe spend before budgets')).not.toBeInTheDocument();
+    expect(screen.queryByText('Safe spend when generated')).not.toBeInTheDocument();
     expect(screen.queryByText('Risk')).not.toBeInTheDocument();
     expect(screen.queryByText('Not set')).not.toBeInTheDocument();
   });
