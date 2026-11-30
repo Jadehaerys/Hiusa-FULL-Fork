@@ -151,6 +151,52 @@ describe('Finance for an officer whose position handles finance', () => {
   });
 });
 
+describe('View only reason is written out, not only a tooltip', () => {
+  it('shows a non-finance officer one visible line that the disabled button points at', async () => {
+    renderPage(OFFICER, BUDGETS, { initialTab: 'budgets' });
+    const button = await screen.findByRole('button', { name: 'Propose budget' });
+    expect(button).toBeDisabled();
+    const line = screen.getByText('View only: your position cannot handle finance.');
+    expect(screen.getAllByText(/cannot handle finance/)).toHaveLength(1);
+    expect(button).toHaveAttribute('aria-describedby', line.id);
+    expect(button).toHaveAttribute('title', 'Your position cannot handle finance');
+  });
+
+  it('leaves the line and the pointer off for a finance officer', async () => {
+    renderPage(TREASURER, BUDGETS, { initialTab: 'budgets' });
+    const button = await screen.findByRole('button', { name: 'Propose budget' });
+    expect(button).not.toHaveAttribute('aria-describedby');
+    expect(screen.queryByText(/View only: your position/)).not.toBeInTheDocument();
+  });
+});
+
+describe('Budget form says what is still missing', () => {
+  it('names the warning threshold until it is filled, then the line goes', async () => {
+    renderPage(ADMIN, BUDGETS, { initialTab: 'budgets' });
+    fireEvent.click(await screen.findByRole('button', { name: 'Propose budget' }));
+    fireEvent.change(await screen.findByLabelText('Title'), { target: { value: 'Foundation week' } });
+    fireEvent.change(screen.getByLabelText('Allocated amount (₱)'), { target: { value: '800' } });
+
+    const submit = screen.getByRole('button', { name: 'Submit for approval' });
+    expect(submit).toBeDisabled();
+    const line = screen.getByText('Fill in the warning threshold to submit.');
+    expect(submit).toHaveAttribute('aria-describedby', line.id);
+    expect(screen.getByLabelText('Warning threshold (₱)')).toBeRequired();
+    expect(screen.getByLabelText('Title')).toBeRequired();
+    expect(screen.getByLabelText('Allocated amount (₱)')).toBeRequired();
+
+    fireEvent.change(screen.getByLabelText('Warning threshold (₱)'), { target: { value: '80' } });
+    expect(screen.queryByText(/Fill in the/)).not.toBeInTheDocument();
+    expect(submit).toBeEnabled();
+  });
+
+  it('names every empty field on a fresh form', async () => {
+    renderPage(ADMIN, BUDGETS, { initialTab: 'budgets' });
+    fireEvent.click(await screen.findByRole('button', { name: 'Propose budget' }));
+    expect(await screen.findByText('Fill in the title, allocated amount and warning threshold to submit.')).toBeInTheDocument();
+  });
+});
+
 describe('Budgets are drafts until the Admin submits them', () => {
   async function fillBudgetForm() {
     fireEvent.change(await screen.findByLabelText('Title'), { target: { value: 'Foundation week' } });

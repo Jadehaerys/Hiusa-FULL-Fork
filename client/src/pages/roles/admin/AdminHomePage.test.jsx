@@ -43,8 +43,10 @@ describe('AdminHomePage', () => {
     await screen.findByText('₱12,500.50');
     expect(balance).toHaveTextContent('₱2,500.00 used, ₱7,500.00 left of approved budgets');
     expect(balance).toHaveAttribute('href', '/dashboard/finance/financial-ledger');
-    const forecast = screen.getByText('Safe to spend next month').closest('a');
+    const forecast = screen.getByText('Safe to spend').closest('a');
     expect(forecast).toHaveTextContent('₱3,200.00');
+    expect(forecast).toHaveTextContent('December 2026, from the forecast');
+    expect(forecast).not.toHaveTextContent(/next month/i);
     expect(forecast).toHaveTextContent('Spending may outrun income');
     expect(forecast).toHaveAttribute('href', '/dashboard/finance/financial-insights');
     expect(screen.getByText('Payments to verify').closest('a')).toHaveAttribute('href', '/dashboard/merchandise/manage-orders');

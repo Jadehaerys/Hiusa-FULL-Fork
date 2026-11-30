@@ -592,6 +592,8 @@ export default function FinancePage({ initialTab = 'transactions', startBudgetPr
   // An officer whose position cannot handle finance still sees the action buttons, switched off, so the page reads as view only.
   const officerViewOnly = currentUserRole === 'SBO_OFFICER' && !canHandle && canReadFinance;
   const viewOnlyHint = 'Your position cannot handle finance';
+  // A tooltip never shows on a phone, so the same reason is also written out once under the header.
+  const viewOnlyNoticeId = 'finance-view-only-reason';
 
   const closeFeedback = useCallback(() => {
     setFeedback((current) => ({ ...current, open: false }));
@@ -1483,6 +1485,7 @@ export default function FinancePage({ initialTab = 'transactions', startBudgetPr
 
   // A form drawer carries its own filled button, so the header's one is hidden while it is open.
   let headerPrimary = null;
+  let viewOnlyPrimaryShown = false;
   if (showForm || showBudgetForm || requestFlow) {
     headerPrimary = null;
   } else if (activeTab === 'reports' && canPrepareReport) {
@@ -1500,7 +1503,10 @@ export default function FinancePage({ initialTab = 'transactions', startBudgetPr
       budgets: { icon: Plus, label: 'Propose budget' },
       forecasting: { icon: TrendingUp, label: 'Generate forecast' },
     }[activeTab];
-    if (OFFICER_VIEW_ONLY_PRIMARY) headerPrimary = <Button leftIcon={OFFICER_VIEW_ONLY_PRIMARY.icon} disabled title={viewOnlyHint}>{OFFICER_VIEW_ONLY_PRIMARY.label}</Button>;
+    if (OFFICER_VIEW_ONLY_PRIMARY) {
+      viewOnlyPrimaryShown = true;
+      headerPrimary = <Button leftIcon={OFFICER_VIEW_ONLY_PRIMARY.icon} disabled title={viewOnlyHint} aria-describedby={viewOnlyNoticeId}>{OFFICER_VIEW_ONLY_PRIMARY.label}</Button>;
+    }
   }
 
   const missingRecordNotice = (noun) => (
@@ -1513,16 +1519,24 @@ export default function FinancePage({ initialTab = 'transactions', startBudgetPr
   // Cancel on the request page goes back to the request types; in the drawer it just closes.
   const cancelBudgetForm = () => (inlineBudgetForm ? navigate(REQUEST_SELECTOR_PATH) : closeBudgetForm());
 
+  // What the button below is still waiting for, so a disabled button always says why.
+  const budgetFormMissing = [
+    !budgetForm.title.trim() && 'title',
+    budgetForm.allocated_amount === '' && 'allocated amount',
+    budgetForm.warning_threshold === '' && 'warning threshold',
+  ].filter(Boolean);
+  const joinWords = (words) => (words.length > 1 ? `${words.slice(0, -1).join(', ')} and ${words[words.length - 1]}` : words[0]);
+
   const budgetFormBody = (
     <form id="budget-form" className="space-y-4" onSubmit={handleCreateBudget}>
-      <Field label="Title">
+      <Field label="Title" required>
         <Input type="text" value={budgetForm.title} onChange={(e) => setBudgetForm({ ...budgetForm, title: e.target.value })} placeholder="e.g. Sports Fest 2026 Budget" />
       </Field>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <Field label="Allocated amount (₱)">
+        <Field label="Allocated amount (₱)" required>
           <Input type="number" min="0" step="0.01" value={budgetForm.allocated_amount} onChange={(e) => setBudgetForm({ ...budgetForm, allocated_amount: e.target.value })} placeholder="0.00" />
         </Field>
-        <Field label="Warning threshold (₱)">
+        <Field label="Warning threshold (₱)" required>
           <Input type="number" min="0" step="0.01" value={budgetForm.warning_threshold} onChange={(e) => setBudgetForm({ ...budgetForm, warning_threshold: e.target.value })} placeholder="0.00" />
         </Field>
       </div>
@@ -1535,6 +1549,7 @@ export default function FinancePage({ initialTab = 'transactions', startBudgetPr
         </HiusaSelect>
       </Field>
       {!editingBudget && <AllocationRecommendation amount={budgetForm.allocated_amount} eventId={budgetForm.event_id} onUseRecommended={(value) => setBudgetForm({ ...budgetForm, allocated_amount: value })} onOpenForecasting={() => { closeBudgetForm(); setActiveTab('forecasting'); }} />}
+      {budgetFormMissing.length > 0 && <p id="budget-form-missing" className="text-xs font-medium text-ink-muted">Fill in the {joinWords(budgetFormMissing)} to {budgetIsDraftOnly ? 'save' : 'submit'}.</p>}
       {budgetFormError && <p role="alert" className="text-sm font-semibold text-danger-strong">{budgetFormError}</p>}
     </form>
   );
@@ -1639,7 +1654,8 @@ export default function FinancePage({ initialTab = 'transactions', startBudgetPr
         type="submit"
         form="budget-form"
         loading={budgetFormSubmitting}
-        disabled={!budgetForm.title.trim() || budgetForm.allocated_amount === '' || budgetForm.warning_threshold === ''}
+        disabled={budgetFormMissing.length > 0}
+        aria-describedby={budgetFormMissing.length > 0 ? 'budget-form-missing' : undefined}
       >
         {budgetIsDraftOnly ? 'Save draft' : editingBudget ? 'Resubmit for approval' : 'Submit for approval'}
       </Button>
@@ -1650,6 +1666,7 @@ export default function FinancePage({ initialTab = 'transactions', startBudgetPr
     <div className="space-y-4 sm:space-y-5 pb-8">
       <FeedbackToast feedback={feedback} onClose={closeFeedback} />
       <PageHeader title={requestFlow ? (proposalSent ? 'Budget proposal sent' : 'Propose budget') : undefined} primary={headerPrimary} />
+      {viewOnlyPrimaryShown && <p id={viewOnlyNoticeId} className="-mt-2 text-xs font-medium text-ink-muted-strong">View only: your position cannot handle finance.</p>}
 
       {isDepartmentHead && OVERSIGHT_TABS.includes(activeTab) && (
         <Field label="Organization" className="max-w-sm">

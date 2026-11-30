@@ -4,8 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\AcademicSemester;
 use App\Models\Budget;
-use App\Models\FinancialForecast;
 use App\Models\Order;
+use App\Services\Finance\BudgetAllocationPreview;
 use App\Services\Records\TermDigest;
 use App\Support\LedgerScope;
 use App\Support\SemesterScope;
@@ -30,7 +30,7 @@ class AdminDashboardController extends Controller
             'organization_name' => $request->user()->organization?->name,
             'balance' => $this->balance($request, $organizationId),
             'budget' => $this->approvedBudget($request, $organizationId),
-            'forecast' => $this->nextMonthForecast($organizationId),
+            'forecast' => $this->safeToSpend($request, $organizationId),
             'payments_to_verify' => $this->paymentsToVerify($organizationId, awaitingAdmin: true),
             'tasks' => ['open' => $tasks['open'] + $tasks['overdue'], 'overdue' => $tasks['overdue']],
             'events' => $this->upcomingEvents($organizationId),
@@ -77,19 +77,19 @@ class AdminDashboardController extends Controller
         return ['allocated' => round((float) $totals->allocated, 2), 'spent' => round((float) $spent, 2), 'remaining' => round((float) $totals->remaining, 2)];
     }
 
-    /** Only a generated forecast for next month counts; a manual row or another period never stands in for it. */
-    private function nextMonthForecast(int $organizationId): ?array
+    /**
+     * The same forecast, risk and safe limit the Propose Budget allocation panel shows: the preview subtracts what approved
+     * budgets still hold and what is pending approval from the ledger, so the raw forecast limit would contradict it.
+     */
+    private function safeToSpend(Request $request, int $organizationId): ?array
     {
-        $period = now('Asia/Manila')->startOfMonth()->addMonth()->format('Y-m');
-        $forecast = FinancialForecast::where('organization_id', $organizationId)->where('forecast_period', $period)
-            ->orderByDesc('updated_at')->orderByDesc('id')->get()
-            ->first(fn (FinancialForecast $row) => in_array($row->model_details['engine'] ?? null, ['python-fastapi', 'php-fallback'], true));
+        $preview = BudgetAllocationPreview::for($request, $organizationId, 0);
 
-        return $forecast ? [
-            'period' => $period,
-            'risk' => $forecast->model_details['risk'] ?? null,
-            'safe_spending_limit' => (float) $forecast->safe_spending_limit,
-        ] : null;
+        return $preview['forecast_status'] === 'missing' ? null : [
+            'period' => $preview['forecast_period'],
+            'risk' => $preview['forecast_risk'],
+            'safe_spending_limit' => $preview['safe_spending_limit'],
+        ];
     }
 
     /**

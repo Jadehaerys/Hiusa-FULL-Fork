@@ -17,6 +17,7 @@ use App\Models\Task;
 use App\Models\Transaction;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Cache;
 use Laravel\Sanctum\Sanctum;
 use Tests\TestCase;
@@ -134,23 +135,79 @@ class OrganizationHomeDashboardTest extends TestCase
             ->assertJsonPath('budget.remaining', 100);
     }
 
-    public function test_the_forecast_is_next_months_generated_one_with_its_risk_and_safe_limit(): void
+    private function forecast(Organization $organization, string $period, array $attributes = []): FinancialForecast
     {
-        $next = now('Asia/Manila')->startOfMonth()->addMonth()->format('Y-m');
-        FinancialForecast::create(['organization_id' => $this->organization->id, 'forecast_period' => $next, 'predicted_income' => 500, 'predicted_expense' => 900, 'safe_spending_limit' => 350, 'model_details' => ['engine' => 'php-fallback', 'risk' => 'overspending']]);
-        FinancialForecast::create(['organization_id' => $this->organization->id, 'forecast_period' => $next, 'predicted_income' => 1, 'predicted_expense' => 1, 'safe_spending_limit' => 99999, 'model_details' => ['engine' => 'manual', 'risk' => 'stable']]);
-        FinancialForecast::create(['organization_id' => $this->organization->id, 'forecast_period' => now('Asia/Manila')->startOfMonth()->format('Y-m'), 'predicted_income' => 1, 'predicted_expense' => 1, 'safe_spending_limit' => 77777, 'model_details' => ['engine' => 'php-fallback', 'risk' => 'stable']]);
-        FinancialForecast::create(['organization_id' => $this->other->id, 'forecast_period' => $next, 'predicted_income' => 1, 'predicted_expense' => 1, 'safe_spending_limit' => 55555, 'model_details' => ['engine' => 'php-fallback', 'risk' => 'deficit']]);
+        return FinancialForecast::create(['organization_id' => $organization->id, 'forecast_period' => $period, 'predicted_income' => 500, 'predicted_expense' => 900, 'safe_spending_limit' => 106793, 'model_details' => ['engine' => 'php-fallback', 'risk' => 'stable'], ...$attributes]);
+    }
+
+    public function test_the_forecast_is_the_generated_one_for_next_month_when_this_month_has_none(): void
+    {
+        $this->travelTo(Carbon::parse('2026-12-01 10:00', 'Asia/Manila'));
+        $this->ledger($this->organization, 'income', 5000);
+        $this->forecast($this->organization, '2027-01');
+        $this->forecast($this->organization, '2027-01', ['predicted_income' => 1, 'predicted_expense' => 1, 'model_details' => ['engine' => 'manual', 'risk' => 'stable']]);
+        $this->forecast($this->organization, '2026-10', ['predicted_income' => 1, 'predicted_expense' => 1]);
+        $this->forecast($this->other, '2027-01', ['predicted_income' => 1, 'predicted_expense' => 1]);
         Sanctum::actingAs($this->admin);
 
         $this->getJson('/api/admin/dashboard')->assertOk()
-            ->assertJsonPath('forecast.period', $next)
+            ->assertJsonPath('forecast.period', '2027-01')
             ->assertJsonPath('forecast.risk', 'overspending')
-            ->assertJsonPath('forecast.safe_spending_limit', 350);
+            ->assertJsonPath('forecast.safe_spending_limit', 3680);
     }
 
-    public function test_the_forecast_is_null_when_next_month_has_none(): void
+    public function test_a_forecast_for_this_month_is_found_on_the_first_of_the_month(): void
     {
+        $this->travelTo(Carbon::parse('2026-12-01 10:00', 'Asia/Manila'));
+        $this->ledger($this->organization, 'income', 5000);
+        $this->forecast($this->organization, '2026-12', ['predicted_income' => 2000, 'predicted_expense' => 1000]);
+        Sanctum::actingAs($this->admin);
+
+        $this->getJson('/api/admin/dashboard')->assertOk()
+            ->assertJsonPath('forecast.period', '2026-12')
+            ->assertJsonPath('forecast.risk', 'stable')
+            ->assertJsonPath('forecast.safe_spending_limit', 4800);
+    }
+
+    public function test_the_safe_limit_is_the_one_the_allocation_panel_shows(): void
+    {
+        $this->travelTo(Carbon::parse('2026-12-01 10:00', 'Asia/Manila'));
+        $this->ledger($this->organization, 'income', 5000);
+        $this->forecast($this->organization, '2026-12', ['predicted_income' => 2000, 'predicted_expense' => 1000]);
+        Sanctum::actingAs($this->admin);
+
+        $preview = $this->getJson('/api/budgets/allocation-preview?amount=0')->assertOk()->json();
+        $card = $this->getJson('/api/admin/dashboard')->assertOk()->json('forecast');
+
+        $this->assertSame(4800.0, (float) $preview['safe_spending_limit']);
+        $this->assertSame((float) $preview['safe_spending_limit'], (float) $card['safe_spending_limit']);
+        $this->assertSame($preview['forecast_risk'], $card['risk']);
+        $this->assertSame($preview['forecast_period'], $card['period']);
+    }
+
+    public function test_the_safe_limit_is_zero_like_the_allocation_panel_when_approved_budgets_hold_the_ledger_balance(): void
+    {
+        $this->travelTo(Carbon::parse('2026-12-01 10:00', 'Asia/Manila'));
+        $this->ledger($this->organization, 'income', 1000);
+        $this->budget($this->organization, 'approved', 1500, 1500);
+        $this->forecast($this->organization, '2026-12');
+        Sanctum::actingAs($this->admin);
+
+        $preview = $this->getJson('/api/budgets/allocation-preview?amount=0')->assertOk()->json();
+        $card = $this->getJson('/api/admin/dashboard')->assertOk()->json('forecast');
+
+        $this->assertSame(0.0, (float) $preview['safe_spending_limit']);
+        $this->assertSame(0.0, (float) $card['safe_spending_limit']);
+        $this->assertSame('deficit', $card['risk']);
+        $this->assertSame($preview['forecast_risk'], $card['risk']);
+    }
+
+    public function test_the_forecast_is_null_when_there_is_no_generated_one_for_this_or_next_month(): void
+    {
+        $this->travelTo(Carbon::parse('2026-12-01 10:00', 'Asia/Manila'));
+        $this->forecast($this->organization, '2026-10');
+        $this->forecast($this->organization, '2026-12', ['model_details' => ['engine' => 'manual', 'risk' => 'stable']]);
+        $this->forecast($this->other, '2026-12');
         Sanctum::actingAs($this->admin);
 
         $this->getJson('/api/admin/dashboard')->assertOk()->assertJsonPath('forecast', null);
