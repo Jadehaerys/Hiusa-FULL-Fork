@@ -1,20 +1,20 @@
 # T-009: AI evaluation per provider
 
-Run on 30 November 2026 (the last Groq retry batches finished after midnight) from the worktree `D:/Claude/worktrees/hiusa-r28` at commit `ba3660e4`, on a local machine with PHP 8.2.12. The live evaluation uses invented demonstration data in an in-memory SQLite database. It never touched a real database, and no real student data was used. No key was printed, copied or written.
+The Groq and template runs were made on 30 November 2026 (the last Groq retry batches finished after midnight) from the worktree `D:/Claude/worktrees/hiusa-r28` at commit `ba3660e4`, on a local machine with PHP 8.2.12. The Claude run was made on 1 December 2026 (05:33:09 to 05:35:57 PHT) from the same worktree at commit `f7f33a9a8ad4`; the evaluation harness has not changed since commit `08a95bdb` (the commit that added `--engine=groq`), so Claude ran on the same harness as Groq and the template. The live evaluation uses invented demonstration data in an in-memory SQLite database. It never touched a real database, and no real student data was used. No key was printed, copied or written.
 
 All raw output is under `D:/Claude/scratch/hiusa-r28/eval/ai/`. Every number below is copied from a file named beside it.
 
 ## 1. Result in one paragraph
 
-Claude was not run: `ANTHROPIC_API_KEY` is not set on this machine, so the command refused to start (`D:/Claude/scratch/hiusa-r28/eval/ai/claude.console.txt`: "ANTHROPIC_API_KEY is not set in the environment."). Groq was run with a key that is set, and the template path was run with no key. Groq answered all seven calls that the eight-feature run can make on the demo data, and every one passed the numeric check. On the held-out test split Groq answered only 29 of 47 cases, because the provider returned HTTP 429 (rate limit) and the system then used its template, as designed; of those 29, 26 passed every automatic check. Nothing here measures how well the text is written. There is no Claude result of any kind, so the paper cannot yet say anything measured about Claude.
+Three engines were run: Claude (`claude-sonnet-5-5`, Claude Sonnet 5.5), Groq (`openai/gpt-oss-20b`) and the built-in template. In the eight-feature run Claude answered all seven calls that the demo data allows and all seven passed the numeric check (`D:/Claude/scratch/hiusa-r28/eval/ai/claude-summary.txt`, `D:/Claude/scratch/hiusa-r28/eval/ai/claude.console.txt`); Groq did the same. On the held-out test split of 47 cases Claude was called on 44. It gave 27 answers that the system accepted and served, and 25 of those 27 passed every automatic check (`hn-t02` and `hn-t04` failed). The other 17 of the 44 answers were rejected by the feature's own guards and replaced by the template, as the live system does; 3 report-checks cases made no model call. Over all 47 cases, 42 passed every check. Groq answered 29 of 47 cases and 26 of those passed; the other 18 were served by the template, mostly after HTTP 429 (rate limit). On these automatic checks Claude and Groq both pass most of what they serve. Claude's main limitation here is that the system's guards rejected 17 of its 44 held-out answers; Groq's was rate limiting. Nothing here measures how well the text is written: the checks are automatic faithfulness checks, not human ratings.
 
 ## 2. Which keys were configured
 
-Checked with `php artisan tinker` after `php artisan config:clear`, printing only set or missing:
+Checked with `php artisan tinker` after `php artisan config:clear`, printing only set or missing. This check was made on 30 November 2026, before the Claude run, and the Anthropic key was missing then. The Claude run of 1 December 2026 was made after the worktree environment file was set up for it; nothing about the key was printed or copied here.
 
-| Provider | Config key | Result |
+| Provider | Config key | Result on 30 November 2026 |
 |---|---|---|
-| Anthropic (Claude) | `services.anthropic.key` | missing |
+| Anthropic (Claude) | `services.anthropic.key` | missing (set up for the Claude run of 1 December 2026) |
 | Groq | `services.groq.key` | set |
 
 ## 3. Models
@@ -27,7 +27,7 @@ From `D:/Claude/worktrees/hiusa-r28/server/config/services.php`:
 | `services.anthropic.model` (`ANTHROPIC_MODEL`) | `claude-opus-5-5` | 69 |
 | `services.anthropic.chat_model` (`ANTHROPIC_CHAT_MODEL`) | `claude-opus-5-5` | 79 |
 
-The model Groq actually used in these runs was `openai/gpt-oss-20b`. The command printed "Engine groq: model openai/gpt-oss-20b" (`D:/Claude/scratch/hiusa-r28/eval/ai/groq-run1-ratelimited.console.txt`, line 1, and `model_configured` in every `eval-*.json` and `heldout-*.json` under the groq folders). That differs from the default in `services.php`, so this machine's environment file sets `GROQ_MODEL`; its value was not opened or copied. The paper names the same model (`openai/gpt-oss-20b`, see `T-018-model-names.md`), so these runs match the paper and not the code default. `claude-opus-5-5` is what Claude would have been asked, but it was not called. Groq reasoning effort is `medium` in config; the log shows five requests where Groq rejected that effort and the system retried once at `low` (`D:/Claude/worktrees/hiusa-r28/server/storage/logs/laravel.log`).
+The model Groq actually used in these runs was `openai/gpt-oss-20b`. The command printed "Engine groq: model openai/gpt-oss-20b" (`D:/Claude/scratch/hiusa-r28/eval/ai/groq-run1-ratelimited.console.txt`, line 1, and `model_configured` in every `eval-*.json` and `heldout-*.json` under the groq folders). That differs from the default in `services.php`, so this machine's environment file sets `GROQ_MODEL`; its value was not opened or copied. The paper names the same model (`openai/gpt-oss-20b`, see `T-018-model-names.md`), so these runs match the paper and not the code default. The Claude run did not use the code default either: `services.anthropic.model` and `services.anthropic.chat_model` were both set to `claude-sonnet-5-5` in the worktree environment file for this run, and the effort was the config default (medium; chat high) (`D:/Claude/scratch/hiusa-r28/eval/ai/claude-summary.txt`, lines 3 to 4). The configured default `claude-opus-5-5` was therefore not the model that answered. [DECISION FOR JADE: the evaluated model is claude-sonnet-5-5 while the configured default is claude-opus-5-5; either production is switched to Sonnet so the paper names one model, or the paper states both.] Groq reasoning effort is `medium` in config; the log shows five requests where Groq rejected that effort and the system retried once at `low` (`D:/Claude/worktrees/hiusa-r28/server/storage/logs/laravel.log`).
 
 ## 4. Eight-feature live evaluation (`ai:live-eval`)
 
@@ -35,7 +35,20 @@ Command, per engine: `php artisan ai:live-eval --engine=<engine> --out=<folder>`
 
 ### 4.1 Claude
 
-Not run. Reason: no `ANTHROPIC_API_KEY`. Evidence: `D:/Claude/scratch/hiusa-r28/eval/ai/claude.console.txt`. Folder `claude/` was not created.
+Run on 1 December 2026 with model `claude-sonnet-5-5`. Files: `D:/Claude/scratch/hiusa-r28/eval/ai/claude/eval-*.json`, console `claude.console.txt`, summary `claude-summary.txt`; exit codes in `claude-run.meta.txt` (all 0); script `D:/Claude/scratch/hiusa-r28/eval/run-claude-sonnet.sh`.
+
+| Feature | engine_requested | engine_answered | calls | passed | failed |
+|---|---|---|---|---|---|
+| announcement | claude | claude | 1 | 1 | 0 |
+| budget_advice | claude | no call (HTTP 409) | 0 | 0 | 0 |
+| event_plan | claude | claude | 1 | 1 | 0 |
+| workflow_explanations | claude | claude | 1 | 1 | 0 |
+| forecast_summary | claude | claude | 1 | 1 | 0 |
+| report_summary | claude | claude | 1 | 1 | 0 |
+| task_note | claude | claude | 1 | 1 | 0 |
+| ask_ai | claude | claude | 1 | 1 | 0 |
+
+Totals: 7 features answered by Claude, 7 passed, 0 failed. `budget_advice` made no call: the advice route returned HTTP 409 on the demo budget, the same for the template and Groq (`template.console.txt`, `groq.budget_advice.console.txt`). The count of numbers checked per feature is not in `claude-summary.txt`, so it is not given here for Claude.
 
 ### 4.2 Template (no model)
 
@@ -96,7 +109,23 @@ Only the test split was run. The development split is for tuning and the paper r
 
 ### 5.2 Claude
 
-Not run, no key (section 4.1). Folder `heldout-claude/` does not exist.
+Run on 1 December 2026 with `claude-sonnet-5-5`. Files: `D:/Claude/scratch/hiusa-r28/eval/ai/heldout-claude/heldout-<feature>-test.json` (for example `D:/Claude/scratch/hiusa-r28/eval/ai/heldout-claude/heldout-review-notes-test.json`), consoles `heldout-claude.<feature>.console.txt`, summary `claude-summary.txt`. Only the test split was run.
+
+| Feature | Test cases | Claude calls | Answered by Claude | Served by the template (includes the no-call cases) | No model call | Passed all checks | Failing cases |
+|---|---|---|---|---|---|---|---|
+| report-checks | 15 | 12 | 7 | 8 | 3 | 15/15 | none |
+| semester-narrative | 6 | 6 | 4 | 2 | 0 | 6/6 | none |
+| handover-notes | 6 | 6 | 5 | 1 | 0 | 4/6 | `hn-t02`, `hn-t04` (both answered by Claude) |
+| review-notes | 20 | 20 | 11 | 9 | 0 | 17/20 | `rn-t07`, `rn-t09`, `rn-t11` (all three served by the template) |
+| Total | 47 | 44 | 27 | 20 | 3 | 42/47 | |
+
+Claude-answered cases that passed every check: 25 of 27 (`hn-t02` and `hn-t04` failed). Template-served cases in this run: 20, of which 17 passed; the 3 review-notes failures are the same three as in the template-only run (section 5.3).
+
+Why the template served more cases than the 3 that made no call: per `AiLiveEval.php` line 324, a model answer that fails the feature's own guards is replaced by the PHP template, and the case is recorded with engine `template`. So 17 cases (44 calls minus 27 accepted answers) were Claude answers that the system's guards rejected and the template replaced, exactly as the live system would. The reason for each rejection is not logged per case; the log shows one guard warning ("AI explanation introduced a numeric value not present in its facts"). The 3 report-checks cases with no call are cases where the explainer did not ask a model (the per-case reason is not logged).
+
+How the number of calls was counted, and its limit: `laravel.log` has one "Claude answered" line per answer from the API, 52 between 05:33:13 and 05:35:57, every one with `stop_reason` `end_turn` and no error or 4xx or 5xx line from Anthropic. Each answer was assigned to a run by time window, using each console file's last-write time as the window end: main run up to 05:33:44 (8 answers; the `event_plan` generate-plan route ran twice), report-checks up to 05:34:25 (12), semester-narrative up to 05:34:59 (6), handover-notes up to 05:35:14 (6), review-notes up to 05:35:57 (20); 8 + 12 + 6 + 6 + 20 = 52. The counts of calls and of answers by Claude are therefore reconstructed from log times, not printed per case by the command, and the reason a guard rejected a given answer is not recorded.
+
+Per-check tallies for Claude are not in `claude-summary.txt` and are not given here.
 
 ### 5.3 Template
 
@@ -142,7 +171,7 @@ Why 18 cases are template and not Groq: the local log shows 88 Groq requests fai
 1. The checks are automatic and mostly numeric or lexical: the number exists in the input, the title exists in the input, the decision word fits, the length is within the limit, a required item is mentioned. They test faithfulness to the facts. They are not human quality ratings and cannot say whether a text is clear, useful or acceptable to a reader.
 2. No human rating of the AI text exists in the paper. The PAIRFECT text says so itself: "It checks the grounding of numbers only; it does not measure the quality of the writing or the acceptability of the features to their users" (lines 5479 to 5480 of `D:/Claude/scratch/hiusa-defense/qa/src/pairfect.txt`), and the limitations paragraph (lines 3131 to 3134) leaves the quality of Claude's drafts and their acceptability to SAO staff and Deans as "[to be filled after the evaluation]". The searches for a rubric, blind rating or rater in that file found only the proposal-hearing assessment rubrics (8S), which are not an evaluation of the AI text. The user acceptability survey (T-010) rates the system, not individual AI outputs.
 3. The eight-feature run is one call per feature on invented data, so it is a smoke check, not a sample. Seven calls on Groq is not a rate.
-4. The model that answered was Groq's `openai/gpt-oss-20b`, not Claude. The paper names Claude as primary. Nothing here supports a claim about Claude's output.
+4. The Claude result is for `claude-sonnet-5-5` only, from one run on 1 December 2026 on invented data. It supports no claim about any other Claude model, including the configured default `claude-opus-5-5`, and none about the quality of the writing. Claude's 25 passes in 27 served answers and Groq's 26 in 29 are on different case subsets, because each engine's guards and rate limits sent different cases to the template, so they are not a head-to-head score.
 5. `budget_advice` has no model result for any engine (section 4.3).
 6. The held-out test cases are 47 in four small files, and some checks have a denominator of 1 to 3. The tallies are counts, not percentages with any statistical meaning.
 7. Template numbers in section 5.3 measure the fallback and must not be quoted as the AI's accuracy.
@@ -151,7 +180,8 @@ Why 18 cases are template and not Groq: the local log shows 88 Groq requests fai
 
 | Item | Who | What |
 |---|---|---|
-| Claude run, all eight features and the held-out test split | the group, with an Anthropic key | Set `ANTHROPIC_API_KEY` locally (not on the shared server), then run `php artisan ai:live-eval --engine=claude --out=<folder>` and the four `--heldout` runs. |
+| Claude run, all eight features and the held-out test split | done 1 December 2026 | Done with `claude-sonnet-5-5` (sections 4.1 and 5.2). Open: the choice between the evaluated model and the configured default `claude-opus-5-5` (see `T-018-model-names.md`). |
 | Groq cases that fell back (18 of 47) | the group | Re-run the same commands when Groq's rate limit allows; see section 5.4. |
 | `budget_advice` demo data | builders | The demo budget must be approved so the route calls a model; code change, outside this task. |
 | Human rating of draft quality | the group | The paper's own limitation text asks for it; none exists. |
+| Guard rejection reasons for the 17 Claude answers replaced by the template | builders | The reason per case is not logged; logging it would let the paper say why Claude's answers were rejected. Code change, outside this task. |
