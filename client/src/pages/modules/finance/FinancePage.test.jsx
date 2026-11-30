@@ -31,6 +31,7 @@ const financeMocks = vi.hoisted(() => ({
   getStudentDebts: vi.fn(),
   getAuditLogs: vi.fn(),
   getForecasts: vi.fn(),
+  getForecastAccuracy: vi.fn(() => Promise.resolve({ data: { data: [] } })),
   getBudgets: vi.fn(),
   createBudget: vi.fn(),
   getFinancialReports: vi.fn(),
@@ -439,6 +440,16 @@ describe('FinancePage transaction search', () => {
     expect(await screen.findByText('No forecasts to show yet')).toBeInTheDocument();
     expect(financeMocks.getForecasts).toHaveBeenCalled();
     expect(screen.getByRole('button', { name: /Generate forecast/ })).toBeDisabled();
+  });
+
+  it('shows how close the forecast comes on the forecasting tab', async () => {
+    localStorage.setItem('user', JSON.stringify({ role: 'SBO_OFFICER' }));
+
+    render(<FinancePage initialTab="forecasting" />);
+
+    expect(await screen.findByRole('heading', { name: 'How close the forecast comes' })).toBeInTheDocument();
+    expect(await screen.findByText('Not enough finished months to measure accuracy yet.')).toBeInTheDocument();
+    expect(financeMocks.getForecastAccuracy).toHaveBeenCalledWith({});
   });
 
   it('loads the ledger for an officer ticked for Finance only, even though the events are refused', async () => {

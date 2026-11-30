@@ -63,7 +63,7 @@ function tapper() {
 
 async function homeReady(page) {
   await expect(page.getByRole('heading', { name: 'Dashboard', level: 1 })).toBeVisible(LONG);
-  await expect(page.getByRole('region', { name: /^(Today|Where you are in the process)$/ }).or(page.getByRole('heading', { name: 'Getting started' })).first()).toBeVisible(LONG);
+  await expect(page.getByRole('region', { name: 'Organization summary' })).toBeVisible(LONG);
 }
 
 // Reaches a menu leaf the way a person does: on a phone the menu opens first, then the group, then the leaf.

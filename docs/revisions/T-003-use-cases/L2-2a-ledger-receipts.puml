@@ -1,0 +1,42 @@
+@startuml L2-2a-ledger-receipts
+!include _style.iuml
+title Level 2: Finance, part 1 of 4 (ledger and receipts)
+left to right direction
+
+actor "Student" as STU
+actor "SBO Officer" as OFF
+actor "Treasurer\n(finance position)" as TRE
+actor "Organization Admin\n(President)" as ADM
+actor "Department Head\n(Dean)" as DH
+
+TRE --|> OFF
+
+rectangle "Hiusa: Finance" {
+  package "Ledger and receipts" {
+    usecase "Record transaction" as L1
+    usecase "Attach receipt file" as L2
+    usecase "Edit or archive\ntransaction" as L3
+    usecase "View ledger and\ntransaction history" as L4
+    usecase "View personal receipts" as L5
+    usecase "Download receipt PDF" as L6
+    usecase "View financial dashboard" as L7
+  }
+}
+
+TRE --> L1
+ADM --> L1
+L2 ..> L1 : <<extend>>
+TRE --> L3
+ADM --> L3
+OFF --> L4
+ADM --> L4
+DH --> L4
+OFF --> L7
+ADM --> L7
+DH --> L7
+STU --> L5
+OFF --> L5
+ADM --> L5
+L6 ..> L5 : <<extend>>
+
+@enduml

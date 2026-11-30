@@ -1,48 +1,98 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { NavLink } from 'react-router-dom';
-import { getSystemOverview } from '../../../services/systemAdministrationService';
-import { RoleBriefing } from '../../../components/dashboard';
+import { Link } from 'react-router-dom';
+import { ChevronRight } from 'lucide-react';
+import { getBriefing } from '../../../services/dashboardService';
+import { getElections } from '../../../services/electionService';
+import { getActiveAcademicPeriod, getSystemAgency } from '../../../services/systemAdministrationService';
+import { ListBlock, MetricCard, MetricRow } from '../../../components/dashboard/OversightBlocks';
+import ReviewInbox from '../../../components/dashboard/ReviewInbox';
+import { buildReviewAreas } from '../../../components/dashboard/reviewQueues';
 import { ProcessTracker } from '../../../components/process';
-import { Button, EmptyState, ErrorState, SkeletonStat, Stat } from '../../../components/ui';
-import { useRefetchOnReturn } from '../../../hooks/useRefetchOnReturn';
+import { Button, Skeleton } from '../../../components/ui';
+import useOversightBlock from '../../../hooks/useOversightBlock';
+import { unwrapList } from '../../../services/pagination';
 
-const ACTIONS = [['Registrations and organizations', '/dashboard/super-admin/organizations'], ['Colleges and Department Heads', '/dashboard/super-admin/colleges'], ['Review received reports', '/dashboard/super-admin/compliance?tab=financial']];
+const ORGANIZATIONS_PATH = '/dashboard/super-admin/organizations';
+const LIFECYCLE_CARDS = [
+  ['active', 'Active organizations'],
+  ['pending', 'Pending review'],
+  ['returned', 'Returned'],
+  ['archived', 'Archived'],
+];
+
+const fetchBriefing = () => getBriefing().then((response) => response.data);
+const fetchAgency = () => getSystemAgency({ summary: 1 });
+const fetchSemester = () => getActiveAcademicPeriod();
+const fetchElections = () => getElections().then(unwrapList);
+
+// The financial report deadline is one date for every organization, so an organization is overdue only once it has passed.
+function overdueReports(attention = []) {
+  const overdue = attention.filter((item) => item.type === 'financial_report_due' && item.due_at && new Date(item.due_at).getTime() < Date.now());
+  return Math.max(overdue.length, ...overdue.map((item) => item.type_total ?? 0));
+}
+
+function semesterLabel(period) {
+  if (!period) return 'None active';
+  return `${period.number === 1 ? '1st' : '2nd'} Semester, AY ${period.academic_year?.label ?? ''}`.trim();
+}
+
+function electionLabel(elections) {
+  const live = elections.filter((election) => !election.cancelled_at);
+  const open = live.filter((election) => election.status === 'active').length;
+  const upcoming = live.filter((election) => election.status === 'upcoming').length;
+  if (open === 0 && upcoming === 0) return 'None open or upcoming';
+  return [open > 0 && `${open} open`, upcoming > 0 && `${upcoming} upcoming`].filter(Boolean).join(', ');
+}
+
+// Each state row keeps its own loading and error, and its figure links to the page that holds the thing.
+function StateRow({ label, block, to, text }) {
+  return (
+    <li>
+      <div className="flex min-h-14 items-center gap-3 py-2.5">
+        <span className="min-w-0 flex-1 text-sm font-medium text-ink">{label}</span>
+        {block.status === 'loading' && <Skeleton className="h-4 w-28" />}
+        {block.status === 'error' && <Button variant="secondary" size="sm" onClick={block.reload} aria-label={`Try loading ${label} again`}>Try again</Button>}
+        {block.status === 'ready' && (
+          <Link to={to} className="inline-flex min-h-11 items-center gap-1 rounded-control text-sm font-semibold text-brand-700 hover:underline">
+            {text(block.data)}
+            <ChevronRight size={16} aria-hidden="true" />
+          </Link>
+        )}
+      </div>
+    </li>
+  );
+}
 
 export default function SuperAdminHomePage() {
-  const [overview, setOverview] = useState(null);
-  const [error, setError] = useState('');
+  const briefing = useOversightBlock(fetchBriefing);
+  const agency = useOversightBlock(fetchAgency);
+  const semester = useOversightBlock(fetchSemester);
+  const elections = useOversightBlock(fetchElections);
 
-  const overviewEpoch = useRef(0);
-  const load = useCallback(({ silent = false } = {}) => {
-    if (!silent) {
-      overviewEpoch.current += 1;
-      setError('');
-    }
-    const epoch = overviewEpoch.current;
-    return getSystemOverview()
-      .then((next) => {
-        if (epoch !== overviewEpoch.current) return;
-        setOverview((current) => (silent && JSON.stringify(current) === JSON.stringify(next) ? current : next));
-      })
-      .catch(() => {
-        if (!silent && epoch === overviewEpoch.current) setError('Unable to load system oversight data.');
-      });
-  }, []);
+  const byStatus = agency.data?.totals?.by_lifecycle_status ?? {};
+  const areas = buildReviewAreas(briefing.data?.attention).filter((area) => area.key !== 'reports-overdue');
+  const overdue = { ...briefing, data: briefing.data ? overdueReports(briefing.data.attention) : null };
 
-  useEffect(() => { load(); }, [load]);
-  useRefetchOnReturn(() => load({ silent: true }));
-  const metrics = overview ? [
-    ['Registered organizations', overview.organizations.total, '/dashboard/super-admin/organizations'],
-    ['Active organizations', overview.organizations.active, '/dashboard/super-admin/organizations?status=active'],
-    ['Inactive organizations', overview.organizations.inactive, '/dashboard/super-admin/organizations?status=archived'],
-  ] : [];
-  const introduction = <section aria-label="University operations">
-    {error ? <ErrorState title="The overview could not load" description={error} onRetry={() => load()} /> : !overview ? <div className="grid grid-cols-3 gap-2 sm:gap-4" aria-busy="true"><SkeletonStat /><SkeletonStat /><SkeletonStat /></div> : <div className="grid grid-cols-3 gap-2 sm:gap-4">{metrics.map(([label, value, to]) => <Stat key={label} className="p-3! sm:p-4!" label={label} value={value} to={to} />)}</div>}
-  </section>;
-  return <div className="w-full space-y-6">
-    <ProcessTracker />
-    <RoleBriefing introduction={introduction} />
-    {overview?.organizations.total === 0 && <EmptyState kind="first-run" title="No student organizations registered yet" description="A Department Head allows a student of the college to apply, then endorses the application before SAO approval." action={<Button variant="secondary" to="/dashboard/organization-applications">Review applications</Button>} />}
-    <nav aria-label="Super Admin actions" className="rounded-card border border-line bg-surface"><h2 className="border-b border-line px-4 py-3 text-base font-semibold text-ink">Go to</h2><ul className="divide-y divide-line-soft">{ACTIONS.map(([label, path]) => <li key={path}><NavLink to={path} className="flex min-h-11 items-center px-4 py-2.5 text-sm font-medium text-brand-700 hover:bg-subtle">{label}</NavLink></li>)}</ul></nav>
-  </div>;
+  return (
+    <div className="w-full space-y-6">
+      <ProcessTracker />
+      <MetricRow label="Organizations by status">
+        {LIFECYCLE_CARDS.map(([status, label]) => (
+          <MetricCard key={status} label={label} status={agency.status} value={byStatus[status] ?? 0} to={`${ORGANIZATIONS_PATH}?status=${status}`} onRetry={agency.reload} />
+        ))}
+      </MetricRow>
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
+        <ListBlock id="sao-needs-action" title="Needs your action" status={briefing.status} onRetry={briefing.reload} errorTitle="Your review queues could not load">
+          <ReviewInbox areas={areas} />
+        </ListBlock>
+        <ListBlock id="sao-state" title="Where things stand" status="ready">
+          <ul className="divide-y divide-line-soft">
+            <StateRow label="Active semester" block={semester} to="/dashboard/super-admin/academic-years" text={semesterLabel} />
+            <StateRow label="Elections" block={elections} to="/dashboard/elections/election-results" text={electionLabel} />
+            <StateRow label="Colleges" block={agency} to="/dashboard/super-admin/colleges" text={(data) => String(data?.totals?.colleges ?? 0)} />
+            <StateRow label="Organizations with overdue financial reports" block={overdue} to="/dashboard/super-admin/compliance?tab=financial" text={(count) => (count === 0 ? 'None overdue' : String(count))} />
+          </ul>
+        </ListBlock>
+      </div>
+    </div>
+  );
 }

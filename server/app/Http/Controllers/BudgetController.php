@@ -13,6 +13,7 @@ use App\Models\FinancialForecast;
 use App\Models\Transaction;
 use App\Services\Ai\AiInstructions;
 use App\Services\BudgetAdviceRules;
+use App\Services\Finance\BudgetAllocationPreview;
 use App\Services\HiusaAiService;
 use App\Support\LedgerScope;
 use App\Support\SemesterScope;
@@ -63,6 +64,21 @@ class BudgetController extends Controller
         ]);
     }
 
+    /** What the advisory rules recommend for a budget about to be proposed. Nothing is saved. */
+    public function allocationPreview(Request $request)
+    {
+        $data = $request->validate([
+            'amount' => ['required', 'numeric', 'min:0'],
+            'event_id' => ['nullable', 'integer'],
+        ]);
+
+        if (! $this->eventBelongsToOrganization($request, $data['event_id'] ?? null)) {
+            return response()->json(['message' => 'Selected event does not belong to this organization.'], 422);
+        }
+
+        return response()->json(BudgetAllocationPreview::for($request, $request->user()->organization_id, (float) $data['amount']));
+    }
+
     public function store(Request $request)
     {
         $data = $request->validate([
@@ -80,8 +96,12 @@ class BudgetController extends Controller
         $isDraft = $request->user()->role === 'SBO_OFFICER';
 
         $budget = DB::transaction(function () use ($data, $request, $isDraft) {
+            // Read before the budget exists, so the snapshot does not count the proposal as already committed.
+            $allocationAdvice = BudgetAllocationPreview::for($request, $request->user()->organization_id, (float) $data['allocated_amount']);
+
             $budget = Budget::create([
                 ...$data,
+                'allocation_advice' => $allocationAdvice,
                 'remaining_amount' => $data['allocated_amount'],
                 'overspending_risk' => Budget::overspendingRiskFor((float) $data['allocated_amount'], (float) $data['warning_threshold']),
                 'submission_status' => $isDraft ? 'draft' : $this->submittedStatus($request),
@@ -168,6 +188,14 @@ class BudgetController extends Controller
                 $data['overspending_risk'] = Budget::overspendingRiskFor((float) ($data['remaining_amount'] ?? $budget->remaining_amount), $warningThreshold);
             }
 
+            // The approver reads the recommendation beside the amount under review, so a changed amount is advised again.
+            // A draft is advised when it is submitted.
+            if (array_key_exists('allocated_amount', $data)
+                && round($allocatedAmount, 2) !== round((float) $budget->allocated_amount, 2)
+                && ($data['submission_status'] ?? $budget->submission_status) !== 'draft') {
+                $data['allocation_advice'] = BudgetAllocationPreview::for($request, $budget->organization_id, $allocatedAmount, $budget->id);
+            }
+
             if ($this->isAwaitingSaoOrApproved($budget) && $this->hasMaterialBudgetChange($data)) {
                 $this->restartApprovalAtDepartmentHead($budget, $request);
             }
@@ -200,6 +228,10 @@ class BudgetController extends Controller
                 return response()->json(['message' => 'Only a draft or a returned budget can be submitted.'], 409);
             }
             $oldValues = $this->auditableValues($budget);
+
+            $budget->update([
+                'allocation_advice' => BudgetAllocationPreview::for($request, $budget->organization_id, (float) $budget->allocated_amount, $budget->id),
+            ]);
 
             if (ApprovalRequest::where('entity_type', 'budget')->where('entity_id', $budget->id)->where('organization_id', $budget->organization_id)->exists()) {
                 $this->restartApprovalAtDepartmentHead($budget, $request);

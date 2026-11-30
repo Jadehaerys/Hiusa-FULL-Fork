@@ -5,11 +5,16 @@ namespace App\Http\Controllers;
 use App\Models\AcademicSemester;
 use App\Models\AccountProfile;
 use App\Models\AuditLog;
+use App\Models\Budget;
 use App\Models\College;
 use App\Models\ComplianceRequirementType;
+use App\Models\Event;
+use App\Models\FinancialReport;
+use App\Models\FinancialReportDeadline;
 use App\Models\Organization;
 use App\Models\OrganizationComplianceSubmission;
 use App\Models\User;
+use App\Support\SemesterScope;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
@@ -66,6 +71,65 @@ class CollegeOrganizationController extends Controller
         return response()->json([
             'college' => $college->only(['id', 'name', 'code', 'logo_url', 'color']),
             'head' => ['name' => $head ? trim("{$head->first_name} {$head->last_name}") : ''],
+        ]);
+    }
+
+    /**
+     * What the college home page shows: each organization with its problems and approved money, and this week's events.
+     * Only approved budgets count as money, and the reach is the same one every other college read uses.
+     */
+    public function dashboard(Request $request)
+    {
+        $this->college($request->user());
+        $ids = $this->readableOrganizationIds($request);
+        $organizations = Organization::student()->whereIn('id', $ids)->withCount(['accountProfiles as administrators_count' => fn ($query) => $query->activeAdministrators()])
+            ->orderBy('name')->get(['id', 'name', 'acronym', 'lifecycle_status', 'is_active']);
+        $organizationIds = $organizations->pluck('id');
+
+        $deadline = FinancialReportDeadline::orderByDesc('id')->first();
+        $owing = collect();
+        if ($deadline && $deadline->deadline_at->isPast()) {
+            $filed = FinancialReport::whereIn('organization_id', $organizationIds)->where('deadline_id', $deadline->id)
+                ->whereIn('submission_status', ['pending_department_head', 'pending_sao', 'approved'])->pluck('organization_id');
+            $owing = $organizations->where('lifecycle_status', 'active')->pluck('id')->diff($filed)->flip();
+        }
+
+        $returnedReports = FinancialReport::whereIn('organization_id', $organizationIds)->where('submission_status', 'rejected')
+            ->selectRaw('organization_id, count(*) as total')->groupBy('organization_id')->pluck('total', 'organization_id');
+        $returnedBudgets = Budget::whereIn('organization_id', $organizationIds)->where('submission_status', 'rejected')
+            ->selectRaw('organization_id, count(*) as total')->groupBy('organization_id')->pluck('total', 'organization_id');
+        $approved = SemesterScope::budgets(
+            Budget::whereIn('organization_id', $organizationIds)->where('submission_status', 'approved'),
+            AcademicSemester::selected($request),
+        );
+        $allocated = (clone $approved)->selectRaw('organization_id, sum(allocated_amount) as total')->groupBy('organization_id')->pluck('total', 'organization_id');
+        $spent = DB::table('transactions')->join('budgets', 'budgets.id', '=', 'transactions.budget_id')
+            ->whereNull('transactions.archived_at')->whereIn('transactions.budget_id', (clone $approved)->select('budgets.id'))
+            ->where('transactions.type', 'expense')
+            ->selectRaw('budgets.organization_id as organization_id, sum(transactions.amount) as total')->groupBy('budgets.organization_id')->pluck('total', 'organization_id');
+
+        $weekStart = now()->startOfWeek();
+        $weekEnd = now()->endOfWeek();
+        $thisWeek = Event::whereIn('organization_id', $organizationIds)->whereIn('status', ['approved', 'ongoing'])
+            ->where('start_time', '<=', $weekEnd)->whereRaw('coalesce(end_time, start_time) >= ?', [$weekStart]);
+
+        return response()->json([
+            'organizations' => $organizations->map(fn (Organization $organization) => [
+                'id' => $organization->id,
+                'name' => $organization->name,
+                'acronym' => $organization->acronym,
+                'lifecycle_status' => $organization->lifecycle_status,
+                'is_active' => (bool) $organization->is_active,
+                'report_overdue' => $owing->has($organization->id),
+                'needs_administrator' => $organization->lifecycle_status === 'active' && (int) $organization->administrators_count === 0,
+                'returned_items' => (int) ($returnedReports[$organization->id] ?? 0) + (int) ($returnedBudgets[$organization->id] ?? 0) + ($organization->lifecycle_status === 'returned' ? 1 : 0),
+                'budget_allocated' => round((float) ($allocated[$organization->id] ?? 0), 2),
+                'budget_spent' => round((float) ($spent[$organization->id] ?? 0), 2),
+            ])->values(),
+            'events_this_week' => [
+                'total' => (clone $thisWeek)->count(),
+                'next' => (clone $thisWeek)->orderBy('start_time')->limit(3)->get(['id', 'title', 'start_time', 'end_time', 'location']),
+            ],
         ]);
     }
 

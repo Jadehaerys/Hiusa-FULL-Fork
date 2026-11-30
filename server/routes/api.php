@@ -151,6 +151,7 @@ Route::middleware(['auth:sanctum', 'account.profile', 'view.only', 'org.module',
     Route::delete('/sbo-positions/{position}', [SboPositionController::class, 'destroy'])->middleware(['throttle:api-write', 'role:ADMIN']);
     Route::get('/academic-structure', [AcademicStructureController::class, 'index'])->middleware(['throttle:api-read', 'role:ADMIN,SBO_OFFICER']);
     Route::get('/admin/dashboard', [AdminDashboardController::class, 'index'])->middleware(['throttle:api-read', 'role:ADMIN']);
+    Route::get('/officer/dashboard', [AdminDashboardController::class, 'officer'])->middleware(['throttle:api-read', 'role:SBO_OFFICER']);
     Route::post('/academic-structure/class-list/preview', [ClassListImportController::class, 'preview'])->middleware(['throttle:api-write', 'role:ADMIN']);
     Route::post('/academic-structure/class-list/apply', [ClassListImportController::class, 'apply'])->middleware(['throttle:api-write', 'role:ADMIN']);
     Route::post('/academic-structure/programs', [AcademicStructureController::class, 'store'])->middleware(['throttle:api-write', 'role:ADMIN']);
@@ -232,6 +233,7 @@ Route::middleware(['auth:sanctum', 'account.profile', 'view.only', 'org.module',
     Route::delete('/system/academic-years/{academicYear}', [AcademicYearController::class, 'destroy'])->middleware(['throttle:api-write', 'role:SUPER_ADMIN']);
     Route::get('/college/overview', [CollegeOrganizationController::class, 'overview'])->middleware(['throttle:api-read', 'role:DEPARTMENT_HEAD']);
     Route::get('/college/organizations', [CollegeOrganizationController::class, 'index'])->middleware(['throttle:api-read', 'role:DEPARTMENT_HEAD']);
+    Route::get('/college/dashboard', [CollegeOrganizationController::class, 'dashboard'])->middleware(['throttle:api-read', 'role:DEPARTMENT_HEAD']);
     Route::get('/college/organizations/{organization}/space', [OrgSpaceController::class, 'show'])->middleware(['throttle:api-read', 'role:DEPARTMENT_HEAD,SUPER_ADMIN']);
     Route::get('/college/organizations/{organization}/space/transactions', [OrgSpaceController::class, 'transactions'])->middleware(['throttle:api-read', 'role:DEPARTMENT_HEAD,SUPER_ADMIN']);
     Route::get('/college/people', [CollegePeopleController::class, 'index'])->middleware(['throttle:api-read', 'role:DEPARTMENT_HEAD']);
@@ -306,6 +308,7 @@ Route::middleware(['auth:sanctum', 'account.profile', 'view.only', 'org.module',
 
     // Finance Routes - Budgets
     Route::get('/budgets', [BudgetController::class, 'index'])->middleware(['throttle:api-read', 'role:ADMIN,SBO_OFFICER,DEPARTMENT_HEAD']);
+    Route::get('/budgets/allocation-preview', [BudgetController::class, 'allocationPreview'])->middleware(['throttle:api-read', 'role:ADMIN,SBO_OFFICER', 'finance.writer']);
     Route::post('/budgets', [BudgetController::class, 'store'])->middleware(['throttle:api-write', 'role:ADMIN,SBO_OFFICER', 'finance.writer']);
     Route::post('/budgets/{id}/advice', [BudgetController::class, 'advice'])->middleware(['throttle:ai-generation', 'role:ADMIN,SBO_OFFICER', 'finance.writer', 'privacy.consent']);
     Route::patch('/budgets/{id}/submit', [BudgetController::class, 'submit'])->middleware(['throttle:api-write', 'role:ADMIN']);
@@ -345,6 +348,7 @@ Route::middleware(['auth:sanctum', 'account.profile', 'view.only', 'org.module',
 
     // Finance Routes - Forecasts
     Route::get('/forecasts', [FinancialForecastController::class, 'index'])->middleware(['throttle:api-read', 'role:ADMIN,SBO_OFFICER,DEPARTMENT_HEAD']);
+    Route::get('/forecasts/accuracy', [FinancialForecastController::class, 'accuracy'])->middleware(['throttle:api-read', 'role:ADMIN,SBO_OFFICER,DEPARTMENT_HEAD']);
     Route::post('/forecasts/generate', [FinancialForecastController::class, 'generate'])->middleware(['throttle:ai-generation', 'role:ADMIN,SBO_OFFICER', 'finance.writer', 'privacy.consent']);
     Route::post('/forecasts', [FinancialForecastController::class, 'store'])->middleware(['throttle:api-write', 'role:ADMIN']);
     Route::put('/forecasts/{id}', [FinancialForecastController::class, 'update'])->middleware(['throttle:api-write', 'role:ADMIN']);

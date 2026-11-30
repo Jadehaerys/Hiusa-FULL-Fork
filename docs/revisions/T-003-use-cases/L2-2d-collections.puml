@@ -1,0 +1,43 @@
+@startuml L2-2d-collections
+!include _style.iuml
+title Level 2: Finance, part 4 of 4 (collections and student accounts)
+left to right direction
+
+actor "Student" as STU
+actor "SBO Officer" as OFF
+actor "Treasurer\n(finance position)" as TRE
+actor "Organization Admin\n(President)" as ADM
+
+TRE --|> OFF
+
+rectangle "Hiusa: Finance" {
+  package "Collections and student accounts" {
+    usecase "Record collection" as S1
+    usecase "Record remittance" as S2
+    usecase "Verify collection" as S3
+    usecase "Manage cash advance" as S4
+    usecase "Issue invoice" as S5
+    usecase "Record invoice payment" as S6
+    usecase "Close invoice" as S7
+    usecase "Monitor student debts" as S8
+    usecase "View statement\nof account" as S9
+    usecase "View where fees go" as S10
+  }
+}
+
+TRE --> S1
+TRE --> S2
+ADM --> S3
+ADM --> S4
+TRE --> S5
+TRE --> S6
+ADM --> S7
+OFF --> S8
+ADM --> S8
+STU --> S8 : own debts
+STU --> S9
+OFF --> S9
+ADM --> S9
+STU --> S10
+
+@enduml

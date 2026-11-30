@@ -865,6 +865,7 @@ class ApprovalRequestController extends Controller
                 'remaining_amount' => $entity->remaining_amount,
                 'department_head_approved_at' => $entity->department_head_approved_at,
                 'event_title' => $entity->event?->title,
+                'allocation_advice' => $entity->allocation_advice,
                 ...$extra,
             ],
             'election' => [

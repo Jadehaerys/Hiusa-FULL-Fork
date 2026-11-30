@@ -25,6 +25,7 @@ use App\Services\Ai\FallbackTextGenerator;
 use App\Services\EventApprovalChain;
 use App\Services\EventEligibility;
 use App\Services\EventVenueRelease;
+use App\Services\Finance\BudgetAllocationPreview;
 use App\Services\TaskDelegationService;
 use App\Support\FilterValues;
 use App\Support\FullNameSearch;
@@ -342,6 +343,7 @@ class EventController extends Controller
                     'remaining_amount' => $proposedBudget,
                     'submission_status' => $request->user()->organization->is_university_wide ? 'pending_sao' : 'pending_department_head',
                     'warning_threshold' => $warningThreshold,
+                    'allocation_advice' => BudgetAllocationPreview::for($request, $event->organization_id, $proposedBudget),
                 ]);
                 ApprovalRequest::create([
                     'organization_id' => $event->organization_id,

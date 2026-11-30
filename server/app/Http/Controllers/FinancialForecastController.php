@@ -9,26 +9,20 @@ use App\Models\AuditLog;
 use App\Models\Budget;
 use App\Models\FinancialForecast;
 use App\Models\Organization;
-use App\Models\Transaction;
 use App\Services\Ai\AiInstructions;
 use App\Services\BudgetAdviceRules;
+use App\Services\Finance\ForecastBacktest;
+use App\Services\Finance\ForecastModel;
 use App\Services\HiusaAiService;
 use App\Support\SemesterScope;
 use Illuminate\Http\Request;
-use Illuminate\Support\Carbon;
 
 class FinancialForecastController extends Controller
 {
-    // Mirrors ai-service/app/engines/financial_forecasting.py thresholds - keep in sync.
-    private const MIN_SAMPLE_MONTHS_FOR_FIT_ASSESSMENT = 4;
-
-    private const STRONG_FIT_R_SQUARED = 0.7;
-
-    private const MODERATE_FIT_R_SQUARED = 0.4;
-
     public function __construct(
         private readonly HiusaAiService $aiService,
         private readonly TextGenerator $ai,
+        private readonly ForecastModel $model,
     ) {}
 
     public function index(Request $request)
@@ -47,6 +41,26 @@ class FinancialForecastController extends Controller
         $forecasts->each(fn (FinancialForecast $forecast) => $forecast->setRelation('organization', $organizations->get($forecast->organization_id)));
 
         return response()->json($forecasts);
+    }
+
+    /** What the forecast said beside what happened, for each organization the person may read. Query plan is UNMEASURED: per organization one ledger read and one forecast read. */
+    public function accuracy(Request $request, ForecastBacktest $backtest)
+    {
+        $currentMonthStart = now('Asia/Manila')->startOfMonth();
+        $organizations = Organization::whereIn('id', $this->readableOrganizationIds($request))->orderBy('name')->orderBy('id')->get(['id', 'name', 'acronym']);
+
+        $data = $organizations->map(function (Organization $organization) use ($backtest, $currentMonthStart) {
+            $populated = $this->model->populatedMonths($organization->id, null, $currentMonthStart);
+            $forecasts = FinancialForecast::where('organization_id', $organization->id)->get(['id', 'forecast_period', 'predicted_income', 'predicted_expense', 'model_details']);
+
+            return [
+                'organization' => $organization->only(['id', 'name', 'acronym']),
+                'saved' => $backtest->savedAgainstActual($forecasts, $populated, $currentMonthStart),
+                'backtest' => $backtest->run($populated, $currentMonthStart),
+            ];
+        })->values();
+
+        return response()->json(['data' => $data]);
     }
 
     public function store(Request $request)
@@ -73,50 +87,14 @@ class FinancialForecastController extends Controller
         $months = $data['months'] ?? 12;
         $currentMonthStart = now('Asia/Manila')->startOfMonth();
         $targetPeriod = $currentMonthStart->copy()->addMonth()->format('Y-m');
-        $rows = Transaction::query()
-            ->where('organization_id', $request->user()->organization_id)
-            ->excludingCashAdvances()
-            ->whereDate('transaction_date', '>=', $currentMonthStart->copy()->subMonths($months)->toDateString())
-            ->whereDate('transaction_date', '<', $currentMonthStart->toDateString())
-            ->orderBy('transaction_date')
-            ->get(['id', 'type', 'amount', 'transaction_date']);
+        $populatedMonthly = $this->model->populatedMonths(
+            $request->user()->organization_id,
+            $currentMonthStart->copy()->subMonths($months),
+            $currentMonthStart,
+        );
+        ['monthly' => $monthly, 'recorded_months' => $recordedMonths] = $this->model->series($populatedMonthly, $currentMonthStart);
 
-        $populatedMonthly = $rows
-            ->groupBy(fn (Transaction $transaction) => Carbon::parse($transaction->transaction_date)->format('Y-m'))
-            ->map(fn ($transactions, string $period) => [
-                'period' => $period,
-                'income' => (float) $transactions->where('type', 'income')->sum('amount'),
-                'expense' => (float) $transactions->where('type', 'expense')->sum('amount'),
-            ])
-            ->sortBy('period')
-            ->values();
-
-        $recordedMonths = $populatedMonthly->count();
-        $lastCompleteMonth = $currentMonthStart->copy()->subMonth();
-        if ($recordedMonths === 0) {
-            $populatedMonthly = collect([[
-                'period' => $lastCompleteMonth->format('Y-m'),
-                'income' => 0.0,
-                'expense' => 0.0,
-            ]]);
-        }
-
-        // The series ends at the last complete month, so quiet months after the last entry count as zeros.
-        $firstPeriod = $this->periodStart($populatedMonthly->first()['period']);
-        $lastPeriod = $lastCompleteMonth->copy()->startOfMonth();
-        $monthlyByPeriod = $populatedMonthly->keyBy('period');
-        $monthly = collect();
-
-        for ($period = $firstPeriod->copy(); $period->lte($lastPeriod); $period->addMonth()) {
-            $key = $period->format('Y-m');
-            $monthly->push($monthlyByPeriod->get($key, [
-                'period' => $key,
-                'income' => 0.0,
-                'expense' => 0.0,
-            ]));
-        }
-
-        $analysis = ($recordedMonths >= 2 ? $this->pythonForecast($monthly->all(), $targetPeriod) : null) ?? $this->localForecast($monthly->all(), $targetPeriod);
+        $analysis = ($recordedMonths >= 2 ? $this->pythonForecast($monthly->all(), $targetPeriod) : null) ?? $this->model->localForecast($monthly->all(), $targetPeriod);
         if ($recordedMonths < 2) {
             $analysis['is_reliable'] = false;
             $analysis['fit_quality'] = 'insufficient_data';
@@ -125,7 +103,7 @@ class FinancialForecastController extends Controller
                 : 'Only one month has transactions, so there is no trend to project. Treat these amounts as placeholders, not a forecast.';
         }
         $analysis['confidence_note'] = trim(($analysis['confidence_note'] ?? '').' The current unfinished month is left out of the trend.');
-        $nextPeriod = $this->periodStart($analysis['forecast_period']);
+        $nextPeriod = $this->model->periodStart($analysis['forecast_period']);
         $predictedIncome = $analysis['predicted_income'];
         $predictedExpense = $analysis['predicted_expense'];
         $predictedBalance = $analysis['predicted_balance'];
@@ -307,77 +285,6 @@ class FinancialForecastController extends Controller
         return $data;
     }
 
-    private function ols(array $xValues, array $yValues): array
-    {
-        $count = count($xValues);
-        $meanX = array_sum($xValues) / $count;
-        $meanY = array_sum($yValues) / $count;
-        $numerator = 0.0;
-        $denominator = 0.0;
-
-        foreach ($xValues as $index => $x) {
-            $numerator += ($x - $meanX) * ($yValues[$index] - $meanY);
-            $denominator += ($x - $meanX) ** 2;
-        }
-
-        $slope = $denominator > 0 ? $numerator / $denominator : 0.0;
-        $intercept = $meanY - ($slope * $meanX);
-
-        $residualSum = 0.0;
-        $totalSum = 0.0;
-
-        foreach ($xValues as $index => $x) {
-            $residualSum += ($yValues[$index] - ($intercept + $slope * $x)) ** 2;
-            $totalSum += ($yValues[$index] - $meanY) ** 2;
-        }
-
-        $rSquared = ($totalSum === 0.0 && $residualSum === 0.0)
-            ? 1.0
-            : ($totalSum > 0 ? 1 - ($residualSum / $totalSum) : 0.0);
-
-        return [
-            'slope' => round($slope, 6),
-            'intercept' => round($intercept, 6),
-            'r_squared' => round(max(0.0, min(1.0, $rSquared)), 6),
-        ];
-    }
-
-    private function assessFitQuality(int $sampleMonths, float $incomeRSquared, float $expenseRSquared): array
-    {
-        if ($sampleMonths < self::MIN_SAMPLE_MONTHS_FOR_FIT_ASSESSMENT) {
-            return [
-                'fit_quality' => 'insufficient_data',
-                'is_reliable' => false,
-                'confidence_note' => "Only {$sampleMonths} month(s) of history were used. At least ".self::MIN_SAMPLE_MONTHS_FOR_FIT_ASSESSMENT.' months are needed before R'."\u{b2}".' is a meaningful signal, so treat this forecast as a rough estimate.',
-            ];
-        }
-
-        $weakestFit = min($incomeRSquared, $expenseRSquared);
-        $summary = "Based on {$sampleMonths} months of history with income R"."\u{b2} ".number_format($incomeRSquared, 3).' and expense R'."\u{b2} ".number_format($expenseRSquared, 3);
-
-        if ($weakestFit >= self::STRONG_FIT_R_SQUARED) {
-            return [
-                'fit_quality' => 'strong',
-                'is_reliable' => true,
-                'confidence_note' => "{$summary}, the linear trend fits the data well.",
-            ];
-        }
-
-        if ($weakestFit >= self::MODERATE_FIT_R_SQUARED) {
-            return [
-                'fit_quality' => 'moderate',
-                'is_reliable' => true,
-                'confidence_note' => "{$summary}, the trend is a fair but not tight fit; treat the projection as a general direction.",
-            ];
-        }
-
-        return [
-            'fit_quality' => 'weak',
-            'is_reliable' => false,
-            'confidence_note' => "{$summary}, actual figures vary widely from the linear trend; treat this projection with caution.",
-        ];
-    }
-
     private function pythonForecast(array $monthly, string $targetPeriod): ?array
     {
         $result = $this->aiService->financialForecast($monthly, $targetPeriod);
@@ -399,48 +306,6 @@ class FinancialForecastController extends Controller
             'predicted_balance' => round((float) $result['predicted_balance'], 2),
             'engine' => 'python-fastapi',
         ];
-    }
-
-    private function localForecast(array $monthly, string $targetPeriod): array
-    {
-        $firstPeriod = $this->periodStart($monthly[0]['period']);
-        $points = collect($monthly)->map(fn (array $month) => [
-            ...$month,
-            'x' => $firstPeriod->diffInMonths($this->periodStart($month['period'])),
-        ]);
-        $nextPeriod = $this->periodStart($targetPeriod);
-        $nextX = $firstPeriod->diffInMonths($nextPeriod);
-        $incomeModel = $this->ols($points->pluck('x')->all(), $points->pluck('income')->all());
-        $expenseModel = $this->ols($points->pluck('x')->all(), $points->pluck('expense')->all());
-        $rawPredictedIncome = round($incomeModel['intercept'] + ($incomeModel['slope'] * $nextX), 2);
-        $rawPredictedExpense = round($expenseModel['intercept'] + ($expenseModel['slope'] * $nextX), 2);
-        $predictedIncome = max(0.0, $rawPredictedIncome);
-        $predictedExpense = max(0.0, $rawPredictedExpense);
-        $fitAssessment = $this->assessFitQuality(count($monthly), $incomeModel['r_squared'], $expenseModel['r_squared']);
-
-        return [
-            'forecast_period' => $nextPeriod->format('Y-m'),
-            'sample_months' => count($monthly),
-            'predicted_income' => $predictedIncome,
-            'predicted_expense' => $predictedExpense,
-            'predicted_balance' => round($predictedIncome - $predictedExpense, 2),
-            'raw_predicted_income' => $rawPredictedIncome,
-            'raw_predicted_expense' => $rawPredictedExpense,
-            'income_clamped' => $rawPredictedIncome < 0,
-            'expense_clamped' => $rawPredictedExpense < 0,
-            'income_model' => $incomeModel,
-            'expense_model' => $expenseModel,
-            'engine' => 'php-fallback',
-            ...$fitAssessment,
-        ];
-    }
-
-    private function periodStart(string $period): Carbon
-    {
-        // Parsing only Y-m inherits today's day number in Carbon. On the 29th,
-        // 30th, or 31st that can overflow shorter months before startOfMonth()
-        // runs, shifting the forecast series. Pin the day explicitly.
-        return Carbon::createFromFormat('Y-m-d', $period.'-01')->startOfDay();
     }
 
     private function validBudgetAdvice(?array $advice): bool

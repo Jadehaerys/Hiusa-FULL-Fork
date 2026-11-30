@@ -1,0 +1,32 @@
+' Shared look for every T-003 figure. Included by each .puml; not rendered on its own.
+' Layout: rendered with the real Graphviz dot engine (plantuml/plantuml docker image bundles Graphviz).
+skinparam linetype polyline
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam dpi 150
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam roundCorner 12
+skinparam ArrowColor #333333
+skinparam ArrowFontSize 10
+skinparam usecase {
+  BackgroundColor #FFFFFF
+  BorderColor #1F3A5F
+  FontSize 11
+}
+skinparam actor {
+  BackgroundColor #FFFFFF
+  BorderColor #1F3A5F
+}
+skinparam actor<<external>> {
+  BackgroundColor #E8E8E8
+  BorderColor #555555
+}
+skinparam rectangle {
+  BackgroundColor #F7FAFD
+  BorderColor #1F3A5F
+}
+skinparam package {
+  BackgroundColor #F7FAFD
+  BorderColor #8AA3C2
+}

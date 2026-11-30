@@ -7,6 +7,10 @@ export const getBudgets = (params) =>
 export const createBudget = (data) =>
   api.post('/budgets', data);
 
+// What the advisory rules recommend for a budget about to be proposed; it reads the ledger and forecast as they are now.
+export const getAllocationPreview = (params) =>
+  api.get('/budgets/allocation-preview', { params, cache: false });
+
 export const generateBudgetAdvice = (id) =>
   api.post(`/budgets/${id}/advice`);
 
@@ -88,6 +92,9 @@ export const exportAuditLogs = (params) => api.get('/audit-logs/export', { param
 // Forecasts
 export const getForecasts = (params) =>
   api.get('/forecasts', { params });
+
+export const getForecastAccuracy = (params) =>
+  api.get('/forecasts/accuracy', { params });
 
 export const generateForecast = (data = {}) =>
   api.post('/forecasts/generate', data);

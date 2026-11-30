@@ -1,0 +1,30 @@
+@startuml L2-3d-venues
+!include _style.iuml
+title Level 2: Events and Attendance, part 4 of 4 (venues)
+left to right direction
+
+actor "SBO Officer" as OFF
+actor "Organization Admin\n(President)" as ADM
+actor "SAO" as SAO
+
+rectangle "Hiusa: Events and Attendance" {
+  package "Venues" {
+    usecase "Browse venues and\navailability" as V1
+    usecase "Book venue" as V2
+    usecase "Withdraw booking" as V3
+    usecase "Review booking" as V4
+    usecase "Manage venues" as V5
+  }
+}
+
+ADM --> V1
+OFF --> V1 : by position
+SAO --> V1
+ADM --> V2
+OFF --> V2 : by position
+V2 ..> V1 : <<include>>
+V3 ..> V2 : <<extend>>
+SAO --> V4
+SAO --> V5
+
+@enduml

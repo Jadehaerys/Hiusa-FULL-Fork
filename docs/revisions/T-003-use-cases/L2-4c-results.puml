@@ -1,0 +1,35 @@
+@startuml L2-4c-results
+!include _style.iuml
+title Level 2: Elections and Voting, part 3 of 3 (results)
+left to right direction
+
+actor "Student" as STU
+actor "SBO Officer" as OFF
+actor "Organization Admin\n(President)" as ADM
+actor "Department Head\n(Dean)" as DH
+actor "SAO" as SAO
+
+rectangle "Hiusa: Elections and Voting" {
+  package "Results" {
+    usecase "View election results" as R1
+    usecase "Run runoff" as R2
+    usecase "Resolve tie" as R3
+    usecase "View election reports" as R4
+  }
+}
+
+STU --> R1
+OFF --> R1
+ADM --> R1
+DH --> R1
+SAO --> R1
+R2 ..> R1 : <<extend>>
+ADM --> R2
+DH --> R3
+SAO --> R3
+R3 ..> R1 : <<extend>>
+ADM --> R4
+OFF --> R4
+DH --> R4
+
+@enduml

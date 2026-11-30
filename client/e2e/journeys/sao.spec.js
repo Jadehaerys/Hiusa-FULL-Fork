@@ -51,7 +51,7 @@ function tracker() {
 
 async function signInAsSao(page) {
   await uiLogin(page, SAO);
-  await expect(page.getByText('Review inbox').first()).toBeVisible({ timeout: 20000 });
+  await expect(page.getByRole('heading', { name: 'Needs your action' })).toBeVisible({ timeout: 20000 });
 }
 
 // The sidebar is always rendered; below the desktop breakpoint it sits off canvas behind "Open menu".

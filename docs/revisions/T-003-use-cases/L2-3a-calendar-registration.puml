@@ -1,0 +1,32 @@
+@startuml L2-3a-calendar-registration
+!include _style.iuml
+title Level 2: Events and Attendance, part 1 of 4 (calendar and registration)
+left to right direction
+
+actor "Student" as STU
+actor "SBO Officer" as OFF
+actor "Organization Admin\n(President)" as ADM
+actor "Department Head\n(Dean)" as DH
+
+rectangle "Hiusa: Events and Attendance" {
+  package "Calendar and registration" {
+    usecase "View activity calendar" as C1
+    usecase "Register for event (RSVP)" as C2
+    usecase "Cancel own registration" as C3
+    usecase "View registrations" as C4
+  }
+}
+
+STU --> C1
+OFF --> C1
+ADM --> C1
+DH --> C1
+STU --> C2
+OFF --> C2
+DH --> C2
+ADM --> C2
+C3 ..> C2 : <<extend>>
+OFF --> C4
+ADM --> C4
+
+@enduml

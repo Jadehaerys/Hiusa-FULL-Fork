@@ -21,6 +21,7 @@ use App\Services\Ai\ReportCheckExplainer;
 use App\Services\Ai\ReviewNoteDrafter;
 use App\Services\Ai\SemesterNarrativeDrafter;
 use App\Services\Finance\FinancialReportChecks;
+use App\Services\GroqResponsesService;
 use Illuminate\Console\Command;
 use Illuminate\Contracts\Http\Kernel;
 use Illuminate\Http\Request;
@@ -31,15 +32,18 @@ use Symfony\Component\HttpFoundation\Response;
 
 /**
  * Runs each of the eight language features once against a throwaway in-memory database of invented demo
- * data, through Claude only, and writes what was sent and what came back so a person can judge it.
+ * data, through one provider only, and writes what was sent and what came back so a person can judge it.
  *
  * It never touches a configured database: it replaces the connection with SQLite in memory before it
  * migrates, and refuses to run in production.
  *
  * With --heldout it instead runs one feature over a file of held-out cases through that feature's runner
  * (HELDOUT_RUNNERS) and writes what was sent, what came back and the automatic checks for every case.
- * With --engine=template both providers are replaced by nothing, so every feature answers from its PHP template
- * and no API key is needed.
+ * --engine chooses what answers. claude wires Claude alone and groq wires Groq alone, each with no fallback behind
+ * it, so a call that provider cannot answer is recorded as answered by the template. template replaces both
+ * providers with nothing, so every feature answers from its PHP template and no API key is needed. The live system
+ * runs Claude first, Groq on failure and the template last; running each engine in turn shows which of the three
+ * produced the text a person is judging.
  */
 class AiLiveEval extends Command
 {
@@ -48,15 +52,15 @@ class AiLiveEval extends Command
         {--out= : Folder for the eval-<feature>.json files (default storage/app/ai-live-eval)}
         {--heldout= : Path to a held-out .json case file; runs the runner registered for the file feature over its cases instead of the eight features}
         {--split= : dev or test, the split the --heldout file belongs to (taken from a .dev.json or .test.json name when left out)}
-        {--engine=claude : claude (needs ANTHROPIC_API_KEY) or template (no model, every feature answers from its PHP template)}';
+        {--engine=claude : claude (needs ANTHROPIC_API_KEY), groq (needs GROQ_API_KEY, Claude is left out) or template (no model, every feature answers from its PHP template)}';
 
-    protected $description = 'Run every Claude-backed feature once on invented demo data and check the numbers in each answer against its input (needs ANTHROPIC_API_KEY, never production).';
+    protected $description = 'Run every AI-backed feature once on invented demo data through one engine (claude, groq or template) and check the numbers in each answer against its input (needs the API key of the engine chosen, never production).';
 
     private const FEATURES = ['announcement', 'budget_advice', 'event_plan', 'workflow_explanations', 'forecast_summary', 'report_summary', 'task_note', 'ask_ai'];
 
     private const SPLITS = ['dev', 'test'];
 
-    private const ENGINES = ['claude', 'template'];
+    private const ENGINES = ['claude', 'groq', 'template'];
 
     /**
      * Held-out runners: case-file feature key -> name of the method here that runs one case. A runner takes the
@@ -81,6 +85,8 @@ class AiLiveEval extends Command
     /** Index in the recorder from which the current feature's calls start. */
     private int $callsFrom = 0;
 
+    private string $engine = 'claude';
+
     private ?string $lastError = null;
 
     /** @var array<string, mixed> */
@@ -96,12 +102,17 @@ class AiLiveEval extends Command
 
         $engine = (string) $this->option('engine');
         if (! in_array($engine, self::ENGINES, true)) {
-            $this->error('Unknown engine: '.$engine.'. Use claude or template.');
+            $this->error('Unknown engine: '.$engine.'. Use claude, groq or template.');
 
             return self::FAILURE;
         }
         if ($engine === 'claude' && trim((string) config('services.anthropic.key')) === '') {
             $this->error('ANTHROPIC_API_KEY is not set in the environment.');
+
+            return self::FAILURE;
+        }
+        if ($engine === 'groq' && trim((string) config('services.groq.key')) === '') {
+            $this->error('GROQ_API_KEY is not set in the environment.');
 
             return self::FAILURE;
         }
@@ -139,8 +150,8 @@ class AiLiveEval extends Command
             $rows[] = $this->runFeature($feature, $out);
         }
 
-        $this->table(['feature', 'claude', 'ms', 'stop_reason', 'chars', 'numbers', 'ungrounded'], array_map(fn (array $row) => [
-            $row['feature'], $row['claude'], $row['ms'], $row['stop_reason'], $row['chars'], $row['checked'], $row['violations'] === [] ? '-' : implode(' ', $row['violations']),
+        $this->table(['feature', 'engine_requested', 'engine_answered', 'calls', 'passed', 'failed', 'ms', 'stop_reason', 'chars', 'numbers', 'ungrounded'], array_map(fn (array $row) => [
+            $row['feature'], $row['engine_requested'], $row['engine_answered'], $row['calls'], $row['passed'], $row['failed'], $row['ms'], $row['stop_reason'], $row['chars'], $row['checked'], $row['violations'] === [] ? '-' : implode(' ', $row['violations']),
         ], $rows));
 
         return self::SUCCESS;
@@ -185,6 +196,7 @@ class AiLiveEval extends Command
             'feature' => $loaded['feature'],
             'split' => $loaded['split'],
             'engine_requested' => $engine,
+            'model_configured' => $this->configuredModel($engine),
             'summary' => $summary,
             'cases' => $cases,
         ], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
@@ -370,14 +382,29 @@ class AiLiveEval extends Command
     /** Puts the chosen engine behind the TextGenerator contract; template leaves no key for any provider. */
     private function useEngine(string $engine): void
     {
+        $this->engine = $engine;
         if ($engine === 'template') {
             Config::set('services.anthropic.key', '');
             Config::set('services.groq.key', '');
-            $this->recorder = new RecordingTextGenerator(new TemplateOnlyTextGenerator);
+            $this->recorder = new RecordingTextGenerator(new TemplateOnlyTextGenerator, 'template');
+        } elseif ($engine === 'groq') {
+            Config::set('services.anthropic.key', '');
+            $this->recorder = new RecordingTextGenerator($this->laravel->make(GroqResponsesService::class), 'groq');
         } else {
-            $this->recorder = new RecordingTextGenerator($this->laravel->make(ClaudeMessagesService::class));
+            $this->recorder = new RecordingTextGenerator($this->laravel->make(ClaudeMessagesService::class), 'claude');
         }
         $this->laravel->instance(TextGenerator::class, $this->recorder);
+        $this->line('Engine '.$engine.': '.$this->configuredModel($engine));
+    }
+
+    /** The model id the engine is configured to call; Ask AI chat runs on its own Claude model. */
+    private function configuredModel(string $engine): string
+    {
+        return match ($engine) {
+            'claude' => 'model '.config('services.anthropic.model').', Ask AI chat model '.config('services.anthropic.chat_model'),
+            'groq' => 'model '.config('services.groq.model'),
+            default => 'no model, PHP templates only',
+        };
     }
 
     /** Swap whatever database is configured for an empty in-memory SQLite one, then prove the swap held. */
@@ -479,20 +506,31 @@ class AiLiveEval extends Command
         $violations = array_values(array_unique(array_merge(...array_column($checks, 'violations') ?: [[]])));
         $checked = array_sum(array_column($checks, 'checked'));
 
+        $answered = array_values(array_unique(array_column($calls, 'engine_answered')));
+        $engineAnswered = $calls === [] ? 'no call' : implode('+', $answered);
+        $passed = count(array_filter(array_map(fn (array $call, array $check) => $call['engine_answered'] !== 'template' && $check['violations'] === [], $calls, $checks)));
+        $failed = count(array_filter(array_map(fn (array $call, array $check) => $call['engine_answered'] !== 'template' && $check['violations'] !== [], $calls, $checks)));
+
         file_put_contents($out.'/eval-'.$feature.'.json', json_encode([
             'feature' => $feature,
+            'engine_requested' => $this->engine,
+            'engine_answered' => $engineAnswered,
+            'model_configured' => $this->configuredModel($this->engine),
             'http_status' => $status,
             'http_error' => $status >= 400 ? $this->lastError : null,
             'calls' => $calls,
-            'grounding' => ['numbers_checked' => $checked, 'ungrounded_numbers' => $violations],
+            'grounding' => ['numbers_checked' => $checked, 'ungrounded_numbers' => $violations, 'calls_passed' => $passed, 'calls_failed' => $failed, 'calls_answered_by_template' => count($calls) - $passed - $failed],
         ], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
 
-        $all = $calls !== [] && count(array_filter($calls, fn (array $call) => $call['served_by_claude'])) === count($calls);
         $last = $calls === [] ? null : $calls[array_key_last($calls)];
 
         return [
             'feature' => $feature,
-            'claude' => $calls === [] ? 'no call' : ($all ? 'yes' : 'NO'),
+            'engine_requested' => $this->engine,
+            'engine_answered' => $engineAnswered,
+            'calls' => count($calls),
+            'passed' => $passed,
+            'failed' => $failed,
             'ms' => array_sum(array_column($calls, 'latency_ms')),
             'stop_reason' => $last['stop_reason'] ?? '-',
             'chars' => array_sum(array_column($calls, 'output_characters')),

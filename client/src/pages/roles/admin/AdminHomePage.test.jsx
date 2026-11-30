@@ -1,78 +1,144 @@
-import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import AdminHomePage from './AdminHomePage';
 
-const dashboardMock = vi.hoisted(() => ({ getAdminDashboard: vi.fn() }));
-const briefingMock = vi.hoisted(() => ({ getBriefing: vi.fn() }));
+const mocks = vi.hoisted(() => ({ getAdminDashboard: vi.fn(), getSubmittedApprovals: vi.fn() }));
 vi.mock('../../../components/process', () => ({ ProcessTracker: () => <div data-testid="process-tracker" /> }));
-vi.mock('../../../services/adminDashboardService', () => dashboardMock);
-vi.mock('../../../services/dashboardService', () => briefingMock);
+vi.mock('../../../services/adminDashboardService', () => ({ getAdminDashboard: mocks.getAdminDashboard }));
+vi.mock('../../../services/approvalService', () => ({ getSubmittedApprovals: mocks.getSubmittedApprovals }));
 
 const payload = {
-  counts: { pending_orders: 4, approval_requests: 2, pending_tasks: 7, new_announcements: 1 },
-  movement: [{ month: '2026-09', income: 12000, expense: 3000 }],
-  announcements: [{ id: 1, title: 'Enrollment notice', body: 'Please review enrollment dates.', published_at: '2026-09-28T00:00:00Z', creator: { first_name: 'Jane', last_name: 'Doe' }, source_organization: { name: 'HIUSA' } }],
+  balance: 12500.5,
+  budget: { allocated: 10000, spent: 2500, remaining: 7500 },
+  forecast: { period: '2026-12', risk: 'overspending', safe_spending_limit: 3200 },
+  payments_to_verify: 4,
+  tasks: { open: 7, overdue: 2 },
+  events: { total: 2, items: [{ id: 5, title: 'Foundation Day', starts_at: '2026-12-04T09:00:00+08:00', location: 'Gym' }] },
 };
+
+const request = (overrides) => ({ id: 1, entity_type: 'budget', entity_id: 10, status: 'pending', required_role: 'DEPARTMENT_HEAD', requested_at: '2026-11-20T00:00:00Z', title: 'Foundation Day budget', summary: { submission_status: 'pending_department_head' }, ...overrides });
+
+const submitted = [
+  request({ id: 3, entity_type: 'event', entity_id: 30, status: 'rejected', title: 'Sports fest', summary: { status: 'planning' } }),
+  request({ id: 2, entity_id: 10 }),
+  request({ id: 1, entity_id: 10, status: 'rejected' }),
+  request({ id: 4, entity_type: 'payment', entity_id: 40, required_role: 'ADMIN', title: 'Payment for ORD-40', summary: null }),
+  request({ id: 5, entity_type: 'budget', entity_id: 50, status: 'approved', title: 'Already approved', summary: { submission_status: 'approved' } }),
+];
+
+const renderPage = () => render(<MemoryRouter><AdminHomePage /></MemoryRouter>);
 
 describe('AdminHomePage', () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    dashboardMock.getAdminDashboard.mockResolvedValue({ data: payload });
-    briefingMock.getBriefing.mockResolvedValue({ data: { user: { first_name: 'Ana', role: 'ADMIN', organization: { id: 1, name: 'Computing Council' } }, summary: { attention_count: 0, headline: 'Nothing needs you today.' }, setup: null, attention: [], pillars: {}, insights: [] } });
+    mocks.getAdminDashboard.mockResolvedValue({ data: payload });
+    mocks.getSubmittedApprovals.mockResolvedValue({ data: { data: submitted, total: submitted.length } });
   });
 
-  it('shows live operational counts, ledger movement, announcement preview, and destinations', async () => {
-    render(<MemoryRouter><AdminHomePage /></MemoryRouter>);
-    expect(await screen.findByText('Enrollment notice')).toBeInTheDocument();
-    expect(screen.getByText('Pending orders').closest('a')).toHaveTextContent('4');
-    expect(screen.getByText('Approval requests').closest('a')).toHaveTextContent('2');
-    expect(screen.getByRole('img', { name: /monthly ledger income and expenses/i })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'People' })).toHaveAttribute('href', '/dashboard/admin/users');
-    expect(screen.getByRole('link', { name: 'Officer positions' })).toHaveAttribute('href', '/dashboard/admin/positions');
-    expect(await screen.findByRole('link', { name: 'New announcement' })).toHaveAttribute('href', '/dashboard/announcements/create-announcement');
-    expect(screen.getByRole('link', { name: 'Manage announcements' })).toHaveAttribute('href', '/dashboard/announcements/manage-announcements');
-    fireEvent.change(screen.getByLabelText('Financial status period'), { target: { value: '3' } });
-    await waitFor(() => expect(dashboardMock.getAdminDashboard).toHaveBeenLastCalledWith(3));
+  it('leads with the money, payments and tasks, each number linking to where it is handled', async () => {
+    renderPage();
+    const balance = (await screen.findByText('Balance')).closest('a');
+
+    await screen.findByText('₱12,500.50');
+    expect(balance).toHaveTextContent('₱2,500.00 used, ₱7,500.00 left of approved budgets');
+    expect(balance).toHaveAttribute('href', '/dashboard/finance/financial-ledger');
+    const forecast = screen.getByText('Safe to spend next month').closest('a');
+    expect(forecast).toHaveTextContent('₱3,200.00');
+    expect(forecast).toHaveTextContent('Spending may outrun income');
+    expect(forecast).toHaveAttribute('href', '/dashboard/finance/financial-insights');
+    expect(screen.getByText('Payments to verify').closest('a')).toHaveAttribute('href', '/dashboard/merchandise/manage-orders');
+    expect(screen.getByText('Payments to verify').closest('a')).toHaveTextContent('4');
+    const tasks = screen.getByText('Open tasks').closest('a');
+    expect(tasks).toHaveTextContent('7');
+    expect(tasks).toHaveTextContent('2 overdue');
+    expect(tasks).toHaveAttribute('href', '/dashboard/tasks/task-board');
+    expect(within(screen.getByRole('region', { name: 'Organization summary' })).getAllByRole('link')).toHaveLength(4);
   });
 
-  it('handles empty financial data and request failure with retry', async () => {
-    dashboardMock.getAdminDashboard.mockRejectedValueOnce(new Error('offline')).mockResolvedValueOnce({ data: { ...payload, movement: [] } });
-    render(<MemoryRouter><AdminHomePage /></MemoryRouter>);
-    expect(await screen.findByRole('alert')).toHaveTextContent('could not be loaded');
-    fireEvent.click(within(screen.getByRole('alert')).getByRole('button', { name: /try again/i }));
-    expect(await screen.findByText('No ledger transactions in this period.')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /Propose a budget/ })).toHaveAttribute('href', '/dashboard/finance/budget-allocation');
+  it('names a missing forecast and a missing approved budget instead of showing zeros as facts', async () => {
+    mocks.getAdminDashboard.mockResolvedValue({ data: { ...payload, forecast: null, budget: { allocated: 0, spent: 0, remaining: 0 } } });
+    renderPage();
+
+    expect(await screen.findByText('No forecast yet')).toBeInTheDocument();
+    expect(screen.getByText('No approved budget yet')).toBeInTheDocument();
+    expect(screen.queryByText(/used,/)).not.toBeInTheDocument();
   });
 
-  it('names the first action instead of four zeros when the organization has no data yet', async () => {
-    dashboardMock.getAdminDashboard.mockResolvedValue({ data: { counts: { pending_orders: 0, approval_requests: 0, pending_tasks: 0, new_announcements: 0 }, movement: [], announcements: [] } });
-    render(<MemoryRouter><AdminHomePage /></MemoryRouter>);
+  it('lists what the Admin sent for approval, returned work first, once per record, without what waits on the Admin', async () => {
+    renderPage();
+    const list = (await screen.findByRole('heading', { name: 'Your submissions' })).closest('section');
+    const rows = await within(list).findAllByRole('listitem');
 
-    expect(await screen.findByText('Nothing has happened here yet')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Plan your first event' })).toHaveAttribute('href', '/dashboard/events/manage-events');
-    expect(screen.queryByText('Pending orders')).not.toBeInTheDocument();
+    expect(rows).toHaveLength(2);
+    expect(rows[0]).toHaveTextContent('Sports fest');
+    expect(within(rows[0]).getByText('Needs a fix')).toBeInTheDocument();
+    expect(rows[1]).toHaveTextContent('Foundation Day budget');
+    expect(rows[1]).toHaveTextContent('Budget · ');
+    expect(within(rows[1]).getByText('In review')).toBeInTheDocument();
+    expect(within(list).queryByText('Payment for ORD-40')).not.toBeInTheDocument();
+    expect(within(list).queryByText('Already approved')).not.toBeInTheDocument();
+    expect(within(list).getByRole('link', { name: /All submissions/ })).toHaveAttribute('href', '/dashboard/approvals?tab=submitted');
+    expect(mocks.getSubmittedApprovals).toHaveBeenCalledWith({ status: 'all', per_page: 30 });
   });
 
-  it('keeps the count tiles once there is anything to count', async () => {
-    render(<MemoryRouter><AdminHomePage /></MemoryRouter>);
-    expect(await screen.findByText('Pending orders')).toBeInTheDocument();
-    expect(screen.queryByText('Nothing has happened here yet')).not.toBeInTheDocument();
+  it('lists the next events, each opening the event', async () => {
+    renderPage();
+    const list = (await screen.findByRole('heading', { name: 'Upcoming events' })).closest('section');
+
+    expect(await within(list).findByRole('link', { name: /Foundation Day/ })).toHaveAttribute('href', '/dashboard/events/manage-events?record=5');
+    expect(within(list).getByRole('link', { name: /All events/ })).toHaveAttribute('href', '/dashboard/events/manage-events');
   });
 
-  it('shows only the three newest announcements, without pictures, on a phone', async () => {
-    const post = (id) => ({ ...payload.announcements[0], id, title: `Notice ${id}`, image_url: `/img/${id}.png` });
-    dashboardMock.getAdminDashboard.mockResolvedValue({ data: { ...payload, announcements: [1, 2, 3, 4, 5].map(post) } });
-    render(<MemoryRouter><AdminHomePage /></MemoryRouter>);
+  it('says why a list is empty and what to do', async () => {
+    mocks.getAdminDashboard.mockResolvedValue({ data: { ...payload, events: { total: 0, items: [] } } });
+    mocks.getSubmittedApprovals.mockResolvedValue({ data: { data: [], total: 0 } });
+    renderPage();
 
-    const items = (await screen.findAllByRole('heading', { level: 3 })).map((heading) => heading.closest('li'));
-    expect(items.map((item) => item.classList.contains('max-sm:hidden'))).toEqual([false, false, false, true, true]);
-    expect(items[0].querySelector('img')).toHaveClass('max-sm:hidden');
+    expect(await screen.findByText('Nothing is waiting on a reviewer')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Send something for approval' })).toHaveAttribute('href', '/dashboard/approval-requests/new');
+    expect(screen.getByText('No upcoming events')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Plan an event' })).toHaveAttribute('href', '/dashboard/events/manage-events');
   });
 
-  it('opens with the process tracker above everything else', async () => {
-    render(<MemoryRouter><AdminHomePage /></MemoryRouter>);
-    await screen.findByText('Enrollment notice');
+  it('shows placeholders while loading', () => {
+    mocks.getAdminDashboard.mockReturnValue(new Promise(() => {}));
+    mocks.getSubmittedApprovals.mockReturnValue(new Promise(() => {}));
+    renderPage();
+
+    expect(screen.getByText('Balance').closest('a')).toHaveTextContent('-');
+    expect(screen.getByText('Loading your submissions')).toBeInTheDocument();
+    expect(screen.getByText('Loading upcoming events')).toBeInTheDocument();
+  });
+
+  it('fails each block on its own and retries it', async () => {
+    mocks.getAdminDashboard.mockRejectedValueOnce(new Error('offline')).mockResolvedValueOnce({ data: payload });
+    mocks.getSubmittedApprovals.mockRejectedValueOnce(new Error('offline')).mockResolvedValueOnce({ data: { data: submitted } });
+    renderPage();
+
+    expect(await screen.findByText("Your organization's numbers could not load")).toBeInTheDocument();
+    expect(screen.getByText('Upcoming events could not load')).toBeInTheDocument();
+    expect(screen.getByText('Your submissions could not load')).toBeInTheDocument();
+    expect(screen.queryByText('Balance')).not.toBeInTheDocument();
+
+    const submissionsAlert = screen.getByText('Your submissions could not load').closest('[role="alert"]');
+    fireEvent.click(within(submissionsAlert).getByRole('button', { name: /try again/i }));
+    expect(await screen.findByText('Sports fest')).toBeInTheDocument();
+    expect(mocks.getAdminDashboard).toHaveBeenCalledTimes(1);
+
+    const eventsAlert = screen.getByText('Upcoming events could not load').closest('[role="alert"]');
+    fireEvent.click(within(eventsAlert).getByRole('button', { name: /try again/i }));
+    expect(await screen.findByText('Balance')).toBeInTheDocument();
+    expect(await screen.findByRole('link', { name: /Foundation Day.*Gym/ })).toBeInTheDocument();
+  });
+
+  it('drops the widgets that are not the head\'s first concern and opens with the process tracker', async () => {
+    renderPage();
+    await screen.findByText('₱12,500.50');
+
+    for (const gone of ['Announcements', 'Manage', 'Financial status', 'Organization indicators']) {
+      expect(screen.queryByRole('heading', { name: gone })).not.toBeInTheDocument();
+    }
     const tracker = screen.getByTestId('process-tracker');
     expect(tracker.parentElement.firstElementChild).toBe(tracker);
   });

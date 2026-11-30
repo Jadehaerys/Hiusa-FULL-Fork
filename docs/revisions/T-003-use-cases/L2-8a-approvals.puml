@@ -1,0 +1,41 @@
+@startuml L2-8a-approvals
+!include _style.iuml
+title Level 2: Approvals and Records, part 1 of 4 (approvals)
+left to right direction
+
+actor "SBO Officer" as OFF
+actor "Organization Admin\n(President)" as ADM
+actor "Department Head\n(Dean)" as DH
+actor "SAO" as SAO
+
+actor "Claude API" as CLAUDE <<external>>
+actor "Groq API" as GROQ <<external>>
+
+rectangle "Hiusa: Approvals and Records" {
+  package "Approvals" {
+    usecase "Submit approval request" as P1
+    usecase "Track request status" as P2
+    usecase "Review approval request" as P3
+    usecase "Approve or return\nwith remarks" as P4
+    usecase "Mark submitted files" as P5
+    usecase "Draft review note" as P6
+    usecase "Review submitted files" as P7
+  }
+}
+
+ADM --> P1
+OFF --> P1 : announcements
+ADM --> P2
+OFF --> P2
+DH --> P3
+SAO --> P3
+ADM --> P3 : announcements,\npayments
+P4 ..> P3 : <<extend>>
+P5 ..> P3 : <<extend>>
+P6 ..> P3 : <<extend>>
+P6 --> CLAUDE
+P6 --> GROQ
+ADM --> P7
+DH --> P7
+
+@enduml

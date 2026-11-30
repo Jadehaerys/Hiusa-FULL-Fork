@@ -1,0 +1,42 @@
+@startuml L2-6-tasks
+!include _style.iuml
+title Level 2: Tasks
+left to right direction
+
+actor "SBO Officer" as OFF
+actor "Organization Admin\n(President)" as ADM
+
+actor "Claude API" as CLAUDE <<external>>
+actor "Groq API" as GROQ <<external>>
+
+rectangle "Hiusa: Tasks" {
+  usecase "Create and assign task" as T1
+  usecase "Edit or delete task" as T2
+  usecase "View task board" as T3
+  usecase "Update task status" as T4
+  usecase "Track task progress" as T5
+  usecase "Get delegation\nrecommendation" as T6
+  usecase "Rank officers by\nweighted score" as T7
+  usecase "Explain ranking\nin plain words" as T8
+  usecase "Notify assignee" as T9
+  usecase "Create tasks from\nconfirmed event plan" as T10
+}
+
+ADM --> T1
+ADM --> T2
+ADM --> T3
+OFF --> T3 : own tasks
+OFF --> T4
+ADM --> T4
+ADM --> T5
+ADM --> T6
+T6 ..> T7 : <<include>>
+T8 ..> T6 : <<extend>>
+T8 --> CLAUDE
+T8 --> GROQ
+T1 ..> T9 : <<include>>
+T6 ..> T1 : <<extend>>
+T10 ..> T1 : <<extend>>
+ADM --> T10
+
+@enduml

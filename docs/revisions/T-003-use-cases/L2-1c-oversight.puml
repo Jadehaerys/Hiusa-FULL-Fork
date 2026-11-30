@@ -1,0 +1,47 @@
+@startuml L2-1c-oversight
+!include _style.iuml
+title Level 2: Members and Organizations, part 3 of 3 (college and organization oversight)
+left to right direction
+
+actor "Department Head\n(Dean)" as DH
+actor "SAO" as SAO
+actor "SAO Staff" as SAOS
+
+SAOS --|> SAO
+
+actor "Mail service" as MAIL <<external>>
+
+rectangle "Hiusa: Members and Organizations" {
+  package "College and organization oversight" {
+    usecase "Manage student registry" as C1
+    usecase "View college people\nand organizations" as C2
+    usecase "Name organization\nadviser" as C3
+    usecase "Invite office staff" as C4
+    usecase "Grant right to apply" as C5
+    usecase "Manage colleges" as C6
+    usecase "Invite Department Head" as C7
+    usecase "Invite SAO staff" as C8
+    usecase "Archive or restore\norganization" as C9
+    usecase "Manage accounts\nsystem-wide" as C10
+    usecase "View organization\noverview" as C11
+  }
+}
+
+DH --> C1
+SAO --> C1
+DH --> C2
+DH --> C3
+DH --> C4
+DH --> C5
+SAO --> C6
+SAO --> C7
+SAO --> C8
+SAO --> C9
+SAO --> C10
+SAO --> C11
+DH --> C11
+C4 --> MAIL
+C7 --> MAIL
+C8 --> MAIL
+
+@enduml

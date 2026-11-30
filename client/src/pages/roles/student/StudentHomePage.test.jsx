@@ -1,215 +1,212 @@
 import { StrictMode } from 'react';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import StudentHomePage from './StudentHomePage';
 import { getStudentFeed } from '../../../services/studentFeedService';
-import { getBriefing } from '../../../services/dashboardService';
+import { getInvoices } from '../../../services/financeService';
+import { getOrders } from '../../../services/orderService';
 import { PERIOD_KEY } from '../../../utils/academicPeriodStore';
 
-vi.mock('../../../components/process', () => ({ ProcessTracker: () => <div data-testid="process-tracker" /> }));
 vi.mock('../../../services/studentFeedService', () => ({ getStudentFeed: vi.fn() }));
-vi.mock('../../../services/dashboardService', () => ({
-  getBriefing: vi.fn(() => Promise.resolve({ data: { user: { first_name: 'Ana', role: 'STUDENT', organization: { id: 1, name: 'Supreme Student Council' } }, summary: { attention_count: 0, headline: "You're all caught up." }, attention: [], pillars: {}, insights: [] } })),
-}));
+vi.mock('../../../services/financeService', () => ({ getInvoices: vi.fn() }));
+vi.mock('../../../services/orderService', () => ({ getOrders: vi.fn() }));
+
+const feedWith = (overrides = {}) => ({
+  organization: { id: 1, name: 'HIUSA Student Council', acronym: 'HIUSA' },
+  items: [],
+  sidebar: { active_election: null, upcoming_events: [] },
+  pagination: { current_page: 1, has_more: false, next_page: null },
+  ...overrides,
+});
+
+const announcement = (id, extra = {}) => ({
+  key: `announcement-${id}`, type: 'announcement', sort_at: '2026-11-20T08:00:00Z', is_pinned: false,
+  data: { id, title: `Announcement ${id}`, body: 'Body', is_important: false, published_at: '2026-11-20T08:00:00Z', ...extra },
+});
+
+const event = (id) => ({ id, title: `Event ${id}`, start_time: '2026-12-05T01:00:00Z', end_time: '2026-12-05T09:00:00Z', location: `Hall ${id}`, status: 'approved' });
+
+const invoice = (id, due, paid) => ({ id, status: paid >= due ? 'paid' : 'partially_paid', amount_due: due, amount_paid: paid, remaining_balance: Math.max(due - paid, 0) });
+
+const order = (id, status, extra = {}) => ({ id, status, quantity: 2, total_price: '500.00', claim_token: null, merchandise: { name: `Shirt ${id}` }, ...extra });
+
+const renderHome = () => render(<MemoryRouter><StudentHomePage /></MemoryRouter>);
 
 describe('StudentHomePage', () => {
   beforeEach(() => {
-    window.IntersectionObserver = class {
-      observe() {}
-      disconnect() {}
-    };
-    getStudentFeed.mockResolvedValue({
-      organization: { id: 1, name: 'HIUSA Student Council', acronym: 'HIUSA' },
-      items: [{
-        key: 'announcement-5',
-        type: 'announcement',
-        sort_at: new Date().toISOString(),
-        is_pinned: true,
-        data: { id: 5, title: 'Classes suspended', body: 'Please stay safe and wait for further updates.', is_important: true },
-      }],
-      sidebar: { active_election: null, upcoming_events: [] },
-      pagination: { current_page: 1, has_more: false, next_page: null },
-    });
+    vi.clearAllMocks();
+    vi.mocked(getStudentFeed).mockResolvedValue(feedWith());
+    vi.mocked(getInvoices).mockResolvedValue({ data: [] });
+    vi.mocked(getOrders).mockResolvedValue({ data: { data: [] } });
   });
 
-  it('renders an organization-centered responsive feed from one paginated request', async () => {
-    render(<MemoryRouter><StudentHomePage /></MemoryRouter>);
-    expect(await screen.findByRole('region', { name: 'Organization feed' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'Classes suspended' })).toBeInTheDocument();
-    expect(screen.getByText('Pinned')).toBeInTheDocument();
-    expect(screen.getByText('Important')).toBeInTheDocument();
-    expect(getStudentFeed).toHaveBeenCalledWith(1, 12);
-    expect(screen.queryByText('You’re all caught up.')).not.toBeInTheDocument();
+  it('shows what is owed and what is paid, with the way to pay only while something is owed', async () => {
+    vi.mocked(getInvoices).mockResolvedValue({ data: [invoice(1, 1000, 400), invoice(2, 250, 250)] });
+    renderHome();
+
+    await screen.findByText('₱600.00');
+    const owed = screen.getByText('Fees owed').parentElement;
+    expect(within(owed).getByText('₱600.00')).toBeInTheDocument();
+    expect(within(owed).getByText('1 unpaid invoice')).toBeInTheDocument();
+    expect(within(owed).getByRole('link', { name: 'Pay fees' })).toHaveAttribute('href', '/dashboard/finance/statement-of-account');
+    const paid = screen.getByText('Fees paid').parentElement;
+    expect(within(paid).getByText('₱650.00')).toBeInTheDocument();
   });
 
-  it('opens a phone on the newest post and shows the rest after one tap', async () => {
-    getStudentFeed.mockResolvedValue({
-      organization: { id: 1, name: 'HIUSA Student Council', acronym: 'HIUSA' },
-      items: [1, 2, 3, 4].map((id) => ({ key: `announcement-${id}`, type: 'announcement', sort_at: new Date().toISOString(), is_pinned: false, data: { id, title: `Post number ${id}`, body: 'Body text for the post.', is_important: false } })),
-      sidebar: { active_election: null, upcoming_events: [] },
-      pagination: { current_page: 1, has_more: false, next_page: null },
-    });
-    render(<MemoryRouter><StudentHomePage /></MemoryRouter>);
+  it('says nothing is owed and offers no payment link when the account is settled', async () => {
+    vi.mocked(getInvoices).mockResolvedValue({ data: [invoice(1, 300, 300)] });
+    renderHome();
 
-    const hiddenOnPhone = () => screen.getAllByRole('heading', { level: 3 }).filter((heading) => heading.closest('[class~="max-sm:hidden"]'));
-    await screen.findByRole('region', { name: 'Organization feed' });
-    expect(hiddenOnPhone().map((heading) => heading.textContent)).toEqual(['Post number 2', 'Post number 3', 'Post number 4']);
-    fireEvent.click(screen.getByRole('button', { name: 'Show more posts' }));
-    expect(hiddenOnPhone()).toHaveLength(0);
-    expect(screen.queryByRole('button', { name: 'Show more posts' })).not.toBeInTheDocument();
+    expect(await screen.findByText('Nothing owed')).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: 'Pay fees' })).not.toBeInTheDocument();
   });
 
-  it('shows owed balance and clearance cues as links, with no Tasks pillar', async () => {
-    vi.mocked(getBriefing).mockResolvedValueOnce({ data: {
-      user: { first_name: 'Ana', role: 'STUDENT', organization: { id: 1, name: 'Supreme Student Council' } },
-      summary: { attention_count: 0, headline: "You're all caught up." },
-      setup: { completed: 0, total: 3, steps: [
-        { key: 'contact', label: 'Add your contact number', detail: 'd', done: false, href: '/dashboard/profile' },
-        { key: 'fingerprint', label: 'Enroll your fingerprint', detail: 'd', done: false, href: null },
-        { key: 'event', label: 'Register for an upcoming event', detail: 'd', done: false, href: '/dashboard/events/activity-calendar' },
-      ] },
-      attention: [],
-      pillars: { events: { value: 1, unit: 'count', label: 'Upcoming events', context: 'One' }, tasks: { value: 2, unit: 'count', label: 'My open tasks', context: 'Two' } },
-      insights: [],
-    } });
-    render(<MemoryRouter><StudentHomePage /></MemoryRouter>);
-
-    expect(await screen.findByRole('heading', { name: 'Next for you' })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /Statement of account/ })).toHaveAttribute('href', '/dashboard/finance/statement-of-account');
-    expect(screen.getByRole('link', { name: /My clearance/ })).toHaveAttribute('href', '/dashboard/my-clearance');
-    expect(await screen.findByText('Upcoming events')).toBeInTheDocument();
-    expect(screen.queryByText('My open tasks')).not.toBeInTheDocument();
-  });
-
-  const briefingWith = (account) => ({ data: {
-    user: { first_name: 'Ana', role: 'STUDENT', organization: { id: 1, name: 'Supreme Student Council' } },
-    summary: { attention_count: 0, headline: "You're all caught up." },
-    attention: [], pillars: {}, insights: [],
-    ...(account === undefined ? {} : { account }),
-  } });
-
-  it('shows what is owed and the clearance state as links in the account panel', async () => {
-    vi.mocked(getBriefing).mockResolvedValueOnce(briefingWith({ owed_total: '610.50', has_open_invoices: true, clearance: { status: 'in_progress', pending_count: 2, held_count: 0 } }));
-    render(<MemoryRouter><StudentHomePage /></MemoryRouter>);
-
-    expect(await screen.findByRole('link', { name: /You owe ₱610\.50/ })).toHaveAttribute('href', '/dashboard/finance/statement-of-account');
-    expect(screen.getByRole('link', { name: /Clearance: 2 signatures pending/ })).toHaveAttribute('href', '/dashboard/my-clearance');
-  });
-
-  it.each([
-    [{ owed_total: '0.00', has_open_invoices: false, clearance: { status: 'cleared', pending_count: 0, held_count: 0 } }, /Nothing owed/, /Clearance: Cleared/],
-    [{ owed_total: '0', has_open_invoices: false, clearance: { status: 'held', pending_count: 1, held_count: 1 } }, /Nothing owed/, /On hold: see My clearance/],
-    [{ owed_total: '0', has_open_invoices: false, clearance: { status: 'none', pending_count: 0, held_count: 0 } }, /Nothing owed/, /No clearance period/],
-    [{ owed_total: '10.00', has_open_invoices: true, clearance: { status: 'in_progress', pending_count: 1, held_count: 0 } }, /You owe ₱10\.00/, /Clearance: 1 signature pending/],
-  ])('words the account figures %#', async (account, owed, clearance) => {
-    vi.mocked(getBriefing).mockResolvedValueOnce(briefingWith(account));
-    render(<MemoryRouter><StudentHomePage /></MemoryRouter>);
-
-    expect(await screen.findByRole('link', { name: owed })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: clearance })).toHaveAttribute('href', '/dashboard/my-clearance');
-  });
-
-  it('keeps the account links when the briefing has no account key or fails', async () => {
-    vi.mocked(getBriefing).mockResolvedValueOnce(briefingWith(undefined));
-    const { unmount } = render(<MemoryRouter><StudentHomePage /></MemoryRouter>);
-    expect(await screen.findByRole('link', { name: /Statement of account/ })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /My clearance/ })).toBeInTheDocument();
-    expect(screen.queryByText(/You owe/)).not.toBeInTheDocument();
+  it('offers Cast vote only while an election is open and the student has not voted', async () => {
+    vi.mocked(getStudentFeed).mockResolvedValue(feedWith({ sidebar: { active_election: { id: 4, title: 'SBO election', has_voted: false, end_time: '2026-12-03T10:00:00Z' }, upcoming_events: [] } }));
+    const { unmount } = renderHome();
+    expect(await screen.findByRole('link', { name: 'Cast vote' })).toHaveAttribute('href', '/elections/4/vote');
+    expect(screen.getByText('SBO election')).toBeInTheDocument();
     unmount();
 
-    vi.mocked(getBriefing).mockRejectedValueOnce(new Error('down'));
-    render(<MemoryRouter><StudentHomePage /></MemoryRouter>);
-    expect(await screen.findByText('Your briefing could not load')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /Statement of account/ })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /My clearance/ })).toBeInTheDocument();
-  });
-
-  it('names the first action when the feed is empty', async () => {
-    getStudentFeed.mockResolvedValue({ organization: null, items: [], sidebar: { active_election: null, upcoming_events: [] }, pagination: { current_page: 1, has_more: false, next_page: null } });
-    render(<MemoryRouter><StudentHomePage /></MemoryRouter>);
-
-    expect(await screen.findByText('No announcements yet')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Find an event to join' })).toHaveAttribute('href', '/dashboard/events/activity-calendar');
-  });
-
-  it('says what went wrong with the feed and offers one retry', async () => {
-    getStudentFeed.mockRejectedValueOnce({ response: { status: 500 } });
-    render(<MemoryRouter><StudentHomePage /></MemoryRouter>);
-
-    expect(await screen.findByText('Could not load your feed')).toBeInTheDocument();
-    getStudentFeed.mockResolvedValueOnce({ organization: null, items: [], sidebar: { active_election: null, upcoming_events: [] }, pagination: { current_page: 1, has_more: false, next_page: null } });
-    fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
-
-    expect(await screen.findByText('No announcements yet')).toBeInTheDocument();
-  });
-
-  it('offers voting as one plain link while an election is open, and says so after the vote', async () => {
-    getStudentFeed.mockResolvedValue({ organization: null, items: [], sidebar: { active_election: { id: 4, title: 'SBO election', has_voted: false }, upcoming_events: [] }, pagination: { current_page: 1, has_more: false, next_page: null } });
-    const { unmount } = render(<MemoryRouter><StudentHomePage /></MemoryRouter>);
-    const voteLink = await screen.findByRole('link', { name: 'Vote now' });
-    expect(voteLink).toHaveAttribute('href', '/elections/4/vote');
-    expect(voteLink.closest('[class~="max-sm:hidden"]')).toBeNull();
-    unmount();
-
-    getStudentFeed.mockResolvedValue({ organization: null, items: [], sidebar: { active_election: { id: 4, title: 'SBO election', has_voted: true }, upcoming_events: [] }, pagination: { current_page: 1, has_more: false, next_page: null } });
-    render(<MemoryRouter><StudentHomePage /></MemoryRouter>);
+    vi.mocked(getStudentFeed).mockResolvedValue(feedWith({ sidebar: { active_election: { id: 4, title: 'SBO election', has_voted: true }, upcoming_events: [] } }));
+    renderHome();
     expect(await screen.findByText('Vote submitted')).toBeInTheDocument();
-    expect(screen.queryByRole('link', { name: 'Vote now' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: 'Cast vote' })).not.toBeInTheDocument();
   });
 
-  it('does not offer Vote now on an election post the ballot would refuse', async () => {
-    const post = (can_vote) => ({ key: 'election-4', type: 'election', sort_at: new Date().toISOString(), is_pinned: false, data: { id: 4, title: 'SBO election', status: 'active', end_time: new Date(Date.now() + 3_600_000).toISOString(), has_voted: false, can_vote } });
-    getStudentFeed.mockResolvedValue({ organization: null, items: [post(false)], sidebar: { active_election: null, upcoming_events: [] }, pagination: { current_page: 1, has_more: false, next_page: null } });
-    const { unmount } = render(<MemoryRouter><StudentHomePage /></MemoryRouter>);
-    expect(await screen.findByText('You joined after the voter list was finalized, so you cannot vote in this election.')).toBeInTheDocument();
-    expect(screen.queryByRole('link', { name: 'Vote now' })).not.toBeInTheDocument();
-    unmount();
+  it('says no election is open when the feed has none', async () => {
+    renderHome();
 
-    getStudentFeed.mockResolvedValue({ organization: null, items: [post(true)], sidebar: { active_election: null, upcoming_events: [] }, pagination: { current_page: 1, has_more: false, next_page: null } });
-    render(<MemoryRouter><StudentHomePage /></MemoryRouter>);
-    expect(await screen.findByRole('link', { name: 'Vote now' })).toHaveAttribute('href', '/elections/4/vote');
+    expect(await screen.findByText('No election is open')).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: 'Cast vote' })).not.toBeInTheDocument();
   });
 
-  it('finishes loading the feed under the application StrictMode wrapper', async () => {
+  it('lists orders with their status and shows the claim token only when the order is ready to claim', async () => {
+    vi.mocked(getOrders).mockResolvedValue({ data: { data: [
+      order(1, 'claimed', { claim_token: 'USED-1' }),
+      order(2, 'pending'),
+      order(3, 'paid', { claim_token: 'CLAIM-7Q2' }),
+      order(4, 'cancelled'),
+    ] } });
+    renderHome();
+
+    const orders = (await screen.findByRole('heading', { name: 'Your orders' })).closest('section');
+    expect(await within(orders).findByText('Shirt 3')).toBeInTheDocument();
+    expect(within(orders).getByText('Ready to claim')).toBeInTheDocument();
+    expect(within(orders).getByText(/CLAIM-7Q2/)).toBeInTheDocument();
+    expect(within(orders).queryByText(/USED-1/)).not.toBeInTheDocument();
+    expect(within(orders).getByText('Pending')).toBeInTheDocument();
+    expect(within(orders).getByText('Claimed')).toBeInTheDocument();
+    expect(within(orders).queryByText('Shirt 4')).not.toBeInTheDocument();
+    const names = within(orders).getAllByText(/^Shirt \d$/).map((node) => node.textContent);
+    expect(names.indexOf('Shirt 1')).toBeGreaterThan(names.indexOf('Shirt 2'));
+    expect(within(orders).getByRole('link', { name: /All my orders/ })).toHaveAttribute('href', '/dashboard/merchandise/my-orders');
+  });
+
+  it('shows the next three events and the latest three announcements, no more', async () => {
+    vi.mocked(getStudentFeed).mockResolvedValue(feedWith({
+      items: [1, 2, 3, 4, 5].map((id) => announcement(id, id === 2 ? { is_important: true } : {})),
+      sidebar: { active_election: null, upcoming_events: [1, 2, 3, 4].map(event) },
+    }));
+    renderHome();
+
+    const section = (await screen.findByRole('heading', { name: 'From your organization' })).closest('section');
+    expect(await within(section).findByText('Event 1')).toBeInTheDocument();
+    expect(within(section).getAllByText(/^Event \d$/)).toHaveLength(3);
+    expect(within(section).queryByText('Event 4')).not.toBeInTheDocument();
+    expect(within(section).getAllByText(/^Announcement \d$/)).toHaveLength(3);
+    expect(within(section).queryByText('Announcement 4')).not.toBeInTheDocument();
+    expect(within(section).getByText('Important')).toBeInTheDocument();
+    expect(within(section).getByRole('link', { name: /Open activity calendar/ })).toHaveAttribute('href', '/dashboard/events/activity-calendar');
+    expect(within(section).getByRole('link', { name: /All announcements/ })).toHaveAttribute('href', '/dashboard/announcements/view-announcements');
+  });
+
+  it('keeps to one row of metric cards and two lists, with no briefing, tracker or feed widgets', async () => {
+    const { container } = renderHome();
+    await screen.findByText('No election is open');
+
+    const cards = screen.getByRole('region', { name: 'Your account at a glance' });
+    expect(cards.children.length).toBeLessThanOrEqual(4);
+    expect(container.querySelectorAll('section')).toHaveLength(3);
+    expect(screen.queryByText('Next for you')).not.toBeInTheDocument();
+    expect(screen.queryByRole('region', { name: 'Organization feed' })).not.toBeInTheDocument();
+  });
+
+  it('shows a loading placeholder in every block before the data arrives', () => {
+    const never = new Promise(() => {});
+    vi.mocked(getInvoices).mockReturnValue(never);
+    vi.mocked(getOrders).mockReturnValue(never);
+    vi.mocked(getStudentFeed).mockReturnValue(never);
+    renderHome();
+
+    expect(screen.getByText('Loading fees owed')).toBeInTheDocument();
+    expect(screen.getByText('Loading fees paid')).toBeInTheDocument();
+    expect(screen.getByText('Loading election')).toBeInTheDocument();
+    expect(screen.getByText('Loading orders')).toBeInTheDocument();
+    expect(screen.getByText('Loading next events')).toBeInTheDocument();
+    expect(screen.getByText('Loading latest announcements')).toBeInTheDocument();
+  });
+
+  it('says what is empty in each list', async () => {
+    renderHome();
+
+    expect(await screen.findByText('You have no merchandise orders yet.')).toBeInTheDocument();
+    expect(screen.getByText('No upcoming events yet.')).toBeInTheDocument();
+    expect(screen.getByText('No announcements yet.')).toBeInTheDocument();
+  });
+
+  it('names the block that failed, leaves the others in place, and retries only that block', async () => {
+    vi.mocked(getInvoices).mockRejectedValueOnce({ response: { status: 500 } });
+    vi.mocked(getOrders).mockResolvedValue({ data: { data: [order(3, 'paid', { claim_token: 'CLAIM-7Q2' })] } });
+    renderHome();
+
+    expect(await screen.findByText('Could not load fees owed')).toBeInTheDocument();
+    expect(screen.getByText('Could not load fees paid')).toBeInTheDocument();
+    expect(await screen.findByText('Shirt 3')).toBeInTheDocument();
+    expect(screen.getByText('No election is open')).toBeInTheDocument();
+
+    vi.mocked(getInvoices).mockResolvedValue({ data: [invoice(1, 100, 0)] });
+    fireEvent.click(screen.getAllByRole('button', { name: 'Try again' })[0]);
+
+    expect(await screen.findByText('₱100.00')).toBeInTheDocument();
+    expect(getInvoices).toHaveBeenCalledTimes(2);
+    expect(getOrders).toHaveBeenCalledTimes(1);
+    expect(getStudentFeed).toHaveBeenCalledTimes(1);
+  });
+
+  it('reports a failed feed in the election card and in both organization lists', async () => {
+    vi.mocked(getStudentFeed).mockRejectedValueOnce({ response: { status: 500 } });
+    renderHome();
+
+    expect(await screen.findByText('Could not load the election')).toBeInTheDocument();
+    expect(screen.getByText('Could not load next events')).toBeInTheDocument();
+    expect(screen.getByText('Could not load latest announcements')).toBeInTheDocument();
+    expect(screen.getByText('Nothing owed')).toBeInTheDocument();
+  });
+
+  it('finishes loading every block under the application StrictMode wrapper', async () => {
     render(<StrictMode><MemoryRouter><StudentHomePage /></MemoryRouter></StrictMode>);
 
-    expect(await screen.findByRole('heading', { name: 'Classes suspended' })).toBeInTheDocument();
+    expect(await screen.findByText('No election is open')).toBeInTheDocument();
+    expect(await screen.findByText('You have no merchandise orders yet.')).toBeInTheDocument();
     expect(screen.queryAllByRole('status')).toHaveLength(0);
-  });
-
-  it('opens with the process tracker above everything else', async () => {
-    render(<MemoryRouter><StudentHomePage /></MemoryRouter>);
-    await screen.findByRole('region', { name: 'Organization feed' });
-    const tracker = screen.getByTestId('process-tracker');
-    expect(tracker.parentElement.firstElementChild).toBe(tracker);
   });
 
   describe('in a closed semester', () => {
     beforeEach(() => localStorage.setItem(PERIOD_KEY, JSON.stringify({ id: 2, status: 'completed', number: 2, academic_year: { label: '2025-2026' } })));
     afterEach(() => localStorage.removeItem(PERIOD_KEY));
 
-    it('hides the current semester actions and says the dashboard shows the current semester only', async () => {
-      getStudentFeed.mockResolvedValue({
-        organization: null,
-        items: [{ key: 'election-4', type: 'election', sort_at: new Date().toISOString(), is_pinned: false, data: { id: 4, title: 'SBO election', status: 'active', end_time: new Date(Date.now() + 3_600_000).toISOString(), has_voted: false, can_vote: true } }],
-        sidebar: { active_election: { id: 4, title: 'SBO election', has_voted: false }, upcoming_events: [] },
-        pagination: { current_page: 1, has_more: false, next_page: null },
-      });
-      vi.mocked(getBriefing).mockResolvedValueOnce({ data: {
-        user: { first_name: 'Ana', role: 'STUDENT', organization: { id: 1, name: 'Supreme Student Council' } },
-        summary: { attention_count: 1, headline: '1 item needs you today.' },
-        setup: { completed: 0, total: 1, steps: [{ key: 'contact', label: 'Add contact number', detail: 'd', done: false, href: '/dashboard/profile' }] },
-        attention: [{ id: 'vote-4', type: 'election_open', severity: 'normal', title: 'Vote now', detail: 'Cast your ballot', due_at: null, href: '/elections/4/vote' }],
-        pillars: {}, insights: [],
-      } });
-      render(<MemoryRouter><StudentHomePage /></MemoryRouter>);
+    it('hides the current semester actions and requests nothing', async () => {
+      vi.mocked(getStudentFeed).mockResolvedValue(feedWith({ sidebar: { active_election: { id: 4, title: 'SBO election', has_voted: false }, upcoming_events: [] } }));
+      renderHome();
 
       expect(await screen.findByText(/This semester is read only/)).toBeInTheDocument();
-      expect(screen.queryByText('Vote now')).not.toBeInTheDocument();
-      expect(screen.queryByText('Voting is open')).not.toBeInTheDocument();
-      expect(screen.queryByText('Add contact number')).not.toBeInTheDocument();
-      expect(screen.queryByTestId('process-tracker')).not.toBeInTheDocument();
+      expect(screen.queryByRole('link', { name: 'Cast vote' })).not.toBeInTheDocument();
+      expect(screen.queryByText('Fees owed')).not.toBeInTheDocument();
+      expect(getInvoices).not.toHaveBeenCalled();
+      expect(getOrders).not.toHaveBeenCalled();
+      expect(getStudentFeed).not.toHaveBeenCalled();
       expect(screen.getByRole('link', { name: 'Activity calendar' })).toHaveAttribute('href', '/dashboard/events/activity-calendar');
       expect(screen.getByRole('link', { name: 'Election results' })).toHaveAttribute('href', '/dashboard/elections/election-results');
     });

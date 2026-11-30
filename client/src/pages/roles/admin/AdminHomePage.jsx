@@ -1,183 +1,151 @@
 import { formatDisplayText } from '../../../utils/displayText.js';
-import { peso as money } from '../../../lib/format';
+import { peso } from '../../../lib/format';
 import { useEffect, useState } from 'react';
-import { NavLink } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
 import { getAdminDashboard } from '../../../services/adminDashboardService';
-import { resolveAssetUrl } from '../../../utils/assetUrl';
-import { PhoneFold, RoleBriefing } from '../../../components/dashboard';
+import { getSubmittedApprovals } from '../../../services/approvalService';
+import { unwrapList } from '../../../services/pagination';
+import HomeList, { HomeRow } from '../../../components/dashboard/HomeList';
 import { ProcessTracker } from '../../../components/process';
-import { Button, EmptyState, ErrorState, Field, Select, Skeleton, Stat } from '../../../components/ui';
+import { ENTITY_LABEL, describeApproval, entityLink, isFinalRefusal } from '../../../components/approvals/approvalStage';
+import { Button, ErrorState, Stat, StatusBadge } from '../../../components/ui';
 
-const tools = [
-  ['People', '/dashboard/admin/users'],
-  ['Officer positions', '/dashboard/admin/positions'],
-  ['Programs and sections', '/dashboard/admin/programs-sections'],
-  ['Audit log', '/dashboard/audit-logs'],
-];
-// Three tiles, each a link. New announcements still count toward "nothing has happened yet".
-const cards = [
-  ['pending_orders', 'Pending orders', '/dashboard/merchandise/manage-orders'],
-  ['approval_requests', 'Approval requests', '/dashboard/approvals'],
-  ['pending_tasks', 'Pending tasks', '/dashboard/tasks/task-board'],
-];
+const SUBMISSIONS_PATH = '/dashboard/approvals?tab=submitted';
 
-function FinancialMovement({ rows }) {
-  const largest = Math.max(1, ...rows.flatMap((row) => [Number(row.income), Number(row.expense)]));
-  if (!rows.some((row) => Number(row.income) || Number(row.expense))) {
-    return (
-      <EmptyState
-        kind="first-run"
-        title="No ledger transactions in this period."
-        description="A budget comes first, then spending is recorded against it."
-        action={<Button to="/dashboard/finance/budget-allocation" variant="secondary" rightIcon={ArrowRight}>Propose a budget</Button>}
-      />
-    );
-  }
+// The stored risk is a code; "overspending" alone read as a verdict, so it says what it means.
+const RISK = {
+  stable: { label: 'Stable', tone: 'success' },
+  overspending: { label: 'Spending may outrun income', tone: 'warning' },
+  deficit: { label: 'Possible deficit', tone: 'danger' },
+};
 
-  return (
-    <div className="mt-4 min-w-0" role="img" aria-label="Monthly ledger income and expenses">
-      <div className="flex h-40 min-w-0 items-end gap-1 border-b border-line pb-2 sm:h-56 sm:gap-3">
-        {rows.map((row) => (
-          <div key={row.month} className="flex min-w-0 flex-1 flex-col items-center">
-            <div className="flex h-28 w-full items-end justify-center gap-0.5 sm:h-44 sm:gap-2">
-              <div title={`${row.month} income ${money(row.income)}`} className="w-2 max-w-[40%] rounded-t bg-success sm:w-7" style={{ height: `${Math.max(Number(row.income) ? 4 : 0, Number(row.income) / largest * 100)}%` }} />
-              <div title={`${row.month} expenses ${money(row.expense)}`} className="w-2 max-w-[40%] rounded-t bg-danger sm:w-7" style={{ height: `${Math.max(Number(row.expense) ? 4 : 0, Number(row.expense) / largest * 100)}%` }} />
-            </div>
-            <span className="mt-2 text-xs font-medium text-ink-muted">
-              <span className="sm:hidden">{new Date(`${row.month}-01T00:00:00`).toLocaleDateString('en', { month: 'numeric' })}</span>
-              <span className="hidden sm:inline">{new Date(`${row.month}-01T00:00:00`).toLocaleDateString('en', { month: 'short', year: '2-digit' })}</span>
-            </span>
-          </div>
-        ))}
-      </div>
-      <div className="mt-3 flex flex-wrap gap-4 text-xs font-medium text-ink-muted">
-        <span><i className="mr-2 inline-block h-2.5 w-2.5 rounded-full bg-success" />Income</span>
-        <span><i className="mr-2 inline-block h-2.5 w-2.5 rounded-full bg-danger" />Expenses</span>
-      </div>
-      <table className="sr-only">
-        <caption>Monthly financial movement</caption>
-        <thead><tr><th>Month</th><th>Income</th><th>Expenses</th></tr></thead>
-        <tbody>{rows.map((row) => <tr key={row.month}><td>{row.month}</td><td>{money(row.income)}</td><td>{money(row.expense)}</td></tr>)}</tbody>
-      </table>
-    </div>
-  );
+const loadDashboard = () => getAdminDashboard();
+const loadSubmissions = () => getSubmittedApprovals({ status: 'all', per_page: 30 });
+
+function useRequest(request) {
+  const [state, setState] = useState({ loading: true, error: false, data: null });
+  const [attempt, setAttempt] = useState(0);
+  useEffect(() => {
+    let active = true;
+    setState((current) => ({ ...current, loading: true, error: false }));
+    request()
+      .then((response) => { if (active) setState({ loading: false, error: false, data: response.data }); })
+      .catch(() => { if (active) setState({ loading: false, error: true, data: null }); });
+    return () => { active = false; };
+  }, [request, attempt]);
+  return [state, () => setAttempt((value) => value + 1)];
+}
+
+// A request waiting on this Admin is the approvals queue's, not a submission. Of the rest, only the newest request per
+// record counts, so a returned budget that was sent again shows once, as in review. Final refusals have nothing left to fix.
+function submissionRows(requests) {
+  const seen = new Set();
+  const latest = requests.filter((request) => {
+    const key = `${request.entity_type}:${request.entity_id}`;
+    if (seen.has(key) || request.required_role === 'ADMIN') return false;
+    seen.add(key);
+    return true;
+  });
+  const returned = latest.filter((request) => request.status === 'rejected' && !isFinalRefusal(request));
+  const inReview = latest.filter((request) => request.status === 'pending');
+  return [...returned.map((request) => ({ request, returned: true })), ...inReview.map((request) => ({ request, returned: false }))];
+}
+
+function whenText(startsAt, location) {
+  const when = new Date(startsAt).toLocaleString('en-PH', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+  return location ? `${when} · ${formatDisplayText(location)}` : when;
+}
+
+function summaryCards(data, loading) {
+  const value = (read) => (loading || !data ? '-' : read(data));
+  const risk = RISK[data?.forecast?.risk];
+  const budget = data?.budget;
+
+  return [
+    {
+      key: 'balance',
+      label: 'Balance',
+      value: value((d) => peso(d.balance)),
+      context: loading || !budget ? undefined : budget.allocated > 0 ? `${peso(budget.spent)} used, ${peso(budget.remaining)} left of approved budgets` : 'No approved budget yet',
+      to: '/dashboard/finance/financial-ledger',
+    },
+    {
+      key: 'forecast',
+      label: 'Safe to spend next month',
+      value: value((d) => (d.forecast ? peso(d.forecast.safe_spending_limit) : 'No forecast yet')),
+      context: loading || !data ? undefined : data.forecast ? (risk ? <StatusBadge tone={risk.tone} label={risk.label} /> : undefined) : 'Generate one to see the risk',
+      to: '/dashboard/finance/financial-insights',
+    },
+    { key: 'payments', label: 'Payments to verify', value: value((d) => Number(d.payments_to_verify).toLocaleString()), to: '/dashboard/merchandise/manage-orders' },
+    {
+      key: 'tasks',
+      label: 'Open tasks',
+      value: value((d) => Number(d.tasks.open).toLocaleString()),
+      context: loading || !data ? undefined : data.tasks.overdue > 0 ? `${data.tasks.overdue} overdue` : 'None overdue',
+      to: '/dashboard/tasks/task-board',
+    },
+  ];
 }
 
 export default function AdminHomePage() {
-  const [months, setMonths] = useState(6);
-  const [chartOpen, setChartOpen] = useState(false);
-  const [data, setData] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState('');
-  const [reload, setReload] = useState(0);
-  useEffect(() => {
-    let active = true;
-    setLoading(true); setError('');
-    getAdminDashboard(months).then((response) => { if (active) setData(response.data); }).catch(() => { if (active) setError('Dashboard updates could not be loaded.'); }).finally(() => { if (active) setLoading(false); });
-    return () => { active = false; };
-  }, [months, reload]);
-
-  const firstRun = !loading && !error && Boolean(data)
-    && [...cards.map(([key]) => key), 'new_announcements'].every((key) => !Number(data.counts?.[key] ?? 0))
-    && !(data.movement || []).some((row) => Number(row.income) || Number(row.expense))
-    && !(data.announcements || []).length;
+  const [dashboard, retryDashboard] = useRequest(loadDashboard);
+  const [submissions, retrySubmissions] = useRequest(loadSubmissions);
+  const rows = submissions.data ? submissionRows(unwrapList(submissions.data)).slice(0, 5) : [];
+  const events = dashboard.data?.events;
 
   return (
     <div className="w-full space-y-6">
       <ProcessTracker />
-      <RoleBriefing />
-      {error && (
+
+      {dashboard.error ? (
         <div role="alert" className="rounded-card border border-line bg-surface px-4">
-          <ErrorState title={error} description="Check your connection and try again." onRetry={() => setReload((value) => value + 1)} />
+          <ErrorState title="Your organization's numbers could not load" description="Check your connection and try again." onRetry={retryDashboard} />
         </div>
-      )}
-      {firstRun ? (
-        <section className="rounded-card border border-line bg-surface px-4" aria-label="Administration summary">
-          <EmptyState
-            kind="first-run"
-            title="Nothing has happened here yet"
-            description="Orders, approvals and tasks are counted here once your organization starts using HIUSA."
-            action={<Button to="/dashboard/events/manage-events" variant="secondary">Plan your first event</Button>}
-          />
-        </section>
       ) : (
-        <section className="grid grid-cols-3 gap-2 sm:gap-3" aria-label="Administration summary">
-          {cards.map(([key, label, to]) => (
-            <Stat key={key} className="p-3! sm:p-4!" label={label} to={to} value={loading || error ? '-' : Number(data?.counts?.[key] ?? 0).toLocaleString()} />
-          ))}
+        <section className="grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-4" aria-label="Organization summary">
+          {summaryCards(dashboard.data, dashboard.loading).map(({ key, ...card }) => <Stat key={key} className="p-3! sm:p-4!" {...card} />)}
         </section>
       )}
 
-      <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_340px]">
-        <div className="space-y-6">
-          <section className="rounded-card border border-line bg-surface p-4 sm:p-5">
-            <div className="flex flex-wrap items-end justify-between gap-3">
-              <h2 className="text-base font-semibold text-ink">Financial status</h2>
-              <div className={chartOpen ? undefined : 'max-sm:hidden'}>
-                <Field label="Period">
-                  <Select aria-label="Financial status period" value={months} onChange={(event) => setMonths(Number(event.target.value))} className="w-36">
-                    <option value={3}>3 months</option>
-                    <option value={6}>6 months</option>
-                    <option value={12}>12 months</option>
-                  </Select>
-                </Field>
-              </div>
-            </div>
-            <PhoneFold label="Show the chart" hideLabel="Hide the chart" className="mt-2 px-0!" onOpenChange={setChartOpen}>
-              {loading
-                ? <div role="status" className="mt-4"><Skeleton className="h-40 w-full sm:h-56" /><span className="sr-only">Loading financial status</span></div>
-                : error
-                  ? <p className="py-8 text-sm text-ink-muted">Financial data is unavailable.</p>
-                  : <FinancialMovement rows={data?.movement || []} />}
-              <NavLink to="/dashboard/finance/financial-ledger" className="mt-4 inline-flex min-h-11 items-center gap-1 rounded-control text-sm font-medium text-brand-700 underline underline-offset-2 hover:text-brand-800">Open ledger <ArrowRight size={14} aria-hidden="true" /></NavLink>
-            </PhoneFold>
-          </section>
+      <div className="grid items-start gap-6 xl:grid-cols-2">
+        <HomeList
+          id="submissions"
+          title="Your submissions"
+          viewAll={{ label: 'All submissions', to: SUBMISSIONS_PATH }}
+          loading={submissions.loading}
+          error={submissions.error ? 'Your submissions could not load' : null}
+          onRetry={retrySubmissions}
+          isEmpty={rows.length === 0}
+          empty={{ title: 'Nothing is waiting on a reviewer', description: 'Budgets, events, elections and reports you send for approval show here with where they stand.', action: <Button to="/dashboard/approval-requests/new" variant="secondary">Send something for approval</Button> }}
+        >
+          <ul>
+            {rows.map(({ request, returned }) => (
+              <HomeRow
+                key={request.id}
+                to={entityLink(request, 'ADMIN')?.to ?? SUBMISSIONS_PATH}
+                title={formatDisplayText(request.title) || ENTITY_LABEL[request.entity_type] || 'Request'}
+                meta={`${ENTITY_LABEL[request.entity_type] ?? 'Request'} · ${describeApproval(request, 'ADMIN').stageText}`}
+                badge={returned ? <StatusBadge tone="danger" label="Needs a fix" /> : <StatusBadge tone="warning" label="In review" />}
+              />
+            ))}
+          </ul>
+        </HomeList>
 
-          <section className="rounded-card border border-line bg-surface">
-            <h2 className="border-b border-line px-4 py-3 text-base font-semibold text-ink sm:px-5">Manage</h2>
-            <ul className="grid grid-cols-2">
-              {tools.map(([label, to]) => (
-                <li key={to} className="border-b border-line-soft">
-                  <NavLink to={to} className="flex min-h-12 items-center justify-between gap-2 px-4 py-3 text-sm font-medium text-ink hover:bg-subtle sm:gap-3 sm:px-5">
-                    {label}
-                    <ArrowRight size={15} className="shrink-0 text-ink-soft" aria-hidden="true" />
-                  </NavLink>
-                </li>
-              ))}
-            </ul>
-          </section>
-        </div>
-
-        <aside className="self-start rounded-card border border-line bg-surface p-4 sm:p-5" aria-label="Announcements">
-          <h2 className="text-base font-semibold text-ink">Announcements</h2>
-          <PhoneFold label="Show announcements" hideLabel="Hide announcements" className="mt-2 px-0!">
-            {loading ? (
-              <div role="status" className="mt-4 space-y-3"><Skeleton className="h-4 w-2/3" /><Skeleton className="h-4 w-full" /><Skeleton className="h-4 w-5/6" /><span className="sr-only">Loading announcements</span></div>
-            ) : error ? (
-              <p className="py-6 text-sm text-ink-muted">Announcements are unavailable.</p>
-            ) : data?.announcements?.length ? (
-              <ul className="mt-2 divide-y divide-line-soft">
-                {data.announcements.map((post, index) => (
-                  <li key={post.id} className={`py-3 first:pt-2 sm:py-4 ${index >= 3 ? 'max-sm:hidden' : ''}`}>
-                    <p className="truncate text-xs font-medium text-ink-muted">
-                      {[formatDisplayText(post.source_organization?.name) || 'HIUSA', post.creator && `${post.creator.first_name} ${post.creator.last_name}`, post.published_at && new Date(post.published_at).toLocaleDateString()].filter(Boolean).join(' · ')}
-                    </p>
-                    <h3 className="mt-1 text-sm font-semibold text-ink">{formatDisplayText(post.title)}</h3>
-                    <p className="mt-1 line-clamp-2 text-sm leading-5 text-ink-muted-strong sm:line-clamp-3">{post.body}</p>
-                    {post.image_url && <img src={resolveAssetUrl(post.image_url)} alt="" loading="lazy" className="mt-3 max-h-28 w-full rounded-card object-cover max-sm:hidden" />}
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <EmptyState kind="first-run" title="No announcements yet" description="Published announcements show here." />
-            )}
-          </PhoneFold>
-          <div className="mt-2 flex flex-col items-start border-t border-line pt-2">
-            <NavLink to="/dashboard/announcements/manage-announcements" className="inline-flex min-h-11 items-center rounded-control text-sm font-medium text-brand-700 underline underline-offset-2 hover:text-brand-800">Manage announcements</NavLink>
-            <NavLink to="/dashboard/announcements/view-announcements" className="inline-flex min-h-11 items-center rounded-control text-sm font-medium text-brand-700 underline underline-offset-2 hover:text-brand-800">View the feed</NavLink>
-          </div>
-        </aside>
+        <HomeList
+          id="events"
+          title="Upcoming events"
+          viewAll={{ label: 'All events', to: '/dashboard/events/manage-events' }}
+          loading={dashboard.loading}
+          error={dashboard.error ? 'Upcoming events could not load' : null}
+          onRetry={retryDashboard}
+          isEmpty={!events?.items?.length}
+          empty={{ title: 'No upcoming events', description: 'Approved events show here once they are scheduled.', action: <Button to="/dashboard/events/manage-events" variant="secondary">Plan an event</Button> }}
+        >
+          <ul>
+            {events?.items?.map((event) => (
+              <HomeRow key={event.id} to={`/dashboard/events/manage-events?record=${event.id}`} title={formatDisplayText(event.title)} meta={whenText(event.starts_at, event.location)} />
+            ))}
+          </ul>
+        </HomeList>
       </div>
     </div>
   );

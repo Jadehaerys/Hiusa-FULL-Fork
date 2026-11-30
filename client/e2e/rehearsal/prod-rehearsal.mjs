@@ -668,10 +668,10 @@ await step('office_staff_walk', 'Office staff act as the dean: dashboard, People
   rec.evidence.push(`staff lands on ${routeOf(page.url())}`);
   if (!/\/dashboard\/admin/.test(page.url())) rec.defect('app_bug', `Office staff landed on ${routeOf(page.url())}, not /dashboard/admin.`, ['client/src/App.jsx']);
   else {
-    // An ADMIN profile on the college home organization shows the office staff home: the applications queue of the college.
-    const home = await waitForText(page, 'Applications for', 15000);
-    if (!home) rec.defect('app_bug', 'The office staff home does not show "Applications for <college>".', ['client/src/pages/roles/admin/OfficeStaffHomePage.jsx']);
-    else rec.evidence.push('the office staff home shows the college applications queue');
+    // An ADMIN profile on the college home organization shows the office staff home: the college oversight home, led by the "Waiting on you" queue.
+    const home = await page.getByRole('heading', { name: 'Waiting on you' }).waitFor({ state: 'visible', timeout: 15000 }).then(() => true, () => false);
+    if (!home) rec.defect('app_bug', 'The office staff home does not show the "Waiting on you" heading.', ['client/src/pages/roles/admin/OfficeStaffHomePage.jsx']);
+    else rec.evidence.push('the office staff home shows the college "Waiting on you" queue');
   }
   await shot('staff', 'dashboard', rec);
 

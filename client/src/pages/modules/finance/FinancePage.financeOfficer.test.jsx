@@ -10,6 +10,7 @@ const financeMocks = vi.hoisted(() => ({
   getPersonalReceipts: vi.fn(),
   getInvoices: vi.fn(),
   getForecasts: vi.fn(),
+  getForecastAccuracy: vi.fn(() => Promise.resolve({ data: { data: [] } })),
   getBudgets: vi.fn(),
   createBudget: vi.fn(),
   updateBudget: vi.fn(),

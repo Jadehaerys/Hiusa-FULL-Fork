@@ -1,0 +1,44 @@
+@startuml L2-4b-candidacy-voting
+!include _style.iuml
+title Level 2: Elections and Voting, part 2 of 3 (candidacy and voting)
+left to right direction
+
+actor "Student" as STU
+actor "SBO Officer" as OFF
+actor "Organization Admin\n(President)" as ADM
+
+rectangle "Hiusa: Elections and Voting" {
+  package "Candidacy" {
+    usecase "File candidacy" as K1
+    usecase "File partylist slate" as K2
+    usecase "Add slate members" as K3
+    usecase "Withdraw application" as K4
+    usecase "Screen applications" as K5
+    usecase "Open application files" as K6
+  }
+  package "Voting" {
+    usecase "Cast vote" as V1
+    usecase "Check one vote\nper position" as V2
+    usecase "Receive vote receipt" as V3
+    usecase "Monitor voters\nand turnout" as V4
+  }
+}
+
+STU --> K1
+OFF --> K1
+ADM --> K1
+K2 ..> K1 : <<extend>>
+K2 ..> K3 : <<include>>
+K4 ..> K1 : <<extend>>
+ADM --> K5
+OFF --> K5 : view only
+K5 ..> K6 : <<include>>
+STU --> V1
+OFF --> V1
+ADM --> V1
+V1 ..> V2 : <<include>>
+V1 ..> V3 : <<include>>
+OFF --> V4
+ADM --> V4
+
+@enduml

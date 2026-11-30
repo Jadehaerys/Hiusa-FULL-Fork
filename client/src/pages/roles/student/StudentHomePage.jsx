@@ -1,199 +1,247 @@
-import { formatDisplayText } from '../../../utils/displayText.js';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { ChevronRight, ShieldCheck } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import FeedPost from '../../../components/feed/FeedPost';
 import { getStudentFeed } from '../../../services/studentFeedService';
+import { getInvoices } from '../../../services/financeService';
+import { getOrders } from '../../../services/orderService';
 import { getApiErrorMessage } from '../../../utils/apiError';
-import { PhoneFold, RoleBriefing } from '../../../components/dashboard';
-import { ProcessTracker } from '../../../components/process';
-import { Button, EmptyState, ErrorState, Skeleton } from '../../../components/ui';
+import { Button, ErrorState, Skeleton, StatusBadge } from '../../../components/ui';
+import { formatDisplayText } from '../../../utils/displayText.js';
 import { peso } from '../../../lib/format';
 import { viewsClosedSemester } from '../../../utils/academicPeriodStore';
 
-// A phone opens on the newest post; the rest of the loaded feed waits behind one tap.
-const PHONE_POSTS = 1;
+const LIST_LIMIT = 3;
+// Announcements share the feed with events and elections, so ask for a full page to still find three of them.
+const FEED_PAGE_SIZE = 20;
+const ORDER_RANK = { pending: 0, paid: 0, claimed: 1 };
 
-function formatEventDate(value) {
+function formatShortDate(value) {
   if (!value) return '';
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return '';
   return date.toLocaleDateString('en-PH', { month: 'short', day: 'numeric' });
 }
 
-function FeedSkeleton() {
+const sum = (rows, field) => rows.reduce((total, row) => total + (Number(row[field]) || 0), 0);
+
+async function loadFees() {
+  const response = await getInvoices();
+  const invoices = Array.isArray(response.data) ? response.data : [];
+  return {
+    owed: sum(invoices, 'remaining_balance'),
+    paid: sum(invoices, 'amount_paid'),
+    unpaidCount: invoices.filter((invoice) => Number(invoice.remaining_balance) > 0.005).length,
+  };
+}
+
+async function loadOrders() {
+  const response = await getOrders();
+  const rows = Array.isArray(response.data?.data) ? response.data.data : [];
+  return rows
+    .filter((order) => order.status in ORDER_RANK)
+    .sort((a, b) => ORDER_RANK[a.status] - ORDER_RANK[b.status])
+    .slice(0, LIST_LIMIT);
+}
+
+async function loadFeed() {
+  const response = await getStudentFeed(1, FEED_PAGE_SIZE);
+  const items = Array.isArray(response.items) ? response.items : [];
+  const events = Array.isArray(response.sidebar?.upcoming_events) ? response.sidebar.upcoming_events : [];
+  return {
+    election: response.sidebar?.active_election ?? null,
+    events: events.slice(0, LIST_LIMIT),
+    announcements: items.filter((item) => item.type === 'announcement').slice(0, LIST_LIMIT),
+  };
+}
+
+// One request per source, so a failing request names only the blocks it feeds and retries only those.
+function useBlock(load, failure) {
+  const [result, setResult] = useState({ status: 'loading' });
+  const [attempt, setAttempt] = useState(0);
+
+  useEffect(() => {
+    let current = true;
+    load().then(
+      (data) => { if (current) setResult({ status: 'ready', data }); },
+      (error) => { if (current) setResult({ status: 'error', message: getApiErrorMessage(error, failure) }); },
+    );
+    return () => { current = false; };
+  }, [load, failure, attempt]);
+
+  const retry = useCallback(() => {
+    setResult({ status: 'loading' });
+    setAttempt((count) => count + 1);
+  }, []);
+  return [result, retry];
+}
+
+function BlockLoading({ label, lines = 2 }) {
   return (
-    <div className="rounded-card border border-line bg-surface p-4 sm:p-5" role="status">
-      <Skeleton className="h-4 w-44" />
-      <Skeleton className="mt-2 h-3 w-28" />
-      <Skeleton className="mt-5 h-3 w-full" />
-      <Skeleton className="mt-2 h-3 w-5/6" />
-      <span className="sr-only">Loading post</span>
+    <div role="status" className="space-y-2">
+      {Array.from({ length: lines }, (_, index) => <Skeleton key={index} className={index === 0 ? 'h-5 w-2/3' : 'h-3 w-1/2'} />)}
+      <span className="sr-only">Loading {label}</span>
     </div>
   );
 }
 
-function clearanceLine(clearance) {
-  switch (clearance?.status) {
-    case 'in_progress': {
-      const pending = Number(clearance.pending_count) || 0;
-      return `Clearance: ${pending} ${pending === 1 ? 'signature' : 'signatures'} pending`;
-    }
-    case 'cleared': return 'Clearance: Cleared';
-    case 'held': return 'On hold: see My clearance';
-    case 'none': return 'No clearance period';
-    default: return null;
-  }
+function BlockError({ title, message, onRetry }) {
+  return <ErrorState title={title} description={message} onRetry={onRetry} className="py-1!" />;
 }
 
-function owedLine(owedTotal) {
-  if (owedTotal == null) return null;
-  const amount = Number(owedTotal);
-  if (!Number.isFinite(amount)) return null;
-  return amount > 0 ? `You owe ${peso(amount)}` : 'Nothing owed';
+function MetricCard({ label, children }) {
+  return (
+    <div className="flex min-w-0 flex-col gap-2 rounded-card border border-line bg-surface p-4">
+      <p className="text-xs font-medium text-ink-muted">{label}</p>
+      {children}
+    </div>
+  );
+}
+
+function FeeCards({ fees, retry }) {
+  if (fees.status !== 'ready') {
+    return ['Fees owed', 'Fees paid'].map((label) => (
+      <MetricCard key={label} label={label}>
+        {fees.status === 'loading'
+          ? <BlockLoading label={label.toLowerCase()} />
+          : <BlockError title={`Could not load ${label.toLowerCase()}`} message={fees.message} onRetry={retry} />}
+      </MetricCard>
+    ));
+  }
+  const { owed, paid, unpaidCount } = fees.data;
+  return (
+    <>
+      <MetricCard label="Fees owed">
+        <p className="text-2xl font-semibold tabular-nums text-ink">{peso(owed)}</p>
+        <p className="text-xs text-ink-muted">{owed > 0 ? `${unpaidCount} unpaid ${unpaidCount === 1 ? 'invoice' : 'invoices'}` : 'Nothing owed'}</p>
+        {owed > 0 && <Button to="/dashboard/finance/statement-of-account" variant="secondary" className="mt-auto w-full sm:w-auto sm:self-start">Pay fees</Button>}
+      </MetricCard>
+      <MetricCard label="Fees paid">
+        <p className="text-2xl font-semibold tabular-nums text-ink">{peso(paid)}</p>
+        <p className="text-xs text-ink-muted">{paid > 0 ? 'Approved payments' : 'No payments yet'}</p>
+      </MetricCard>
+    </>
+  );
+}
+
+function ElectionCard({ feed, retry }) {
+  const election = feed.status === 'ready' ? feed.data.election : null;
+  return (
+    <MetricCard label="Election">
+      {feed.status === 'loading' && <BlockLoading label="election" />}
+      {feed.status === 'error' && <BlockError title="Could not load the election" message={feed.message} onRetry={retry} />}
+      {feed.status === 'ready' && !election && (
+        <>
+          <p className="text-base font-semibold text-ink">No election is open</p>
+          <p className="text-xs text-ink-muted">Voting shows here when your organization holds one.</p>
+        </>
+      )}
+      {election && (
+        <>
+          <p className="line-clamp-2 text-base font-semibold text-ink">{formatDisplayText(election.title)}</p>
+          {election.end_time && <p className="text-xs text-ink-muted">Voting closes {formatShortDate(election.end_time)}</p>}
+          {election.has_voted
+            ? <p className="mt-auto inline-flex min-h-11 items-center gap-2 text-sm font-medium text-success-strong"><ShieldCheck size={16} aria-hidden="true" /> Vote submitted</p>
+            : <Button to={`/elections/${election.id}/vote`} className="mt-auto w-full sm:w-auto sm:self-start">Cast vote</Button>}
+        </>
+      )}
+    </MetricCard>
+  );
+}
+
+function OrderRow({ order }) {
+  const ready = order.status === 'paid';
+  return (
+    <li className="flex flex-wrap items-start justify-between gap-x-3 gap-y-1 py-3 first:pt-0 last:pb-0">
+      <div className="min-w-0">
+        <p className="truncate text-sm font-medium text-ink">{formatDisplayText(order.merchandise?.name) || 'Unavailable item'}</p>
+        <p className="mt-0.5 text-xs text-ink-muted">{order.quantity} x {peso(Number(order.total_price) / Math.max(Number(order.quantity) || 1, 1))}</p>
+        {ready && order.claim_token && <p className="mt-1 break-all font-mono text-sm font-semibold text-ink">Claim token {order.claim_token}</p>}
+      </div>
+      <StatusBadge status={order.status} label={ready ? 'Ready to claim' : undefined} />
+    </li>
+  );
+}
+
+const MORE_LINK = 'mt-1 inline-flex min-h-11 items-center gap-1 rounded-control text-sm font-medium text-brand-700 underline underline-offset-2 hover:text-brand-800';
+
+function OrdersSection({ orders, retry }) {
+  return (
+    <section aria-labelledby="student-orders-title" className="min-w-0 rounded-card border border-line bg-surface p-4">
+      <h2 id="student-orders-title" className="text-sm font-semibold text-ink">Your orders</h2>
+      <div className="mt-3">
+        {orders.status === 'loading' && <BlockLoading label="orders" lines={3} />}
+        {orders.status === 'error' && <BlockError title="Could not load your orders" message={orders.message} onRetry={retry} />}
+        {orders.status === 'ready' && orders.data.length === 0 && <p className="py-2 text-sm text-ink-muted">You have no merchandise orders yet.</p>}
+        {orders.status === 'ready' && orders.data.length > 0 && <ul className="divide-y divide-line-soft">{orders.data.map((order) => <OrderRow key={order.id} order={order} />)}</ul>}
+      </div>
+      <Link to="/dashboard/merchandise/my-orders" className={MORE_LINK}>All my orders <ChevronRight size={14} aria-hidden="true" /></Link>
+    </section>
+  );
+}
+
+function FeedGroup({ title, feed, retry, emptyText, link, rows }) {
+  return (
+    <div>
+      <h3 className="text-xs font-semibold text-ink-muted">{title}</h3>
+      <div className="mt-2">
+        {feed.status === 'loading' && <BlockLoading label={title.toLowerCase()} lines={3} />}
+        {feed.status === 'error' && <BlockError title={`Could not load ${title.toLowerCase()}`} message={feed.message} onRetry={retry} />}
+        {feed.status === 'ready' && rows.length === 0 && <p className="py-2 text-sm text-ink-muted">{emptyText}</p>}
+        {feed.status === 'ready' && rows.length > 0 && <ul className="divide-y divide-line-soft">{rows}</ul>}
+      </div>
+      <Link to={link.to} className={MORE_LINK}>{link.label} <ChevronRight size={14} aria-hidden="true" /></Link>
+    </div>
+  );
+}
+
+function OrganizationSection({ feed, retry }) {
+  const data = feed.status === 'ready' ? feed.data : { events: [], announcements: [] };
+  const eventRows = data.events.map((event) => (
+    <li key={event.id} className="flex gap-3 py-3 first:pt-0 last:pb-0">
+      <span className="w-14 shrink-0 text-xs font-medium text-ink-muted-strong">{formatShortDate(event.start_time)}</span>
+      <div className="min-w-0">
+        <p className="line-clamp-2 text-sm font-medium text-ink">{formatDisplayText(event.title)}</p>
+        {event.location && <p className="mt-0.5 truncate text-xs text-ink-muted">{event.location}</p>}
+      </div>
+    </li>
+  ));
+  const announcementRows = data.announcements.map((item) => (
+    <li key={item.key} className="flex items-start gap-3 py-3 first:pt-0 last:pb-0">
+      <span className="w-14 shrink-0 text-xs font-medium text-ink-muted-strong">{formatShortDate(item.data.published_at ?? item.data.created_at)}</span>
+      <p className="line-clamp-2 min-w-0 text-sm font-medium text-ink">{formatDisplayText(item.data.title)}</p>
+      {item.data.is_important && <StatusBadge tone="warning" label="Important" className="ml-auto shrink-0" />}
+    </li>
+  ));
+
+  return (
+    <section aria-labelledby="student-organization-title" className="min-w-0 space-y-4 rounded-card border border-line bg-surface p-4">
+      <h2 id="student-organization-title" className="text-sm font-semibold text-ink">From your organization</h2>
+      <FeedGroup title="Next events" feed={feed} retry={retry} rows={eventRows} emptyText="No upcoming events yet." link={{ to: '/dashboard/events/activity-calendar', label: 'Open activity calendar' }} />
+      <FeedGroup title="Latest announcements" feed={feed} retry={retry} rows={announcementRows} emptyText="No announcements yet." link={{ to: '/dashboard/announcements/view-announcements', label: 'All announcements' }} />
+    </section>
+  );
 }
 
 function CurrentSemesterHome() {
-  const [account, setAccount] = useState(null);
-  const [items, setItems] = useState([]);
-  const [organization, setOrganization] = useState(null);
-  const [sidebar, setSidebar] = useState({ active_election: null, upcoming_events: [] });
-  const [nextPage, setNextPage] = useState(1);
-  const [hasMore, setHasMore] = useState(true);
-  const [initialLoading, setInitialLoading] = useState(true);
-  const [loadingMore, setLoadingMore] = useState(false);
-  const [error, setError] = useState('');
-  const [feedExpanded, setFeedExpanded] = useState(false);
-  const sentinelRef = useRef(null);
-  const requestedPages = useRef(new Set());
-  const loadingRef = useRef(false);
-
-  const loadPage = useCallback(async (page, replace = false) => {
-    if (loadingRef.current || requestedPages.current.has(page)) return;
-    loadingRef.current = true;
-    requestedPages.current.add(page);
-    if (page === 1) setInitialLoading(true); else setLoadingMore(true);
-    setError('');
-
-    try {
-      const response = await getStudentFeed(page, 12);
-      const incoming = Array.isArray(response.items) ? response.items : [];
-      setItems((current) => {
-        const merged = replace ? incoming : [...current, ...incoming];
-        return [...new Map(merged.map((item) => [item.key, item])).values()];
-      });
-      if (response.organization) setOrganization(response.organization);
-      if (response.sidebar) setSidebar(response.sidebar);
-      setHasMore(Boolean(response.pagination?.has_more));
-      setNextPage(response.pagination?.next_page || page + 1);
-    } catch (requestError) {
-      requestedPages.current.delete(page);
-      setError(getApiErrorMessage(requestError, 'Unable to load your organization feed.'));
-    } finally {
-      loadingRef.current = false;
-      setInitialLoading(false);
-      setLoadingMore(false);
-    }
-  }, []);
-
-  useEffect(() => { loadPage(1, true); }, [loadPage]);
-
-  useEffect(() => {
-    const sentinel = sentinelRef.current;
-    if (!sentinel || !hasMore || initialLoading || error) return undefined;
-    const observer = new IntersectionObserver((entries) => {
-      if (entries[0]?.isIntersecting && !loadingRef.current) loadPage(nextPage);
-    }, { rootMargin: '320px 0px' });
-    observer.observe(sentinel);
-    return () => observer.disconnect();
-  }, [error, hasMore, initialLoading, loadPage, nextPage]);
-
-  const retry = () => {
-    const page = items.length ? nextPage : 1;
-    requestedPages.current.delete(page);
-    loadPage(page, items.length === 0);
-  };
-  const handleBriefing = useCallback((data) => setAccount(data?.account ?? null), []);
-  const owedText = owedLine(account?.owed_total);
-  const clearanceText = clearanceLine(account?.clearance);
-  const activeElection = sidebar.active_election;
-  const upcomingEvents = Array.isArray(sidebar.upcoming_events) ? sidebar.upcoming_events : [];
+  const [fees, retryFees] = useBlock(loadFees, 'Unable to load your fees.');
+  const [orders, retryOrders] = useBlock(loadOrders, 'Unable to load your orders.');
+  const [feed, retryFeed] = useBlock(loadFeed, 'Unable to load your organization.');
 
   return (
-    <div className="w-full space-y-4 overflow-x-hidden sm:space-y-6">
-      <ProcessTracker />
-      <RoleBriefing onData={handleBriefing} />
-      <div className="grid items-start gap-4 sm:gap-5 xl:grid-cols-[minmax(0,720px)_360px] xl:justify-center">
-        <section className="min-w-0 space-y-4" aria-label="Organization feed">
-          <h2 className="text-base font-semibold text-ink">Organization feed</h2>
-          {initialLoading && [1, 2, 3].map((item) => <FeedSkeleton key={item} />)}
-          {!initialLoading && items.map((item, index) => (
-            <div key={item.key} className={!feedExpanded && index >= PHONE_POSTS ? 'max-sm:hidden' : undefined}>
-              <FeedPost item={item} organization={organization} />
-            </div>
-          ))}
-          {!initialLoading && !feedExpanded && items.length > PHONE_POSTS && (
-            <Button variant="secondary" className="w-full sm:hidden" onClick={() => setFeedExpanded(true)}>Show more posts</Button>
-          )}
-
-          {!initialLoading && items.length === 0 && !error && (
-            <EmptyState
-              title="No announcements yet"
-              description="Posts from your organization and the university show here."
-              action={<Button to="/dashboard/events/activity-calendar" variant="secondary">Find an event to join</Button>}
-            />
-          )}
-          {error && <ErrorState title="Could not load your feed" description={error} onRetry={retry} />}
-          {loadingMore && <FeedSkeleton />}
-          <div ref={sentinelRef} className={`h-1 ${!feedExpanded && items.length > PHONE_POSTS ? 'max-sm:hidden' : ''}`} aria-hidden="true" />
-        </section>
-
-        <aside className="order-first min-w-0 space-y-4 xl:order-none xl:sticky xl:top-5" aria-label="Student shortcuts">
-          {activeElection && (
-            <section className="rounded-card border border-line bg-surface p-4 max-sm:flex max-sm:items-center max-sm:justify-between max-sm:gap-3 max-sm:p-3" aria-labelledby="student-election-title">
-              <h2 id="student-election-title" className="text-sm font-semibold text-ink max-sm:sr-only">Voting is open</h2>
-              <p className="mt-1 text-sm font-medium text-ink max-sm:mt-0 max-sm:line-clamp-2 max-sm:min-w-0">{formatDisplayText(activeElection.title)}</p>
-              <p className="mt-1 text-xs text-ink-muted-strong max-sm:hidden">{activeElection.has_voted ? 'Your ballot has been submitted.' : 'Review the candidates and cast your ballot before voting closes.'}</p>
-              {activeElection.has_voted
-                ? <p className="mt-3 inline-flex items-center gap-2 text-sm font-medium text-success-strong max-sm:mt-0 max-sm:shrink-0"><ShieldCheck size={16} aria-hidden="true" /> Vote submitted</p>
-                : <Button to={`/elections/${activeElection.id}/vote`} variant="secondary" className="mt-3 w-full max-sm:mt-0 max-sm:w-auto max-sm:shrink-0">Vote now</Button>}
-            </section>
-          )}
-
-          <section className="rounded-card border border-line bg-surface p-4" aria-labelledby="student-events-title">
-            <h2 id="student-events-title" className="text-sm font-semibold text-ink">Coming up</h2>
-            {upcomingEvents.length ? (
-              <PhoneFold label={upcomingEvents.length === 1 ? 'Show the next event' : `Show ${upcomingEvents.length} upcoming events`} hideLabel="Hide events" className="mt-1 px-0!">
-                <div className="mt-3 divide-y divide-line-soft">
-                  {upcomingEvents.map((event) => (
-                    <div key={event.id} className="flex gap-3 py-3 first:pt-0">
-                      <span className="w-14 shrink-0 text-xs font-medium text-ink-muted-strong">{formatEventDate(event.start_time)}</span>
-                      <div className="min-w-0">
-                        <p className="line-clamp-2 text-sm font-medium text-ink">{formatDisplayText(event.title)}</p>
-                        {event.location && <p className="mt-0.5 truncate text-xs text-ink-muted">{event.location}</p>}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </PhoneFold>
-            ) : <p className="mt-3 py-2 text-sm text-ink-muted">No upcoming events yet.</p>}
-            <Link to="/dashboard/events/activity-calendar" className="mt-2 inline-flex min-h-11 items-center gap-1 rounded-control text-sm font-medium text-brand-700 underline underline-offset-2 hover:text-brand-800">Open activity calendar <ChevronRight size={14} aria-hidden="true" /></Link>
-          </section>
-
-          <section className="rounded-card border border-line bg-surface p-4" aria-labelledby="student-account-title">
-            <h2 id="student-account-title" className="text-sm font-semibold text-ink">Your account</h2>
-            <div className="mt-2 divide-y divide-line-soft">
-              <Link to="/dashboard/finance/statement-of-account" className="flex min-h-14 items-center justify-between gap-3 py-2 hover:bg-subtle"><span className="min-w-0"><span className="block text-sm font-medium text-ink">Statement of account</span><span className="block text-xs text-ink-muted">{owedText ?? 'See what you owe and your receipts'}</span></span><ChevronRight size={14} className="shrink-0 text-ink-soft" aria-hidden="true" /></Link>
-              <Link to="/dashboard/my-clearance" className="flex min-h-14 items-center justify-between gap-3 py-2 hover:bg-subtle"><span className="min-w-0"><span className="block text-sm font-medium text-ink">My clearance</span><span className="block text-xs text-ink-muted">{clearanceText ?? 'See which offices have signed'}</span></span><ChevronRight size={14} className="shrink-0 text-ink-soft" aria-hidden="true" /></Link>
-            </div>
-          </section>
-        </aside>
+    <div className="w-full space-y-4 sm:space-y-5">
+      <section aria-label="Your account at a glance" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <FeeCards fees={fees} retry={retryFees} />
+        <ElectionCard feed={feed} retry={retryFeed} />
+      </section>
+      <div className="grid items-start gap-4 lg:grid-cols-2">
+        <OrdersSection orders={orders} retry={retryOrders} />
+        <OrganizationSection feed={feed} retry={retryFeed} />
       </div>
     </div>
   );
 }
 
-// The briefing, the feed and the voting card are all about the current semester, so a closed semester gets a plain
+// The fees, the voting card and the lists are all about the current semester, so a closed semester gets a plain
 // notice and the read-only pages instead of actions the student can no longer take.
 function ClosedSemesterHome() {
   return (

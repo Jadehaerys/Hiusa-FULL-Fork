@@ -1,0 +1,55 @@
+@startuml L2-9a-ask-ai
+!include _style.iuml
+title Level 2: AI Assistance, part 1 of 3 (Ask AI)
+left to right direction
+
+actor "Signed-in user\n(any role)" as ANY
+actor "Student" as STU
+actor "SBO Officer" as OFF
+actor "Treasurer\n(finance position)" as TRE
+actor "Organization Admin\n(President)" as ADM
+actor "Department Head\n(Dean)" as DH
+actor "SAO" as SAO
+
+STU --|> ANY
+OFF --|> ANY
+ADM --|> ANY
+DH --|> ANY
+SAO --|> ANY
+TRE --|> OFF
+
+actor "Claude API" as CLAUDE <<external>>
+actor "Groq API" as GROQ <<external>>
+
+rectangle "Hiusa: AI Assistance" {
+  package "Ask AI" {
+    usecase "Ask a question\n(chat)" as Q1
+    usecase "Accept privacy consent" as Q2
+    usecase "Attach a file" as Q3
+    usecase "Manage conversations" as Q4
+    usecase "Manage assistant memory" as Q5
+    usecase "Rate an answer" as Q6
+    usecase "Propose an action" as Q7
+    usecase "Confirm or cancel\nproposed action" as Q8
+  }
+  package "Provider handling" {
+    usecase "Generate text with\nClaude first, Groq as fallback" as G1
+  }
+}
+
+ANY --> Q1
+Q1 ..> Q2 : <<include>>
+Q3 ..> Q1 : <<extend>>
+ANY --> Q4
+ANY --> Q5
+ANY --> Q6
+Q7 ..> Q1 : <<extend>>
+Q8 ..> Q7 : <<extend>>
+ANY --> Q8
+TRE --> Q7 : finance actions
+ADM --> Q7 : admin actions
+Q1 ..> G1 : <<include>>
+G1 --> CLAUDE
+G1 --> GROQ
+
+@enduml

@@ -1,0 +1,46 @@
+@startuml L2-9c-explanations
+!include _style.iuml
+title Level 2: AI Assistance, part 3 of 3 (explanations and computed results)
+left to right direction
+
+actor "Treasurer\n(finance position)" as TRE
+actor "Organization Admin\n(President)" as ADM
+actor "Department Head\n(Dean)" as DH
+actor "SAO" as SAO
+
+actor "Claude API" as CLAUDE <<external>>
+actor "Groq API" as GROQ <<external>>
+
+rectangle "Hiusa: AI Assistance" {
+  package "AI drafts and explanations" {
+    usecase "Explain officer ranking" as D3
+    usecase "Explain budget advice\nand forecast" as D4
+    usecase "Summarise financial report\nand explain checks" as D5
+  }
+  package "Provider handling" {
+    usecase "Generate text with\nClaude first, Groq as fallback" as G1
+  }
+  package "Computed without an LLM" {
+    usecase "Compute OLS forecast" as X1
+    usecase "Compute budget advice" as X2
+    usecase "Rank officers by\nweighted score" as X3
+  }
+}
+
+ADM --> D3
+ADM --> D4
+TRE --> D4
+ADM --> D5
+TRE --> D5
+DH --> D5
+SAO --> D5
+D3 ..> G1 : <<include>>
+D4 ..> G1 : <<include>>
+D5 ..> G1 : <<include>>
+D4 ..> X1 : <<include>>
+D4 ..> X2 : <<include>>
+D3 ..> X3 : <<include>>
+G1 --> CLAUDE
+G1 --> GROQ
+
+@enduml

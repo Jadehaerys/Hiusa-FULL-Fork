@@ -67,12 +67,14 @@ import { getApiErrorMessage } from '../../../utils/apiError';
 import { openProtectedFile } from '../../../utils/openProtectedFile';
 import { resolveAssetUrl } from '../../../utils/assetUrl';
 import FinancialForecastChart from '../../../components/finance/FinancialForecastChart';
+import ForecastAccuracy from '../../../components/finance/ForecastAccuracy';
 import ReceiptDocument, { printReceiptElement } from '../../../components/receipts/ReceiptDocument';
 import BudgetDetailDrawer from '../../../components/finance/BudgetDetailDrawer';
 import ArchiveTransactionModal, { reasonIsGiven, MAX_REASON_LENGTH } from '../../../components/finance/ArchiveTransactionModal';
 import ReceiptFileField, { RECEIPT_REQUIRED_MESSAGE } from '../../../components/finance/ReceiptFileField';
 import TransactionHistoryModal from '../../../components/finance/TransactionHistoryModal';
 import BudgetFigures from '../../../components/finance/BudgetFigures';
+import AllocationRecommendation from '../../../components/finance/AllocationRecommendation';
 import EventLedgersPanel, { EventBudgetsList, EventLedgerHeader } from '../../../components/finance/EventLedgersPanel';
 import ReportDetailDrawer, { withDraftDefault } from '../../../components/finance/ReportDetailDrawer';
 import { Button, DataTable, Drawer, EmptyState, ErrorState, Field, FlowStepper, Input, PageHeader, SegmentedControl, SkeletonTable, StatusBadge, Textarea } from '../../../components/ui';
@@ -1532,6 +1534,7 @@ export default function FinancePage({ initialTab = 'transactions', startBudgetPr
           ))}
         </HiusaSelect>
       </Field>
+      {!editingBudget && <AllocationRecommendation amount={budgetForm.allocated_amount} eventId={budgetForm.event_id} onUseRecommended={(value) => setBudgetForm({ ...budgetForm, allocated_amount: value })} onOpenForecasting={() => { closeBudgetForm(); setActiveTab('forecasting'); }} />}
       {budgetFormError && <p role="alert" className="text-sm font-semibold text-danger-strong">{budgetFormError}</p>}
     </form>
   );
@@ -2086,6 +2089,8 @@ export default function FinancePage({ initialTab = 'transactions', startBudgetPr
               </table>
             )}
           </div>
+
+          {canViewForecasts && <ForecastAccuracy organizationId={isDepartmentHead ? organizationFilter : ''} className="xl:col-span-2" />}
         </section>
       )}
 

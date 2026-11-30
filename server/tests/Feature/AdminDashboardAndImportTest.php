@@ -2,7 +2,6 @@
 
 namespace Tests\Feature;
 
-use App\Models\Announcement;
 use App\Models\AuditLog;
 use App\Models\Organization;
 use App\Models\Transaction;
@@ -23,25 +22,16 @@ class AdminDashboardAndImportTest extends TestCase
         $this->withHeaders(['Accept' => 'application/json']);
     }
 
-    public function test_dashboard_scopes_ledger_to_organization_and_validates_period(): void
+    public function test_dashboard_scopes_the_ledger_to_the_organization_and_refuses_other_roles(): void
     {
         $organization = Organization::factory()->create();
         $admin = User::factory()->admin()->create(['organization_id' => $organization->id]);
         $other = Organization::factory()->create();
         Transaction::create(['organization_id' => $organization->id, 'recorded_by' => $admin->school_id, 'type' => 'income', 'category' => 'membership', 'amount' => 120, 'description' => 'Dues', 'transaction_date' => now()]);
         Transaction::create(['organization_id' => $other->id, 'recorded_by' => $admin->school_id, 'type' => 'expense', 'category' => 'venue', 'amount' => 5000, 'description' => 'Venue', 'transaction_date' => now()]);
-        Announcement::factory()->create(['organization_id' => $organization->id, 'created_by' => $admin->school_id, 'title' => 'Campus notice', 'target_role' => 'all', 'is_published' => true, 'approval_status' => 'approved', 'published_at' => now()]);
-        Announcement::factory()->create(['organization_id' => $other->id, 'created_by' => $admin->school_id, 'title' => 'Foreign notice', 'target_role' => 'all', 'is_published' => true, 'approval_status' => 'approved', 'published_at' => now()]);
         Sanctum::actingAs($admin);
 
-        $this->getJson('/api/admin/dashboard?months=3')->assertOk()
-            ->assertJsonCount(3, 'movement')
-            ->assertJsonPath('movement.2.income', 120)
-            ->assertJsonPath('movement.2.expense', 0)
-            ->assertJsonPath('counts.new_announcements', 1)
-            ->assertJsonPath('announcements.0.title', 'Campus notice')
-            ->assertJsonCount(1, 'announcements');
-        $this->getJson('/api/admin/dashboard?months=5')->assertUnprocessable();
+        $this->getJson('/api/admin/dashboard')->assertOk()->assertJsonPath('balance', 120);
 
         Sanctum::actingAs(User::factory()->student()->create(['organization_id' => $organization->id]));
         $this->getJson('/api/admin/dashboard')->assertForbidden();

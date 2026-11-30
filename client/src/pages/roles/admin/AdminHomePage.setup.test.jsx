@@ -1,17 +1,15 @@
-import { render, screen, waitFor } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import AdminHomePage from './AdminHomePage';
 import { setTrackerShown } from '../../../components/process/trackerPresence';
 
-const mocks = vi.hoisted(() => ({ getAdminDashboard: vi.fn(), getBriefing: vi.fn(), getProcessStatus: vi.fn() }));
+const mocks = vi.hoisted(() => ({ getAdminDashboard: vi.fn(), getSubmittedApprovals: vi.fn(), getProcessStatus: vi.fn(), getBriefing: vi.fn() }));
 vi.mock('../../../services/adminDashboardService', () => ({ getAdminDashboard: mocks.getAdminDashboard }));
+vi.mock('../../../services/approvalService', () => ({ getSubmittedApprovals: mocks.getSubmittedApprovals }));
 vi.mock('../../../services/dashboardService', () => ({ getBriefing: mocks.getBriefing }));
 vi.mock('../../../services/processService', () => ({ getProcessStatus: mocks.getProcessStatus }));
 vi.mock('../../../hooks/useRefetchOnReturn', () => ({ useRefetchOnReturn: () => {} }));
-
-const step = (key, label, done) => ({ key, label, detail: `${label} detail.`, done, href: `/go/${key}` });
-const checklist = (steps) => ({ completed: steps.filter((item) => item.done).length, total: steps.length, steps });
 
 const process = {
   title: 'Setting up your organization',
@@ -29,44 +27,19 @@ describe('AdminHomePage setup progress', () => {
     vi.clearAllMocks();
     setTrackerShown(false);
     localStorage.clear();
-    mocks.getAdminDashboard.mockResolvedValue({ data: { counts: { pending_orders: 1, approval_requests: 0, pending_tasks: 0, new_announcements: 0 }, movement: [], announcements: [] } });
+    mocks.getAdminDashboard.mockResolvedValue({ data: { balance: 0, budget: { allocated: 0, spent: 0, remaining: 0 }, forecast: null, payments_to_verify: 0, tasks: { open: 0, overdue: 0 }, events: { total: 0, items: [] } } });
+    mocks.getSubmittedApprovals.mockResolvedValue({ data: { data: [], total: 0 } });
     mocks.getProcessStatus.mockResolvedValue({ data: process });
-    mocks.getBriefing.mockResolvedValue({
-      data: {
-        user: { first_name: 'Ana', role: 'ADMIN', organization: { id: 1, name: 'Computing Council' } },
-        summary: { attention_count: 0, headline: 'Nothing needs you today.' },
-        setup: checklist([
-          step('positions', 'Set up your officer positions', true),
-          step('members', 'Add your members', true),
-          step('academic', 'Set up programs and sections', true),
-          step('compliance', 'Submit your accreditation requirements', true),
-          step('budget', 'Propose your first budget', true),
-          step('event', 'Plan your first event', false),
-        ]),
-        attention: [],
-        pillars: {},
-        insights: [],
-      },
-    });
   });
 
-  it('shows one setup checklist when the process tracker and the first-run steps are both unfinished', async () => {
+  it('shows the one setup tracker above the numbers, with no second first-run checklist and no briefing request', async () => {
     render(<MemoryRouter><AdminHomePage /></MemoryRouter>);
 
     expect(await screen.findByRole('heading', { name: 'Setting up your organization' })).toBeInTheDocument();
-    await waitFor(() => expect(mocks.getBriefing).toHaveBeenCalled());
-    expect(await screen.findByText('Nothing needs you today.')).toBeInTheDocument();
-
-    expect(screen.queryByRole('heading', { name: 'Getting started' })).not.toBeInTheDocument();
+    expect(await screen.findByText('Nothing is waiting on a reviewer')).toBeInTheDocument();
     expect(screen.getByText('Step 3 of 4')).toBeInTheDocument();
-    expect(screen.queryByText(/of 6 done/)).not.toBeInTheDocument();
-  });
-
-  it('falls back to the first-run steps when the process tracker could not load', async () => {
-    mocks.getProcessStatus.mockRejectedValue(new Error('offline'));
-    render(<MemoryRouter><AdminHomePage /></MemoryRouter>);
-
-    expect(await screen.findByRole('heading', { name: 'Getting started' })).toBeInTheDocument();
-    expect(screen.queryByRole('heading', { name: 'Setting up your organization' })).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Submit requirements' })).toHaveAttribute('href', '/dashboard/compliance');
+    expect(screen.queryByRole('heading', { name: 'Getting started' })).not.toBeInTheDocument();
+    expect(mocks.getBriefing).not.toHaveBeenCalled();
   });
 });

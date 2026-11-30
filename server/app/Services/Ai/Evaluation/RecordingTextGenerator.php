@@ -7,8 +7,9 @@ use App\Services\Ai\ClaudeMessagesService;
 use App\Services\Ai\Concerns\GuardsGeneratedText;
 
 /**
- * Wraps the Claude service (or the template-only stand-in) for the live evaluation and keeps what each call was given
- * and what came back. There is deliberately no fallback behind it: an evaluation must show what Claude itself did.
+ * Wraps one provider (Claude, Groq or the template-only stand-in) for the live evaluation and keeps what each call
+ * was given and what came back. There is deliberately no fallback behind it: an evaluation must show what that one
+ * provider itself did, and a call it could not answer is recorded as answered by the template.
  */
 class RecordingTextGenerator implements TextGenerator
 {
@@ -17,7 +18,7 @@ class RecordingTextGenerator implements TextGenerator
     /** @var list<array<string, mixed>> */
     public array $calls = [];
 
-    public function __construct(private readonly TextGenerator $inner) {}
+    public function __construct(private readonly TextGenerator $inner, private readonly string $engine = 'claude') {}
 
     public function generate(string $instructions, string $input, int $maxOutputTokens = 400, float $temperature = 0.2): ?array
     {
@@ -57,7 +58,8 @@ class RecordingTextGenerator implements TextGenerator
     {
         return [
             'operation' => $operation,
-            'served_by_claude' => $result !== null,
+            'served_by_claude' => $result !== null && $this->engine === 'claude',
+            'engine_answered' => $result !== null ? $this->engine : 'template',
             'model' => $result['model'] ?? null,
             'stop_reason' => $this->inner instanceof ClaudeMessagesService ? $this->inner->lastStopReason() : null,
             'latency_ms' => (int) round((microtime(true) - $started) * 1000),

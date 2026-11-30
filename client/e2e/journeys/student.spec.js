@@ -162,7 +162,7 @@ for (const viewport of WIDTHS) {
       expect.soft(c.n, c.log.join(' > ')).toBeLessThanOrEqual(3);
 
       await page.goto(account.home);
-      await expect(page.getByRole('heading', { name: 'Next for you' })).toBeVisible();
+      await expect(page.getByRole('heading', { name: 'From your organization' })).toBeVisible();
       await expect(page.getByText('Register for an upcoming event')).toHaveCount(0);
     });
 
@@ -172,8 +172,7 @@ for (const viewport of WIDTHS) {
       await uiLogin(page, account);
       const c = counter();
 
-      const shortcuts = page.getByRole('complementary', { name: 'Student shortcuts' });
-      await tap(c, shortcuts.getByRole('link', { name: 'Vote now' }), 'home Vote now');
+      await tap(c, page.getByRole('link', { name: 'Cast vote' }), 'home Cast vote');
       await tap(c, page.getByRole('button', { name: /Start my ballot/ }), 'Start my ballot');
       await tap(c, page.getByRole('button', { name: new RegExp(who.candidate.name) }), 'choose candidate');
       await tap(c, page.getByRole('button', { name: /Review ballot/ }), 'Review ballot');

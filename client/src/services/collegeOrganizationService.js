@@ -2,6 +2,7 @@ import api from './api';
 
 export const getCollegeOrganizations = (params) => api.get('/college/organizations', { params, cache: false });
 export const getCollegeOverview = () => api.get('/college/overview', { cache: false });
+export const getCollegeDashboard = (params) => api.get('/college/dashboard', { params, cache: false });
 export const getCollegeStaff = () => api.get('/college/staff', { cache: false });
 export const getStaffInvitations = () => api.get('/college/staff/invitations', { cache: false });
 export const relinkStaffInvitation = (id) => api.post(`/college/staff/invitations/${id}/link`);

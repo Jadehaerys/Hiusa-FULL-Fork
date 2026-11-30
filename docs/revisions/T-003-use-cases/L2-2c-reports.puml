@@ -1,0 +1,40 @@
+@startuml L2-2c-reports
+!include _style.iuml
+title Level 2: Finance, part 3 of 4 (financial reports)
+left to right direction
+
+actor "Treasurer\n(finance position)" as TRE
+actor "Organization Admin\n(President)" as ADM
+actor "Department Head\n(Dean)" as DH
+actor "SAO" as SAO
+
+actor "Claude API" as CLAUDE <<external>>
+actor "Groq API" as GROQ <<external>>
+
+rectangle "Hiusa: Finance" {
+  package "Reports" {
+    usecase "Generate financial report" as P1
+    usecase "Run report checks" as P2
+    usecase "Explain check results" as P3
+    usecase "Summarise report" as P4
+    usecase "Submit report" as P5
+    usecase "Review report" as P6
+    usecase "Set report deadline" as P7
+  }
+}
+
+TRE --> P1
+ADM --> P1
+P1 ..> P2 : <<include>>
+P3 ..> P2 : <<extend>>
+P4 ..> P1 : <<extend>>
+P3 --> CLAUDE
+P4 --> CLAUDE
+P3 --> GROQ
+P4 --> GROQ
+ADM --> P5
+DH --> P6
+SAO --> P6
+SAO --> P7
+
+@enduml

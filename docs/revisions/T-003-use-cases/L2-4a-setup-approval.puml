@@ -1,0 +1,44 @@
+@startuml L2-4a-setup-approval
+!include _style.iuml
+title Level 2: Elections and Voting, part 1 of 3 (election setup and approval)
+left to right direction
+
+actor "SBO Officer" as OFF
+actor "Organization Admin\n(President)" as ADM
+actor "Department Head\n(Dean)" as DH
+actor "SAO" as SAO
+
+rectangle "Hiusa: Elections and Voting" {
+  package "Election setup and approval" {
+    usecase "Create election" as S1
+    usecase "Manage positions" as S2
+    usecase "Manage partylists" as S3
+    usecase "Manage candidates" as S4
+    usecase "Submit election\nfor approval" as S5
+    usecase "Approve or return\nelection" as S6
+    usecase "Finalize ballot" as S7
+    usecase "Suspend, resume\nor cancel election" as S8
+    usecase "View approval history" as S9
+    usecase "View informative letter" as S10
+  }
+}
+
+ADM --> S1
+S1 ..> S2 : <<include>>
+ADM --> S3
+ADM --> S4
+OFF --> S4 : view only
+ADM --> S5
+DH --> S6
+ADM --> S7
+S8 ..> S7 : <<extend>>
+ADM --> S8
+ADM --> S9
+OFF --> S9
+DH --> S9
+SAO --> S9
+ADM --> S10
+OFF --> S10
+DH --> S10
+
+@enduml

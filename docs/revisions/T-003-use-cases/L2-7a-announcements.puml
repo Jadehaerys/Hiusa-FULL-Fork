@@ -1,0 +1,52 @@
+@startuml L2-7a-announcements
+!include _style.iuml
+title Level 2: Announcements and Notifications, part 1 of 2 (organization and official announcements)
+left to right direction
+
+actor "Student" as STU
+actor "SBO Officer" as OFF
+actor "Organization Admin\n(President)" as ADM
+actor "Department Head\n(Dean)" as DH
+actor "SAO" as SAO
+
+actor "Claude API" as CLAUDE <<external>>
+actor "Groq API" as GROQ <<external>>
+
+rectangle "Hiusa: Announcements and Notifications" {
+  package "Organization announcements" {
+    usecase "Write announcement" as A1
+    usecase "Generate AI draft" as A2
+    usecase "Check daily draft quota" as A3
+    usecase "Submit announcement\nfor approval" as A4
+    usecase "Approve and publish\nannouncement" as A5
+    usecase "Edit, unpublish\nor delete announcement" as A6
+    usecase "View announcements feed" as A7
+    usecase "React to announcement" as A8
+  }
+  package "Official SAO announcements" {
+    usecase "Publish official\nannouncement" as S1
+    usecase "Schedule or archive\nannouncement" as S2
+  }
+}
+
+ADM --> A1
+OFF --> A1
+DH --> A1 : advisory
+A2 ..> A1 : <<extend>>
+A2 ..> A3 : <<include>>
+A2 --> CLAUDE
+A2 --> GROQ
+OFF --> A4
+A4 ..> A1 : <<extend>>
+ADM --> A5
+A5 ..> A4 : <<extend>>
+ADM --> A6
+STU --> A7
+OFF --> A7
+ADM --> A7
+DH --> A7
+A8 ..> A7 : <<extend>>
+SAO --> S1
+S2 ..> S1 : <<extend>>
+
+@enduml

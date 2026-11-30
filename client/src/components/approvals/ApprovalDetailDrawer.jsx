@@ -12,6 +12,7 @@ import notify from '../../lib/notify';
 import { FileLink } from '../reviews/FileReviewList';
 import ChangesSinceReturn from '../reviews/ChangesSinceReturn';
 import ApprovalReceipt from './ApprovalReceipt';
+import AllocationAtProposal from '../finance/AllocationAtProposal';
 import DraftNoteButton from '../ai/DraftNoteButton';
 import { recordDraftOutcome } from '../../services/aiDraftService';
 import EventFilesReview, { allAccepted, filesOf, initialMarks, markedFiles, missingNote, saveFileMark, saveFileMarks, stageOfRequest } from './EventFilesReview';
@@ -383,6 +384,7 @@ function RequestDrawer({ request, role, canAct, organizationName, onClose, onApp
         )}
         {markError && <p role="alert" className="rounded-control border border-danger/30 bg-danger-tint px-3 py-2 text-sm text-danger-strong">{markError}</p>}
         {isElection && request.summary && <ElectionProposal summary={request.summary} />}
+        {request.entity_type === 'budget' && <AllocationAtProposal advice={request.summary?.allocation_advice} />}
         {request.entity_type === 'election' && request.summary?.informative_letter_url && (
           <section aria-label="Informative letter">
             <h3 className="text-xs font-semibold text-ink-muted-strong">Informative letter</h3>
