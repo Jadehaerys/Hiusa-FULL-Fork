@@ -1,0 +1,50 @@
+@startuml L2-2-finance
+!include _style.iuml
+skinparam nodesep 30
+skinparam ranksep 100
+
+' Initiating roles on the left, approving roles on the right.
+actor "Student" as STU
+actor "Treasurer" as TRE
+actor "Organization\nAdmin" as ADM
+actor "Department\nHead" as DH
+actor "SAO" as SAO
+
+rectangle "Finance" as B {
+  usecase "Record Transactions\nand Ledger" as U1
+  usecase "Manage Budgets\nand Get Advice" as U2
+  usecase "Forecast Income\nand Expenses" as U3
+  usecase "Generate Reports\nand Checks" as U4
+  usecase "Manage Collections\nand Student Accounts" as U6
+  usecase "View Receipts\nand Statement" as U7
+  usecase "Attach Receipt" as U1a
+  usecase "Explain with AI" as U5
+  usecase "Review Budgets\nand Reports" as U8
+  usecase "Set Report Deadline" as U9
+}
+
+STU -- U7
+TRE -- U1
+TRE -- U2
+TRE -- U3
+TRE -- U4
+TRE -- U6
+TRE -- U7
+ADM -- U1
+ADM -- U2
+ADM -- U3
+ADM -- U4
+ADM -- U6
+ADM -- U7
+
+U1 ..> U1a : <<include>>
+U2 <.. U5 : <<extend>>
+U3 <.. U5 : <<extend>>
+U4 <.. U5 : <<extend>>
+
+U6 -[hidden]-> U8
+U7 -[hidden]-> U9
+U8 -- DH
+U8 -- SAO
+U9 -- SAO
+@enduml

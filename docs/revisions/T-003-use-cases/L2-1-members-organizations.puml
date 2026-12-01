@@ -1,0 +1,49 @@
+@startuml L2-1-members-organizations
+!include _style.iuml
+
+' Initiating roles on the left, approving and administering roles on the right.
+actor "Student" as STU
+actor "SBO\nOfficer" as OFF
+actor "Organization\nAdmin" as ADM
+actor "Department\nHead" as DH
+actor "SAO" as SAO
+
+rectangle "Members and Organizations" as B {
+  usecase "Sign Up with\nSchool Record" as U1
+  usecase "Apply to Register\nan Organization" as U2
+  usecase "Manage Members\nand Positions" as U3
+  usecase "Enroll Fingerprint" as U4
+  usecase "Sign In and\nManage Profile" as U5
+  usecase "Recover Account" as U6
+  usecase "Send Reset Link" as U6a
+  usecase "Review Organization\nApplication" as U7
+  usecase "Manage Colleges,\nRegistry and People" as U8
+  usecase "Send Invitation Link" as U8a
+}
+
+STU -- U1
+STU -- U2
+ADM -- U3
+OFF -- U4
+ADM -- U4
+STU -- U5
+OFF -- U5
+ADM -- U5
+U5 -- DH
+U5 -- SAO
+
+U5 <.. U6 : <<extend>>
+U6 .down.> U6a : <<include>>
+U8 .down.> U8a : <<include>>
+
+U1 -[hidden]-> U5
+U2 -[hidden]-> U5
+U3 -[hidden]-> U5
+U4 -[hidden]-> U5
+U5 -[hidden]-> U7
+U5 -[hidden]-> U8
+U7 -- DH
+U7 -- SAO
+U8 -- DH
+U8 -- SAO
+@enduml

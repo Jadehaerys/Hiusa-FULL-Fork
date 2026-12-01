@@ -1,0 +1,45 @@
+@startuml L2-7-announcements-notifications
+!include _style.iuml
+skinparam nodesep 16
+skinparam ranksep 100
+
+' Every role that works in this module sits on the left; the boundary holds the merged use cases.
+actor "Student" as STU
+actor "SBO\nOfficer" as OFF
+actor "Organization\nAdmin" as ADM
+actor "Department\nHead" as DH
+actor "SAO" as SAO
+
+rectangle "Announcements and Notifications" as B {
+  usecase "Write and Edit\nAnnouncement" as U1
+  usecase "Submit Announcement\nfor Approval" as U2
+  usecase "View Feed and React" as U3
+  usecase "View Notifications\nand Preferences" as U4
+  usecase "Generate AI Draft" as U1a
+  usecase "Check Daily Quota" as U1b
+  usecase "Open Linked Page" as U4a
+  usecase "Approve and Publish\nAnnouncement" as U5
+  usecase "Publish Official\nAnnouncement" as U6
+}
+
+OFF -- U1
+OFF -- U2
+STU -- U3
+OFF -- U3
+STU -- U4
+OFF -- U4
+ADM -- U1
+DH -- U1
+ADM -- U3
+DH -- U3
+ADM -- U4
+DH -- U4
+SAO -- U4
+
+U1 <.. U1a : <<extend>>
+U1a .down.> U1b : <<include>>
+U4 ..> U4a : <<include>>
+
+ADM -- U5
+SAO -- U6
+@enduml

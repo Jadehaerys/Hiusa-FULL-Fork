@@ -1,0 +1,41 @@
+@startuml L2-5-merchandise-orders
+!include _style.iuml
+skinparam nodesep 16
+skinparam ranksep 100
+
+' Buyers, order handlers and the administering role all work on the left side of the boundary.
+actor "Student" as STU
+actor "SBO\nOfficer" as OFF
+actor "Organization\nAdmin" as ADM
+
+rectangle "Merchandise and Orders" as B {
+  usecase "Place and Track Order" as U1
+  usecase "Verify Payment and\nUpdate Order" as U2
+  usecase "Claim Order by Token" as U3
+  usecase "View Order Analytics\nand Export" as U4
+  usecase "Manage Items\nand Stock" as U5
+  usecase "Set GCash\nPayment Details" as U6
+  usecase "Check Stock" as U1a
+  usecase "Submit GCash Proof" as U1b
+  usecase "Cancel Order" as U1c
+  usecase "Verify Token" as U3a
+}
+
+STU -- U1
+OFF -- U1
+OFF -- U2
+OFF -- U3
+OFF -- U4
+
+U1 ..> U1a : <<include>>
+U1 <.. U1b : <<extend>>
+U1 <.. U1c : <<extend>>
+U3 ..> U3a : <<include>>
+
+ADM -- U1
+ADM -- U2
+ADM -- U3
+ADM -- U4
+ADM -- U5
+ADM -- U6
+@enduml

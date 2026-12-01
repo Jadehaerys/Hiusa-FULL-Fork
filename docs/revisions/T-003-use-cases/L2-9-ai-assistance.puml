@@ -1,0 +1,40 @@
+@startuml L2-9-ai-assistance
+!include _style.iuml
+skinparam nodesep 16
+skinparam ranksep 100
+
+' The SBO Officer drafts like the Organization Admin and the Treasurer explains finance results like the Organization Admin (see README).
+actor "Signed-in\nUser" as ANY
+actor "Organization\nAdmin" as ADM
+actor "Department\nHead" as DH
+actor "SAO" as SAO
+
+rectangle "AI Assistance" as B {
+  usecase "Ask AI Assistant" as U1
+  usecase "Propose and\nConfirm Actions" as U2
+  usecase "Record Output Outcome" as U3
+  usecase "Draft Announcements\nand Notes" as U4
+  usecase "Generate Event Plans" as U5
+  usecase "Explain Finance and\nRanking Results" as U6
+  usecase "Accept Privacy Consent" as U1a
+  usecase "Generate Text with\nClaude or Groq" as U7
+  usecase "Compute Forecast, Budget\nRules and Ranking" as U6a
+}
+
+ANY -- U1
+ANY -- U2
+ANY -- U3
+
+U1 ..> U1a : <<include>>
+U4 ..> U7 : <<include>>
+U5 ..> U7 : <<include>>
+U6 ..> U7 : <<include>>
+U6 ..> U6a : <<include>>
+
+ADM -- U4
+DH -- U4
+ADM -- U5
+ADM -- U6
+DH -- U6
+SAO -- U6
+@enduml

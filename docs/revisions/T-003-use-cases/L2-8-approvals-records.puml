@@ -1,0 +1,48 @@
+@startuml L2-8-approvals-records
+!include _style.iuml
+skinparam nodesep 16
+skinparam ranksep 100
+
+' The SBO Officer shares the Organization Admin's submit, handover and clearance use cases (see README).
+actor "Student" as STU
+actor "Organization\nAdmin" as ADM
+actor "Department\nHead" as DH
+actor "SAO" as SAO
+
+rectangle "Approvals and Records" as B {
+  usecase "Submit and Review\nApproval Requests" as U1
+  usecase "Manage Semester\nCompliance" as U2
+  usecase "Prepare and Acknowledge\nHandover" as U3
+  usecase "File and Update\nGrievances" as U4
+  usecase "Sign and View\nClearance" as U5
+  usecase "View Audit Trail" as U6
+  usecase "Draft with AI" as U1a
+  usecase "Send Compliance\nReminder" as U2a
+  usecase "Open Clearance Period" as U5a
+  usecase "Manage Academic Years\nand Semesters" as U7
+}
+
+STU -- U4
+STU -- U5
+ADM -- U1
+ADM -- U2
+ADM -- U3
+ADM -- U4
+ADM -- U5
+ADM -- U6
+DH -- U1
+DH -- U2
+DH -- U5
+SAO -- U1
+SAO -- U2
+SAO -- U4
+SAO -- U5
+SAO -- U6
+SAO -- U7
+
+U1 <.. U1a : <<extend>>
+U2 <.. U1a : <<extend>>
+U3 <.. U1a : <<extend>>
+U2 <.. U2a : <<extend>>
+U5 <.. U5a : <<extend>>
+@enduml

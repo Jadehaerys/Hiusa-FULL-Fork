@@ -1,0 +1,44 @@
+@startuml L2-3-events-attendance
+!include _style.iuml
+
+' Initiating roles on the left, approving and administering roles on the right.
+actor "Student" as STU
+actor "SBO\nOfficer" as OFF
+actor "Organization\nAdmin" as ADM
+actor "Department\nHead" as DH
+actor "SAO" as SAO
+
+rectangle "Events and Attendance" as B {
+  usecase "Propose and Manage\nEvents" as U1
+  usecase "Generate and Confirm\nEvent Plan" as U2
+  usecase "View Calendar, RSVP and\nAttendance Summary" as U3
+  usecase "Record Attendance" as U4
+  usecase "Book Venue" as U5
+  usecase "Upload SAO Event Files" as U1a
+  usecase "Check In by Fingerprint\nand Confirm Student" as U4a
+  usecase "Check Venue Availability" as U5a
+  usecase "Review Events\nand Files" as U6
+  usecase "Manage Venues\nand Bookings" as U7
+}
+
+ADM -- U1
+ADM -- U2
+STU -- U3
+OFF -- U3
+ADM -- U3
+OFF -- U4
+ADM -- U4
+OFF -- U5
+ADM -- U5
+U3 -- DH
+
+U1 <.. U1a : <<extend>>
+U4 <.. U4a : <<extend>>
+U5 ..> U5a : <<include>>
+
+U2 -[hidden]-> U6
+U5 -[hidden]-> U7
+U6 -- DH
+U6 -- SAO
+U7 -- SAO
+@enduml

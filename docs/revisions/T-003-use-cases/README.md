@@ -1,83 +1,61 @@
 # T-003: Level 1 and Level 2 use case diagrams
 
-Panel 1 comment: "modify the use case. Use level 1 and level 2 use case."
+Panel 1 comment: "modify the use case. Use level 1 and level 2 use case." The panel also found the paper had too many pages, and the research group found the first redraw (27 diagrams) "more complicated" than their earlier figures.
 
-This folder replaces the single Figure 20 and the 48 per-use-case figures (Figures 21 to 68 in the PAIRFECT list of figures) with one Level 1 diagram and nine Level 2 modules. Each module is drawn as one Level 2 diagram, or as two to four numbered parts when a single picture was too crowded to follow (26 Level 2 files in all, listed below). The actors and use cases were derived from the running system, not from the old figures. Sources read: `client/src/App.jsx` (route guards), `server/config/client_routes.php` (pages per role), `server/routes/api.php`, `server/routes/api_event_registrations.php` and `server/routes/elections/*.php` (API role lists), `server/app/Models/SboPosition.php` (position switches), `server/config/approvals.php` (approval routing) and `server/app/Providers/AppServiceProvider.php` (AI provider order).
+This set replaces about 49 old figures (old Figures 20 to 68 of the PAIRFECT list) with 10: one Level 1 diagram (Figure 20) and nine Level 2 diagrams (Figures 21 to 29), exactly one per module. That answers the panel's page-count concern. Each Level 2 diagram is sized for about half a portrait page so the written use case description can sit under it; the Level 1 diagram takes one page.
+
+The look follows the group's own earlier figures: a single system boundary with a bold title, plain stick figures (one per role, initiating roles on the left and approving or administering roles on the right where the layout allows), light blue ovals (#DCEBFF) with black borders, thin black lines, dashed arrows labelled include and extend, Times New Roman text. There are no generalization (inheritance) arrows anywhere.
+
+The actors and use cases were derived from the running system, not from the old figures. Sources read: `client/src/App.jsx` (route guards), `server/config/client_routes.php` (pages per role), `server/routes/api.php`, `server/routes/api_event_registrations.php` and `server/routes/elections/*.php` (API role lists), `server/app/Models/SboPosition.php` (position switches), `server/config/approvals.php` (approval routing) and `server/app/Providers/AppServiceProvider.php` (AI provider order). The earlier 27-diagram version, with its per-use-case tables (preconditions and outcomes), is in git history if the group wants those tables for the written descriptions.
 
 ## Rendered images
 
-Each source has a PNG and an SVG beside it, rendered with PlantUML and the real Graphviz `dot` layout engine (the `plantuml/plantuml` Docker image, which bundles Graphviz 14.0.1; `-testdot` reports "Installation seems OK"). No source uses `!pragma layout smetana` any more. All 27 files compile with no error.
+Each source has a PNG and an SVG beside it, rendered with PlantUML and the real Graphviz `dot` layout engine (the `plantuml/plantuml` Docker image, which bundles Graphviz). No source uses `!pragma layout smetana`. All 10 files compile with no error.
 
 | Source | Images | Shown as |
 |---|---|---|
 | `L1-context.puml` | `L1-context.png`, `.svg` | Figure 20 |
-| `L2-1a-accounts.puml` | `L2-1a-accounts.png`, `.svg` | Figure 21, part 1 of 3 |
-| `L2-1b-membership-registration.puml` | `L2-1b-membership-registration.png`, `.svg` | Figure 21, part 2 of 3 |
-| `L2-1c-oversight.puml` | `L2-1c-oversight.png`, `.svg` | Figure 21, part 3 of 3 |
-| `L2-2a-ledger-receipts.puml` | `L2-2a-ledger-receipts.png`, `.svg` | Figure 22, part 1 of 4 |
-| `L2-2b-budget-forecasting.puml` | `L2-2b-budget-forecasting.png`, `.svg` | Figure 22, part 2 of 4 |
-| `L2-2c-reports.puml` | `L2-2c-reports.png`, `.svg` | Figure 22, part 3 of 4 |
-| `L2-2d-collections.puml` | `L2-2d-collections.png`, `.svg` | Figure 22, part 4 of 4 |
-| `L2-3a-calendar-registration.puml` | `L2-3a-calendar-registration.png`, `.svg` | Figure 23, part 1 of 4 |
-| `L2-3b-attendance.puml` | `L2-3b-attendance.png`, `.svg` | Figure 23, part 2 of 4 |
-| `L2-3c-planning-ai-plan.puml` | `L2-3c-planning-ai-plan.png`, `.svg` | Figure 23, part 3 of 4 |
-| `L2-3d-venues.puml` | `L2-3d-venues.png`, `.svg` | Figure 23, part 4 of 4 |
-| `L2-4a-setup-approval.puml` | `L2-4a-setup-approval.png`, `.svg` | Figure 24, part 1 of 3 |
-| `L2-4b-candidacy-voting.puml` | `L2-4b-candidacy-voting.png`, `.svg` | Figure 24, part 2 of 3 |
-| `L2-4c-results.puml` | `L2-4c-results.png`, `.svg` | Figure 24, part 3 of 3 |
-| `L2-5a-ordering-inventory.puml` | `L2-5a-ordering-inventory.png`, `.svg` | Figure 25, part 1 of 2 |
-| `L2-5b-fulfilment.puml` | `L2-5b-fulfilment.png`, `.svg` | Figure 25, part 2 of 2 |
+| `L2-1-members-organizations.puml` | `L2-1-members-organizations.png`, `.svg` | Figure 21 |
+| `L2-2-finance.puml` | `L2-2-finance.png`, `.svg` | Figure 22 |
+| `L2-3-events-attendance.puml` | `L2-3-events-attendance.png`, `.svg` | Figure 23 |
+| `L2-4-elections-voting.puml` | `L2-4-elections-voting.png`, `.svg` | Figure 24 |
+| `L2-5-merchandise-orders.puml` | `L2-5-merchandise-orders.png`, `.svg` | Figure 25 |
 | `L2-6-tasks.puml` | `L2-6-tasks.png`, `.svg` | Figure 26 |
-| `L2-7a-announcements.puml` | `L2-7a-announcements.png`, `.svg` | Figure 27, part 1 of 2 |
-| `L2-7b-notifications.puml` | `L2-7b-notifications.png`, `.svg` | Figure 27, part 2 of 2 |
-| `L2-8a-approvals.puml` | `L2-8a-approvals.png`, `.svg` | Figure 28, part 1 of 4 |
-| `L2-8b-compliance.puml` | `L2-8b-compliance.png`, `.svg` | Figure 28, part 2 of 4 |
-| `L2-8c-records-transition.puml` | `L2-8c-records-transition.png`, `.svg` | Figure 28, part 3 of 4 |
-| `L2-8d-grievances-clearance-audit.puml` | `L2-8d-grievances-clearance-audit.png`, `.svg` | Figure 28, part 4 of 4 |
-| `L2-9a-ask-ai.puml` | `L2-9a-ask-ai.png`, `.svg` | Figure 29, part 1 of 3 |
-| `L2-9b-drafts.puml` | `L2-9b-drafts.png`, `.svg` | Figure 29, part 2 of 3 |
-| `L2-9c-explanations.puml` | `L2-9c-explanations.png`, `.svg` | Figure 29, part 3 of 3 |
+| `L2-7-announcements-notifications.puml` | `L2-7-announcements-notifications.png`, `.svg` | Figure 27 |
+| `L2-8-approvals-records.puml` | `L2-8-approvals-records.png`, `.svg` | Figure 28 |
+| `L2-9-ai-assistance.puml` | `L2-9-ai-assistance.png`, `.svg` | Figure 29 |
 
-To re-render (PNG and SVG need separate runs, because the last `-t` flag wins). From the repository root, with Docker running:
+`_style.iuml` is the shared look, included by every source (it is not a diagram). It sets the font to Times New Roman, 13 point for ovals, 14 point bold for the boundary title and 12 point for actor names, at 200 dpi.
+
+The Docker image ships only DejaVu Serif, so to get Times New Roman the Windows font files must be mounted into the container. Copy `times.ttf`, `timesbd.ttf` and `timesi.ttf` from `C:\Windows\Fonts` into a folder (not committed) and run, from the repository root with Docker running (PNG and SVG need separate runs, because the last `-t` flag wins):
 
 ```
-docker run --rm -v "$PWD/docs/revisions/T-003-use-cases:/data" -w /data plantuml/plantuml -tpng "/data/L*.puml"
-docker run --rm -v "$PWD/docs/revisions/T-003-use-cases:/data" -w /data plantuml/plantuml -tsvg "/data/L*.puml"
+docker run --rm -v "$PWD/docs/revisions/T-003-use-cases:/data" -v "<font folder>:/usr/share/fonts/tnr" -w /data --entrypoint sh plantuml/plantuml -c "fc-cache -f; java -jar /opt/plantuml.jar -tpng '/data/L*.puml'"
+docker run --rm -v "$PWD/docs/revisions/T-003-use-cases:/data" -v "<font folder>:/usr/share/fonts/tnr" -w /data --entrypoint sh plantuml/plantuml -c "fc-cache -f; java -jar /opt/plantuml.jar -tsvg '/data/L*.puml'"
 ```
 
-Without Docker, install Graphviz and run `java -jar plantuml.jar -graphvizdot <path to dot> -tpng -nometadata docs/revisions/T-003-use-cases/L*.puml` (then `-tsvg`).
+Without the font mount the diagrams still render, in DejaVu Serif, which is wider, so a few labels sit closer to the lines.
 
-What was checked on the rendered output:
-
-- Every actor and use case declared in each `.puml` has its text in the matching SVG (all 27 files, no missing label). Across the parts of a module, every actor, use case and relationship of the old single diagram appears at least once; nothing was dropped.
-- The number of arrowheads drawn in each SVG equals the number of associations plus generalizations in its source, for all 27 files (51 for L1; 16, 23, 17 for L2-1a to 1c; 16, 21, 13, 15 for L2-2a to 2d; 11, 10, 23, 9 for L2-3a to 3d; 17, 16, 13 for L2-4a to 4c; 17, 11 for L2-5a and 5b; 16 for L2-6; 19, 11 for L2-7a and 7b; 14, 11, 15, 17 for L2-8a to 8d; 20, 24, 15 for L2-9a to 9c). Generalization arrows that give a parent actor its role children are repeated in each part where the parent appears, so the part totals add up to more than the old whole-module totals.
-- Every `include` and `extend` in the sources was listed with its direction: an include points from the base use case to the included one, an extend points from the extending use case to the base. All follow that rule.
-- Each use case named in the tables below appears in its diagram, except where the table merges names (for example "Issue invoice / record payment" is two ovals).
-- A script parsed every SVG and counted path, line and polygon coordinates below zero or beyond the picture width and height. All 27 files count 0. (Before the change, with the Smetana layout: L2-2 had 56 coordinates below zero, L2-8 had 8, L2-5 had 6, L2-6 had 4, L2-1 had 1 and L2-4 had 1.)
-- Each image was opened and read by eye.
-
-History: the first renders used the built-in Smetana layout, which crashed on the short dotted arrow `.>` (a same-rank edge) and on `-up-` hints, so `include` and `extend` use `..>` and the generalization arrows carry no direction hints. Both changes stay in place under Graphviz and do not alter meaning.
-
-Layout notes: `_style.iuml` is the shared look, included by each file (it is not a diagram); it sets `skinparam linetype polyline` so every line is a run of straight segments that is easier to follow than a curve. The four to five package modules from the first version put 45 to 65 lines in one picture and the lines could not be traced, so L2-1, L2-2, L2-3, L2-4, L2-5, L2-7, L2-8 and L2-9 are split by package into numbered parts (a to d), each with its own set of actors; the same actor or external system appears in every part where it is used. The part files are generated from the old whole-module sources, so use case names, aliases and relationships are unchanged. `L1-context` is one picture with 51 lines; it sets a wider `ranksep` and `nodesep` and its lines are straight, but it is still dense, so use the table under Figure 20 for who uses which module.
+Layout notes: Graphviz decides where each oval sits, so the order of the nine ovals in Figure 20 and of the ovals in each column is the layout engine's choice and carries no meaning. Hidden links in the sources only force the left to right columns (ovals touched by the left roles, then include and extend ovals and the ovals used by the right roles, then the right actors). Figures 25 to 29 have all roles on the left because the right side crossed too many lines; Figures 21 to 24 use both sides.
 
 ## Actors
 
 | Actor in the diagrams | What it is in the system |
 |---|---|
 | SAO | Role `SUPER_ADMIN`, the Student Affairs Office, the agency over every college and organization |
-| SAO Staff | A `SUPER_ADMIN` account created by an SAO invitation, position "SAO staff"; inherits everything the SAO does |
+| SAO Staff | A `SUPER_ADMIN` account created by an SAO invitation, position "SAO staff"; inherits everything the SAO does. Not drawn separately |
 | Department Head (Dean) | Role `DEPARTMENT_HEAD`, scoped to one college |
-| Office Staff | An `ADMIN` profile on the college home organization, invited by the Department Head, position "Office staff"; uses the Department Head review pages (`OfficeReviewRoute` in `App.jsx`); inherits what the Department Head does in the college office |
+| Office Staff | An `ADMIN` profile on the college home organization, invited by the Department Head, position "Office staff"; uses the Department Head review pages; inherits what the Department Head does in the college office. Not drawn separately |
 | Organization Admin (President) | Role `ADMIN`, heads one organization (the president and vice presidents) |
-| Adviser | An `ADMIN` seat that only the Department Head can name (`AccountProfileController::assertMayGrant`); no adviser-only use case was found beyond being named, so it inherits Organization Admin |
+| Adviser | An `ADMIN` seat that only the Department Head can name (`AccountProfileController::assertMayGrant`); no adviser-only use case was found beyond being named, so it inherits Organization Admin. Not drawn separately |
 | SBO Officer | Role `SBO_OFFICER`, works only in the modules the Admin enables |
 | Treasurer (finance position) | An SBO Officer whose position has "Can handle finance" on. Defaults in `SboPosition::financeDefaultFor` are Treasurer, Auditor, Business Manager and Secretary. Route guard: `finance.writer` |
 | Student | Role `STUDENT` |
-| Signed-in user (any role) | Abstract actor used only to avoid repeating sign in, notifications and Ask AI for every role |
-| Claude API | External. Text generation; used first when an Anthropic key is configured |
-| Groq API | External. Fallback text generator, and the only one when no Claude key is set (`FallbackTextGenerator`) |
-| DigitalPersona fingerprint reader | External hardware, used by fingerprint enrollment and check-in, matched by the fingerprint-matcher service |
-| Mail service | External. Used only for password reset links and invitation links (`PasswordResetMail`, `DeanInvitationMail`) |
+| Signed-in User | Used only in Figure 29, for the Ask AI use cases that every role has |
+| Claude API | External. Text generation; used first when an Anthropic key is configured. Named inside the oval "Generate Text with Claude or Groq" in Figure 29, not drawn as an actor |
+| Groq API | External. Fallback text generator, and the only one when no Claude key is set (`FallbackTextGenerator`). Same treatment |
+| DigitalPersona fingerprint reader | External hardware, used by fingerprint enrollment (Figure 21) and check-in (Figure 23), matched by the fingerprint-matcher service. Named inside the ovals, not drawn as an actor |
+| Mail service | External. Used only for password reset links and invitation links (`PasswordResetMail`, `DeanInvitationMail`). Named by the ovals "Send Reset Link" and "Send Invitation Link" in Figure 21, not drawn as an actor |
 
 Position switches that change what an SBO Officer can do: venue booking is allowed by default for President, vice presidents, Secretary and Business Manager (`SboPosition::bookingDefaultFor`, route guard `requireVenueBooking`). Not shown as actors: the scheduler (event reminders, scheduled announcements, election status changes) and the internal AI service (OLS forecast, budget rules, weighted ranking), which are parts of the system, not outside it.
 
@@ -86,201 +64,184 @@ Position switches that change what an SBO Officer can do: venue booking is allow
 | File | Proposed figure | Replaces old figures |
 |---|---|---|
 | `L1-context.puml` | Figure 20 | Figure 20 |
-| `L2-1a-accounts.puml`, `L2-1b-membership-registration.puml`, `L2-1c-oversight.puml` | Figure 21 | Figures 21, 22, 24 to 30 (authenticate, profile, user accounts, colleges, Department Head appointment, positions, organization registration, student organizations, school records) |
-| `L2-2a-ledger-receipts.puml`, `L2-2b-budget-forecasting.puml`, `L2-2c-reports.puml`, `L2-2d-collections.puml` | Figure 22 | Figures 48 to 53, 55, 56 |
-| `L2-3a-calendar-registration.puml`, `L2-3b-attendance.puml`, `L2-3c-planning-ai-plan.puml`, `L2-3d-venues.puml` | Figure 23 | Figures 42 to 47 |
-| `L2-4a-setup-approval.puml`, `L2-4b-candidacy-voting.puml`, `L2-4c-results.puml` | Figure 24 | Figures 34 to 40 |
-| `L2-5a-ordering-inventory.puml`, `L2-5b-fulfilment.puml` | Figure 25 | Figures 57 to 59 |
+| `L2-1-members-organizations.puml` | Figure 21 | Figures 21, 22, 24 to 30 (authenticate, profile, user accounts, colleges, Department Head appointment, positions, organization registration, student organizations, school records) |
+| `L2-2-finance.puml` | Figure 22 | Figures 48 to 53, 55, 56 |
+| `L2-3-events-attendance.puml` | Figure 23 | Figures 42 to 47 |
+| `L2-4-elections-voting.puml` | Figure 24 | Figures 34 to 40 |
+| `L2-5-merchandise-orders.puml` | Figure 25 | Figures 57 to 59 |
 | `L2-6-tasks.puml` | Figure 26 | Figures 60 and 61 |
-| `L2-7a-announcements.puml`, `L2-7b-notifications.puml` | Figure 27 | Figures 32 and 33 |
-| `L2-8a-approvals.puml`, `L2-8b-compliance.puml`, `L2-8c-records-transition.puml`, `L2-8d-grievances-clearance-audit.puml` | Figure 28 | Figures 62 to 68, plus Figure 31 (academic years) and Figure 41 (officer transition) |
-| `L2-9a-ask-ai.puml`, `L2-9b-drafts.puml`, `L2-9c-explanations.puml` | Figure 29 | Figure 54 (Ask AI) and the AI use cases scattered across the other figures |
+| `L2-7-announcements-notifications.puml` | Figure 27 | Figures 32 and 33 |
+| `L2-8-approvals-records.puml` | Figure 28 | Figures 62 to 68, plus Figure 31 (academic years) and Figure 41 (officer transition) |
+| `L2-9-ai-assistance.puml` | Figure 29 | Figure 54 (Ask AI) and the AI use cases scattered across the other figures |
 
-The numbering is a proposal. The old Figure 23 (role-based dashboard) has no module of its own: the dashboard is the landing page of each role and is reached by sign in, so it is covered by the sign in use case. The group decides whether to keep the detailed per-use-case narratives (the use case tables in Chapter III) and only swap the diagrams, or to shorten them to the tables below.
+The numbering is a proposal. The old Figure 23 (role-based dashboard) has no module of its own: the dashboard is the landing page of each role and is reached by sign in, so it is covered by the oval "Sign In and Manage Profile" in Figure 21. In every Level 2 figure a merged oval is named so that the capability it covers can be found; the lists below say which old fine-grained use cases each oval absorbs.
 
-### Figure 20: Level 1, context
+### Figure 20: Level 1
 
-Nine ovals, one per module, sit inside the Hiusa boundary. Nine human actors sit above the boundary, with the generic Signed-in user at its right edge, and four external systems sit below it. Generalization arrows show inheritance: SAO Staff is an SAO, Office Staff is a Department Head, the Adviser is an Organization Admin, the Treasurer is an SBO Officer, and all five roles are a Signed-in user, which carries the three things everyone has (sign in and profile, notifications, Ask AI). The associations are not labelled on the diagram because the labels made the lines unreadable; the table below lists what each role uses in each module. The Claude and Groq APIs connect to AI Assistance, the fingerprint reader to Events and Attendance, and the mail service to Members and Organizations.
+One HIUSA boundary holds the nine module ovals. Four actors sit on the left (Student, SBO Officer, Treasurer, Organization Admin) and two on the right (Department Head, SAO). Each actor is linked to every module it uses. Adviser (an Organization Admin), Office Staff (a Department Head) and SAO Staff (an SAO) share their parent's lines and are not drawn separately. The Treasurer is an SBO Officer with a finance position, so it also has every line the SBO Officer has; only its distinct line, to Finance, is drawn. The four external systems are not drawn: the Claude and Groq APIs serve AI Assistance, the fingerprint reader serves Events and Attendance (and enrollment in Members and Organizations), and the mail service serves Members and Organizations (reset and invitation links).
 
-| Role | Members and Organizations | Finance | Events and Attendance | Elections and Voting | Merchandise and Orders | Tasks | Announcements and Notifications | Approvals and Records |
-|---|---|---|---|---|---|---|---|---|
-| SAO | colleges, organizations, users, invitations | review reports, deadline | venues, event files | settle a tie | | | official announcements | compliance, grievances, clearance, audit, terms |
-| Department Head | college people, registry, applications | read, approve budgets | approve events | approve elections | | | advisory posts | approvals, compliance, clearance |
-| Organization Admin | members, positions | record, budget, forecast | plan, venues, attendance | manage elections | inventory, orders | assign, delegate | create, approve | submit, compliance, handover |
-| SBO Officer | fingerprint enrollment | read, own receipts | check-in, venues (by position) | candidates, vote | orders, claims | update own tasks | draft for approval | handover, clearance |
-| Treasurer | | record, collect, forecast, report | | | | | | |
-| Student | apply to register an organization | receipts, statement, where fees go | calendar, RSVP | vote, file candidacy | order, claim | | | grievance, clearance |
+| Role | Members and Organizations | Finance | Events and Attendance | Elections and Voting | Merchandise and Orders | Tasks | Announcements and Notifications | Approvals and Records | AI Assistance |
+|---|---|---|---|---|---|---|---|---|---|
+| SAO | yes | yes | yes | yes | | | yes | yes | yes |
+| Department Head | yes | yes | yes | yes | | | yes | yes | yes |
+| Organization Admin | yes | yes | yes | yes | yes | yes | yes | yes | yes |
+| SBO Officer | yes | yes | yes | yes | yes | yes | yes | yes | yes |
+| Treasurer | | yes | | | | | | | |
+| Student | yes | yes | yes | yes | yes | | yes | yes | yes |
 
-Every signed-in role also signs in and keeps a profile (Members and Organizations), reads notifications (Announcements and Notifications) and may use Ask AI (AI Assistance). The four specialised actors inherit from their parent as drawn.
+What each role does in each module is in the Level 2 figures below.
 
-### Figure 21: Members and Organizations
+### Figure 21: Members and Organizations (L2-1)
 
-Four groups. Accounts covers sign in, recovery by mailed link (extends sign in), student sign up through a school record lookup, profile, switching to another workspace, and accepting an invitation. Organization membership is the Admin's work on user accounts, SBO positions, programs and sections, with import, disable and class list import as extensions, and fingerprint enrollment through the reader. College and organization oversight covers the student registry, college people, the adviser seat, office staff invitations and the right to apply (Department Head), and colleges, Department Head and SAO staff invitations, archive and restore, system-wide accounts and the organization overview (SAO). Organization registration follows a student's application from filing to review and decision.
+Actors: Student, SBO Officer, Organization Admin (left); Department Head, SAO (right). Ten ovals.
 
-| Use case | Actor | Precondition | Outcome |
-|---|---|---|---|
-| Sign in | Any signed-in role | Active account; organization or workspace chosen | Session opened on the role's home page |
-| Recover account | Any role | Account exists | Reset link mailed, new password set, old sessions closed |
-| Sign up as student | Student | School record exists in the student registry | Student account created and linked to the record |
-| Switch workspace | Any role with more than one profile | Another profile granted | Session moves to the other profile |
-| Manage user accounts | Organization Admin | Signed in as Admin of the organization | Account created, edited, disabled or reactivated within the organization |
-| Manage SBO positions | Organization Admin | Admin of the organization | Position titles and their switches (finance, venue booking) saved |
-| Manage programs and sections | Organization Admin | Admin of the organization | Programs and sections available for member filters |
-| Enroll fingerprint | Organization Admin, SBO Officer | Reader attached; student account exists | Encrypted template stored for later check-in |
-| Manage student registry | Department Head, SAO | Signed in | School records loaded, previewed, applied, edited or removed |
-| Name organization adviser | Department Head | Organization in the college | Adviser holds an Admin seat on that organization |
-| Invite office staff / Invite Department Head / Invite SAO staff | Department Head / SAO / SAO | Person chosen; email optional | Single-use invitation link, mailed when an email is given |
-| Manage colleges | SAO | Signed in as SAO | College created, edited, archived, restored |
-| Archive or restore organization | SAO | Organization exists | Organization hidden from or returned to active use |
-| Apply to register an organization | Student | Department Head has granted the right to apply | Application with the required documents submitted for review |
-| Review application | Department Head, Office Staff, SAO | Application submitted | Documents opened, comments added, application approved or returned with remarks |
-| Resubmit application | Student | Application returned | Corrected application back in the review queue |
+| Oval | Covers (old use cases) |
+|---|---|
+| Sign In and Manage Profile (all five actors) | sign in, profile, switch workspace, accept invitation, role-based landing page |
+| Recover Account (extends Sign In) | recovery by mailed link |
+| Send Reset Link (included by Recover Account) | the mail service sending the reset link |
+| Sign Up with School Record | student sign up through the school record lookup |
+| Apply to Register an Organization | file an application with its documents, resubmit a returned application |
+| Review Organization Application (Department Head, SAO) | open documents, comment, approve or return with remarks; Office Staff does this through the Department Head |
+| Manage Members and Positions (Organization Admin) | user accounts, import, disable, class list import, SBO positions and their switches, programs and sections |
+| Enroll Fingerprint (SBO Officer, Organization Admin) | fingerprint enrollment through the reader |
+| Manage Colleges, Registry and People (Department Head, SAO) | student registry, college people, adviser seat, office staff invitation, right to apply (Department Head); colleges, Department Head and SAO staff invitations, archive and restore organizations, system-wide accounts, organization overview (SAO) |
+| Send Invitation Link (included by the previous oval) | single-use invitation link, mailed when an email is given |
 
-### Figure 22: Finance
+### Figure 22: Finance (L2-2)
 
-Five groups. Ledger and receipts: recording a transaction (receipt file as an extension), editing or archiving it, the ledger, personal receipts with a PDF download, and the financial dashboard. Budget allocation: preview the allocation, create or edit a budget, ask for budget advice (safe spending limit), explain the advice in words through the Claude or Groq API, submit for approval and approval by the Department Head. Forecasting: generate a forecast, which includes the ordinary least squares computation, view the chart, and an optional plain-words explanation. Reports: generate a report, which includes the report checks, with optional explanation of the checks and a summary, then submit, review by the Department Head and the SAO, and the SAO deadline. Collections and student accounts: collection, remittance and verification, cash advances, invoices and payments, student debts, the student's statement of account and "where fees go".
+Actors: Student, Treasurer, Organization Admin (left); Department Head, SAO (right). Ten ovals. The SBO Officer reads the ledger and own receipts through the same ovals the Treasurer uses.
 
-| Use case | Actor | Precondition | Outcome |
-|---|---|---|---|
-| Record transaction | Organization Admin, Treasurer | Admin, or officer whose position can handle finance | Ledger entry saved with an audit entry; linked budget balance updated |
-| View ledger and transaction history | Organization Admin, SBO Officer, Department Head | Signed in | Read-only list; Department Head cannot edit |
-| View personal receipts | Student, SBO Officer, Organization Admin | Receipt issued to the person | Own receipts listed, PDF available |
-| Create or edit budget | Organization Admin, Treasurer | Active semester | Budget saved as a draft |
-| Get budget advice | Organization Admin, Treasurer | Budget exists | Safe spending limit and overspending or deficit risk shown |
-| Submit budget for approval | Organization Admin | Budget saved | Approval request routed to the Department Head (`approvals.php`: budget, single stage) |
-| Approve budget | Department Head | Request pending | Budget approved or returned with remarks |
-| Generate forecast | Organization Admin, Treasurer | Monthly income and expense history | Forecast with a reliability note stored; chart shown |
-| Generate financial report | Organization Admin, Treasurer | Ledger data for the period | Report with automatic checks; optional AI summary |
-| Submit report | Organization Admin | Report generated | Report sent to the Department Head, then the SAO decides (financial report route) |
-| Set report deadline | SAO | Signed in as SAO | Organization-wide financial report deadline stored |
-| Record collection / remittance | Treasurer, Organization Admin | Finance position | Collection and its remittance recorded; Admin verifies |
-| Issue invoice / Record invoice payment | Treasurer, Organization Admin | Finance position; student exists | Student account balance updated |
-| View statement of account | Student, SBO Officer, Organization Admin | Signed in | Own invoices and payments listed |
-| View where fees go | Student | Signed in | Student sees how collected fees were spent |
+| Oval | Covers (old use cases) |
+|---|---|
+| Record Transactions and Ledger | record income or expense, edit or archive a transaction, ledger and transaction history, financial dashboard |
+| Attach Receipt (included) | receipt file upload |
+| Manage Budgets and Get Advice | preview allocation, create or edit a budget, budget advice (safe spending limit), submit for approval |
+| Forecast Income and Expenses | generate a forecast (ordinary least squares), view the chart |
+| Generate Reports and Checks | generate a financial report, report checks, submit the report |
+| Explain with AI (extends the three above) | plain-words explanation of budget advice, forecast, and report checks and summary, through the Claude or Groq API |
+| Manage Collections and Student Accounts | collection, remittance and its verification, cash advances, invoices and payments, student debts |
+| View Receipts and Statement (Student, Treasurer, Organization Admin) | personal receipts with PDF, statement of account, where fees go |
+| Review Budgets and Reports (Department Head, SAO) | Department Head approves or returns budgets; Department Head and SAO review reports |
+| Set Report Deadline (SAO) | organization-wide financial report deadline |
 
-### Figure 23: Events and Attendance
+### Figure 23: Events and Attendance (L2-3)
 
-Five groups. Event planning and approval: proposing an event includes submitting it to the Department Head; the SAO event files extend the proposal when SAO requirements apply, and the Department Head and SAO review the files and decide; the Admin updates status and assigns personnel; the SAO keeps the requirement checklist. AI event plan: generate (Claude or Groq), then confirm into tasks or discard, with plan history visible to officers. Calendar and registration. Attendance: record attendance, extended by manual entry and by fingerprint, where the fingerprint path includes confirming the identified student. Venues: browse and book (booking includes the availability check), withdraw, SAO review and venue management.
+Actors: SBO Officer, Organization Admin, Student (left); SAO, Department Head (right). Ten ovals.
 
-| Use case | Actor | Precondition | Outcome |
-|---|---|---|---|
-| Propose event | Organization Admin | Signed in as Admin | Event saved as planning; Department Head approval request created |
-| Approve or return event | Department Head | Request pending | Event approved, or returned with remarks |
-| Upload SAO event files | Organization Admin | SAO requirements apply to the event | Files attached for review |
-| Review event files / Clear event | Department Head, SAO / SAO | Event files submitted; the SAO decides only after the Department Head | Event cleared or files returned |
-| Generate event plan | Organization Admin | Event exists | Draft timeline and checklist stored as a new version |
-| Confirm plan into tasks | Organization Admin | Draft plan present | Real tasks, dependencies and notifications created |
-| View activity calendar | Student, SBO Officer, Organization Admin, Department Head | Signed in | Approved, ongoing and completed events shown |
-| Register for event (RSVP) | Student, SBO Officer, Organization Admin, Department Head | Event listed on the calendar | Registration recorded; cancellable |
-| Record attendance | Organization Admin, SBO Officer | Event is in its attendance window | Present, late, excused or absent saved; duplicate check-in refused |
-| Record by fingerprint | Organization Admin, SBO Officer | Fingerprint enrolled; reader attached | Identified student shown, then saved after the operator confirms |
-| View own attendance summary | Student | Attended events exist | Own attendance totals |
-| Book venue | Organization Admin, SBO Officer (position allows booking) | Venue free in the slot | Booking request sent to the SAO |
-| Review booking / Manage venues | SAO | Booking pending / signed in | Booking decided; venue list maintained |
+| Oval | Covers (old use cases) |
+|---|---|
+| Propose and Manage Events (Organization Admin) | propose an event (submitted to the Department Head), update status, assign personnel, SAO requirement checklist |
+| Upload SAO Event Files (extends the previous oval) | SAO event files when SAO requirements apply |
+| Generate and Confirm Event Plan (Organization Admin) | generate a plan (Claude or Groq), confirm into tasks or discard, plan history |
+| View Calendar, RSVP and Attendance Summary (Student, SBO Officer, Organization Admin, Department Head) | activity calendar, register for an event and cancel, own attendance summary |
+| Record Attendance (SBO Officer, Organization Admin) | present, late, excused or absent, manual entry, duplicate check-in refused |
+| Check In by Fingerprint and Confirm Student (extends Record Attendance) | fingerprint check-in, confirming the identified student |
+| Book Venue (SBO Officer, Organization Admin) | browse and book, withdraw a booking |
+| Check Venue Availability (included by Book Venue) | availability check |
+| Review Events and Files (Department Head, SAO) | approve or return the event, review event files, clear the event (the SAO decides after the Department Head) |
+| Manage Venues and Bookings (SAO) | review booking, venue list maintenance |
 
-### Figure 24: Elections and Voting
+### Figure 24: Elections and Voting (L2-4)
 
-Four groups. Election setup and approval: the Admin creates the election (which includes the positions), manages partylists and candidates, submits for approval, the Department Head approves or returns it, and the Admin finalizes the ballot; suspend, resume and cancel extend finalize. Candidacy: file candidacy, file a partylist slate with members, withdraw, and screening by the Admin. Voting: cast vote includes the one-vote-per-position check and the vote receipt; officers and the Admin monitor turnout. Results: view results, with runoff and tie resolution as extensions, and election reports.
+Actors: Student, SBO Officer, Organization Admin (left); Department Head, SAO (right). Ten ovals. Department Head and SAO also read results; in the diagram they reach the results through the oval that extends View Election Results (resolve tie), so no extra line crosses the boundary title.
 
-| Use case | Actor | Precondition | Outcome |
-|---|---|---|---|
-| Create election | Organization Admin | Signed in as Admin | Election with positions saved as pending approval |
-| Approve or return election | Department Head | Election submitted | Election moves to upcoming, or is returned with remarks |
-| Finalize ballot | Organization Admin | Approval done | Ballot fixed; election opens at its start time |
-| File candidacy | Student, SBO Officer, Organization Admin | Filing window open | Application submitted for screening |
-| File partylist slate | Student, SBO Officer, Organization Admin | Filing window open | Slate with members submitted |
-| Screen applications | Organization Admin | Applications submitted | Application accepted or rejected |
-| Cast vote | Student, SBO Officer, Organization Admin | Election active; member of the organization | One vote per position stored with a receipt; second attempt refused |
-| Monitor voters and turnout | SBO Officer, Organization Admin | Election exists | Roster with has-voted flag and turnout percentage; never who voted for whom |
-| View election results | All five roles | Election closed; results released for non-Admins | Winners and counts shown |
-| Run runoff | Organization Admin | Tie in results | Runoff election for the tied position |
-| Resolve tie | Department Head, SAO | Tie left after runoff | Winner recorded |
+| Oval | Covers (old use cases) |
+|---|---|
+| Manage Election and Ballot (Organization Admin) | create an election with its positions, partylists and candidates, submit for approval, finalize the ballot, suspend, resume and cancel |
+| Screen Candidates and Partylists (Organization Admin) | screening of candidacy applications and partylist slates |
+| Monitor Voters and Turnout (SBO Officer, Organization Admin) | roster with has-voted flag and turnout (never who voted for whom) |
+| File Candidacy or Partylist (Student, SBO Officer, Organization Admin) | file candidacy, file a partylist slate with members, withdraw |
+| Cast Vote | cast vote |
+| Check One Vote per Position, Issue Vote Receipt (included) | one-vote-per-position check, vote receipt |
+| View Election Results (Student, SBO Officer, Organization Admin) | view results, election reports; the Department Head and SAO see the same results |
+| Run Runoff or Resolve Tie (Department Head, SAO; extends View Election Results) | runoff (Organization Admin) and tie resolution (Department Head, SAO) |
+| Approve or Return Election (Department Head) | approve or return the election request, with remarks |
 
-### Figure 25: Merchandise and Orders
+### Figure 25: Merchandise and Orders (L2-5)
 
-Three groups. Inventory: the Admin manages items (stock adjustment and audit history extend it) and the GCash payment details; everyone can browse. Ordering: placing an order includes the stock check, GCash proof submission and cancellation extend it, and the student sees orders and the claim token. Fulfilment: officers verify the payment, update the order status, claim an order by token (which includes verifying the token), read the audit history, export and see analytics.
+Actors: Student, SBO Officer, Organization Admin, all on the left. Ten ovals.
 
-| Use case | Actor | Precondition | Outcome |
-|---|---|---|---|
-| Manage merchandise items | Organization Admin | Signed in as Admin | Item created, edited or removed |
-| Adjust stock | Organization Admin | Item exists | Stock changed with an audit entry |
-| Set GCash payment details | Organization Admin | Signed in as Admin | QR code stored; ordering by GCash needs it |
-| Place order | Student, SBO Officer, Organization Admin | Stock available | Order created, stock reduced |
-| Submit GCash payment proof | Student, SBO Officer, Organization Admin | Order placed; GCash QR set | Proof attached for verification |
-| Cancel order | Same as above | Order not yet claimed | Order cancelled, stock returned |
-| Verify payment and update order status | SBO Officer, Organization Admin | Proof submitted | Order marked paid or rejected |
-| Claim order by token | SBO Officer, Organization Admin | Order paid; student shows token | Token verified, order marked claimed |
-| Export orders / View order analytics | SBO Officer, Organization Admin | Orders exist | File or summary produced |
+| Oval | Covers (old use cases) |
+|---|---|
+| Place and Track Order (Student, SBO Officer, Organization Admin) | place an order, see orders and the claim token |
+| Check Stock (included) | stock check |
+| Submit GCash Proof, Cancel Order (extend) | GCash payment proof, cancellation |
+| Verify Payment and Update Order (SBO Officer, Organization Admin) | verify payment, update order status |
+| Claim Order by Token | claim by token |
+| Verify Token (included) | token check |
+| View Order Analytics and Export (SBO Officer, Organization Admin) | export orders, order analytics, audit history |
+| Manage Items and Stock (Organization Admin) | merchandise items, stock adjustment and its audit history |
+| Set GCash Payment Details (Organization Admin) | GCash QR and details |
 
-### Figure 26: Tasks
+### Figure 26: Tasks (L2-6)
 
-The Admin creates and assigns tasks, edits or deletes them, and tracks progress. Asking for a delegation recommendation extends task creation and includes the weighted ranking of officers; an optional plain-words explanation of the ranking uses the Claude or Groq API. Confirming an event plan creates tasks (extends task creation). Creating a task includes notifying the assignee in the application. Officers see their own tasks and update their status.
+Actors: SBO Officer, Organization Admin, both on the left. Eight ovals.
 
-| Use case | Actor | Precondition | Outcome |
-|---|---|---|---|
-| Create and assign task | Organization Admin | Signed in as Admin | Task saved, assignee notified |
-| Get delegation recommendation | Organization Admin | Active officers exist | Officers ranked on role, workload, past performance and assignment recency; inactive or overloaded officers excluded with a reason |
-| Explain ranking | Organization Admin | Ranking shown | Plain-words explanation that cannot change the scores |
-| Update task status | SBO Officer, Organization Admin | Task assigned | Status saved; Admin notified |
-| View task board | Organization Admin, SBO Officer (own tasks) | Signed in | Tasks listed with status |
-| Create tasks from confirmed event plan | Organization Admin | AI plan confirmed | Real tasks created from the plan |
+| Oval | Covers (old use cases) |
+|---|---|
+| Create and Assign Tasks (Organization Admin) | create and assign a task |
+| Notify Assignee (included) | in-app notification of the assignee |
+| Create Tasks from Event Plan (extends) | confirming an AI event plan creates the tasks |
+| Edit and Track Tasks (Organization Admin) | edit, delete, track progress |
+| Get Delegation Recommendation (Organization Admin; extends Create and Assign Tasks) | delegation recommendation |
+| Rank Officers by Weighted Score (included), Explain Ranking (extends) | weighted ranking of officers, plain-words explanation that cannot change the scores |
+| View and Update Task Status (SBO Officer, Organization Admin) | task board (officers see their own tasks), status update |
 
-### Figure 27: Announcements and Notifications
+### Figure 27: Announcements and Notifications (L2-7)
 
-Organization announcements: write (extended by an AI draft, which includes the daily quota check), submit for approval (officers), approve and publish (Admin), edit or delete, the feed and reactions. Official SAO announcements are published or scheduled directly by the SAO. Notifications: list, mark read, open the linked page, set preferences and send.
+Actors: Student, SBO Officer, Organization Admin, Department Head, SAO, all on the left. Nine ovals.
 
-| Use case | Actor | Precondition | Outcome |
-|---|---|---|---|
-| Write announcement | Organization Admin, SBO Officer, Department Head (advisory) | Signed in | Draft saved |
-| Generate AI draft | Same as above | Daily quota left | Editable draft text from Claude or Groq; quota counter updated |
-| Submit announcement for approval | SBO Officer | Draft saved | Approval request to the Admin |
-| Approve and publish announcement | Organization Admin | Request pending, not own submission | Announcement published and role-targeted |
-| View announcements feed | Student, SBO Officer, Organization Admin, Department Head | Signed in | Published announcements listed |
-| Publish official announcement | SAO | Signed in as SAO | Announcement sent to chosen organizations, departments or roles, now or scheduled |
-| View notifications | Any role | Signed in | Bell list with unread count |
-| Open notification deep link | Any role | Notification received | Page the notification points to opens |
+| Oval | Covers (old use cases) |
+|---|---|
+| Write and Edit Announcement (SBO Officer, Organization Admin, Department Head for advisory posts) | write, edit, delete |
+| Generate AI Draft (extends), Check Daily Quota (included by the draft) | AI draft from Claude or Groq, daily quota check |
+| Submit Announcement for Approval (SBO Officer) | submit for approval |
+| Approve and Publish Announcement (Organization Admin) | approve and publish (not own submission) |
+| Publish Official Announcement (SAO) | official announcement to chosen organizations, departments or roles, now or scheduled |
+| View Feed and React (Student, SBO Officer, Organization Admin, Department Head) | feed, reactions |
+| View Notifications and Preferences (all five roles) | notification list, mark read, preferences, notification sending |
+| Open Linked Page (included) | open the page a notification points to |
 
-### Figure 28: Approvals and Records
+### Figure 28: Approvals and Records (L2-8)
 
-Approvals: submit a request, track it, review it (Department Head, SAO, and the Admin for announcements and payments), with approve or return, file marking and a drafted review note as extensions. Compliance: semester documents (the narrative draft is an extension), status, SAO review, reminders, requirement types and templates. Records and officer transition: records, preparing a handover (note draft as an extension), acknowledgement, renewal checklist. Grievances, clearance, audit trail and academic periods follow.
+Actors: Student, Organization Admin, Department Head, SAO, all on the left. Ten ovals. The SBO Officer shares the Organization Admin's lines for submitting approval requests, preparing a handover and signing clearance, and is not drawn separately.
 
-| Use case | Actor | Precondition | Outcome |
-|---|---|---|---|
-| Submit approval request | Organization Admin, SBO Officer (announcements) | Item prepared | Request created for the reviewing role |
-| Review approval request | Department Head, SAO, Organization Admin | Request pending; reviewer is not the submitter | Approved, or returned with remarks (required) |
-| Submit semester compliance document | Organization Admin | Active semester | Document stored for SAO review |
-| Review compliance submission | SAO | Document submitted | Accepted or returned |
-| Send compliance reminder | Department Head, SAO | Organization has missing items | Reminder notification sent |
-| Prepare handover | Organization Admin, SBO Officer | Outgoing officer | Handover items saved as prepared |
-| Acknowledge handover | Organization Admin, SBO Officer | Handover prepared | Incoming officer acknowledges |
-| File grievance | Student | Filing options available | Grievance recorded for the SAO and the organization |
-| Update grievance status | Organization Admin, SAO | Grievance filed | Status changed |
-| Manage clearance period | SAO | Signed in as SAO | Period opened; students synced |
-| Sign clearance | Organization Admin, SBO Officer, Department Head, SAO | Clearance period open | Signature recorded |
-| View my clearance | Student | Period open | Own signatures and status |
-| View audit trail | SAO, Organization Admin | Signed in | Searchable log; export extends it |
-| Manage academic years and semesters | SAO | Signed in as SAO | Years and semesters created, activated, closed |
+| Oval | Covers (old use cases) |
+|---|---|
+| Submit and Review Approval Requests (Organization Admin, Department Head, SAO) | submit a request, track it, review it (Department Head, SAO, and the Admin for announcements and payments), approve or return, file marking |
+| Draft with AI (extends three ovals) | drafted review note, semester narrative and handover note |
+| Manage Semester Compliance (Organization Admin, Department Head, SAO) | semester documents, status, SAO review, requirement types and templates |
+| Send Compliance Reminder (extends) | reminders from the Department Head or SAO |
+| Prepare and Acknowledge Handover (Organization Admin) | records, prepare a handover, acknowledgement, renewal checklist |
+| File and Update Grievances (Student, Organization Admin, SAO) | file a grievance, update its status |
+| Sign and View Clearance (Student, Organization Admin, Department Head, SAO) | sign clearance, view own clearance |
+| Open Clearance Period (extends; SAO) | manage the clearance period and sync students |
+| View Audit Trail (Organization Admin, SAO) | searchable log, export |
+| Manage Academic Years and Semesters (SAO) | create, activate and close years and semesters |
 
-### Figure 29: AI Assistance
+### Figure 29: AI Assistance (L2-9)
 
-Ask AI: chat (includes the privacy consent), file attachment, conversations, memory, rating, and proposed actions that the person confirms or cancels before anything changes. AI drafts and explanations: announcement draft, event plan, officer ranking, budget advice and forecast, report summary and checks, semester narrative, handover note and review note, each of which includes text generation with Claude first and Groq as fallback; any role can record whether an output was accepted, edited or discarded. A separate group shows the three computations that use no language model: the OLS forecast, the budget advice rules and the weighted officer ranking.
+Actors: Signed-in User, Organization Admin, Department Head, SAO, all on the left. Nine ovals. The SBO Officer drafts like the Organization Admin and the Treasurer explains finance results like the Organization Admin; neither is drawn separately.
 
-| Use case | Actor | Precondition | Outcome |
-|---|---|---|---|
-| Ask a question | Any role | Privacy consent accepted | Answer limited to what the role may see |
-| Propose an action | Treasurer, Organization Admin (others as their role allows) | Action allowed for the role; finance actions need a finance position | A proposal only; no record changes |
-| Confirm or cancel proposed action | Any role | Proposal shown | On confirm the action runs through the normal route as the same person |
-| Draft announcement | Organization Admin, SBO Officer, Department Head | Daily quota left | Draft text |
-| Generate event plan | Organization Admin | Event exists | Plan version stored for review |
-| Explain officer ranking / budget advice and forecast | Organization Admin (Treasurer for finance) | Computed result exists | Plain-words explanation of numbers the server already computed |
-| Summarise financial report and explain checks | Organization Admin, Treasurer, Department Head, SAO | Report exists | Summary and explanation of check results |
-| Draft semester narrative / handover note / review note | See Figure 28 | Source record exists | Draft text the person edits |
-| Record outcome | Any role | AI output shown | Accepted, edited or discarded recorded |
+| Oval | Covers (old use cases) |
+|---|---|
+| Ask AI Assistant (Signed-in User) | chat, file attachment, conversations, memory, rating |
+| Accept Privacy Consent (included) | privacy consent before chat |
+| Propose and Confirm Actions (Signed-in User) | proposed actions the person confirms or cancels |
+| Record Output Outcome (Signed-in User) | accepted, edited or discarded |
+| Draft Announcements and Notes (Organization Admin, Department Head) | announcement draft, semester narrative, handover note, review note |
+| Generate Event Plans (Organization Admin) | event plan |
+| Explain Finance and Ranking Results (Organization Admin, Department Head, SAO) | budget advice and forecast explanation, report summary and checks, officer ranking explanation |
+| Generate Text with Claude or Groq (included by the three above) | text generation, Claude first and Groq as fallback |
+| Compute Forecast, Budget Rules and Ranking (included by the explanation) | the three computations that use no language model: OLS forecast, budget advice rules, weighted officer ranking |
 
 ## Things to confirm with the group
 
 1. The paper says the Department Head and office staff "approve" budgets; `approvals.php` sets the budget to a single stage by the Department Head, with a second SAO stage switched off (`budget_final => null`). The diagrams follow the code.
 2. Event reminders, scheduled announcements and election status changes are run by the scheduler. They are system behaviour with no human actor, so they are left out of the diagrams. The group may add a "Scheduler" actor if the panel wants them shown.
 3. The Adviser has no use case of its own in the code. If the paper still describes adviser-specific duties, the group should confirm where they happen.
-4. Student Clearance, Grievance and Where Fees Go are present in the code and the paper's list of figures; their use case numbers will move if the figure numbering above is accepted.
-5. The diagrams were rendered with Graphviz and read figure by figure (see "Rendered images"). The modules shown as numbered parts (Figures 21 to 25 and 27 to 29) can be put in the paper as one figure per part, or the parts can be merged into one page figure with sub-captions; the group decides. `L1-context` remains dense.
+4. Student Clearance, Grievance and Where Fees Go are present in the code and the paper's list of figures; Clearance and Grievance are inside Figure 28 and Where Fees Go is inside Figure 22, so their old figure numbers will move if the numbering above is accepted.
+5. Roles not drawn as separate actors, to keep each figure to two to five actors: SAO Staff, Office Staff and Adviser everywhere (they share their parent's lines); the SBO Officer in Figures 28 and 29 and the Treasurer in Figure 29 (they share the Organization Admin's lines there). In Figure 24 the Department Head and SAO have no direct line to View Election Results. The group can add these lines if the panel wants every role on every figure.
+6. Merging keeps every old capability inside an oval name or an include or extend oval, but the old per-use-case tables (preconditions and outcomes) are no longer in this README. They are in git history if the written descriptions under each figure need them.
+7. The Level 2 figures were rendered with the Windows Times New Roman font (see "Rendered images"). If the group redraws them in another tool, the oval names above are the names to keep.

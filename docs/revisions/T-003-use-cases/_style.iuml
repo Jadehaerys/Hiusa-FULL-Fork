@@ -1,32 +1,40 @@
 ' Shared look for every T-003 figure. Included by each .puml; not rendered on its own.
+' Matches the research group's own use case figures: thin black lines, light blue ovals,
+' small serif text, one system boundary with a bold title, plain stick figures on both sides.
 ' Layout: rendered with the real Graphviz dot engine (plantuml/plantuml docker image bundles Graphviz).
-skinparam linetype polyline
+' Font: Times New Roman. The docker image ships only DejaVu Serif, so mount the Windows
+' Times New Roman files into the container when rendering (see README, "Rendered images").
+left to right direction
+' skinparam linetype polyline
 skinparam backgroundColor white
 skinparam shadowing false
-skinparam dpi 150
-skinparam defaultFontName Arial
-skinparam defaultFontSize 12
-skinparam roundCorner 12
-skinparam ArrowColor #333333
-skinparam ArrowFontSize 10
+skinparam dpi 200
+skinparam defaultFontName "Times New Roman"
+skinparam defaultFontSize 13
+skinparam ArrowColor black
+skinparam ArrowThickness 1
+skinparam ArrowFontName "Times New Roman"
+skinparam ArrowFontSize 11
+skinparam ArrowFontStyle bold
 skinparam usecase {
-  BackgroundColor #FFFFFF
-  BorderColor #1F3A5F
-  FontSize 11
+  BackgroundColor #DCEBFF
+  BorderColor black
+  BorderThickness 1
+  FontName "Times New Roman"
+  FontSize 13
 }
 skinparam actor {
-  BackgroundColor #FFFFFF
-  BorderColor #1F3A5F
-}
-skinparam actor<<external>> {
-  BackgroundColor #E8E8E8
-  BorderColor #555555
+  BackgroundColor white
+  BorderColor black
+  BorderThickness 1
+  FontName "Times New Roman"
+  FontSize 12
 }
 skinparam rectangle {
-  BackgroundColor #F7FAFD
-  BorderColor #1F3A5F
-}
-skinparam package {
-  BackgroundColor #F7FAFD
-  BorderColor #8AA3C2
+  BackgroundColor white
+  BorderColor black
+  BorderThickness 2
+  FontName "Times New Roman"
+  FontSize 14
+  FontStyle bold
 }

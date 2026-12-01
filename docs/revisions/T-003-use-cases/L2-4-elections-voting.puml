@@ -1,0 +1,48 @@
+@startuml L2-4-elections-voting
+!include _style.iuml
+skinparam nodesep 16
+skinparam ranksep 100
+
+' Voters and managers on the left, approving roles on the right.
+actor "Student" as STU
+actor "SBO\nOfficer" as OFF
+actor "Organization\nAdmin" as ADM
+actor "Department\nHead" as DH
+actor "SAO" as SAO
+
+rectangle "Elections and Voting" as B {
+  usecase "Manage Election\nand Ballot" as U1
+  usecase "Screen Candidates\nand Partylists" as U2
+  usecase "Monitor Voters\nand Turnout" as U3
+  usecase "File Candidacy\nor Partylist" as U4
+  usecase "Cast Vote" as U5
+  usecase "View Election\nResults" as U6
+  usecase "Check One Vote\nper Position" as U5a
+  usecase "Issue Vote Receipt" as U5b
+  usecase "Run Runoff or\nResolve Tie" as U6a
+  usecase "Approve or Return\nElection" as U7
+}
+
+ADM -- U1
+ADM -- U2
+ADM -- U3
+OFF -- U3
+STU -- U4
+OFF -- U4
+ADM -- U4
+STU -- U5
+OFF -- U5
+ADM -- U5
+STU -- U6
+OFF -- U6
+ADM -- U6
+
+U5 ..> U5a : <<include>>
+U5 ..> U5b : <<include>>
+U6 <.. U6a : <<extend>>
+
+U2 -[hidden]-> U7
+U7 -- DH
+U6a -- DH
+U6a -- SAO
+@enduml

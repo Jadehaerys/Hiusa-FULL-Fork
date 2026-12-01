@@ -1,100 +1,82 @@
 @startuml L1-context
 !include _style.iuml
-skinparam ranksep 140
-skinparam nodesep 50
-title Figure 20 (revised): Level 1 Use Case Diagram of Hiusa (context)
+skinparam ranksep 130
+skinparam nodesep 45
 
-' People. Specialised actors inherit the use cases of the actor they extend.
-actor "Signed-in user\n(any role)" as ANY
-actor "SAO" as SAO
-actor "SAO Staff" as SAOS
-actor "Department Head\n(Dean)" as DH
-actor "Office Staff" as OFS
-actor "Organization Admin\n(President)" as ADM
-actor "Adviser" as ADV
-actor "SBO Officer" as OFF
-actor "Treasurer\n(finance position)" as TRE
+' Level 1: one boundary, the nine modules stacked in the middle, every role linked to the modules it uses.
+' Initiating roles on the left, approving and administering roles on the right.
 actor "Student" as STU
+actor "SBO\nOfficer" as OFF
+actor "Treasurer" as TRE
+actor "Organization\nAdmin" as ADM
+actor "Department\nHead" as DH
+actor "SAO" as SAO
 
-SAO --|> ANY
-DH --|> ANY
-ADM --|> ANY
-OFF --|> ANY
-STU --|> ANY
-SAOS --|> SAO
-OFS --|> DH
-ADV --|> ADM
-TRE --|> OFF
-
-' External systems
-actor "Claude API" as CLAUDE <<external>>
-actor "Groq API" as GROQ <<external>>
-actor "DigitalPersona\nfingerprint reader" as FP <<external>>
-actor "Mail service" as MAIL <<external>>
-
-rectangle "Hiusa" {
-  usecase "Members and Organizations\n(accounts, colleges,\npositions, registration)" as M1
-  usecase "Finance\n(ledger, budget allocation,\nforecasting, reports)" as M2
-  usecase "Events and Attendance\n(planning, venues,\ncheck-in)" as M3
+rectangle "HIUSA" as B {
+  usecase "Members and\nOrganizations" as M1
+  usecase "Finance" as M2
+  usecase "Events and\nAttendance" as M3
   usecase "Elections and Voting" as M4
-  usecase "Merchandise and Orders" as M5
+  usecase "Merchandise\nand Orders" as M5
   usecase "Tasks" as M6
   usecase "Announcements and\nNotifications" as M7
-  usecase "Approvals and Records\n(approvals, compliance,\ngrievances, clearance, audit)" as M8
-  usecase "AI Assistance\n(Ask AI, drafts, plans)" as M9
+  usecase "Approvals and\nRecords" as M8
+  usecase "AI Assistance" as M9
 }
 
-' Everyone signs in, reads notifications and may ask the assistant.
-ANY --> M1
-ANY --> M7
-ANY --> M9
+M2 -[hidden]right- M1
+M3 -[hidden]right- M2
+M4 -[hidden]right- M3
+M5 -[hidden]right- M4
+M6 -[hidden]right- M5
+M7 -[hidden]right- M6
+M8 -[hidden]right- M7
+M9 -[hidden]right- M8
 
-' Role-specific access (read from App.jsx and client_routes.php)
-SAO --> M1
-SAO --> M2
-SAO --> M3
-SAO --> M4
-SAO --> M7
-SAO --> M8
+STU -- M1
+STU -- M2
+STU -- M3
+STU -- M4
+STU -- M5
+STU -- M7
+STU -- M8
+STU -- M9
 
-DH --> M1
-DH --> M2
-DH --> M3
-DH --> M4
-DH --> M7
-DH --> M8
+OFF -- M1
+OFF -- M2
+OFF -- M3
+OFF -- M4
+OFF -- M5
+OFF -- M6
+OFF -- M7
+OFF -- M8
+OFF -- M9
 
-ADM --> M1
-ADM --> M2
-ADM --> M3
-ADM --> M4
-ADM --> M5
-ADM --> M6
-ADM --> M7
-ADM --> M8
+TRE -- M2
 
-OFF --> M1
-OFF --> M2
-OFF --> M3
-OFF --> M4
-OFF --> M5
-OFF --> M6
-OFF --> M7
-OFF --> M8
+ADM -- M1
+ADM -- M2
+ADM -- M3
+ADM -- M4
+ADM -- M5
+ADM -- M6
+ADM -- M7
+ADM -- M8
+ADM -- M9
 
-TRE --> M2
+M1 -- DH
+M2 -- DH
+M3 -- DH
+M4 -- DH
+M7 -- DH
+M8 -- DH
+M9 -- DH
 
-STU --> M1
-STU --> M2
-STU --> M3
-STU --> M4
-STU --> M5
-STU --> M8
-
-' External systems
-M9 --> CLAUDE
-M9 --> GROQ
-M3 --> FP : fingerprint check-in
-M1 --> MAIL : reset links,\ninvitations
-
+M1 -- SAO
+M2 -- SAO
+M3 -- SAO
+M4 -- SAO
+M7 -- SAO
+M8 -- SAO
+M9 -- SAO
 @enduml
