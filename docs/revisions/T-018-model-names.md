@@ -4,34 +4,36 @@ Prepared for the research group to edit. Source text: the PAIRFECT manuscript; p
 
 ## 1. The finding
 
-The paper names one Claude model version and one Groq model, and both differ from what the system is configured to use.
+The paper names one Claude model version and one Groq model. The Claude name matches what production runs; the Groq name differs from the code default.
 
 | Provider | What the paper says | What the system is configured to use | Where the system says it |
 |---|---|---|---|
-| Claude (Anthropic) | "Claude Sonnet 5.5" | `claude-opus-5-5`, that is, Claude Opus 5.5, for the one-shot calls (setting `ANTHROPIC_MODEL`) and for Ask AI conversations (setting `ANTHROPIC_CHAT_MODEL`) | `D:/Claude/worktrees/hiusa-r28/server/config/services.php`, the `anthropic` entry: `'model' => env('ANTHROPIC_MODEL', 'claude-opus-5-5')` (line 69) and `'chat_model' => env('ANTHROPIC_CHAT_MODEL', 'claude-opus-5-5')` (line 79). The code default in `server/app/Services/Ai/ClaudeMessagesService.php` (lines 506 and 511) is the same id. `server/.env.example` also lists `claude-opus-5-5` for both. |
+| Claude (Anthropic) | "Claude Sonnet 5.5" | Production runs `claude-sonnet-5-5`, that is, Claude Sonnet 5.5 (switched on 1 December 2026; the earlier server environment file is kept as `env-pre-sonnet-20261201T071149Z`). The code default is `claude-opus-5-5` for the one-shot calls (setting `ANTHROPIC_MODEL`) and for Ask AI conversations (setting `ANTHROPIC_CHAT_MODEL`), and the server's setting overrides it | `D:/Claude/worktrees/hiusa-r28/server/config/services.php`, the `anthropic` entry: `'model' => env('ANTHROPIC_MODEL', 'claude-opus-5-5')` (line 69) and `'chat_model' => env('ANTHROPIC_CHAT_MODEL', 'claude-opus-5-5')` (line 79). The code default in `server/app/Services/Ai/ClaudeMessagesService.php` (lines 506 and 511) is the same id. `server/.env.example` also lists `claude-opus-5-5` for both. |
 | Groq | "default model openai/gpt-oss-20b" | `openai/gpt-oss-120b` (setting `GROQ_MODEL`) | `services.php`, the `groq` entry: `'model' => env('GROQ_MODEL', 'openai/gpt-oss-120b')` (line 57); `.env.example` lists the same. |
 
 Note that the configuration entry for Claude is named `anthropic`, not `claude`; the Claude settings are the `ANTHROPIC_*` ones.
 
-The Claude evaluation run of 1 December 2026 (T-009 sections 4.1 and 5.2; `D:/Claude/scratch/hiusa-r28/eval/ai/claude-summary.txt`) used `claude-sonnet-5-5` (Claude Sonnet 5.5) for both `services.anthropic.model` and `services.anthropic.chat_model`, set in the local worktree environment file for that run. That is the model the paper already names ("Claude Sonnet 5.5"), and it is not the configured default `claude-opus-5-5`. So the Chapter IV results describe Sonnet 5.5, while the code default is Opus 5.5. [DECISION FOR JADE: the evaluated model is claude-sonnet-5-5 while the configured default is claude-opus-5-5; either production is switched to Sonnet so the paper names one model, or the paper states both.] The corrected wording in section 2 below changes the paper to Opus 5.5; use it only if the group decides that the paper should follow the configured default. If production is switched to Sonnet, the paper's Claude name stays as it is and only the Groq wording in section 2 changes. If the paper states both, say that the evaluation used Sonnet 5.5 and the configured default is Opus 5.5.
+The Claude evaluation run of 1 December 2026 (T-009 sections 4.1 and 5.2; `D:/Claude/scratch/hiusa-r28/eval/ai/claude-summary.txt`) used `claude-sonnet-5-5` (Claude Sonnet 5.5) for both `services.anthropic.model` and `services.anthropic.chat_model`, set in the local worktree environment file for that run. That is the model the paper already names ("Claude Sonnet 5.5"), and it is not the code default `claude-opus-5-5`. Production runs claude-sonnet-5-5 (switched on 1 December 2026), which is the model evaluated here and the one this paper names. So the Chapter IV results describe the model production runs, and the Claude rows need no paper edit, because the paper names the model production runs. Only the Groq wording in section 2 changes.
 
-The values above are the configured defaults in the code. A server's own environment file can override them. [EVIDENCE NEEDED: the values of `ANTHROPIC_MODEL`, `ANTHROPIC_CHAT_MODEL` and `GROQ_MODEL` on the live server, read by someone with access to the server, so the paper states the model that actually runs there. The AI live evaluation (T-009) should also record the model identifier the provider returns with each answer, and the paper should quote that.]
+The values above are the configured defaults in the code. A server's own environment file can override them; for Claude the live server does (it runs `claude-sonnet-5-5`, as stated above). The live values were read on the server on 1 December 2026 (`config('services.anthropic.model')`, `config('services.anthropic.chat_model')` and `config('services.groq.model')` through artisan tinker): `claude-sonnet-5-5`, `claude-sonnet-5-5` and `openai/gpt-oss-120b`. Production therefore runs the Groq default `openai/gpt-oss-120b`, while the Groq evaluation runs of T-009 used `openai/gpt-oss-20b` (set in the local environment for those runs). The paper should name `openai/gpt-oss-120b` as the production fallback (rows 4 and 5 above) and say that the Groq results in Chapter IV were measured on `openai/gpt-oss-20b`. [EVIDENCE NEEDED, optional: the AI live evaluation (T-009) could also record the model identifier the provider returns with each answer, and the paper could quote that.]
 
 ## 2. Corrected wording for the five places that name a model
 
+The Claude rows need no paper edit, because the paper names the model production runs; only the Groq wording (and the deadline in the fourth row) changes.
+
 | Page | Line | Current text | Corrected text |
 |---|---|---|---|
-| 9 (Chapter I, Rationale, natural language processing) | 2957 to 2958 | "...through a provider-neutral text generation layer in the Laravel server: Claude Sonnet 5.5, a model from Anthropic, is the primary provider and is used first;" | "...through a provider-neutral text generation layer in the Laravel server: Claude Opus 5.5, a model from Anthropic, is the primary provider and is used first;" |
-| 30 (Chapter II, Large Language Models) | 3710 to 3711 | "...which calls Claude Sonnet 5.5 first and calls the Groq API automatically when Claude is not configured or does not respond in time..." | "...which calls Claude Opus 5.5 first and calls the Groq API automatically when Claude is not configured or does not respond in time..." |
-| 87 (Chapter III, Language model layer) | 5422 | "Claude Sonnet 5.5 is asked first." | "Claude Opus 5.5 is asked first (model identifier claude-opus-5-5, set by the ANTHROPIC_MODEL setting; Ask AI conversations use the model set by ANTHROPIC_CHAT_MODEL, which has the same default)." |
+| 9 (Chapter I, Rationale, natural language processing) | 2957 to 2958 | "...through a provider-neutral text generation layer in the Laravel server: Claude Sonnet 5.5, a model from Anthropic, is the primary provider and is used first;" | No change: the Claude name matches the model production runs. |
+| 30 (Chapter II, Large Language Models) | 3710 to 3711 | "...which calls Claude Sonnet 5.5 first and calls the Groq API automatically when Claude is not configured or does not respond in time..." | No change: the Claude name matches the model production runs. |
+| 87 (Chapter III, Language model layer) | 5422 | "Claude Sonnet 5.5 is asked first." | No change: the Claude name matches the model production runs. |
 | 87 (Chapter III, Language model layer) | 5424 | "...the request passes to the Groq API (default model openai/gpt-oss-20b), and the two attempts share one deadline of 12 seconds, except that a streamed Ask AI answer may stay open for up to 75 seconds." | "...the request passes to the Groq API (default model openai/gpt-oss-120b, set by the GROQ_MODEL setting), and the two attempts share one deadline of 37 seconds (25 for Claude and 12 for Groq), except that a streamed Ask AI answer may stay open for up to 75 seconds and the event plan has its own deadline of 45 seconds." |
-| 533 (Chapter III, technology stack table, Generative AI row) | 23039 to 23042 | "Claude Sonnet 5.5 (primary, set by the ANTHROPIC_MODEL setting) and the Groq API (fallback, default model openai/gpt-oss-20b, set by the GROQ_MODEL setting)" | "Claude Opus 5.5 (primary, default claude-opus-5-5, set by the ANTHROPIC_MODEL setting) and the Groq API (fallback, default model openai/gpt-oss-120b, set by the GROQ_MODEL setting)" |
+| 533 (Chapter III, technology stack table, Generative AI row) | 23039 to 23042 | "Claude Sonnet 5.5 (primary, set by the ANTHROPIC_MODEL setting) and the Groq API (fallback, default model openai/gpt-oss-20b, set by the GROQ_MODEL setting)" | "Claude Sonnet 5.5 (primary, set by the ANTHROPIC_MODEL setting) and the Groq API (fallback, default model openai/gpt-oss-120b, set by the GROQ_MODEL setting)" |
 
 The deadline change in the fourth row is not a model name but sits in the same sentence and is also out of step with the code. `D:/Claude/worktrees/hiusa-r28/server/config/services.php` states that Claude and Groq "share one 37 second deadline per request (this 25 plus Groq's 12)"; `server/app/Services/Ai/FallbackTextGenerator.php` fixes the same split (25 and 12 seconds) and a chat margin of 15 seconds over the 60 second chat timeout, which gives the 75 seconds the paper already states. The event plan deadline is `services.ai.plan_deadline_seconds`, 45 by default. If the group prefers not to touch the sentence beyond the model names, change only the model identifiers and raise the deadline separately, but the paper's "12 seconds" is the Groq share only and should not be left as the shared deadline.
 
 ## 3. Wording rule for the other mentions
 
-The other mentions below name a provider ("Claude", "the Groq API") and no model or version. They are correct as long as Claude is the first provider and Groq the fallback, and need no change. To avoid a reader asking which Claude, state the model once, in Chapter I where the LLM is first described (row 1 above), and once in Chapter III (rows 3 to 5), and let the other places say "Claude". Suggested first-use wording for the early mentions in Chapter I (line 2829, page 5, and line 3002, page 10), where the paper first says "Claude first and the Groq API as an automatic fallback": add "(Claude Opus 5.5)" after "Claude" at the first mention only.
+The other mentions below name a provider ("Claude", "the Groq API") and no model or version. They are correct as long as Claude is the first provider and Groq the fallback, and need no change. To avoid a reader asking which Claude, state the model once, in Chapter I where the LLM is first described (row 1 above), and once in Chapter III (rows 3 to 5), and let the other places say "Claude". Suggested first-use wording for the early mentions in Chapter I (line 2829, page 5, and line 3002, page 10), where the paper first says "Claude first and the Groq API as an automatic fallback": add "(Claude Sonnet 5.5)" after "Claude" at the first mention only.
 
 Model names change as providers retire them. A sentence the group may add to Chapter III, after the corrected row 3: "The model names are settings and can be changed without changing the code; the evaluations in Chapter IV report the model identifier that each run used."
 
@@ -49,7 +51,7 @@ Search used: `claude`, `groq`, `sonnet`, `opus`, `haiku`, `llama`, `gpt-oss`, `a
 |---|---|---|---|
 | 2829 | 5 | provider name only | Algorithm for intelligent officer task delegation, and a Large Language Model (LLM), Claude fir... |
 | 2830 | 5 | provider name only | and the Groq API as an automatic fallback, to support AI-assisted functions such as organizatio... |
-| 2957 | 9 | model name or version: change | through a provider-neutral text generation layer in the Laravel server: Claude Sonnet 5.5, a mo... |
+| 2957 | 9 | model name or version: no change (Claude Sonnet 5.5 stays) | through a provider-neutral text generation layer in the Laravel server: Claude Sonnet 5.5, a mo... |
 | 2958 | 9 | provider name only | from Anthropic, is the primary provider and is used first; the Groq API is the secondary provid... |
 | 2959 | 9 | provider name only | and is used automatically when Claude is not configured or does not answer in time; and a built... |
 | 3002 | 10 | provider name only | Language Model (LLM), Claude first, and the Groq API as an automatic fallback, which converts |
@@ -62,8 +64,8 @@ Search used: `claude`, `groq`, `sonnet`, `opus`, `haiku`, `llama`, `gpt-oss`, `a
 | 3416 | 22 | provider name only | API is used automatically when Claude is not configured or does not answer in time, to provide |
 | 3553 | 26 | provider name only | Claude with the Groq API as an automatic fallback, which writes a plain-language summary of |
 | 3705 | 30 | provider name only | HIUSA, where a Large Language Model, served by Claude with the Groq API as an automatic |
-| 3710 | 30 | model name or version: change | through a provider-neutral text generation layer in its Laravel server, which calls Claude Sonn... |
-| 3711 | 30 | model name or version: change | 5.5 first and calls the Groq API automatically when Claude is not configured or does not respon... |
+| 3710 | 30 | model name or version: no change (Claude Sonnet 5.5 stays) | through a provider-neutral text generation layer in its Laravel server, which calls Claude Sonn... |
+| 3711 | 30 | model name or version: no change (Claude Sonnet 5.5 stays) | 5.5 first and calls the Groq API automatically when Claude is not configured or does not respon... |
 | 3843 | 33 | provider name only | served by Claude with the Groq API as an automatic fallback, to generate structured event |
 | 4116 | 40 | provider name only | that uses a Large Language Model (LLM), served by Claude with the Groq API as an automatic |
 | 4271 | 45 | provider name only | coordination. Meanwhile, the Large Language Model (LLM), served by Claude with the Groq API |
@@ -78,7 +80,7 @@ Search used: `claude`, `groq`, `sonnet`, `opus`, `haiku`, `llama`, `gpt-oss`, `a
 | 5099 | 69 | provider name only | first with the Groq API as an automatic fallback, for announcement drafting, event planning, |
 | 5337 | 83 | provider name only | such as OLS financial forecasting, budget advisory, language model features (Claude with Groq a... |
 | 5369 | 86 | provider name only | text generation layer (Claude first, with the Groq API as an automatic fallback and a built-in |
-| 5422 | 87 | model name or version: change | generation contract and tries the providers in a fixed order. Claude Sonnet 5.5 is asked first.... |
+| 5422 | 87 | model name or version: no change (Claude Sonnet 5.5 stays) | generation contract and tries the providers in a fixed order. Claude Sonnet 5.5 is asked first.... |
 | 5423 | 87 | provider name only | Claude is not configured, does not answer, or does not answer in time, the request passes to th... |
 | 5424 | 87 | model name or version: change | Groq API (default model openai/gpt-oss-20b), and the two attempts share one deadline of 12 |
 | 5478 | 89 | provider name only | the eight features once through Claude on invented demonstration data in a temporary database a... |
@@ -110,8 +112,8 @@ Search used: `claude`, `groq`, `sonnet`, `opus`, `haiku`, `llama`, `gpt-oss`, `a
 | 22963 | 531 | provider name only | rule-based grievance classification, while Laravel communicates with Claude, and with the Groq |
 | 22964 | 531 | provider name only | API when Claude does not answer, to access the Large Language Model (LLM) solely for |
 | 23001 | 533 | provider name only | integrates a Large Language Model (LLM), Claude first with the Groq API as a fallback, to suppo... |
-| 23039 | 533 | model name or version: change | Generative AI Claude Sonnet 5.5 (primary, set by the |
-| 23040 | 533 | model name or version: change | ANTHROPIC_MODEL setting) and the Groq API |
+| 23039 | 533 | model name or version: no change (Claude Sonnet 5.5 stays) | Generative AI Claude Sonnet 5.5 (primary, set by the |
+| 23040 | 533 | model name or version: no change (Claude Sonnet 5.5 stays) | ANTHROPIC_MODEL setting) and the Groq API |
 | 23041 | 533 | model name or version: change | (fallback, default model openai/gpt-oss-20b, set by |
 | 23042 | 533 | provider name only | the GROQ_MODEL setting), both called from |
 | 23304 | 540 | provider name only | sent to external services such as Claude or Groq (never a student number, the name of a |
