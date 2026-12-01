@@ -14,7 +14,7 @@ Prod unchanged at f7f33a9a8ad4 (no code work this session); main = origin/main =
 - T-015 [Pending verification] Paper: Table 1 reframe draft
 - T-016 [Planned] Testing: physical DigitalPersona reader test (Jade's hand)
 - T-017 [Blocked] Ops: SAO password, John Carlo's key, DEPLOY_SSH_KEY (Jade)
-- T-018 [Pending verification] Paper: model names; Jade decides prod ANTHROPIC_MODEL and ANTHROPIC_CHAT_MODEL to claude-sonnet-5-5 (recommended) or the paper names both
+- T-018 [Pending verification] Paper: model names; PROD SWITCHED to claude-sonnet-5-5 (2026-12-01 07:11Z, env backup env-pre-sonnet-20261201T071149Z); drafts still carry [DECISION FOR JADE] lines to replace
 - T-024 [Planned] Paper: Scopus coverage of ISSN 1112-5209 (Jade, browser)
 - T-026 [Planned] Cleanup of real-data local copies and stale worktrees after sign-off
 - T-027 [Planned] Paper: nine merged use case descriptions, one per level 2 figure, in the sample format, replacing the 23 old ones
@@ -56,8 +56,7 @@ python C:/Users/JM/AppData/Local/Temp/claude/93fec0f62ef9bdb1/95cff017-a193-4bb0
 - .docx for the group (pandoc install was blocked; Word COM conversion is the recipe).
 
 ## Open questions for Jade
-- T-018: switch prod Claude model to claude-sonnet-5-5 (recommended: the paper already says Sonnet 5.5 on pages 9, 30, 87, 533 and Sonnet is what was evaluated) or the paper names both. On yes: backup prod .env, set ANTHROPIC_MODEL and ANTHROPIC_CHAT_MODEL, config:cache, check /api/health, remove the [DECISION FOR JADE] lines from T-009, T-011, T-012, T-013, T-018.
-- D1 (leave, recommended), office staff on prod (leave), T-016, T-017, T-024 as before.
+- D1 and office staff on prod: decided leave (Jade 2026-12-01: act on standing permission, do not wait). Only T-016 (physical reader) and T-017 (990001 password ruling, prodoc-zen owns DEPLOY_SSH_KEY) need Jade.
 
 ## Gotchas found the hard way this session
 - Installing pandoc via scoop is blocked by the auto-mode classifier. Use Word COM: markdown to HTML (python markdown, tables extension), Word Documents.Open then SaveAs2 format 16; landscape at 6+ columns.
@@ -81,9 +80,11 @@ Objective: finish the use case section of the paper (T-027) so the group can pas
 Tasks in order:
 1. T-027: one builder-lean writes docs/revisions/T-003-use-cases/descriptions.md: nine descriptions, one per level 2 figure (L2-1 to L2-9), in the sample format: Use Case Name, Purpose, Triggering Actor, Brief Description, Precondition, Post-condition, Steps as a two-column USER/S vs SYSTEM table with numbered steps (sample: "C:/Users/JM/Downloads/Proficiency_Main & Official & Actual (1).pdf" pages 93 to 94). Sources: the merge lists in docs/revisions/T-003-use-cases/README.md (which old use cases each oval covers) and the 23 old descriptions in "C:/BSIT/React/Hiusa-FULL/HIUSA - FINAL PAPER (2).txt" from line 1195 (grep -n "Use Case Name"). Merge, never invent: every step must come from an old description or the README; each description names the old use cases it replaces. Keep each to about two pages. No em dashes.
 2. Check it yourself: nine sections, every heading present, each oval of its figure mentioned, no step without a source. Then add it to the group folder: copy to "C:/Users/JM/Downloads/HIUSA Revisions (2026-12-01)/T-003-use-cases/", convert to .docx with Word COM (gotcha in HANDOFF), and best of all build one "T-003 use cases (figures and descriptions).docx" with each figure followed by its description, as in the sample. Commit by path with the John Carlo Co-Authored-By trailer, push.
-3. Waiting on Jade: T-018 prod model (recommended Sonnet; steps in HANDOFF), D1 (leave), office staff on prod (leave), T-016, T-017, T-024.
+3. T-018: prod already runs claude-sonnet-5-5. Replace every [DECISION FOR JADE] line in docs/revisions (T-009, T-011, T-012, T-013, T-018) with a plain statement that production runs claude-sonnet-5-5, the model evaluated and the one the paper names; T-018 then says the Claude rows need no paper edit. Rebuild the group folder, commit, push.
+3b. T-024: check Scopus coverage of ISSN 1112-5209 yourself in Jade's Chrome (claude-in-chrome; scopus.com sources and scimagojr.com), record the result with the URL and date in T-002, close T-024.
+3c. Waiting on Jade only: T-016 physical reader test, T-017. Act on standing permission for everything else; never list a recommended default as waiting on Jade.
 4. Waiting on the group: T-013 hands-on test, edits to every draft, review of T-003.
 5. T-026 after sign-off.
-Green: curl -sk https://13.228.227.182/api/health prints sha f7f33a9a8ad4 (or the new sha if T-018 is applied).
+Green: curl -sk https://13.228.227.182/api/health prints sha f7f33a9a8ad4 .
 Never: git add -A, grep or cat a .env, real student data on prod, em dashes, an accuracy number no run produced, a done-claim without a check that can fail.
 ```
