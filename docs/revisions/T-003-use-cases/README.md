@@ -10,7 +10,11 @@ The actors and use cases were derived from the running system, not from the old 
 
 ## Rendered images
 
-Each source has a PNG and an SVG beside it, rendered with PlantUML and the real Graphviz `dot` layout engine (the `plantuml/plantuml` Docker image, which bundles Graphviz). No source uses `!pragma layout smetana`. All 10 files compile with no error.
+Redrawn on 2 December 2026 in the group's sample style (Proficiency, pages 92 to 93): one boundary box, the HIUSA logo on Figure 20, one centred column of ovals, actors on both sides, straight lines that end at the oval edge facing the actor, include and extend ovals placed under their base oval. The `.puml` files are now only the data (actors, ovals, links); `draw_figures.py` lays them out and renders each PNG and SVG with headless Chrome:
+
+```
+python draw_figures.py            # all ten; edit SRC/OUT at the top of the file first
+```
 
 | Source | Images | Shown as |
 |---|---|---|
@@ -25,18 +29,7 @@ Each source has a PNG and an SVG beside it, rendered with PlantUML and the real 
 | `L2-8-approvals-records.puml` | `L2-8-approvals-records.png`, `.svg` | Figure 28 |
 | `L2-9-ai-assistance.puml` | `L2-9-ai-assistance.png`, `.svg` | Figure 29 |
 
-`_style.iuml` is the shared look, included by every source (it is not a diagram). It sets the font to Times New Roman, 13 point for ovals, 14 point bold for the boundary title and 12 point for actor names, at 200 dpi.
-
-The Docker image ships only DejaVu Serif, so to get Times New Roman the Windows font files must be mounted into the container. Copy `times.ttf`, `timesbd.ttf` and `timesi.ttf` from `C:\Windows\Fonts` into a folder (not committed) and run, from the repository root with Docker running (PNG and SVG need separate runs, because the last `-t` flag wins):
-
-```
-docker run --rm -v "$PWD/docs/revisions/T-003-use-cases:/data" -v "<font folder>:/usr/share/fonts/tnr" -w /data --entrypoint sh plantuml/plantuml -c "fc-cache -f; java -jar /opt/plantuml.jar -tpng '/data/L*.puml'"
-docker run --rm -v "$PWD/docs/revisions/T-003-use-cases:/data" -v "<font folder>:/usr/share/fonts/tnr" -w /data --entrypoint sh plantuml/plantuml -c "fc-cache -f; java -jar /opt/plantuml.jar -tsvg '/data/L*.puml'"
-```
-
-Without the font mount the diagrams still render, in DejaVu Serif, which is wider, so a few labels sit closer to the lines.
-
-Layout notes: Graphviz decides where each oval sits, so the order of the nine ovals in Figure 20 and of the ovals in each column is the layout engine's choice and carries no meaning. Hidden links in the sources only force the left to right columns (ovals touched by the left roles, then include and extend ovals and the ovals used by the right roles, then the right actors). Figures 25 to 29 have all roles on the left because the right side crossed too many lines; Figures 21 to 24 use both sides.
+`_style.iuml` and the PlantUML commands are no longer used for the figures.
 
 ## Actors
 
