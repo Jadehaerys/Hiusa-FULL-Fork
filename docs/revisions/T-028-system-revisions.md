@@ -1,6 +1,6 @@
 # T-028: Manuscript text and figures for the three system changes Panel 1 asked for
 
-Prepared for the research group to edit. Source text: the PAIRFECT manuscript; page numbers are the printed page numbers (the number printed at the head of each page, which agrees with the table of contents); "line" is the line in the text copy of the manuscript. The behaviour described below was read from the client and server code on commit 0feef3c4 (the app code is identical to production commit f7f33a9a) and checked on a local copy of that build (section 6). Screens: `docs/revisions/T-028-screens/`.
+Prepared for the research group to edit. Source text: the PAIRFECT manuscript; page numbers are the printed page numbers (the number printed at the head of each page, which agrees with the table of contents); "line" is the line in the text copy of the manuscript. The behaviour described below was read from the client and server code and checked on a local copy of the build that was deployed to production on 3 December 2026, which includes the correction to the forecast accuracy chart (section 6). The screenshots come from the same local copy.
 
 ## 1. What the panel asked and where each answer goes
 
@@ -66,7 +66,7 @@ Figures 76 to 80 keep their numbers and titles; only the images change.
 ![Figure 80: Student Dashboard](T-028-screens/06-dashboard-student.png)
 ![Figure 857: Officer Dashboard of an officer whose position has no finance access](T-028-screens/05-dashboard-officer-no-finance.png)
 
-The screens show the seeded demonstration accounts of a local copy of the build (section 6). The Admin and officer balances include demonstration ledger entries.
+The screens show the seeded demonstration accounts of a local copy of the build deployed to production on 3 December 2026 (section 6). The Admin and officer balances include demonstration ledger entries.
 
 ## 3. Subsection B: budget allocation on the proposal
 
@@ -171,4 +171,4 @@ Figure 861 shows the section as the page renders it on a wide screen: the senten
 
 ## 6. How the screenshots were made
 
-[NOTE FOR THE GROUP: Screenshots were taken on a local copy of the production build with seeded accounts; figures marked demonstration data use labelled demonstration ledger entries; production shows the empty state until three finished months exist.]
+[NOTE FOR THE GROUP: The screenshots and checks come from a local copy of the build deployed to production on 3 December 2026, which includes the correction to the forecast accuracy chart, with seeded accounts. Figures marked demonstration data use labelled demonstration ledger entries; production shows the empty state until three finished months exist. For the record, that build is main at commit 024b7e45, whose application code equals the local build the screenshots were taken from.]
