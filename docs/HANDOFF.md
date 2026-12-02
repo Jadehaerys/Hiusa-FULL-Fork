@@ -1,7 +1,15 @@
-# Handoff: HIUSA paper, T-027 use case descriptions delivered, live model names settled, 2026-12-01 (session 17 end)
+# Handoff: HIUSA paper, figures redrawn in the sample style, text generalized, Drive folder trimmed, 2026-12-02 (session 17 end)
 
 ## State in one line
-Prod unchanged at f7f33a9a8ad4 (docs only this session); main = origin/main = ce72a7d1; the group folder "C:/Users/JM/Downloads/HIUSA Revisions (2026-12-01)/" is rebuilt (check.py RESULT PASS, ovalcheck.py RESULT PASS).
+Prod unchanged at f7f33a9a8ad4 (docs only); main = origin/main after a318eabc. Jade uploads "C:/Users/JM/Downloads/HIUSA Revisions for Drive (2026-12-02)/" (10 paste-ready docx + "Supporting evidence/" with 5); the working folder "HIUSA Revisions (2026-12-01)" stays as the build target.
+
+## Added 2026-12-02
+- Figures redrawn to match the group sample (Proficiency pp. 92-93): docs/revisions/T-003-use-cases/draw_figures.py (copy of D:/Claude/scratch/hiusa-uc/gen.py) reads the .puml files as data and renders PNG/SVG with headless Chrome; single column of ovals, actors both sides, straight lines to the facing oval edge, HIUSA logo on Figure 20. Every PNG was looked at.
+- Combined docx follows the sample layout: caption "Figure N: <b><u>System Use Case Model – Title</u></b>", bold label + colon field block, 50/50 USER/S | SYSTEM table, no Replaces line (descriptions.md keeps it). Rendered via Word PDF export and checked visually (D:/Claude/scratch/hiusa-uc/preview.pdf).
+- Paper text generalized (no code detail outside testing); use cases 6 to 10 steps, one page each; testing sections byte-identical (gencheck.py).
+- T-024 closed by Jade ("its fine"). Checks: check.py, ovalcheck.py, gencheck.py all RESULT PASS.
+- Group chat 2026-12-02: Mary Jasmin shared a Drive folder of Canva use case samples (https://drive.google.com/drive/folders/10KQzDiA5c79yQ3pgEfsXghIbdRPiOATI); not opened (connector signs in as the work account). If the group wants the Canva look instead, ask Jade to download one file.
+- Rebuild after any edit: D:/Claude/scratch/hiusa-uc/gen.py, then in D:/Claude/scratch/hiusa-t027: build1.py, convert_t027c.py, convert.ps1, check.py, ovalcheck.py, gencheck.py; then recopy the 10 docx into the Drive folder.
 
 ## Task ledger (docs/TASKS.md is authoritative, untracked as before)
 - T-001, T-002, T-011, T-012, T-014, T-015 [Pending verification] drafts; group edits
