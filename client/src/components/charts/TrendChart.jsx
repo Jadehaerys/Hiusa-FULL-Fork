@@ -3,6 +3,13 @@ import { GRID_LINE, GRID_LINE_SOFT, TEXT_MUTED, seriesColor } from './palette';
 
 const FALLBACK_WIDTH = 760;
 const PAD = { top: 16, right: 84, bottom: 32, left: 56 };
+// The left padding grows from this floor to fit the widest y-axis label: roughly 0.6em per character at the 12px axis
+// text, plus the gap to the axis and a few pixels of margin so the first character is never cut off.
+const Y_LABEL_CHAR_PX = 7.2;
+const Y_LABEL_GAP_PX = 8;
+const Y_LABEL_MARGIN_PX = 4;
+const END_LABEL_OFFSET_PX = 8;
+const END_LABEL_CHAR_PX = 7.6;
 const MIN_LABEL_PX = 56;
 const DRAW_DURATION_MS = 400;
 const DRAW_EASING = 'cubic-bezier(0.23, 1, 0.32, 1)';
@@ -174,13 +181,18 @@ export default function TrendChart({ series = [], yFormat, xFormat, height = 240
   // container (instead of a fixed design-time width), so the browser never
   // has to scale the whole coordinate space up or down. That keeps every
   // font-size in the SVG rendering at its true physical size on any screen.
+  const widestYLabelChars = Math.max(0, ...yTicks.map((value) => String(formatY(value)).length));
+  const padLeft = Math.max(PAD.left, Math.ceil(widestYLabelChars * Y_LABEL_CHAR_PX) + Y_LABEL_GAP_PX + Y_LABEL_MARGIN_PX);
+  // The end labels sit to the right of the last point and are bold, so they get the same room by the same estimate.
+  const widestEndLabelChars = Math.max(0, ...connectedSeries.filter((entry) => entry.points.length > 0).map((entry) => truncateLabel(entry.label, 12).length));
+  const padRight = Math.max(PAD.right, Math.ceil(widestEndLabelChars * END_LABEL_CHAR_PX) + END_LABEL_OFFSET_PX + Y_LABEL_MARGIN_PX);
   const svgWidth = measuredWidth > 0 ? Math.round(measuredWidth) : FALLBACK_WIDTH;
-  const plotWidth = svgWidth - PAD.left - PAD.right;
+  const plotWidth = svgWidth - padLeft - padRight;
   const plotHeight = height - PAD.top - PAD.bottom;
 
   const scaleX = (x) => {
     const index = xIndexByKey.get(String(x)) ?? 0;
-    return xKeys.length <= 1 ? PAD.left + plotWidth / 2 : PAD.left + (index * plotWidth) / (xKeys.length - 1);
+    return xKeys.length <= 1 ? padLeft + plotWidth / 2 : padLeft + (index * plotWidth) / (xKeys.length - 1);
   };
   const scaleY = (y) => PAD.top + ((niceMaxY - y) / yRange) * plotHeight;
 
@@ -208,8 +220,22 @@ export default function TrendChart({ series = [], yFormat, xFormat, height = 240
 
   const dataSignature = JSON.stringify(connectedSeries.map((entry) => entry.points.map((point) => [point.x, point.y])));
 
+  const measured = measuredWidth > 0;
+
+  // The dash length is the path length at the moment the draw-in starts, so it is only right for the width the chart
+  // has then. The effect waits for the measured width (the first render uses a fallback width) and, once the draw-in
+  // ends, removes the dash styles so a later resize cannot leave the line cut short of its last point.
   useLayoutEffect(() => {
-    if (reducedMotion) return;
+    if (reducedMotion || !measured) return undefined;
+    const drawn = [];
+    let timer = null;
+    const finish = () => {
+      for (const path of drawn) {
+        path.style.transition = '';
+        path.style.strokeDasharray = '';
+        path.style.strokeDashoffset = '';
+      }
+    };
     for (const entry of connectedSeries) {
       if (entry.variant === 'forecast') continue;
       const path = pathRefs.current.get(entry.key);
@@ -221,16 +247,25 @@ export default function TrendChart({ series = [], yFormat, xFormat, height = 240
         path.style.strokeDashoffset = `${length}`;
         // force layout so the browser registers the starting offset before animating to 0
         path.getBoundingClientRect();
-        requestAnimationFrame(() => {
-          path.style.transition = `stroke-dashoffset ${DRAW_DURATION_MS}ms ${DRAW_EASING}`;
-          path.style.strokeDashoffset = '0';
-        });
+        drawn.push(path);
       } catch {
         // getTotalLength is unavailable in some test environments; leave the line fully drawn
       }
     }
+    const frame = requestAnimationFrame(() => {
+      for (const path of drawn) {
+        path.style.transition = `stroke-dashoffset ${DRAW_DURATION_MS}ms ${DRAW_EASING}`;
+        path.style.strokeDashoffset = '0';
+      }
+      timer = setTimeout(finish, DRAW_DURATION_MS + 50);
+    });
+    return () => {
+      cancelAnimationFrame(frame);
+      clearTimeout(timer);
+      finish();
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [dataSignature, reducedMotion]);
+  }, [dataSignature, reducedMotion, measured]);
 
   if (!hasData) {
     return (
@@ -271,7 +306,7 @@ export default function TrendChart({ series = [], yFormat, xFormat, height = 240
         key: entry.key,
         text: truncateLabel(entry.label, 12),
         fullText: entry.label,
-        x: scaleX(lastPoint.x) + 8,
+        x: scaleX(lastPoint.x) + END_LABEL_OFFSET_PX,
         y,
         color,
       };
@@ -305,8 +340,8 @@ export default function TrendChart({ series = [], yFormat, xFormat, height = 240
             const lineY = scaleY(value);
             return (
               <g key={value}>
-                <line x1={PAD.left} x2={svgWidth - PAD.right} y1={lineY} y2={lineY} stroke={GRID_LINE} />
-                <text x={PAD.left - 8} y={lineY + 4} textAnchor="end" className="text-xs" fill={TEXT_MUTED}>
+                <line x1={padLeft} x2={svgWidth - padRight} y1={lineY} y2={lineY} stroke={GRID_LINE} />
+                <text x={padLeft - Y_LABEL_GAP_PX} y={lineY + 4} textAnchor="end" className="text-xs" fill={TEXT_MUTED}>
                   {formatY(value)}
                 </text>
               </g>
@@ -314,7 +349,7 @@ export default function TrendChart({ series = [], yFormat, xFormat, height = 240
           })}
 
           {minY < 0 && (
-            <line x1={PAD.left} x2={svgWidth - PAD.right} y1={scaleY(0)} y2={scaleY(0)} stroke={GRID_LINE_SOFT} strokeWidth="1.5" />
+            <line x1={padLeft} x2={svgWidth - padRight} y1={scaleY(0)} y2={scaleY(0)} stroke={GRID_LINE_SOFT} strokeWidth="1.5" />
           )}
 
           {xKeys.map((key, index) => {

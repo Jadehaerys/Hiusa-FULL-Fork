@@ -95,6 +95,13 @@ describe('ForecastAccuracy', () => {
     expect(container.querySelectorAll('path[data-variant="actual"]')).toHaveLength(2);
   });
 
+  it('can shrink inside a grid so the wide table scrolls instead of widening the card past a phone screen', () => {
+    respond(block(1, 'Computing Society'));
+    render(<ForecastAccuracy />);
+
+    expect(screen.getByRole('region', { name: 'Forecast accuracy' })).toHaveClass('min-w-0');
+  });
+
   it('says there is not enough history when fewer than three months can be measured', async () => {
     respond(block(1, 'Computing Society', {
       rows: rows.slice(0, 2),
