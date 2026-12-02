@@ -101,14 +101,16 @@ class RecordingTextGenerator implements TextGenerator
 
     /**
      * Why one held-out case was answered by the template, from the calls and warnings recorded since the case began
-     * (the two counts taken before it ran). $rejection is the drafter's own word when it keeps one. The kinds are
+     * (the two counts taken before it ran). $rejection is the drafter's own word when it keeps one and $offender the
+     * value the runner found the guard objecting to in the model's text. A numeric guard logs its own value, which
+     * wins over both: it is the first guard to fail whenever it logs. The kinds are
      * template_engine, no_model_call, http_error, incomplete, unreachable, no_output_text, invalid_structured_output,
      * no_answer (the provider returned nothing and logged no cause) and guard_rejected (the model answered and the
      * drafter refused the text; a numeric guard also names the offending value).
      *
      * @return array<string, mixed>
      */
-    public function fallbackReason(int $callsFrom, int $warningsFrom, ?string $rejection = null): array
+    public function fallbackReason(int $callsFrom, int $warningsFrom, ?string $rejection = null, ?string $offender = null): array
     {
         $calls = array_slice($this->calls, $callsFrom);
         $warnings = array_slice($this->warnings, $warningsFrom);
@@ -129,8 +131,8 @@ class RecordingTextGenerator implements TextGenerator
         $last = end($calls);
         if ($last['engine_answered'] !== 'template') {
             $guard = $find('introduced a numeric value');
-            $value = $guard['context']['unexpected_value'] ?? null;
-            $why = $rejection ?? ($guard !== null ? 'numbers' : 'a guard that logs no value');
+            $value = $guard['context']['unexpected_value'] ?? $offender;
+            $why = $guard !== null ? 'numbers' : ($rejection ?? 'a guard that logs no value');
 
             return [
                 'kind' => 'guard_rejected',

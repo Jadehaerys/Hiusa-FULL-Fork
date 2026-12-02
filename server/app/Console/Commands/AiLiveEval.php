@@ -85,6 +85,9 @@ class AiLiveEval extends Command
     /** Index in the recorder from which the current feature's calls start. */
     private int $callsFrom = 0;
 
+    /** Index in the recorder from which the held-out case in progress starts. */
+    private int $caseCallsFrom = 0;
+
     private string $engine = 'claude';
 
     private ?string $lastError = null;
@@ -280,7 +283,7 @@ class AiLiveEval extends Command
     private function runHeldoutCase(string $method, array $case): array
     {
         $record = ['id' => $case['id'], 'facts' => null, 'text' => null, 'engine' => null, 'checks' => [], 'error' => null, 'fallback_reason' => null];
-        $callsFrom = count($this->recorder->calls);
+        $callsFrom = $this->caseCallsFrom = count($this->recorder->calls);
         $warningsFrom = count($this->recorder->warnings);
         try {
             $result = $this->{$method}($case);
@@ -288,7 +291,7 @@ class AiLiveEval extends Command
             $record['text'] = $result['text'] ?? null;
             $record['engine'] = $result['engine'] ?? null;
             if ($record['engine'] === 'template') {
-                $record['fallback_reason'] = $this->recorder->fallbackReason($callsFrom, $warningsFrom, $result['rejection'] ?? null);
+                $record['fallback_reason'] = $this->recorder->fallbackReason($callsFrom, $warningsFrom, $result['rejection'] ?? null, $result['rejected_value'] ?? null);
             }
             $record['checks'] = array_map(fn ($passed) => (bool) $passed, (array) ($result['checks'] ?? []));
         } catch (\Throwable $e) {
@@ -585,7 +588,113 @@ class AiLiveEval extends Command
             $checks['empty_semester_says_none'] = preg_match('/\bno events?\b/iu', $draft['sections']['accomplishments']) === 1;
         }
 
-        return ['facts' => $digest, 'text' => $text, 'engine' => $draft['engine'], 'checks' => $checks];
+        $why = $draft['engine'] === 'template' ? $this->semesterRejection($digest) : null;
+
+        return ['facts' => $digest, 'text' => $text, 'engine' => $draft['engine'], 'checks' => $checks, 'rejection' => $why['rejection'] ?? null, 'rejected_value' => $why['value'] ?? null];
+    }
+
+    /** The text of the model answer the case in progress got, or null when no model answered it. */
+    private function modelText(): ?string
+    {
+        $calls = array_slice($this->recorder->calls, $this->caseCallsFrom);
+        $last = $calls === [] ? null : end($calls);
+
+        return $last !== null && $last['engine_answered'] !== 'template' ? $last['output'] : null;
+    }
+
+    /**
+     * Which of the drafter's own guards refused the model's four sections, found again in the model's text with the
+     * same helpers the drafter uses. A number the facts lack is not looked for here: that guard logs its own value.
+     *
+     * @param  array<string, mixed>  $digest
+     * @return array{rejection: string, value: ?string}|null
+     */
+    private function semesterRejection(array $digest): ?array
+    {
+        $raw = $this->modelText();
+        if ($raw === null) {
+            return null;
+        }
+        $data = json_decode($raw, true);
+        if (! is_array($data)) {
+            return ['rejection' => 'not_json', 'value' => null];
+        }
+
+        $sections = [];
+        foreach (SemesterNarrativeDrafter::SECTIONS as $key) {
+            $text = is_string($data[$key] ?? null) ? $this->recorder->plainText($data[$key]) : '';
+            if ($text === '') {
+                return ['rejection' => 'empty', 'value' => $key];
+            }
+            $words = SemesterNarrativeDrafter::words($text);
+            if ($words > SemesterNarrativeDrafter::MAX_WORDS) {
+                return ['rejection' => 'length', 'value' => "{$key}: {$words} words, the limit is ".SemesterNarrativeDrafter::MAX_WORDS];
+            }
+            $sections[$key] = $text;
+        }
+
+        $all = implode("\n", $sections);
+        if (! SemesterNarrativeDrafter::quotesOnlySuppliedTitles($all, $digest)) {
+            $known = array_map('mb_strtolower', SemesterNarrativeDrafter::suppliedTitles($digest));
+            preg_match_all('/["\x{201C}]([^"\x{201C}\x{201D}]{1,300})["\x{201D}]/u', $all, $quoted);
+            $unknown = collect($quoted[1])->first(fn (string $phrase) => ! in_array(mb_strtolower(trim($phrase)), $known, true));
+
+            return ['rejection' => 'quote', 'value' => $unknown];
+        }
+        foreach (collect($digest['events'] ?? [])->where('status', 'cancelled')->pluck('title')->filter()->all() as $title) {
+            if (SemesterNarrativeDrafter::describesCancelledAsHeld($all, [$title])) {
+                return ['rejection' => 'cancelled', 'value' => $title];
+            }
+        }
+        if (($digest['events'] ?? []) === [] && preg_match('/\bno events?\b/iu', $sections['accomplishments']) !== 1) {
+            return ['rejection' => 'empty_semester', 'value' => null];
+        }
+
+        return null;
+    }
+
+    /**
+     * The word, name or length the review note drafter refused the model's text for, found again in that text; null
+     * for a guard that logs its own value (numbers) or when it cannot be found.
+     *
+     * @param  array<string, mixed>  $facts  the facts as the drafter shaped them
+     */
+    private function reviewNoteOffender(?string $rejection, array $facts): ?string
+    {
+        $raw = $this->modelText();
+        if ($raw === null || $rejection === null) {
+            return null;
+        }
+        $text = $this->recorder->plainText($raw);
+
+        if ($rejection === 'length') {
+            return ReviewNoteDrafter::wordCount($text).' words, the limit is '.ReviewNoteDrafter::MAX_WORDS;
+        }
+        if ($rejection === 'decision') {
+            $pattern = in_array($facts['decision'] ?? '', ['approved', 'resolved'], true) ? '/\b(returned|rejected)\b/iu' : '/\b(approved|accepted|cleared)\b/iu';
+
+            return preg_match($pattern, $text, $found) === 1 ? mb_strtolower($found[1]) : null;
+        }
+        if ($rejection === 'names') {
+            $allowed = array_map(fn (array $mark) => mb_strtolower((string) $mark['requirement']), $facts['marks'] ?? []);
+            $allowed[] = mb_strtolower((string) ($facts['subject']['title'] ?? ''));
+            $allowed[] = mb_strtolower((string) ($facts['subject']['organization'] ?? ''));
+            foreach ($facts['findings'] ?? [] as $finding) {
+                preg_match_all('/"([^"]{1,300})"/u', (string) $finding, $names);
+                foreach ($names[1] as $name) {
+                    $allowed[] = mb_strtolower(trim($name));
+                }
+            }
+            preg_match_all('/["\x{201C}\x{201D}]([^"\x{201C}\x{201D}]{1,1200})["\x{201C}\x{201D}]/u', $text, $quoted);
+            $unknown = collect($quoted[1])->first(fn (string $span) => ! in_array(mb_strtolower(trim($span)), $allowed, true));
+            if ($unknown !== null) {
+                return $unknown;
+            }
+
+            return collect($facts['unmarked_requirements'] ?? [])->first(fn ($name) => mb_strlen((string) $name) >= 3 && mb_stripos($text, (string) $name) !== false);
+        }
+
+        return null;
     }
 
     /**
@@ -638,6 +747,7 @@ class AiLiveEval extends Command
             'text' => $text,
             'engine' => $draft['engine'],
             'rejection' => $draft['rejection'],
+            'rejected_value' => $draft['engine'] === 'template' ? $this->reviewNoteOffender($draft['rejection'], $draft['facts']) : null,
             'checks' => [
                 'names_supplied_only' => ReviewNoteDrafter::namesAreSupplied($text, $draft['facts']),
                 'no_unsupplied_number' => GroundingCheck::check($text, (string) json_encode($draft['facts'], JSON_UNESCAPED_UNICODE))['violations'] === [],

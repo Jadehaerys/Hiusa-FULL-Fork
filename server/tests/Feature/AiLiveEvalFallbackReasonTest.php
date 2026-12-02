@@ -75,4 +75,62 @@ class AiLiveEvalFallbackReasonTest extends TestCase
         $this->assertSame('groq', $ok['engine']);
         $this->assertNull($ok['fallback_reason'], 'a case a model answered carries no fallback reason');
     }
+
+    public function test_a_refused_review_note_names_the_word_the_guard_objected_to(): void
+    {
+        config()->set('services.anthropic.key', '');
+        config()->set('services.groq.key', 'groq-test-key');
+        config()->set('services.groq.url', 'https://groq.test/v1/responses');
+        Http::fake(['groq.test/*' => Http::response(['id' => 'resp_1', 'model' => 'groq-model-under-test', 'output_text' => 'The Programming Contest has been returned. The Activity Proposal is accepted but the budget page is missing.'])]);
+
+        $dir = sys_get_temp_dir().'/hiusa-fallback-reason-'.bin2hex(random_bytes(4));
+        mkdir($dir);
+        $file = "{$dir}/review-notes.test.json";
+        $record = "{$dir}/heldout-review_note-test.json";
+        file_put_contents($file, json_encode(['feature' => 'review_note', 'cases' => [$this->reviewCase('rn-word')]]));
+
+        $this->artisan('ai:live-eval', ['--engine' => 'groq', '--heldout' => $file, '--out' => $dir])->assertSuccessful();
+
+        $case = json_decode((string) file_get_contents($record), true)['cases'][0];
+        unlink($file);
+        unlink($record);
+        rmdir($dir);
+
+        $this->assertSame('template', $case['engine'], (string) $case['error']);
+        $this->assertSame('guard_rejected', $case['fallback_reason']['kind']);
+        $this->assertSame('decision', $case['fallback_reason']['drafter_rejection']);
+        $this->assertSame('accepted', $case['fallback_reason']['offending_value']);
+    }
+
+    public function test_a_refused_semester_narrative_names_the_section_that_ran_over(): void
+    {
+        config()->set('services.anthropic.key', '');
+        config()->set('services.groq.key', 'groq-test-key');
+        config()->set('services.groq.url', 'https://groq.test/v1/responses');
+        $long = trim(str_repeat('The society held its events. ', 30));
+        $sections = ['accomplishments' => 'The society held one event.', 'implementation' => $long, 'evaluation' => 'It went well.', 'next_semester_plan' => 'Plan more events.'];
+        Http::fake(['groq.test/*' => Http::response(['id' => 'resp_1', 'model' => 'groq-model-under-test', 'output_text' => json_encode($sections)])]);
+
+        $dir = sys_get_temp_dir().'/hiusa-fallback-reason-'.bin2hex(random_bytes(4));
+        mkdir($dir);
+        $file = "{$dir}/semester-narrative.test.json";
+        $record = "{$dir}/heldout-semester_narrative-test.json";
+        file_put_contents($file, json_encode(['feature' => 'semester_narrative', 'cases' => [[
+            'id' => 'sn-long', 'organization' => 'Computer Science Society', 'semester' => '1st Semester 2026-2027',
+            'events' => [['title' => 'Programming Contest', 'date' => '2026-09-12', 'status' => 'completed', 'attendance' => 120, 'budget_allocated' => 25000, 'budget_used' => 18400]],
+            'expect' => ['titles' => ['Programming Contest']],
+        ]]]));
+
+        $this->artisan('ai:live-eval', ['--engine' => 'groq', '--heldout' => $file, '--out' => $dir])->assertSuccessful();
+
+        $case = json_decode((string) file_get_contents($record), true)['cases'][0];
+        unlink($file);
+        unlink($record);
+        rmdir($dir);
+
+        $this->assertSame('template', $case['engine'], (string) $case['error']);
+        $this->assertSame('guard_rejected', $case['fallback_reason']['kind']);
+        $this->assertSame('length', $case['fallback_reason']['drafter_rejection']);
+        $this->assertStringStartsWith('implementation: 150 words', $case['fallback_reason']['offending_value']);
+    }
 }
