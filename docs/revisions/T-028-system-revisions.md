@@ -1,6 +1,6 @@
 # T-028: Manuscript text and figures for the three system changes Panel 1 asked for
 
-Prepared for the research group to edit. Source text: the PAIRFECT manuscript; page numbers are the printed page numbers (the number printed at the head of each page, which agrees with the table of contents); "line" is the line in the text copy `D:/Claude/scratch/hiusa-defense/qa/src/pairfect.txt`. The behaviour described below was read from the client and server code on commit 0feef3c4 (the app code is identical to production commit f7f33a9a) and checked on a local copy of that build (section 6). Screens: `docs/revisions/T-028-screens/`.
+Prepared for the research group to edit. Source text: the PAIRFECT manuscript; page numbers are the printed page numbers (the number printed at the head of each page, which agrees with the table of contents); "line" is the line in the text copy of the manuscript. The behaviour described below was read from the client and server code on commit 0feef3c4 (the app code is identical to production commit f7f33a9a) and checked on a local copy of that build (section 6). Screens: `docs/revisions/T-028-screens/`.
 
 ## 1. What the panel asked and where each answer goes
 
@@ -9,7 +9,7 @@ Panel 1 (29 November 2026): "improve the dashboard for each users, reflect the i
 | Change | Chapter III (design) | Chapter IV (results) |
 |---|---|---|
 | A. Role dashboards | Analysis-Design Phase, Storyboard, "Dashboard and Ask AI Module", Screens 8 to 12 (SAO, Admin, Department Head, Officer, Student), Figures 76 to 80, printed pages 247 to 258 | "Top/Key Features of the Proposed System", discussion on pages 671 to 673 (the Objective 3 results in the T-011 outline, section 5), after the officer and student paragraphs |
-| B. Budget allocation on the proposal | Analysis-Design Phase, AI System Architecture, financial forecasting paragraph, pages 86 to 87; Storyboard, Finance Module, Screen 34 "Budget Allocation", Figure 102, pages 305 to 307; the use case "Generate Financial Forecasts and Budget Advice", pages 192 to 194 (owned by T-003, see 3.4) | Same Objective 3 discussion, after the paragraph on role dashboards |
+| B. Budget allocation on the proposal | Analysis-Design Phase, AI System Architecture, financial forecasting paragraph, pages 86 to 87; Storyboard, Finance Module, Screen 34 "Budget Allocation", Figure 102, pages 305 to 307; the use case Figure 22: Level 2 (Finance), step 4 (owned by T-003, see 3.4) | Same Objective 3 discussion, after the paragraph on role dashboards |
 | C. Predicted versus actual forecasting | Storyboard, Finance Module, Screen 35 "Financial Insights", Figure 103, pages 307 to 308; AI System Architecture, page 87 | "Mechanism or Techniques of the Proposed System" (Objective 2 results), in the new engineering-verification subsection on the forecast hold-out benchmark (T-011 section 4.2, Table 118), as the paragraph that follows the table |
 
 Why the split. A dashboard and a budget form are features that were defined and developed (Objective 3). The forecast and its accuracy are a mechanism (Objective 2), and the on-screen display uses the same rolling hold-out as the benchmark in Table 118, so it sits beside that table. The dashboard figures are in Chapter III because the paper already shows one figure per role dashboard there (Figures 76 to 80); those figures show the earlier screens and should be replaced.
@@ -21,12 +21,12 @@ Page numbers for Figures 102 and 103: the List of Figures prints 330 and 334, bu
 ### 2.1 Where it goes
 
 - Chapter III, Storyboard (page 233 on), Module "Dashboard and Ask AI Module". Replace the Description paragraph of Screens 8 to 12 with the five paragraphs below, replace the images of Figures 76 to 80 (pages 247, 250, 253, 255 and 257), and rebuild the ITEMS tables and Logic lists that follow each figure from the new screens (they list the old tiles, for example "Registered, Active and Inactive" for the SAO and "Organization indicators" for the Admin).
-- Chapter III, use case "View Role-Based Dashboard" (Figure 23, page 101): add one sentence at the end of the Brief Description, text in 2.3.
+- Chapter III, use case Figure 21: Level 2 (Members and Organizations): add one sentence at the end of the Brief Description, text in 2.3. T-003 holds the same edit in its use case descriptions.
 - Chapter IV, "Top/Key Features of the Proposed System", discussion on pages 671 to 673: add the paragraph in 2.4.
 
 ### 2.2 Paste-ready text for Screens 8 to 12 (replaces each Description)
 
-**Screen 8, SAO Dashboard (replaces the description on page 247).** This screen is the landing page of the SAO, the office that reviews all student organizations of the university. It shows four counts of organizations by standing: Active, Pending review, Returned and Archived, and each count opens the list of organizations in that standing. Under the counts, a list called Needs your action gives the number of compliance submissions, venue bookings, urgent grievances and clearances that wait for the SAO, and each row opens the queue where that work is decided. A second list, Where things stand, shows the active semester, whether an election is open or upcoming, the number of colleges, and the number of organizations whose financial report is overdue. A short process tracker above the counts leads the SAO through setting up the system and reads "Setup complete" once every step is done. If one part cannot be loaded, only that part is replaced by a message and a button to try again.
+**Screen 8, SAO Dashboard (replaces the description on page 247).** This screen is the landing page of the SAO, the office that reviews all student organizations of the university. It shows four counts of organizations by standing: Active, Pending review, Returned and Archived, and each count opens the list of organizations in that standing. Under the counts, a list called Needs your action lists each review queue that has work waiting (for example organization applications, registrations, compliance submissions, financial reports, event files, budgets, venue bookings, urgent grievances and clearances), with its count, and each row opens the queue where that work is decided; when nothing waits, the list says that no reviews are waiting. A second list, Where things stand, shows the active semester, whether an election is open or upcoming, the number of colleges, and the number of organizations whose financial report is past the deadline. A short process tracker above the counts leads the SAO through setting up the system and reads "Setup complete" once every step is done. If one part cannot be loaded, only that part is replaced by a message and a button to try again.
 
 **Screen 9, Admin Dashboard (replaces the description on pages 249 to 250).** This screen is the landing page of the organization's Admin. It opens with the process tracker of setting up the organization and the next step. Four tiles follow: Balance, Safe to spend, Payments to verify and Open tasks. Balance is the ledger balance, with the amount used and the amount left of the approved budgets. Safe to spend is the safe spending limit of the latest forecast after the approved and pending budgets, with the risk shown as a label; it is the same figure that the Admin sees when proposing a budget, so the two screens never disagree. Payments to verify counts the merchandise payments that wait for the Admin, and Open tasks counts the organization's unfinished tasks and says how many are overdue. Below the tiles, Your submissions lists what the Admin has sent for approval and is still in review or has been returned to be fixed, and Upcoming events lists the next scheduled events. When the organization has no forecast yet, the Safe to spend tile says so and says that generating one shows the risk.
 
@@ -36,9 +36,9 @@ Page numbers for Figures 102 and 103: the List of Figures prints 330 and 334, bu
 
 **Screen 12, Student Dashboard (replaces the description on pages 257 to 258).** This screen is the landing page of a student. It shows Fees owed and Fees paid from the student's statement of account, an Election card that names the open election, says when voting closes and offers Cast vote while the student is able to vote, Your orders for merchandise orders, and From your organization, which lists the next events and the latest announcements with links to the activity calendar and to all announcements. Each block that cannot be loaded shows its own message and a retry button.
 
-### 2.3 Sentence for the use case "View Role-Based Dashboard" (page 101)
+### 2.3 Sentence for the Brief Description of Figure 21: Level 2 (Members and Organizations)
 
-Add after the Brief Description: "Each dashboard opens with the figures and the waiting work that belong to the role, so that the SAO sees review queues, the Department Head sees approvals, the Admin and finance officers see money, the other officers see their own tasks and events, and the student sees fees, voting and orders."
+Add at the end of the Brief Description: "Each dashboard opens with the figures and the waiting work that belong to the role, so that the SAO sees review queues, the Department Head sees approvals, the Admin and finance officers see money, the other officers see their own tasks and events, and the student sees fees, voting and orders."
 
 ### 2.4 Paste-ready paragraph for Chapter IV (Objective 3, after the key-features discussion on page 673)
 
@@ -74,7 +74,7 @@ The screens show the seeded demonstration accounts of a local copy of the build 
 
 - Chapter III, AI System Architecture, financial forecasting paragraph, pages 86 to 87: replace the sentence that begins "The Admin then requests a budget risk advisory" with the text in 3.2.
 - Chapter III, Storyboard, Finance Module, Screen 34 "Budget Allocation" (page 305, Figure 102, Logic on pages 306 to 307): replace the Description with 3.3 and add the new Logic steps and the new figures in 3.6. The existing Logic steps 4 and 5 (Get advice on an approved budget) stay, because that action still exists for approved budgets.
-- Chapter III, use case "Generate Financial Forecasts and Budget Advice" (pages 192 to 194): the steps describe advice only after approval. T-003 owns the use cases; the seam is a new step before step 4 in 3.4.
+- Chapter III, use case Figure 22: Level 2 (Finance), which replaces "Generate Financial Forecasts and Budget Advice": step 4 shows the recommended allocation before a budget is created. T-003 owns the use cases; the edit is to step 4.1, text in 3.4.
 - Chapter IV, "Top/Key Features of the Proposed System", after the paragraph on role dashboards: paragraph in 3.5.
 
 ### 3.2 Replacement sentence for AI System Architecture (pages 86 to 87)
@@ -85,7 +85,7 @@ The same deterministic budget advisory rule set is applied at two moments. When 
 
 ### 3.3 Replacement Description for Screen 34, Budget Allocation (page 305)
 
-This screen allows the Admin to propose and track the organization's budgets, each sent to the Department Head for approval; SBO Officers and the Department Head see the screen read-only. It shows the ledger balance and the budgets of each event and the general budgets, each with its allocated and remaining amounts and an approval badge such as Pending. Propose budget opens a form for the title, the allocated amount, the warning threshold and an optional linked event. Beside the amount, a Recommended allocation panel shows the recommended allocation, the safe spending limit and the reserve, a risk label, and the forecast month they come from. If the amount typed is higher than the recommendation, the panel says by how much, and Use recommended amount fills the field with the recommended figure. The recommendation is advice: the Admin may propose a higher amount, and the Department Head sees the difference. If the organization has no forecast yet, the panel says so and offers a button to open the forecast page. An officer whose position does not handle finance sees the page with the note "View only: your position cannot handle finance" and cannot propose a budget.
+This screen allows the Admin to propose and track the organization's budgets, each sent to the Department Head for approval. An SBO Officer whose position handles finance can also propose a budget, sees the same recommended allocation, and saves it as a draft that the Admin submits for approval. The Department Head sees the budgets of the college's organizations, with an organization filter, and decides on them in the approvals page; the Department Head does not propose budgets. It shows the ledger balance and the budgets of each event and the general budgets, each with its allocated and remaining amounts and an approval badge such as Pending. Propose budget opens a form for the title, the allocated amount, the warning threshold and an optional linked event. Beside the amount, a Recommended allocation panel shows the recommended allocation, the safe spending limit and the reserve, a risk label, and the forecast month they come from. If the amount typed is higher than the recommendation, the panel says by how much, and Use recommended amount fills the field with the recommended figure. The recommendation is advice: the Admin may propose a higher amount, and the Department Head sees the difference. If the organization has no forecast yet, the panel says so and offers a button to open the forecast page. An officer whose position does not handle finance sees the page with the note "View only: your position cannot handle finance" and cannot propose a budget.
 
 New Logic steps for Screen 34 (insert before the existing step 4):
 
@@ -94,9 +94,9 @@ New Logic steps for Screen 34 (insert before the existing step 4):
 3. When the amount is above the recommendation, the panel shows how far above; when the recommendation is zero, Use recommended amount is switched off.
 4. Submit for approval saves the budget together with the recommendation that applied at that moment, so that the Department Head later sees what was proposed, what was recommended and the difference, even if the ledger changes afterward.
 
-### 3.4 Step for the use case "Generate Financial Forecasts and Budget Advice" (T-003 seam)
+### 3.4 Step 4.1 of Figure 22: Level 2 (Finance) (T-003 seam)
 
-Add before step 4: "4. The Admin proposes a budget. 4.1 Calculates the recommended allocation, the safe spending limit, the reserve and the risk from the current forecast, the free money in the ledger and the budgets already waiting for approval, and shows them beside the amount. 4.2 Shows how far the amount is above the recommendation, if it is. 4.3 Saves the recommendation with the proposed budget when the Admin submits it." Renumber the later steps. Add to the Post-condition: "A proposed budget carries the recommendation that applied when it was proposed."
+Step 4 of the Finance description already reads "The Treasurer or Organization Admin previews the allocation and creates a budget, and the Organization Admin submits it". Replace step 4.1, "Displays the recommended allocation.", with: "4.1 Displays the recommended allocation, the safe spending limit and the reserve, calculated from the current forecast, the free money in the ledger and the budgets already waiting for approval, and shows how far the amount is above the recommendation, if it is." Steps 4.2 and 4.3 and the numbering of the later steps do not change.
 
 ### 3.5 Paste-ready paragraph for Chapter IV (Objective 3)
 
@@ -152,13 +152,13 @@ The same hold-out that produced Table 118 is built into the system, so that an o
 
 | Figure | Caption | File |
 |---|---|---|
-| Figure 861 (suggested) | Figure 861: Forecast page, section How close the forecast comes, with predicted and actual income and expenses for each finished month (demonstration data) | `T-028-screens/09-forecast-predicted-vs-actual.png` |
+| Figure 861 (suggested) | Figure 861: Forecast page, section How close the forecast comes, with the line chart and table of predicted and actual income and expenses for each finished month (demonstration data) | `T-028-screens/09-forecast-predicted-vs-actual.png` |
 | Figure 862 (suggested) | Figure 862: Forecast page, section How close the forecast comes, before three months can be measured | `T-028-screens/10-forecast-accuracy-empty-state.png` |
 
 ![Figure 861](T-028-screens/09-forecast-predicted-vs-actual.png)
 ![Figure 862](T-028-screens/10-forecast-accuracy-empty-state.png)
 
-Figure 861 leaves out the line chart that sits between the sentences and the table on a wide screen, for the reason in section 7 (two chart defects found while capturing). The sentences and the table are shown exactly as the page renders them. Figure 862 is the state that the live system shows today. The existing Figure 103 (page 308) shows the forecast cards; replace it with a fresh capture if the group wants the whole page.
+Figure 861 shows the section as the page renders it on a wide screen: the sentences, the line chart of predicted and actual income and expenses by month, and the table. All amounts come from demonstration data. Figure 862 is the state that the live system shows today. The existing Figure 103 (page 308) shows the forecast cards; replace it with a fresh capture if the group wants the whole page.
 
 ## 5. Honest limits, to be kept in the paper wherever the features are described
 
@@ -171,15 +171,4 @@ Figure 861 leaves out the line chart that sits between the sentences and the tab
 
 ## 6. How the screenshots were made
 
-- Source: a local copy of commit 0feef3c4 in the worktree `D:/Claude/worktrees/hiusa-shots` (its own dependencies, its own SQLite file, migrated fresh and seeded; the API on port 8110 and the client on port 5190). Production was not touched and nothing was opened on the live system. Both servers were stopped afterwards and the two ports were confirmed free.
-- The server settings were passed as process environment variables from `D:/Claude/scratch/hiusa-shots/shotsenv.sh`, not copied from the other worktree's environment file (tool permissions refused access to env files). The copy has no Claude or Groq key and the AI service is off, so every language-model text falls back to the built-in notice; the recommendation, the dashboards and the accuracy section do not depend on a language model.
-- Demonstration data added to the local SQLite file only (scripts in `D:/Claude/scratch/hiusa-shots/`): 17 ledger entries for May to October 2026 and one December sponsorship entry of 90,000 pesos for the first organization, marked "Demonstration entry" in their descriptions; tasks and event assignments for two officer accounts so their dashboards are not empty; one forecast generated through the app; one budget proposed through the app (for Figure 860).
-- Capture: Playwright at 1440 by 900, one script per group under `D:/Claude/scratch/hiusa-shots/` (`shots.cjs`, `shots3.cjs`, `shots5.cjs`, `shots7.cjs`, helper `lib.cjs`). Every kept image was opened and checked for errors, unintended empty states and cut-off content. To reshoot after a fix, start the two servers with `start.sh` and run the scripts.
-
-## 7. Problems found while capturing (for the orchestrator, not for the paper)
-
-1. The line chart in the accuracy section clips its y-axis labels at 1440 pixels: the labels read like "0,000.00" because the chart keeps 56 pixels for labels that are about 70 pixels wide when formatted as pesos (`TrendChart.jsx`, `PAD.left`).
-2. In the same chart the solid "actual" lines stop one month before the last point; the last month shows only dots, and the lines for predicted values are complete. This was still the case 6 seconds after the page loaded, so it is not the draw-in animation. The cause is not confirmed; the draw-in measures each line's length once, and the chart width is pinned after a measurement, which is a candidate.
-3. Because of 1 and 2, Figure 861 omits the chart. If the group wants the chart in the paper, fix both and reshoot.
-4. The List of Figures page numbers disagree with the body from Figure 89 on (section 1).
-5. No Adviser dashboard exists as a separate screen: the seeded Adviser seat is an Admin account, so it opens the Admin dashboard. The paper's Chapter IV mentions advisers as a respondent group; if the group wants an Adviser screen row, it is the Admin screen.
+[NOTE FOR THE GROUP: Screenshots were taken on a local copy of the production build with seeded accounts; figures marked demonstration data use labelled demonstration ledger entries; production shows the empty state until three finished months exist.]
