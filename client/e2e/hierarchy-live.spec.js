@@ -3,6 +3,7 @@ import process from 'node:process';
 import { expect, test } from '@playwright/test';
 import { ensureOpenSemester, newStudent, randomPassword } from './support/pipeline.js';
 import { acceptEveryRequirement, applicationLink, flagRequirement } from './support/review.js';
+import { activeSemester, semesterDay } from './support/semester.js';
 import { SHOTS, PSITS_ORGANIZATION_ID, SAO, HEAD_CCS, HEAD_CBE, PSITS_ADMIN, STUDENT, apiUrl, bearer, apiLogin, collect, liveEnabled, newSink, apiAs, pdfFile, shot, uiLogin, clickAndCaptureOpenedPdf, openRowMenu } from './support/live.js';
 
 // Drives the SAO / college / organization hierarchy end to end in a real browser:
@@ -573,12 +574,15 @@ test('Step 13a: Admin delete controls on Events, Finance budgets and Tasks', asy
   const { page } = await roleContext(browser, 'PSITS_ADMIN', PSITS_ADMIN);
   const admin = await apiLogin(request, PSITS_ADMIN);
   const stamp = Date.now();
+  // Event days inside the active semester, which the app requires; they follow the date of the run.
+  const semester = await activeSemester(await apiAs(PSITS_ADMIN));
+  const [throwawayDay, heldDay] = [12, 13].map((offset) => semesterDay(offset, semester));
   const eventTitle = `E2E throwaway event ${stamp}`;
   const budgetTitle = `E2E throwaway budget ${stamp}`;
 
   const eventResponse = await request.post(`${apiUrl}/events`, {
     headers: bearer(admin.token),
-    data: { title: eventTitle, description: 'throwaway', start_time: '2026-11-20T09:00:00', end_time: '2026-11-20T11:00:00', location: 'E2E hall', planning_details: { venue_type: 'off_campus' } },
+    data: { title: eventTitle, description: 'throwaway', start_time: `${throwawayDay}T09:00:00`, end_time: `${throwawayDay}T11:00:00`, location: 'E2E hall', planning_details: { venue_type: 'off_campus' } },
   });
   console.log('THROWAWAY EVENT create ->', eventResponse.status(), (await eventResponse.text()).slice(0, 160));
   const budgetResponse = await request.post(`${apiUrl}/budgets`, { headers: bearer(admin.token), data: { title: budgetTitle, allocated_amount: 100, warning_threshold: 50 } });
@@ -610,13 +614,13 @@ test('Step 13a: Admin delete controls on Events, Finance budgets and Tasks', asy
   const heldTitle = `E2E held-venue event ${stamp}`;
   const heldResponse = await request.post(`${apiUrl}/events`, {
     headers: bearer(admin.token),
-    data: { title: heldTitle, description: 'throwaway', start_time: '2026-11-21T09:00:00', end_time: '2026-11-21T11:00:00', location: venue.name, planning_details: { venue_type: 'on_campus', venue_id: venue.id } },
+    data: { title: heldTitle, description: 'throwaway', start_time: `${heldDay}T09:00:00`, end_time: `${heldDay}T11:00:00`, location: venue.name, planning_details: { venue_type: 'on_campus', venue_id: venue.id } },
   });
   expect([200, 201], 'the held-venue event is created').toContain(heldResponse.status());
   const held = await heldResponse.json();
   const bookingResponse = await request.post(`${apiUrl}/venue-bookings`, {
     headers: bearer(admin.token),
-    data: { venue_id: venue.id, event_id: held.id, start_time: '2026-11-21T09:00:00+08:00', end_time: '2026-11-21T11:00:00+08:00' },
+    data: { venue_id: venue.id, event_id: held.id, start_time: `${heldDay}T09:00:00+08:00`, end_time: `${heldDay}T11:00:00+08:00` },
   });
   expect(bookingResponse.status(), 'the venue booking for the held-venue event').toBe(201);
   const booking = await bookingResponse.json();

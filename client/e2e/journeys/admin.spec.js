@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { HEAD_CCS, PSITS_ADMIN, SAO, STUDENT, apiAs, liveEnabled, pdfFile, shot, uiLogin } from '../support/live.js';
 import { newStudent } from '../support/pipeline.js';
+import { activeSemester, fitToSemester, manilaStamp, semesterDay } from '../support/semester.js';
 
 // ADMIN acceptance journeys from docs/UX_FLOW.md section 9. Each runs at 1440 and 390 px, starts at the
 // Admin home after a real sign-in, counts only mouse or tap actions (typing, selecting a value in a form
@@ -74,21 +75,16 @@ async function openLeaf(t, page, width, group, leaf) {
   await t.tap(page.getByRole('link', { name: leaf, exact: true }).first(), leaf);
 }
 
-function localDate(offsetDays) {
-  const d = new Date();
-  d.setDate(d.getDate() + offsetDays);
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+// A calendar day offsetDays from today, kept inside the active semester: the app refuses event dates outside it.
+async function localDate(offsetDays) {
+  return semesterDay(offsetDays, await activeSemester(await signedApi(PSITS_ADMIN)));
 }
 
-function stamp(date) {
-  const p = (n) => String(n).padStart(2, '0');
-  return `${date.getFullYear()}-${p(date.getMonth() + 1)}-${p(date.getDate())}T${p(date.getHours())}:${p(date.getMinutes())}:00`;
-}
-
-// An event window relative to now, in the app's local wall clock.
-function eventWindow(startHours, durationHours) {
+// An event window relative to now, in the app's Manila wall clock, clamped to the active semester.
+async function eventWindow(admin, startHours, durationHours) {
   const start = new Date(Date.now() + startHours * 3600 * 1000);
-  return { start_time: stamp(start), end_time: stamp(new Date(start.getTime() + durationHours * 3600 * 1000)) };
+  const fitted = fitToSemester(start, new Date(start.getTime() + durationHours * 3600 * 1000), await activeSemester(admin));
+  return { start_time: manilaStamp(fitted.start), end_time: manilaStamp(fitted.end) };
 }
 
 async function approveEvent(reviewer, eventId, who) {
@@ -107,7 +103,7 @@ async function sendToSao(admin, eventId) {
 }
 
 async function seedEvent(admin, title, extra = {}) {
-  const res = await admin.post('/events', { title, description: 'Seeded for a journey.', location: 'Room 1', requires_budget: false, ...eventWindow(24 * 20, 3), ...extra });
+  const res = await admin.post('/events', { title, description: 'Seeded for a journey.', location: 'Room 1', requires_budget: false, ...(await eventWindow(admin, 24 * 20, 3)), ...extra });
   if (res.status !== 201) throw new Error(`Could not seed event ${title}: ${res.status} ${JSON.stringify(res.body).slice(0, 300)}`);
   return res.body;
 }
@@ -172,9 +168,9 @@ for (const viewport of VIEWPORTS) {
       await t.tap(page.getByRole('button', { name: 'New event' }).first(), 'New event');
       const form = page.getByRole('main');
       await form.locator('#event-title').fill(title);
-      await form.locator('#event-start-date').fill(localDate(30));
+      await form.locator('#event-start-date').fill(await localDate(30));
       await form.locator('#event-start-time').fill('09:00');
-      await form.locator('#event-end-date').fill(localDate(30));
+      await form.locator('#event-end-date').fill(await localDate(30));
       await form.locator('#event-end-time').fill('12:00');
       await form.locator('#event-campus-venue').selectOption({ index: 1 });
       await attachEventRequirements(form);
@@ -257,9 +253,9 @@ for (const viewport of VIEWPORTS) {
       for (const other of (listed.body?.data ?? []).filter((e) => e.status === 'ongoing')) await setStatus(admin, other.id, 'completed');
       const ongoingTitle = `Journey ongoing ${width} ${RUN}`;
       const completedTitle = `Journey completed ${width} ${RUN}`;
-      const ongoing = await approvedEvent(ongoingTitle, eventWindow(-1, 20));
+      const ongoing = await approvedEvent(ongoingTitle, await eventWindow(admin, -1, 20));
       await setStatus(admin, ongoing.event.id, 'ongoing');
-      const completed = await approvedEvent(completedTitle, eventWindow(-24 * 3, 3));
+      const completed = await approvedEvent(completedTitle, await eventWindow(admin, -24 * 3, 3));
       await setStatus(admin, completed.event.id, 'ongoing');
       await setStatus(admin, completed.event.id, 'completed');
 
@@ -377,9 +373,9 @@ for (const viewport of VIEWPORTS) {
       await t.tap(page.getByRole('button', { name: 'New event' }).first(), 'New event');
       const form = page.getByRole('main');
       await form.locator('#event-title').fill(`Journey first event ${width} ${RUN}`);
-      await form.locator('#event-start-date').fill(localDate(30));
+      await form.locator('#event-start-date').fill(await localDate(30));
       await form.locator('#event-start-time').fill('09:00');
-      await form.locator('#event-end-date').fill(localDate(30));
+      await form.locator('#event-end-date').fill(await localDate(30));
       await form.locator('#event-end-time').fill('12:00');
       await form.locator('#event-campus-venue').selectOption({ index: 1 });
       await attachEventRequirements(form);

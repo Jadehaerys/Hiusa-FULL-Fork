@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { OFFICER_BOOKER, PSITS_ADMIN, SAO, apiAs, collect, liveEnabled, newSink, uiLogin } from './support/live.js';
+import { activeSemester, semesterDay } from './support/semester.js';
 
 // The Admin and the Officer book venues from /dashboard/venues. This checks, against a real API, that the
 // availability timeline still shows who holds a slot, that a clashing request is refused with the server's
@@ -87,7 +88,8 @@ test('Admin books a venue from an event and the booking is linked and withdrawn 
   collect(page, 'ADMIN', sink);
   const api = await apiAs(PSITS_ADMIN);
   const venue = (await api.get('/venues?per_page=100')).body.data.find((item) => item.is_active !== false);
-  const day = manilaDay(6);
+  // An event day inside the active semester: the app refuses event dates outside it.
+  const day = semesterDay(6, await activeSemester(api));
   const title = `E2E venue picker event ${Date.now()}`;
   const event = await api.post('/events', {
     title, description: 'throwaway', start_time: `${day}T14:00:00`, end_time: `${day}T16:00:00`, location: venue.name,
