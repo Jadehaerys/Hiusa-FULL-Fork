@@ -1,5 +1,5 @@
-import { fireEvent, render, screen, within } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import TrendChart from './TrendChart';
 
 const peso = (value) => `₱${Number(value).toLocaleString()}`;
@@ -25,7 +25,15 @@ const FORECAST_SERIES = {
   ],
 };
 
+const pesoCents = (value) => `₱${Number(value).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+
 describe('TrendChart', () => {
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.restoreAllMocks();
+    delete SVGElement.prototype.getTotalLength;
+  });
+
   it('renders an accessible table fallback with the right values', () => {
     render(<TrendChart title="Income trend" series={[ACTUAL_SERIES]} yFormat={peso} />);
 
@@ -170,5 +178,59 @@ describe('TrendChart', () => {
     const endLabel = container.querySelector('svg text.font-semibold');
     expect(endLabel.firstChild.textContent).toBe('This is a v…');
     expect(within(endLabel).getByText(longLabel, { selector: 'title' })).toBeInTheDocument();
+  });
+
+  it('leaves room on the left for the widest y-axis label so peso amounts are not clipped', () => {
+    const { container } = render(
+      <TrendChart
+        title="Cash"
+        series={[{ key: 'a', label: 'A', points: [{ x: '2026-01', y: 0 }, { x: '2026-02', y: 40000 }] }]}
+        yFormat={pesoCents}
+      />,
+    );
+
+    const tickTexts = [...container.querySelectorAll('svg > g > text')];
+    expect(tickTexts.length).toBeGreaterThan(1);
+    for (const node of tickTexts) {
+      // The label is right-aligned at x, so its start is x minus its width (about 7px a character at the axis text size).
+      expect(Number(node.getAttribute('x')) - node.textContent.length * 7).toBeGreaterThanOrEqual(0);
+    }
+  });
+
+  it('leaves room on the right for the longest end label so a series name is not cut off', () => {
+    const { container } = render(
+      <TrendChart
+        title="Cash"
+        series={[
+          { key: 'a', label: 'Predicted income', variant: 'actual', points: [{ x: '2026-01', y: 1000 }, { x: '2026-02', y: 2000 }] },
+          { key: 'b', label: 'Actual expenses', variant: 'actual', points: [{ x: '2026-01', y: 500 }, { x: '2026-02', y: 900 }] },
+        ]}
+      />,
+    );
+
+    const svgWidth = Number(container.querySelector('svg').getAttribute('viewBox').split(' ')[2]);
+    const endLabels = [...container.querySelectorAll('svg text[data-end-label]')];
+    expect(endLabels.length).toBe(2);
+    for (const node of endLabels) {
+      // Bold 12px text runs about 7.5px a character.
+      expect(Number(node.getAttribute('x')) + node.firstChild.textContent.length * 7.5).toBeLessThanOrEqual(svgWidth);
+    }
+  });
+
+  it('does not let the draw-in cut an actual line short of its last point once the chart is measured wider', () => {
+    vi.useFakeTimers();
+    vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockReturnValue({ width: 1090, height: 240, top: 0, left: 0, right: 1090, bottom: 240, x: 0, y: 0 });
+    // jsdom has no path geometry, so the length of these left-to-right lines is the x of their last point.
+    SVGElement.prototype.getTotalLength = function getTotalLength() {
+      const xs = [...this.getAttribute('d').matchAll(/[ML] ([\d.]+)/g)].map((match) => Number(match[1]));
+      return xs[xs.length - 1] - xs[0];
+    };
+
+    const { container } = render(<TrendChart title="Income trend" series={[ACTUAL_SERIES]} />);
+    act(() => { vi.advanceTimersByTime(1000); });
+
+    const path = container.querySelector('path[data-variant="actual"]');
+    const dash = parseFloat(path.style.strokeDasharray);
+    expect(Number.isNaN(dash) || dash >= path.getTotalLength()).toBe(true);
   });
 });

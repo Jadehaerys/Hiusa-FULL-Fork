@@ -128,7 +128,7 @@ export default function ForecastAccuracy({ organizationId = '', className = '' }
   }, [organizationId, attempt]);
 
   return (
-    <section aria-label="Forecast accuracy" className={`rounded-card border border-line bg-surface p-4 sm:p-5 ${className}`}>
+    <section aria-label="Forecast accuracy" className={`min-w-0 rounded-card border border-line bg-surface p-4 sm:p-5 ${className}`}>
       <h2 className="text-base font-semibold text-ink">How close the forecast comes</h2>
       <p className="mt-1 text-sm text-ink-muted">Every finished month, predicted from the months before it the way the forecast is made, beside what the books show.</p>
       <div className="mt-4 space-y-6">
