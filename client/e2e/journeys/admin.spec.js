@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { HEAD_CCS, PSITS_ADMIN, SAO, STUDENT, apiAs, liveEnabled, pdfFile, shot, uiLogin } from '../support/live.js';
 import { newStudent } from '../support/pipeline.js';
+import { fitToSemester } from '../support/semester.js';
 
 // ADMIN acceptance journeys from docs/UX_FLOW.md section 9. Each runs at 1440 and 390 px, starts at the
 // Admin home after a real sign-in, counts only mouse or tap actions (typing, selecting a value in a form
@@ -74,9 +75,15 @@ async function openLeaf(t, page, width, group, leaf) {
   await t.tap(page.getByRole('link', { name: leaf, exact: true }).first(), leaf);
 }
 
+// A date offsetDays from today, kept inside the active semester: the app refuses event dates outside it.
 function localDate(offsetDays) {
   const d = new Date();
   d.setDate(d.getDate() + offsetDays);
+  const { start } = fitToSemester(d);
+  return stampDate(start);
+}
+
+function stampDate(d) {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 }
 
@@ -85,10 +92,11 @@ function stamp(date) {
   return `${date.getFullYear()}-${p(date.getMonth() + 1)}-${p(date.getDate())}T${p(date.getHours())}:${p(date.getMinutes())}:00`;
 }
 
-// An event window relative to now, in the app's local wall clock.
+// An event window relative to now, in the app's local wall clock, shifted to lie inside the active semester.
 function eventWindow(startHours, durationHours) {
   const start = new Date(Date.now() + startHours * 3600 * 1000);
-  return { start_time: stamp(start), end_time: stamp(new Date(start.getTime() + durationHours * 3600 * 1000)) };
+  const fitted = fitToSemester(start, new Date(start.getTime() + durationHours * 3600 * 1000));
+  return { start_time: stamp(fitted.start), end_time: stamp(fitted.end) };
 }
 
 async function approveEvent(reviewer, eventId, who) {

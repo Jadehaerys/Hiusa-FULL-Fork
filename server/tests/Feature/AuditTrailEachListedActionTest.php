@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\ApprovalRequest;
 use App\Models\AuditLog;
 use App\Models\Event;
 use App\Models\Merchandise;
@@ -10,6 +11,7 @@ use App\Models\Organization;
 use App\Models\SboPosition;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Http;
@@ -92,7 +94,7 @@ class AuditTrailEachListedActionTest extends TestCase
         $departmentHead = User::factory()->departmentHead()->create(['organization_id' => $this->organization->id]);
         Sanctum::actingAs($this->admin);
         $budgetId = $this->postJson('/api/budgets', ['title' => 'Summit Budget', 'allocated_amount' => 1000, 'warning_threshold' => 200])->assertCreated()->json('id');
-        $approval = \App\Models\ApprovalRequest::where('entity_type', 'budget')->where('entity_id', $budgetId)->where('required_role', 'DEPARTMENT_HEAD')->firstOrFail();
+        $approval = ApprovalRequest::where('entity_type', 'budget')->where('entity_id', $budgetId)->where('required_role', 'DEPARTMENT_HEAD')->firstOrFail();
         Sanctum::actingAs($departmentHead);
 
         $rows = $this->recorded(fn () => $this->patchJson('/api/approval-requests/'.$approval->id, ['status' => 'approved'])->assertOk());
@@ -183,7 +185,7 @@ class AuditTrailEachListedActionTest extends TestCase
     {
         $treasurer = User::factory()->officer()->create(['organization_id' => $this->organization->id, 'position_title' => 'Treasurer', 'account_status' => 'active']);
         SboPosition::create(['organization_id' => $this->organization->id, 'role' => 'SBO_OFFICER', 'title' => 'Treasurer', 'is_active' => true]);
-        Http::fake(['*' => fn () => throw new \Illuminate\Http\Client\ConnectionException('Connection refused')]);
+        Http::fake(['*' => fn () => throw new ConnectionException('Connection refused')]);
         Sanctum::actingAs($this->admin);
 
         $id = null;

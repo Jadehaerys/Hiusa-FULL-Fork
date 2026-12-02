@@ -3,6 +3,7 @@ import { test, expect } from '@playwright/test';
 import { HEAD_CCS, PSITS_ADMIN, apiAs, liveEnabled, minimalPdf, shot, uiLogin } from '../support/live.js';
 import { allowToApply, closeApplications, ensureOpenSemester, newStudent, submitApplication, uniqueAcronym } from '../support/pipeline.js';
 import { acceptEveryRequirement, applicationLink, expectApplicationList, openApplicationList } from '../support/review.js';
+import { fitToSemester } from '../support/semester.js';
 
 // DEPARTMENT_HEAD acceptance journeys, docs/UX_FLOW.md section 9. Each journey starts on the role home
 // after a real sign-in, counts only mouse or tap actions (typing and file choosing are free) and ends
@@ -105,8 +106,9 @@ function listRow(page, text) {
   return page.locator('main').locator('tr, ul[data-view="cards"] > li').filter({ hasText: text }).filter({ visible: true });
 }
 
+// Kept inside the active semester: the app refuses event dates outside it.
 function eventDate(offsetDays) {
-  const day = new Date(Date.now() + offsetDays * 86400000);
+  const { start: day } = fitToSemester(new Date(Date.now() + offsetDays * 86400000));
   const iso = day.toISOString().slice(0, 10);
   return { start: `${iso}T09:00:00`, end: `${iso}T11:00:00` };
 }

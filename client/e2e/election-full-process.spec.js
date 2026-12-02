@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { Buffer } from 'node:buffer';
 import { HEAD_CCS, PSITS_ADMIN, STUDENT, STUDENT_B, apiAs, injectSession, liveEnabled, openRowMenu, pdfFile, sessionFor } from './support/live.js';
+import { capAtSemesterEnd } from './support/semester.js';
 
 test.skip(!liveEnabled, 'Set HIUSA_LIVE_E2E=1 to run against the seeded local Laravel API.');
 
@@ -28,6 +29,8 @@ function attach(form, name, file) {
 function proposal(title) {
   const now = Date.now();
   const at = (seconds) => new Date(now + seconds * 1000).toISOString();
+  // The server refuses an election schedule that runs past the semester, so the late dates stop at its last day.
+  const atMost = (seconds) => capAtSemesterEnd(new Date(now + seconds * 1000)).toISOString();
   const form = formFor({
     title,
     description: 'Created by the full process end-to-end spec.',
@@ -38,8 +41,8 @@ function proposal(title) {
     campaign_starts_at: at(FILING_SECONDS + 5),
     campaign_ends_at: at(FILING_SECONDS + 10),
     start_time: at(FILING_SECONDS + 10),
-    end_time: at(2 * 86400),
-    results_publish_at: at(2 * 86400 + 600),
+    end_time: atMost(2 * 86400),
+    results_publish_at: atMost(2 * 86400 + 600),
     rules: 'Candidates follow the organization code of conduct.\nOne candidacy per student.',
     tie_break_rule: 'The Department Head decides by the candidate with the higher attendance record.',
     min_units: '10',
