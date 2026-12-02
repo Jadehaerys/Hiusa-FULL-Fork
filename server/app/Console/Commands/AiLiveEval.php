@@ -65,7 +65,7 @@ class AiLiveEval extends Command
     /**
      * Held-out runners: case-file feature key -> name of the method here that runs one case. A runner takes the
      * case array and returns ['facts' => what was sent, 'text' => what came back, 'engine' => claude|groq|template,
-     * 'checks' => [check name => bool]]. The slices that own a feature add its line and its method.
+     * 'checks' => [check name => bool]] and, where the drafter keeps one, 'rejection' (why it left the model text). The slices that own a feature add its line and its method.
      *
      * @var array<string, string>
      */
@@ -279,12 +279,17 @@ class AiLiveEval extends Command
      */
     private function runHeldoutCase(string $method, array $case): array
     {
-        $record = ['id' => $case['id'], 'facts' => null, 'text' => null, 'engine' => null, 'checks' => [], 'error' => null];
+        $record = ['id' => $case['id'], 'facts' => null, 'text' => null, 'engine' => null, 'checks' => [], 'error' => null, 'fallback_reason' => null];
+        $callsFrom = count($this->recorder->calls);
+        $warningsFrom = count($this->recorder->warnings);
         try {
             $result = $this->{$method}($case);
             $record['facts'] = $result['facts'] ?? null;
             $record['text'] = $result['text'] ?? null;
             $record['engine'] = $result['engine'] ?? null;
+            if ($record['engine'] === 'template') {
+                $record['fallback_reason'] = $this->recorder->fallbackReason($callsFrom, $warningsFrom, $result['rejection'] ?? null);
+            }
             $record['checks'] = array_map(fn ($passed) => (bool) $passed, (array) ($result['checks'] ?? []));
         } catch (\Throwable $e) {
             $record['error'] = get_class($e).': '.$e->getMessage();
@@ -632,6 +637,7 @@ class AiLiveEval extends Command
             'facts' => $draft['facts'],
             'text' => $text,
             'engine' => $draft['engine'],
+            'rejection' => $draft['rejection'],
             'checks' => [
                 'names_supplied_only' => ReviewNoteDrafter::namesAreSupplied($text, $draft['facts']),
                 'no_unsupplied_number' => GroundingCheck::check($text, (string) json_encode($draft['facts'], JSON_UNESCAPED_UNICODE))['violations'] === [],
