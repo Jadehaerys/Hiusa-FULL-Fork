@@ -53,7 +53,7 @@ The existing Conclusion (pages 675 to 676) is two long paragraphs that mix all o
 Two cleanups for the group:
 
 - The last sentence of the existing Conclusion appears to end without its last word, "within Student Body Organization" (page 676). Check the PDF; the sentence should end with a noun such as "operations".
-- Chapter I, page 7, says the system "eliminates the repetitive labor of past administrations". That wording is addressed in a separate revision and should be qualified there. The conclusion above does not repeat it.
+- Chapter I, Rationale of the Study, page 6, says the system "eliminates the repetitive labor of past administrations". That wording is addressed in a separate revision and should be qualified there. The conclusion above does not repeat it.
 
 ## 4. Recommendations, ordered as the panel prioritized
 
@@ -73,11 +73,11 @@ The existing seven recommendations (pages 677 to 678) put forecasting first and 
 
 Recommendations that refer to results must name them (for example, "the first run scored 0 months and the second scored 1") and must not state an accuracy that no run produced.
 
-## 5. Chapter V
+## 5. The Conclusion section and the Findings of the Study (the paper has no Chapter V)
 
-The paper has no separate Chapter V. The Findings of the Study (page 673), Conclusion (page 675), Recommendations (page 677) and Translational Research (page 679) sit at the end of Chapter IV in the table of contents. The revisions above replace the Conclusion and the Recommendations in place. The Findings paragraph on pages 673 to 674 needs two edits so it matches: add after "The officer sample is based on the included records in the updated officer-analysis workbook, including seven provisionally included responses flagged for review." the sentence "Recomputed from the raw officer responses, removing these seven responses changes the interpretation band of none of the 52 officer items (Chapter IV, Objective 4 results)."; and after the sentence "These measures reflect respondents' ratings of proposed functionality, rather than independently verified system outcomes." add "The engineering verification and the AI evaluation reported in this chapter examine part of those outcomes: the ledger posting was verified, the forecast accuracy on an organization's own records is not yet established (one month was scored on seed and test entries, which is not a benchmark), and the language features were checked for faithfulness to supplied facts with Claude, Groq and the template."
+The paper has no Chapter V. The Findings of the Study (page 673) is the last part of Chapter IV. The Conclusion (page 675), Recommendations (page 677) and Translational Research (page 679) are separate unnumbered sections that follow Chapter IV, each listed on its own line of the table of contents, with the heading "CONCLUSION". Wherever the group has written "Chapter V" for the conclusion, the correct name is "the Conclusion" (page 675). The revisions above replace the Conclusion and the Recommendations in place. The Findings paragraph on pages 673 to 674 needs two edits so it matches: add after "The officer sample is based on the included records in the updated officer-analysis workbook, including seven provisionally included responses flagged for review." the sentence "Recomputed from the raw officer responses, removing these seven responses changes the interpretation band of none of the 52 officer items (Chapter IV, Objective 4 results)."; and after the sentence "These measures reflect respondents' ratings of proposed functionality, rather than independently verified system outcomes." add "The engineering verification and the AI evaluation reported in this chapter examine part of those outcomes: the ledger posting was verified, the forecast accuracy on an organization's own records is not yet established (one month was scored on seed and test entries, which is not a benchmark), and the language features were checked for faithfulness to supplied facts with Claude, Groq and the template."
 
-Note for the group: the generalized text above removes file names, internal task numbers, commands and exact settings. The detail needed to check each figure is in the evaluation notes listed at the top of this file.
+[NOTE FOR THE GROUP: the quoted paper text in sections 1, 2, 3 and 5 contains no file names, internal task numbers, commands or exact settings. The notes, the sources line under the abstract and the protocol in section 6 are for the group and do carry such detail. The detail needed to check each figure is in the evaluation notes listed at the top of this file.]
 
 ## 6. Hands-on testing protocol the group can run this week
 

@@ -1,8 +1,10 @@
 # T-027: Use case descriptions (one per Level 2 figure)
 
+Figure 20 is the Level 1 use case diagram. It shows the whole HIUSA system as one boundary together with all of its actors. Figures 21 to 29 are the Level 2 use case diagrams. There is one Level 2 diagram for each subsystem of HIUSA, and each opens up that subsystem to show its use cases and the actors who take part in them. The use case description after each Level 2 figure describes the subsystem shown in that figure.
+
 There are nine use case descriptions, one for each Level 2 figure (Figures 21 to 29), and they replace the 23 old descriptions. Figure 21 (Members and Organizations) replaces Authenticate & Recover Account, Manage User Accounts & Permissions, Manage Profile and View Role-Based Dashboard. Figure 22 (Finance) replaces Record Financial Transactions, Manage Budget Allocation & Monitoring, Generate Financial Insights and View Transaction History. Figure 23 (Events and Attendance) replaces Manage Events & Scheduling, Generate Event Plan & Workflow, Manage Event Operations and View Activity Calendar & Notifications. Figure 24 (Elections and Voting) replaces Manage Elections, Conduct Voting & Validation and Generate Election Results. Figure 25 (Merchandise and Orders) replaces Manage Inventory, Manage Orders & Fulfillment and Generate Claim Tokens. Figure 26 (Tasks) replaces Manage Tasks, Assign & Delegate Tasks (AI-Assisted) and Monitor Task Progress. Figure 27 (Announcements and Notifications) replaces Manage Announcements and View Announcements. Figure 28 (Approvals and Records) and Figure 29 (AI Assistance) replace no old description; they cover functions the old set did not describe.
 
-## Figure 21: Members and Organizations
+## Figure 21: Level 2 (Members and Organizations)
 
 | Field | Description |
 |---|---|
@@ -30,7 +32,7 @@ Steps
 | 9. The Organization Admin switches to the approved organization and registers, updates, deactivates or imports accounts with roles, positions and permissions. (Manage Members and Positions) | 9.1 Validates the details and checks for duplicates.<br>9.2 Stores the updates and records them in the audit log. |
 | 10. (For SBO Officer or Organization Admin) Enrolls a member's fingerprint through the reader with the member's consent. (Enroll Fingerprint) | 10.1 Captures the samples and stores only the encrypted template.<br>10.2 Confirms the enrollment. |
 
-## Figure 22: Finance
+## Figure 22: Level 2 (Finance)
 
 | Field | Description |
 |---|---|
@@ -58,7 +60,7 @@ Steps
 | 9. (For Organization Admin) Submits the report.<br>(For Department Head and SAO) Approves the report or returns it with remarks (Review Budgets and Reports). | 9.1 Refuses a submission if the ledger changed after generation.<br>9.2 Requests Department Head approval, then final SAO approval.<br>9.3 Notifies the organization of a return. |
 | 10. The Student, Treasurer or Organization Admin opens the receipts and statement, and the Student also opens fee usage (View Receipts and Statement). | 10.1 Displays the receipts and statement.<br>10.2 Displays, for the Student, how fees were used. |
 
-## Figure 23: Events and Attendance
+## Figure 23: Level 2 (Events and Attendance)
 
 | Field | Description |
 |---|---|
@@ -86,7 +88,7 @@ Steps
 | 9. The Organization Admin or SBO Officer records a participant as present, late, excused or absent (Record Attendance), optionally by fingerprint scan and confirmation (Check In by Fingerprint and Confirm Student). | 9.1 Displays the attendance and participation records.<br>9.2 Validates the event and member, refuses duplicates and stores the record.<br>9.3 Matches the fingerprint and, on confirmation, stores the check-in. |
 | 10. The Student, SBO Officer, Organization Admin or Department Head views the attendance summary (View Calendar, RSVP and Attendance Summary). | 10.1 Displays the attendance summary in the scope of the role.<br>10.2 Displays the budget utilization for the officers. |
 
-## Figure 24: Elections and Voting
+## Figure 24: Level 2 (Elections and Voting)
 
 | Field | Description |
 |---|---|
@@ -114,7 +116,7 @@ Steps
 | 9. After voting closes, the Organization Admin schedules a runoff for tied positions. The Department Head or SAO resolves a tie that remains (Run Runoff or Resolve Tie). | 9.1 Counts the votes without reading who cast them.<br>9.2 Stores the runoff schedule and notifies the voting members.<br>9.3 Records the winners and the explanation of a resolved tie. |
 | 10. The Student, SBO Officer, Organization Admin, Department Head, or SAO opens Election Results once released. The SBO Officer or Organization Admin may request a report (View Election Results). | 10.1 Publishes the results and notifies the voting members.<br>10.2 Displays the winners for each position.<br>10.3 Builds the requested report. |
 
-## Figure 25: Merchandise and Orders
+## Figure 25: Level 2 (Merchandise and Orders)
 
 | Field | Description |
 |---|---|
@@ -141,7 +143,7 @@ Steps
 | 8. The SBO Officer or Organization Admin navigates to Claim Token Management to handle Claim Order by Token, enters the token or selects a paid order, and confirms the release. | 8.1 Performs Verify Token: rejects an unknown or used token, or an unpaid order.<br>8.2 Displays the purchaser, items and receipt.<br>8.3 Marks the order as claimed, records the release and notifies the user. |
 | 9. The SBO Officer or Organization Admin navigates to View Order Analytics and Export, reviews the analytics and an order's audit history, and exports the orders. | 9.1 Displays the order analytics.<br>9.2 Displays the audit history of the selected order.<br>9.3 Exports the filtered orders as a file. |
 
-## Figure 26: Tasks
+## Figure 26: Level 2 (Tasks)
 
 | Field | Description |
 |---|---|
@@ -168,7 +170,7 @@ Steps
 | 8. The Organization Admin selects a task to track and reviews progress and deadlines. | 8.1 Displays the task status and progress updates.<br>8.2 Displays each officer's tasks completed out of those assigned.<br>8.3 Displays the completion percentage and highlights overdue tasks. |
 | 9. The Organization Admin or SBO Officer updates the status and progress of a task on the task board (View and Update Task Status). | 9.1 Displays the task board (for the SBO Officer, only own tasks).<br>9.2 Validates that the user may update the task, the new status is allowed and any task it depends on is completed.<br>9.3 Stores the update, notifies the Organization Admins of an officer's update and displays the updated task. |
 
-## Figure 27: Announcements and Notifications
+## Figure 27: Level 2 (Announcements and Notifications)
 
 | Field | Description |
 |---|---|
@@ -196,7 +198,7 @@ Steps
 | 9. The user searches or filters the announcements, reviews them and, optionally, reacts. | 9.1 Lists the matching announcements, newest first, with their content.<br>9.2 Stores a reaction and returns the updated count. |
 | 10. Any role chooses View Notifications and Preferences, marks notifications as read, chooses types to mute and selects a notification to use Open Linked Page. | 10.1 Displays the notifications, newest first, with the unread count, without muted types.<br>10.2 Updates the read status and saves the preferences.<br>10.3 Opens the linked page for the user's role, or shows the full message. |
 
-## Figure 28: Approvals and Records
+## Figure 28: Level 2 (Approvals and Records)
 
 | Field | Description |
 |---|---|
@@ -224,7 +226,7 @@ Steps
 | 9. (For Student) Files a grievance, optionally anonymous.<br>(For Organization Admin and SAO) Updates its status (File and Update Grievances). | 9.1 Classifies and stores the grievance and notifies the SAO and the addressed organization.<br>9.2 Saves an allowed status change and notifies the student. |
 | 10. (For Organization Admin and SAO) Searches the audit log and exports it (View Audit Trail). | 10.1 Displays the matching entries.<br>10.2 Exports the filtered log. |
 
-## Figure 29: AI Assistance
+## Figure 29: Level 2 (AI Assistance)
 
 | Field | Description |
 |---|---|
