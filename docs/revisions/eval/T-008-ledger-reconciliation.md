@@ -20,7 +20,7 @@ The guarantee does not rest on application code alone. The database refuses a du
 - Migration `2026_08_26_000002_add_order_integrity_keys` adds `orders.payment_reference_key` with a unique index (`orders_payment_reference_key_unique`) and `approval_requests.active_key` with a unique index (`approval_requests_active_key_unique`), so one payment reference and one pending approval per payment cannot repeat.
 - Migration `2026_08_27_000005_prevent_duplicate_order_invoices` stops an order being billed on two invoices.
 
-The index is present on the restored real ledger (D:/Claude/scratch/hiusa-r28/eval/t008-real-facts.txt): `transactions_receipt_reference_unique`, Non_unique 0, column `receipt_reference`; and `orders_payment_reference_key_unique`, Non_unique 0. All 157 migrations on the restored database are Ran, none pending (D:/Claude/scratch/hiusa-r28/eval/t008-migrate-status.txt), so no `migrate` was run.
+The index is present on the restored pre-reset database (D:/Claude/scratch/hiusa-r28/eval/t008-real-facts.txt): `transactions_receipt_reference_unique`, Non_unique 0, column `receipt_reference`; and `orders_payment_reference_key_unique`, Non_unique 0. All 157 migrations on the restored database are Ran, none pending (D:/Claude/scratch/hiusa-r28/eval/t008-migrate-status.txt), so no `migrate` was run.
 
 ## Test run (sqlite in memory, no database overrides)
 
@@ -80,7 +80,7 @@ OrderPaymentLifecycleTest (8 of 8 passed)
 
 Limit of this evidence: the tests run on sqlite in memory. The unique-index test proves the constraint on sqlite; the constraint on MySQL is shown separately by the index listing on the restored ledger above.
 
-## Reconciliation on the real ledger
+## Reconciliation on the pre-reset database (seed and test entries)
 
 Database: the local copy of the pre-wipe backup `predeploy-reset-20261128T145903Z`, host 127.0.0.1, port 3307, database `hiusa_restore` (confirmed by `@@port` = 3307 and `DATABASE()` = hiusa_restore in t008-real-facts.txt). Command: `php artisan ledger:reconcile --json=...t008-reconcile-real.json` with environment overrides only. Raw outputs: t008-reconcile-real.txt, t008-reconcile-real.json, exit code in t008-reconcile-real.exit (`exit=0`).
 
@@ -97,14 +97,15 @@ There are no failures to explain. What the passing counts rest on, from t008-rea
 
 - Orders: 3 in total. Order 2 (organization 2, status paid, 180.00, cash) links to ledger row 11, income 180.00, reference `MERCH-ORD-2`. Order 3 (organization 2, status claimed, 75.00, cash) links to ledger row 12, income 75.00, reference `MERCH-ORD-3`. These are the 2 passes of the first check. Order with 500.00 is still pending and has no ledger link, correctly outside the check.
 - Receipt references: 8 of the 18 ledger rows carry one (6 with prefix `HIUSA`, 2 with prefix `MERCH`); the 8 distinct references are the 8 passes, and the unique index makes a duplicate impossible.
-- Invoice payments: the table has 0 rows, so that check has nothing to test. This is a gap in what the real data can show, not a pass on real invoice flow; the invoice paths are covered only by the tests above.
+- Invoice payments: the table has 0 rows, so that check has nothing to test. This is a gap in what this database can show, not a pass on a real invoice flow; the invoice paths are covered only by the tests above.
 - Financial reports: the table has 0 rows, so the report-total check reports NOT STORED, not pass or fail. Report-to-ledger agreement is covered only by the tests above (`the financial report counts the payment once in income`, `a submitted report whose period no longer adds up fails`).
 - Budgets: 4 rows, 3 approved; the 3 approved agree with the ledger.
 - Ledger: 18 rows, 6 income totaling 52505.00 and 12 expense totaling 49908.00; 5 rows archived.
 
 ## Honest limits
 
-- The real ledger is small (3 orders, 2 settled). A clean run on it shows no drift in that data; it is not a stress test of concurrency.
-- Two of the five checks (invoice payments, report totals) had no rows to test on the real ledger.
+- The pre-reset database is small (3 orders, 2 settled). A clean run on it shows no drift in that data; it is not a stress test of concurrency.
+- The data are seed and test entries, not an organization's records: 12 of the 18 ledger rows equal seeder rows and 6 are test entries, and the 3 orders are the seeders' demonstration orders (D:/Claude/scratch/hiusa-evidence-1202/restore-report.md, 2 December 2026). The result is a result on that database and not evidence about an organization's money.
+- Two of the five checks (invoice payments, report totals) had no rows to test on the pre-reset database.
 - Data was not modified. Only reads were run against the restored copy.
-- The task named a restore report at D:/Claude/scratch/hiusa-r28/realdata/restore-report.md; that file does not exist (the folder is empty). Host, port and database were taken from the T-007 run script D:/Claude/scratch/hiusa-r28/eval/run-t007.sh and confirmed on the connection itself.
+- The restore report D:/Claude/scratch/hiusa-evidence-1202/restore-report.md (2 December 2026) closes the link between the backup file and the restored database: the sql.gz on the server has the same md5 as both local copies, and the decompressed md5 equals the T-007 note. The file D:/Claude/scratch/hiusa-r28/realdata/restore-report.md named by the task does not exist. Host, port and database were taken from the T-007 run script D:/Claude/scratch/hiusa-r28/eval/run-t007.sh and confirmed on the connection itself.
