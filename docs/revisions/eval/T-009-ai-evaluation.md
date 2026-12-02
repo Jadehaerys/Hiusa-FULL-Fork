@@ -1,12 +1,12 @@
 # T-009: AI evaluation per provider
 
-The Groq and template runs were made on 30 November 2026 (the last Groq retry batches finished after midnight) from the worktree `D:/Claude/worktrees/hiusa-r28` at commit `ba3660e4`, on a local machine with PHP 8.2.12. The Claude run was made on 1 December 2026 (05:33:09 to 05:35:57 PHT) from the same worktree at commit `f7f33a9a8ad4`; the evaluation harness has not changed since commit `08a95bdb` (the commit that added `--engine=groq`), so Claude ran on the same harness as Groq and the template. The live evaluation uses invented demonstration data in an in-memory SQLite database. It never touched a real database, and no real student data was used. No key was printed, copied or written.
+The Groq and template runs were made on 30 November 2026 (the last Groq retry batches finished after midnight) from the worktree `D:/Claude/worktrees/hiusa-r28` at commit `ba3660e4`, on a local machine with PHP 8.2.12. The Claude run was made on 1 December 2026 (05:33:09 to 05:35:57 PHT) from the same worktree at commit `f7f33a9a8ad4`; the evaluation harness has not changed since commit `08a95bdb` (the commit that added `--engine=groq`), so Claude ran on the same harness as Groq and the template. The live evaluation uses invented demonstration data in an in-memory SQLite database. It never touched a real database, and no real student data was used. No key was printed, copied or written. A rerun of the 18 Groq cases that fell back to the template, and the budget-advice call on an approved demonstration budget, were made on 2 December 2026 from a branch of production commit `f7f33a9a` (sections 4.4 and 5.5; evidence `D:/Claude/scratch/hiusa-evidence-1202/ai-eval-rerun.md`).
 
 All raw output is under `D:/Claude/scratch/hiusa-r28/eval/ai/`. Every number below is copied from a file named beside it.
 
 ## 1. Result in one paragraph
 
-Three engines were run: Claude (`claude-sonnet-5-5`, Claude Sonnet 5.5), Groq (`openai/gpt-oss-20b`) and the built-in template. In the eight-feature run Claude answered all seven calls that the demo data allows and all seven passed the numeric check (`D:/Claude/scratch/hiusa-r28/eval/ai/claude-summary.txt`, `D:/Claude/scratch/hiusa-r28/eval/ai/claude.console.txt`); Groq did the same. On the held-out test split of 47 cases Claude was called on 44. It gave 27 answers that the system accepted and served, and 25 of those 27 passed every automatic check (`hn-t02` and `hn-t04` failed). The other 17 of the 44 answers were rejected by the feature's own guards and replaced by the template, as the live system does; 3 report-checks cases made no model call. Over all 47 cases, 42 passed every check. Groq answered 29 of 47 cases and 26 of those passed; the other 18 were served by the template, mostly after HTTP 429 (rate limit). On these automatic checks Claude and Groq both pass most of what they serve. Claude's main limitation here is that the system's guards rejected 17 of its 44 held-out answers; Groq's was rate limiting. Nothing here measures how well the text is written: the checks are automatic faithfulness checks, not human ratings.
+Three engines were run: Claude (`claude-sonnet-5-5`, Claude Sonnet 5.5), Groq (`openai/gpt-oss-20b`) and the built-in template. In the eight-feature run Claude answered all seven calls that the demo data allows and all seven passed the numeric check (`D:/Claude/scratch/hiusa-r28/eval/ai/claude-summary.txt`, `D:/Claude/scratch/hiusa-r28/eval/ai/claude.console.txt`); Groq did the same. On the held-out test split of 47 cases Claude was called on 44. It gave 27 answers that the system accepted and served, and 25 of those 27 passed every automatic check (`hn-t02` and `hn-t04` failed). The other 17 of the 44 answers were rejected by the feature's own guards and replaced by the template, as the live system does; 3 report-checks cases made no model call. Over all 47 cases, 42 passed every check. Groq first answered 29 of 47 cases and 26 of those passed; the other 18 were served by the template, mostly after HTTP 429 (rate limit). The 18 were run again on 2 December 2026: 9 are now answered by Groq (7 passed every check, 2 failed), 3 can never have a model answer (the report-checks explainer makes no model call when there are no findings) and 6 were still served by the template with no HTTP 429 in the log. Merged, Groq answered 38 of 47 cases and 33 of those passed, and 9 have no Groq result. The budget-advice explanation, which made no call in the first run, was run on an approved demonstration budget on 2 December 2026 and was answered by Groq and by Claude, both passing the numeric check. On these automatic checks Claude and Groq both pass most of what they serve. Claude's main limitation here is that the system's guards rejected 17 of its 44 held-out answers; Groq's was that 18 cases first fell back, mostly after HTTP 429, and 9 still have no Groq result after the rerun. Nothing here measures how well the text is written: the checks are automatic faithfulness checks, not human ratings.
 
 ## 2. Which keys were configured
 
@@ -48,7 +48,7 @@ Run on 1 December 2026 with model `claude-sonnet-5-5`. Files: `D:/Claude/scratch
 | task_note | claude | claude | 1 | 1 | 0 |
 | ask_ai | claude | claude | 1 | 1 | 0 |
 
-Totals: 7 features answered by Claude, 7 passed, 0 failed. `budget_advice` made no call: the advice route returned HTTP 409 on the demo budget, the same for the template and Groq (`template.console.txt`, `groq.budget_advice.console.txt`). The count of numbers checked per feature is not in `claude-summary.txt`, so it is not given here for Claude.
+Totals: 7 features answered by Claude, 7 passed, 0 failed. In this first run `budget_advice` made no call: the advice route returned HTTP 409 on the demo budget, the same for the template and Groq (`template.console.txt`, `groq.budget_advice.console.txt`). It was rerun for Claude and Groq on 2 December 2026 on an approved demo budget (section 4.4). The count of numbers checked per feature is not in `claude-summary.txt`, so it is not given here for Claude.
 
 ### 4.2 Template (no model)
 
@@ -86,10 +86,31 @@ Totals from those files: 7 of 7 model calls passed, 64 numbers checked (0 + 3 + 
 
 Things that must be said with these figures:
 
-- `budget_advice` never reached a model. The route answered HTTP 409 with "Advice is available once the budget is approved", because the demo budget is not approved. The feature is therefore untested in this run, for every engine. That is a gap in the harness's demo data (code, not edited here), so it needs a fix by the builders before the paper can claim eight features were evaluated.
+- `budget_advice` never reached a model. The route answered HTTP 409 with "Advice is available once the budget is approved", because the demo budget is not approved. The feature was therefore untested in this run, for every engine. That was a gap in the harness's demo data; it was fixed and the feature was rerun on 2 December 2026 (section 4.4).
 - The announcement answer passed with 0 numbers checked: its guard is that the draft has no number the officer did not type, and the demo input has none, so the check was trivially met.
 - The first complete Groq run, `groq-run1-ratelimited/` with `groq-run1-ratelimited.console.txt`, got HTTP 429 from Groq on most calls: only announcement and event_plan were answered by Groq, and the other five answered from the template. It was kept, not deleted.
 - The final files come from re-running each feature on its own, 20 seconds apart. In that pass `workflow_explanations` fell back to the template once (the log shows Groq returned an incomplete structured response, reason `max_output_tokens`) and was run again; the first attempt's file is kept as `groq/attempt1-workflow_explanations.json.txt` and the second is the one in the table (`groq.workflow_explanations.attempt2.console.txt`). Both attempts are reported here so the success is not presented as a first-time result.
+
+### 4.4 Budget advice on an approved demonstration budget (2 December 2026)
+
+Run from the branch `evidence/ai-eval-1202` (worktree `D:/Claude/worktrees/hiusa-aieval`), created from production commit `f7f33a9a`; the harness change is commit `dbf96ef8`. In `AiLiveEval.php`, the demonstration budget that the command creates is now set to approved (one attribute); nothing else in the demonstration data changed. The runs used an in-memory SQLite database and invented data, with the Groq and Anthropic keys set (set or missing only; no value printed). Raw output is under `D:/Claude/scratch/hiusa-evidence-1202/ai/`.
+
+Tests. A new test, `test_the_demo_budget_is_approved_so_budget_advice_reaches_the_model` in `server/tests/Feature/AiLiveEvalTest.php`, failed against the harness of `f7f33a9a` ("Failed asserting that 409 is identical to 200", 1 failed, 2 assertions) and the four `AiLiveEval` test files passed after the change (40 passed, 176 assertions, 0 failed). Three further tests cover the new record of the model identifier that the provider returns (section 4.5).
+
+Commands, from `server/`: `php artisan ai:live-eval --engine=groq --feature=budget_advice --out=<folder>` and `php artisan ai:live-eval --engine=claude --feature=budget_advice --out=<folder>` (exit code 0 for Claude).
+
+| Feature | engine_requested | engine_answered | calls | numbers checked | ungrounded numbers | passed | failed | model identifier returned |
+|---|---|---|---|---|---|---|---|---|
+| budget_advice | groq | groq | 1 | 2 | none | 1 | 0 | `openai/gpt-oss-20b` |
+| budget_advice | claude | claude | 1 | 4 | none | 1 | 0 | `claude-sonnet-5-5` |
+
+Both routes answered HTTP 200 on the first attempt (Groq 1713 ms; Claude 2080 ms, `stop_reason` `end_turn`). With this rerun Groq answered all eight features and passed all eight, with 66 numbers checked (64 + 2), and Claude answered all eight and passed all eight.
+
+Limit: the demonstration forecast is for next month and the advice route looks up the current forecast, so both answers said that no forecast was available and rest on the budget balance only. The route runs and the model answers, but the forecast part of the advice is not exercised by this demonstration data.
+
+### 4.5 Model identifier that the provider returns
+
+Every call record already had a `model` field, but for Groq the service falls back to the configured name when the response has none, so that field could not prove what the provider sent. Commit `dbf96ef8` adds `model_in_response` to each call record and to the console table: for Groq it is read from the HTTP response (empty when the response has no `model` field), and for Claude it is the `model` of the API message. Three tests cover it (a Groq response with a `model` field, a Groq response without one, and Claude), all among the 40 passing tests. The identifiers returned in the two budget-advice calls of section 4.4 were `openai/gpt-oss-20b` (Groq) and `claude-sonnet-5-5` (Claude). Limit: the held-out result files carry no per-call records, so only the budget-advice calls carry the identifier; the held-out runs of the rerun record only `model_configured` (`openai/gpt-oss-20b`).
 
 ## 5. Held-out evaluation
 
@@ -143,7 +164,7 @@ Failing cases: handover-notes `hn-t02` and `hn-t04` (must_mention), review-notes
 
 ### 5.4 Groq
 
-Groq limited the run, so the figures need careful reading. Run 1 (whole file per feature, `heldout-groq-run1-ratelimited/`) had Groq answer only 13 of 47 cases (handover-notes 1, report-checks 3, review-notes 8, semester-narrative 1); the rest were answered by the template after HTTP 429. Run 2 re-ran every test case in batches of three, 30 seconds apart (`heldout-groq/<feature>.bNN/`). A third pass (`heldout-groq-retry1/`) re-ran only the cases that Groq had not answered, in batches of three, 60 seconds apart. A case counts as a Groq result once, using its first Groq answer, so a case Groq answered and failed was not re-run to find a pass. Merged result, from `D:/Claude/scratch/hiusa-r28/eval/ai/heldout-groq-merged-summary.txt` (script `agg2.php` in the same folder):
+Groq limited the run, so the figures need careful reading. Run 1 (whole file per feature, `heldout-groq-run1-ratelimited/`) had Groq answer only 13 of 47 cases (handover-notes 1, report-checks 3, review-notes 8, semester-narrative 1); the rest were answered by the template after HTTP 429. Run 2 re-ran every test case in batches of three, 30 seconds apart (`heldout-groq/<feature>.bNN/`). A third pass (`heldout-groq-retry1/`) re-ran only the cases that Groq had not answered, in batches of three, 60 seconds apart. A case counts as a Groq result once, using its first Groq answer, so a case Groq answered and failed was not re-run to find a pass. Merged result of these first runs, from `D:/Claude/scratch/hiusa-r28/eval/ai/heldout-groq-merged-summary.txt` (script `agg2.php` in the same folder):
 
 | Feature | Test cases | Answered by Groq | Passed all checks | Fell back to template |
 |---|---|---|---|---|
@@ -164,15 +185,67 @@ Check tallies over the Groq-answered cases only:
 
 Failing Groq cases: report-checks `rc-t08` and `rc-t12` (every_finding_mentioned, a pre-check that left out a finding it should have mentioned); handover-notes `hn-t04` (must_mention). No Groq answer contained a number outside the facts, a title outside the facts, a requirement that was not marked or a word against the decision, in any case Groq answered.
 
-Why 18 cases are template and not Groq: the local log shows 88 Groq requests failed with status 429, five answers were incomplete (`max_output_tokens`) and one structured answer was incomplete (`D:/Claude/worktrees/hiusa-r28/server/storage/logs/laravel.log`, lines from "local.WARNING: Groq" onward; those were all produced by these runs). The command cannot be throttled, so the spacing was done by splitting the case files into batches (batch files are in the scratchpad `batches/` and `retry1/` folders, with the cases unchanged). One extra probe run of `handover-notes` batch 01 (`probe/` in the scratchpad) is not merged into any figure above. The 18 template cases should not be read as Groq quality failures, but they also mean 18 of 47 cases have no Groq result. A rerun on a day with more rate-limit headroom, or on a paid tier, would close them.
+Why 18 cases are template and not Groq: the local log shows 88 Groq requests failed with status 429, five answers were incomplete (`max_output_tokens`) and one structured answer was incomplete (`D:/Claude/worktrees/hiusa-r28/server/storage/logs/laravel.log`, lines from "local.WARNING: Groq" onward; those were all produced by these runs). The command cannot be throttled, so the spacing was done by splitting the case files into batches (batch files are in the scratchpad `batches/` and `retry1/` folders, with the cases unchanged). One extra probe run of `handover-notes` batch 01 (`probe/` in the scratchpad) is not merged into any figure above. The 18 template cases should not be read as Groq quality failures, but they also mean 18 of 47 cases have no Groq result. The 18 were run again on 2 December 2026 (section 5.5); rate limiting was not the cause of the 9 cases that still have no Groq result.
+
+### 5.5 Rerun of the 18 Groq cases (2 December 2026)
+
+Model `openai/gpt-oss-20b` in every run (the console printed "Engine groq: model openai/gpt-oss-20b" and `model_configured` is that in all 34 held-out result files); it was not rerun on `openai/gpt-oss-120b`. Same branch and commit as section 4.4 (`dbf96ef8`, clean tree for every live run). The 18 cases were found by the same rule as `agg2.php` (the first Groq answer per case across `heldout-groq` and `heldout-groq-retry1`); the list is `ai/groq-rerun.todo.txt` in `D:/Claude/scratch/hiusa-evidence-1202/`. Each case was run on its own: `php artisan ai:live-eval --engine=groq --heldout=<one-case file> --out=<folder>`, where the file holds one unchanged test case from `server/tests/Fixtures/ai-eval/<feature>.test.json`. The pace was 40 seconds after every answered command. The merge reproduces the earlier 29 answered and 26 passed exactly (per feature 10/8, 3/3, 5/4 and 11/11) before the new cases are added (`ai/aggregate.txt`, script `ai/aggregate.php`).
+
+| Feature | Case | Calls of the command | Outcome on 2 December 2026 |
+|---|---|---|---|
+| report-checks | rc-t03 | 1 | Groq, passed all checks |
+| report-checks | rc-t07 | 1 | Groq, failed `every_finding_mentioned` |
+| report-checks | rc-t13 | 5 | template: no model call (facts have no findings) |
+| report-checks | rc-t14 | 3 | template: no model call (facts have no findings) |
+| report-checks | rc-t15 | 1 | template: no model call (facts have no findings) |
+| semester-narrative | sn-t02 | 4 | template, no HTTP 429, reason not logged |
+| semester-narrative | sn-t03 | 1 | Groq, passed all checks |
+| semester-narrative | sn-t06 | 2 | Groq, passed all checks (template on the first call, Groq on the second) |
+| handover-notes | hn-t02 | 1 | Groq, failed `category_only` and `must_mention` |
+| review-notes | rn-t01 | 2 | template, no HTTP 429, reason not logged |
+| review-notes | rn-t04 | 1 | Groq, passed all checks |
+| review-notes | rn-t05 | 1 | Groq, passed all checks |
+| review-notes | rn-t07 | 2 | Groq, passed all checks (template on the first call, Groq on the second) |
+| review-notes | rn-t09 | 1 | Groq, passed all checks |
+| review-notes | rn-t11 | 2 | template, no HTTP 429, reason not logged |
+| review-notes | rn-t14 | 2 | template, no HTTP 429, reason not logged |
+| review-notes | rn-t18 | 2 | template, no HTTP 429, reason not logged |
+| review-notes | rn-t19 | 2 | template, no HTTP 429, reason not logged |
+
+The 18 cases are 9 answered by Groq (7 passed every check; `rc-t07` and `hn-t02` failed), 3 with no model call and 6 served by the template. "Calls of the command" counts every command run for the case across all versions of the runner. A case's first Groq answer is the one counted, so a Groq answer that failed was not run again to find a pass. `sn-t06` and `rn-t07` were served by the template on the first call and by Groq on a repeat, so for these two the result is a second sample. The local log of this worktree has no line with status 429, so the 6 template cases are not rate limit effects; it has 4 lines "Groq rejected the request at a higher reasoning effort; retrying once at low" and 1 line "AI explanation introduced a numeric value not present in its facts" (unexpected value 1400.0). The reason a given case was served by the template is not logged per case.
+
+Merged held-out result for Groq, the first runs plus this rerun, first Groq answer per case:
+
+| Feature | Test cases | Answered by Groq | Passed all checks | Fell back to template |
+|---|---|---|---|---|
+| report-checks | 15 | 12 | 9 | 3 |
+| semester-narrative | 6 | 5 | 5 | 1 |
+| handover-notes | 6 | 6 | 4 | 0 |
+| review-notes | 20 | 15 | 15 | 5 |
+| Total | 47 | 38 | 33 | 9 |
+
+The earlier figures were 47, 29, 26 and 18; the difference is the 9 newly answered cases, of which 7 passed. Check tallies over the 38 Groq-answered cases:
+
+| Feature | Tallies |
+|---|---|
+| report-checks | every_finding_mentioned 9/12, none_invented 12/12, no_unsupplied_number 12/12 |
+| semester-narrative | no_unsupplied_number 5/5, titles_subset 5/5, max_length 5/5, empty_semester_says_none 1/1, cancelled_not_held 2/2 |
+| handover-notes | no_unsupplied_number 6/6, category_only 5/6, must_mention 4/6, max_length 6/6 |
+| review-notes | names_supplied_only 15/15, no_unsupplied_number 15/15, decision_word_consistent 15/15, max_120_words 15/15, must_mention 15/15, must_not_contain 15/15 |
+
+Failing Groq cases: report-checks `rc-t07`, `rc-t08` and `rc-t12` (every_finding_mentioned); handover-notes `hn-t02` (category_only and must_mention) and `hn-t04` (must_mention). `rc-t07` and `hn-t02` are the two new failures.
+
+Closed in part. 9 of the 18 now have a Groq result. 3 cannot have a model answer by design (the report-checks explainer asks no model when there are no findings; the Claude run also had 3 such cases). 6 (`sn-t02`, `rn-t01`, `rn-t11`, `rn-t14`, `rn-t18`, `rn-t19`) were served by the template on every attempt for a reason that the harness does not log, and running them again cannot close them; logging the reason per case needs a code change.
+
+Time. The first command ran at 14:22:36 UTC and the last at 15:17:18 UTC, 54 minutes 42 seconds in all, about 10 minutes more than the planned 45. The first version of the runner treated every template answer as a rate limit and backed off and retried it, which cost about 20 minutes on `rc-t13` and `rc-t14`, two cases that make no model call; the final version backs off only on a new HTTP 429 in the log and repeats a template answer at most once. No HTTP 429 occurred.
 
 ## 6. Limits of every number above
 
 1. The checks are automatic and mostly numeric or lexical: the number exists in the input, the title exists in the input, the decision word fits, the length is within the limit, a required item is mentioned. They test faithfulness to the facts. They are not human quality ratings and cannot say whether a text is clear, useful or acceptable to a reader.
 2. No human rating of the AI text exists in the paper. The PAIRFECT text says so itself: "It checks the grounding of numbers only; it does not measure the quality of the writing or the acceptability of the features to their users" (lines 5479 to 5480 of `D:/Claude/scratch/hiusa-defense/qa/src/pairfect.txt`), and the limitations paragraph (lines 3131 to 3134) leaves the quality of Claude's drafts and their acceptability to SAO staff and Deans as "[to be filled after the evaluation]". The searches for a rubric, blind rating or rater in that file found only the proposal-hearing assessment rubrics (8S), which are not an evaluation of the AI text. The user acceptability survey (T-010) rates the system, not individual AI outputs.
-3. The eight-feature run is one call per feature on invented data, so it is a smoke check, not a sample. Seven calls on Groq is not a rate.
-4. The Claude result is for `claude-sonnet-5-5` only, from one run on 1 December 2026 on invented data. It supports no claim about any other Claude model, including the code default `claude-opus-5-5`, which production no longer uses, and none about the quality of the writing. Claude's 25 passes in 27 served answers and Groq's 26 in 29 are on different case subsets, because each engine's guards and rate limits sent different cases to the template, so they are not a head-to-head score.
-5. `budget_advice` has no model result for any engine (section 4.3).
+3. The eight-feature run is one call per feature on invented data, so it is a smoke check, not a sample. Seven calls on Groq (eight with the budget-advice rerun) is not a rate.
+4. The Claude result is for `claude-sonnet-5-5` only, from one run on 1 December 2026 on invented data. It supports no claim about any other Claude model, including the code default `claude-opus-5-5`, which production no longer uses, and none about the quality of the writing. Claude's 25 passes in 27 served answers and Groq's 33 in 38 are on different case subsets, because each engine's guards and rate limits sent different cases to the template, so they are not a head-to-head score.
+5. `budget_advice` had no model result in the first run for any engine (section 4.3). The rerun of 2 December 2026 gives one answer each from Groq and Claude on an approved demonstration budget (section 4.4); the advice rests on the budget balance because the demonstration forecast is for next month, so the forecast part of the advice has no result.
 6. The held-out test cases are 47 in four small files, and some checks have a denominator of 1 to 3. The tallies are counts, not percentages with any statistical meaning.
 7. Template numbers in section 5.3 measure the fallback and must not be quoted as the AI's accuracy.
 
@@ -181,7 +254,7 @@ Why 18 cases are template and not Groq: the local log shows 88 Groq requests fai
 | Item | Who | What |
 |---|---|---|
 | Claude run, all eight features and the held-out test split | done 1 December 2026 | Done with `claude-sonnet-5-5` (sections 4.1 and 5.2). Production runs `claude-sonnet-5-5` (switched on 1 December 2026), the model evaluated (see `T-018-model-names.md`). |
-| Groq cases that fell back (18 of 47) | the group | Re-run the same commands when Groq's rate limit allows; see section 5.4. |
-| `budget_advice` demo data | builders | The demo budget must be approved so the route calls a model; code change, outside this task. |
+| Groq cases that fell back (18 of 47) | done in part, 2 December 2026 | Rerun in section 5.5: 9 answered by Groq, 3 make no model call, 6 still served by the template with no HTTP 429. The reason for those 6 is not logged; logging it per case is a code change for the builders, after which the 6 can be run again. |
+| `budget_advice` demo data | done 2 December 2026 | The demo budget is approved in commit `dbf96ef8` and the route calls a model (section 4.4). The commit is on the branch `evidence/ai-eval-1202` and was not pushed at the time of writing. |
 | Human rating of draft quality | the group | The paper's own limitation text asks for it; none exists. |
 | Guard rejection reasons for the 17 Claude answers replaced by the template | builders | The reason per case is not logged; logging it would let the paper say why Claude's answers were rejected. Code change, outside this task. |
