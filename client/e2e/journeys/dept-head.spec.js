@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test';
 import { HEAD_CCS, PSITS_ADMIN, apiAs, liveEnabled, minimalPdf, shot, uiLogin } from '../support/live.js';
 import { allowToApply, closeApplications, ensureOpenSemester, newStudent, submitApplication, uniqueAcronym } from '../support/pipeline.js';
 import { acceptEveryRequirement, applicationLink, expectApplicationList, openApplicationList } from '../support/review.js';
-import { fitToSemester } from '../support/semester.js';
+import { activeSemester, semesterDay } from '../support/semester.js';
 
 // DEPARTMENT_HEAD acceptance journeys, docs/UX_FLOW.md section 9. Each journey starts on the role home
 // after a real sign-in, counts only mouse or tap actions (typing and file choosing are free) and ends
@@ -107,9 +107,8 @@ function listRow(page, text) {
 }
 
 // Kept inside the active semester: the app refuses event dates outside it.
-function eventDate(offsetDays) {
-  const { start: day } = fitToSemester(new Date(Date.now() + offsetDays * 86400000));
-  const iso = day.toISOString().slice(0, 10);
+async function eventDate(offsetDays) {
+  const iso = semesterDay(offsetDays, await activeSemester(await apiAs(PSITS_ADMIN)));
   return { start: `${iso}T09:00:00`, end: `${iso}T11:00:00` };
 }
 
@@ -117,7 +116,7 @@ function eventDate(offsetDays) {
 async function proposeEvent(title) {
   const admin = await apiAs(PSITS_ADMIN);
   const head = await apiAs(HEAD_CCS);
-  const { start, end } = eventDate(14 + seedCounter);
+  const { start, end } = await eventDate(14 + seedCounter);
   const created = await admin.post('/events', { title, description: 'Acceptance journey seed', start_time: start, end_time: end, location: 'Journey hall', planning_details: { venue_type: 'off_campus' } });
   expect(created.status, JSON.stringify(created.body)).toBe(201);
   const approvals = await head.get('/approval-requests?status=pending&per_page=50');

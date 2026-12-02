@@ -3,7 +3,7 @@ import process from 'node:process';
 import { expect, test } from '@playwright/test';
 import { ensureOpenSemester, newStudent, randomPassword } from './support/pipeline.js';
 import { acceptEveryRequirement, applicationLink, flagRequirement } from './support/review.js';
-import { fitToSemester } from './support/semester.js';
+import { activeSemester, semesterDay } from './support/semester.js';
 import { SHOTS, PSITS_ORGANIZATION_ID, SAO, HEAD_CCS, HEAD_CBE, PSITS_ADMIN, STUDENT, apiUrl, bearer, apiLogin, collect, liveEnabled, newSink, apiAs, pdfFile, shot, uiLogin, clickAndCaptureOpenedPdf, openRowMenu } from './support/live.js';
 
 // Drives the SAO / college / organization hierarchy end to end in a real browser:
@@ -575,7 +575,8 @@ test('Step 13a: Admin delete controls on Events, Finance budgets and Tasks', asy
   const admin = await apiLogin(request, PSITS_ADMIN);
   const stamp = Date.now();
   // Event days inside the active semester, which the app requires; they follow the date of the run.
-  const [throwawayDay, heldDay] = [12, 13].map((offset) => fitToSemester(new Date(Date.now() + offset * 86_400_000)).start.toISOString().slice(0, 10));
+  const semester = await activeSemester(await apiAs(PSITS_ADMIN));
+  const [throwawayDay, heldDay] = [12, 13].map((offset) => semesterDay(offset, semester));
   const eventTitle = `E2E throwaway event ${stamp}`;
   const budgetTitle = `E2E throwaway budget ${stamp}`;
 

@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import process from 'node:process';
 import { HEAD_CCS, OFFICER, PSITS_ADMIN, STUDENT, apiAs, liveEnabled, pdfFile, uiLogin } from '../support/live.js';
-import { capAtSemesterEnd } from '../support/semester.js';
+import { activeSemester, capAtSemesterEnd, floorAtSemesterStart } from '../support/semester.js';
 
 test.skip(!liveEnabled, 'Set HIUSA_LIVE_E2E=1 to run against the seeded local Laravel API.');
 
@@ -92,8 +92,10 @@ async function seedOpenElection(candidateId) {
   const stamp = Date.now();
   const proposal = new FormData();
   proposal.append('title', `Journey ballot ${stamp}`);
-  proposal.append('start_time', new Date(stamp - 3600e3).toISOString());
-  proposal.append('end_time', capAtSemesterEnd(new Date(stamp + 2 * 86400e3)).toISOString());
+  // Both ends stay inside the active semester, which the app requires.
+  const semester = await activeSemester(admin);
+  proposal.append('start_time', floorAtSemesterStart(new Date(stamp - 3600e3), semester).toISOString());
+  proposal.append('end_time', capAtSemesterEnd(new Date(stamp + 2 * 86400e3), semester).toISOString());
   proposal.append('positions[0][title]', 'Journey President');
   proposal.append('positions[0][max_winners]', '1');
   const letter = pdfFile('informative-letter.pdf', 'Informative letter');

@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { OFFICER_BOOKER, PSITS_ADMIN, SAO, apiAs, collect, liveEnabled, newSink, uiLogin } from './support/live.js';
-import { fitToSemester } from './support/semester.js';
+import { activeSemester, semesterDay } from './support/semester.js';
 
 // The Admin and the Officer book venues from /dashboard/venues. This checks, against a real API, that the
 // availability timeline still shows who holds a slot, that a clashing request is refused with the server's
@@ -15,12 +15,6 @@ const sink = newSink();
 
 function manilaDay(offsetDays) {
   return new Date(Date.now() + 8 * 3600_000 + offsetDays * 86_400_000).toISOString().slice(0, 10);
-}
-
-// A day for an event, kept inside the active semester: the app refuses event dates outside it.
-function manilaEventDay(offsetDays) {
-  const { start } = fitToSemester(new Date(Date.now() + 8 * 3600_000 + offsetDays * 86_400_000));
-  return start.toISOString().slice(0, 10);
 }
 
 // Frees every slot the organization holds on a day, so the spec can run again on the same database.
@@ -94,7 +88,8 @@ test('Admin books a venue from an event and the booking is linked and withdrawn 
   collect(page, 'ADMIN', sink);
   const api = await apiAs(PSITS_ADMIN);
   const venue = (await api.get('/venues?per_page=100')).body.data.find((item) => item.is_active !== false);
-  const day = manilaEventDay(6);
+  // An event day inside the active semester: the app refuses event dates outside it.
+  const day = semesterDay(6, await activeSemester(api));
   const title = `E2E venue picker event ${Date.now()}`;
   const event = await api.post('/events', {
     title, description: 'throwaway', start_time: `${day}T14:00:00`, end_time: `${day}T16:00:00`, location: venue.name,

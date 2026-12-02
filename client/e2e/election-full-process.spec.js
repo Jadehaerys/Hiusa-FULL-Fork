@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { Buffer } from 'node:buffer';
 import { HEAD_CCS, PSITS_ADMIN, STUDENT, STUDENT_B, apiAs, injectSession, liveEnabled, openRowMenu, pdfFile, sessionFor } from './support/live.js';
-import { capAtSemesterEnd } from './support/semester.js';
+import { activeSemester, capAtSemesterEnd, floorAtSemesterStart } from './support/semester.js';
 
 test.skip(!liveEnabled, 'Set HIUSA_LIVE_E2E=1 to run against the seeded local Laravel API.');
 
@@ -26,11 +26,10 @@ function attach(form, name, file) {
 
 // A proposal with every date near: filing is already open, closes in FILING_SECONDS, and voting opens the
 // moment screening has nothing left to decide. The ballot has two positions so a voter can skip one.
-function proposal(title) {
+function proposal(title, semester) {
   const now = Date.now();
-  const at = (seconds) => new Date(now + seconds * 1000).toISOString();
-  // The server refuses an election schedule that runs past the semester, so the late dates stop at its last day.
-  const atMost = (seconds) => capAtSemesterEnd(new Date(now + seconds * 1000)).toISOString();
+  // The server refuses an election schedule outside the active semester, so every date stays between its bounds.
+  const at = (seconds) => capAtSemesterEnd(floorAtSemesterStart(new Date(now + seconds * 1000), semester), semester).toISOString();
   const form = formFor({
     title,
     description: 'Created by the full process end-to-end spec.',
@@ -41,8 +40,8 @@ function proposal(title) {
     campaign_starts_at: at(FILING_SECONDS + 5),
     campaign_ends_at: at(FILING_SECONDS + 10),
     start_time: at(FILING_SECONDS + 10),
-    end_time: atMost(2 * 86400),
-    results_publish_at: atMost(2 * 86400 + 600),
+    end_time: at(2 * 86400),
+    results_publish_at: at(2 * 86400 + 600),
     rules: 'Candidates follow the organization code of conduct.\nOne candidacy per student.',
     tie_break_rule: 'The Department Head decides by the candidate with the higher attendance record.',
     min_units: '10',
@@ -72,7 +71,7 @@ test('a student files, the Admin approves, and the student votes with a skipped 
 
   try {
     // 1. The Admin proposes the election and the Department Head approves it.
-    const created = await admin.post('/elections', proposal(title));
+    const created = await admin.post('/elections', proposal(title, await activeSemester(admin)));
     expect(created.status, JSON.stringify(created.body)).toBe(201);
     electionId = created.body.id;
     expect(created.body.approval_id).toBeTruthy();
