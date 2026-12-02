@@ -150,8 +150,8 @@ class AiLiveEval extends Command
             $rows[] = $this->runFeature($feature, $out);
         }
 
-        $this->table(['feature', 'engine_requested', 'engine_answered', 'calls', 'passed', 'failed', 'ms', 'stop_reason', 'chars', 'numbers', 'ungrounded'], array_map(fn (array $row) => [
-            $row['feature'], $row['engine_requested'], $row['engine_answered'], $row['calls'], $row['passed'], $row['failed'], $row['ms'], $row['stop_reason'], $row['chars'], $row['checked'], $row['violations'] === [] ? '-' : implode(' ', $row['violations']),
+        $this->table(['feature', 'engine_requested', 'engine_answered', 'calls', 'passed', 'failed', 'ms', 'stop_reason', 'model_in_response', 'chars', 'numbers', 'ungrounded'], array_map(fn (array $row) => [
+            $row['feature'], $row['engine_requested'], $row['engine_answered'], $row['calls'], $row['passed'], $row['failed'], $row['ms'], $row['stop_reason'], $row['model_in_response'], $row['chars'], $row['checked'], $row['violations'] === [] ? '-' : implode(' ', $row['violations']),
         ], $rows));
 
         return self::SUCCESS;
@@ -466,7 +466,8 @@ class AiLiveEval extends Command
             'title' => 'Department Orientation', 'location' => 'Main Auditorium',
             'start_time' => now()->addDays(21)->setTime(13, 0), 'end_time' => now()->addDays(21)->setTime(17, 0),
         ]);
-        $budget = Budget::create(['organization_id' => $organization->id, 'event_id' => $event->id, 'title' => 'Programming Contest budget', 'allocated_amount' => 25000, 'remaining_amount' => 21350.5, 'warning_threshold' => 3000]);
+        // Approved, so the advice route reaches the model; an unapproved budget answers HTTP 409 before any call.
+        $budget = Budget::create(['organization_id' => $organization->id, 'event_id' => $event->id, 'title' => 'Programming Contest budget', 'allocated_amount' => 25000, 'remaining_amount' => 21350.5, 'warning_threshold' => 3000, 'submission_status' => 'approved']);
         FinancialForecast::create(['organization_id' => $organization->id, 'forecast_period' => now()->addMonth()->format('Y-m'), 'predicted_income' => 14200, 'predicted_expense' => 16100]);
 
         // The Treasurer has a real record: two open tasks and three finished, one of them late.
@@ -533,6 +534,7 @@ class AiLiveEval extends Command
             'failed' => $failed,
             'ms' => array_sum(array_column($calls, 'latency_ms')),
             'stop_reason' => $last['stop_reason'] ?? '-',
+            'model_in_response' => $last['model_in_response'] ?? '-',
             'chars' => array_sum(array_column($calls, 'output_characters')),
             'checked' => $checked,
             'violations' => $violations,

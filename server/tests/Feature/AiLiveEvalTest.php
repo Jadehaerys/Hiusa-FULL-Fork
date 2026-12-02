@@ -115,12 +115,56 @@ class AiLiveEvalTest extends TestCase
         $this->assertSame('groq', $record['calls'][0]['engine_answered']);
         $this->assertFalse($record['calls'][0]['served_by_claude']);
         $this->assertSame('groq-model-under-test', $record['calls'][0]['model']);
+        $this->assertSame('groq-model-under-test', $record['calls'][0]['model_in_response']);
         $this->assertSame(['9999'], $record['grounding']['ungrounded_numbers']);
         $this->assertSame(0, $record['grounding']['calls_passed']);
         $this->assertSame(1, $record['grounding']['calls_failed']);
         $this->assertSame(0, $record['grounding']['calls_answered_by_template']);
         $this->assertStringNotContainsString('groq-test-key', (string) file_get_contents($file));
         Http::assertSent(fn ($request) => $request->hasHeader('Authorization', 'Bearer groq-test-key') && str_starts_with($request->url(), 'https://groq.test/'));
+
+        unlink($file);
+        rmdir($out);
+    }
+
+    public function test_the_demo_budget_is_approved_so_budget_advice_reaches_the_model(): void
+    {
+        config()->set('services.anthropic.key', 'claude-key-never-used');
+        config()->set('services.groq.key', 'groq-test-key');
+        config()->set('services.groq.url', 'https://groq.test/v1/responses');
+        config()->set('services.groq.model', 'groq-model-under-test');
+        Http::fake(['groq.test/*' => Http::response(['id' => 'resp_1', 'model' => 'groq-model-under-test', 'output_text' => 'The budget has room to spend.'])]);
+        $out = sys_get_temp_dir().'/hiusa-ai-live-eval-advice-'.bin2hex(random_bytes(4));
+
+        $this->artisan('ai:live-eval', ['--engine' => 'groq', '--feature' => ['budget_advice'], '--out' => $out])->assertSuccessful();
+
+        $file = "{$out}/eval-budget_advice.json";
+        $record = json_decode((string) file_get_contents($file), true);
+        $this->assertSame(200, $record['http_status'], 'an unapproved demo budget answers HTTP 409 before any model call');
+        $this->assertNull($record['http_error']);
+        $this->assertCount(1, $record['calls']);
+        $this->assertSame('groq', $record['calls'][0]['engine_answered']);
+        $this->assertSame('groq-model-under-test', $record['calls'][0]['model']);
+
+        unlink($file);
+        rmdir($out);
+    }
+
+    public function test_a_groq_response_with_no_model_field_records_no_returned_model(): void
+    {
+        config()->set('services.anthropic.key', 'claude-key-never-used');
+        config()->set('services.groq.key', 'groq-test-key');
+        config()->set('services.groq.url', 'https://groq.test/v1/responses');
+        config()->set('services.groq.model', 'groq-configured-model');
+        Http::fake(['groq.test/*' => Http::response(['id' => 'resp_1', 'output_text' => 'A short answer.'])]);
+        $out = sys_get_temp_dir().'/hiusa-ai-live-eval-nomodel-'.bin2hex(random_bytes(4));
+
+        $this->artisan('ai:live-eval', ['--engine' => 'groq', '--feature' => ['announcement'], '--out' => $out])->assertSuccessful();
+
+        $file = "{$out}/eval-announcement.json";
+        $record = json_decode((string) file_get_contents($file), true);
+        $this->assertSame('groq-configured-model', $record['calls'][0]['model'], 'the service falls back to the configured name');
+        $this->assertNull($record['calls'][0]['model_in_response'], 'but the response carried none, and the record must not claim it did');
 
         unlink($file);
         rmdir($out);
@@ -168,6 +212,7 @@ class AiLiveEvalTest extends TestCase
         $this->assertSame('claude', $record['engine_answered']);
         $this->assertTrue($record['calls'][0]['served_by_claude']);
         $this->assertSame(1, $record['grounding']['calls_passed']);
+        $this->assertSame('claude-sonnet-5-5', $record['calls'][0]['model_in_response']);
 
         unlink($file);
         rmdir($out);
