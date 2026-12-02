@@ -132,9 +132,10 @@ class AuditTrailEachListedActionTest extends TestCase
             'organization_id' => $this->organization->id, 'created_by' => $this->admin->school_id, 'status' => 'planning',
             'start_time' => now()->addDays(30), 'end_time' => now()->addDays(30)->addHours(3),
         ]);
+        $officers = [];
         foreach (['Business Manager', 'President'] as $position) {
             SboPosition::create(['organization_id' => $this->organization->id, 'role' => 'SBO_OFFICER', 'title' => $position, 'is_active' => true]);
-            User::factory()->officer()->create(['organization_id' => $this->organization->id, 'account_status' => 'active', 'position_title' => $position]);
+            $officers[] = User::factory()->officer()->create(['organization_id' => $this->organization->id, 'account_status' => 'active', 'position_title' => $position]);
         }
         $task = fn (string $key, string $title, string $phase, ?string $dependsOn, string $deadline) => [
             'key' => $key, 'title' => $title, 'description' => 'Prepare the work.', 'phase' => $phase, 'priority' => 'high',
@@ -163,7 +164,8 @@ class AuditTrailEachListedActionTest extends TestCase
         });
         $this->assertOneEntry($rows, 'ai_workflows', 'workflow_generated', $event->id, $this->admin);
 
-        $tasks = array_map(fn (array $row) => [...$row, 'assigned_to' => $row['recommendation']['recommended_officer_id']], $draft->json('workflow.tasks'));
+        // Handed out alternately so no officer goes over the open-task limit, whatever the ranking was.
+        $tasks = array_map(fn (array $row, int $index) => [...$row, 'assigned_to' => $officers[$index % 2]->school_id], $draft->json('workflow.tasks'), array_keys($draft->json('workflow.tasks')));
         $rows = $this->recorded(fn () => $this->postJson("/api/events/{$event->id}/workflows/{$draft->json('ai_output.id')}/confirm", ['tasks' => $tasks])->assertCreated());
         $this->assertOneEntry($rows, 'ai_workflows', 'workflow_confirmed', $event->id, $this->admin);
 
