@@ -113,7 +113,26 @@ def halo_text(x, y, lines, size, color=INK, lh=None):
     return text_lines(x, y, lines, size, color=color, lh=lh, halo=3)
 
 
-def actor_svg(ax, ay, label_lines, k, size, sw, lblsize):
+def actor_label_box(ax, ay, label_lines, k, lblsize, ldx):
+    """Bounding box (x0, y0, x1, y1) of the label drawn by actor_svg."""
+    lh = lblsize * 1.2
+    w = max(tw(x, lblsize) for x in label_lines) + 3
+    y0 = ay + 53.8 * k + 7 * k
+    n = len(label_lines)
+    return (ax + ldx - w / 2, y0, ax + ldx + w / 2, y0 + 0.6 * lblsize + (n - 1) * lh + 0.6 * lblsize)
+
+
+def seg_hits_box(p0, p1, bx_, pad=1.0):
+    n = max(2, int(math.hypot(p1[0] - p0[0], p1[1] - p0[1]) / 1.5))
+    x0, y0, x1, y1 = bx_
+    for k in range(n + 1):
+        qx, qy = p0[0] + (p1[0] - p0[0]) * k / n, p0[1] + (p1[1] - p0[1]) * k / n
+        if x0 - pad < qx < x1 + pad and y0 - pad < qy < y1 + pad:
+            return True
+    return False
+
+
+def actor_svg(ax, ay, label_lines, k, size, sw, lblsize, ldx=0.0):
     """Stick figure in the reference proportions. (ax, ay) is the shoulder/hand line. k scales the figure."""
     r = 11.5 * k
     hy = ay - 21 * k
@@ -126,7 +145,7 @@ def actor_svg(ax, ay, label_lines, k, size, sw, lblsize):
          f'<line x1="{ax:.1f}" y1="{fork:.1f}" x2="{ax - 23.6 * k:.1f}" y2="{feet:.1f}"/>',
          f'<line x1="{ax:.1f}" y1="{fork:.1f}" x2="{ax + 23.6 * k:.1f}" y2="{feet:.1f}"/>', '</g>']
     lh = lblsize * 1.2
-    s.append(halo_text(ax, feet + 7 * k + lblsize * 0.6 + (len(label_lines) - 1) * lh / 2, label_lines, lblsize,
+    s.append(halo_text(ax + ldx, feet + 7 * k + lblsize * 0.6 + (len(label_lines) - 1) * lh / 2, label_lines, lblsize,
                         color=INK, lh=lh))
     return '\n'.join(s)
 
@@ -164,36 +183,68 @@ def clip(cx, cy, tx, ty, rx, ry):
 OH = 62
 VGAP = 16
 GAP = 84
-BOXPADX = 26
-HEADER = 64
-BOXPADB = 24
-FS = 13.5          # oval and actor label text
-TITLE_FS = 18.5
+BOXPADX = 20
+HEADER = 44
+BOXPADB = 10
+FS = 14.0          # oval and actor label text
+TITLE_FS = 19.0
 LBL_FS = 11.5
-ACT_K = 1.0
-WRAP_W = 0.80      # share of the oval width a text line may use
+ACT_K = 0.75
+HAND_GAP = 56      # horizontal space between an actor's hand and the boundary
+# One scale for every level 2 model: 150 px per inch, so oval text prints at FS * 0.48 = 6.7 pt in every figure.
+PX_IN = 150.0
+PT_PX = 72.0 / PX_IN
+MAX_W = 900        # 6.0 in, the text block
+MAX_H = 690        # 4.6 in
+# (oval height, vertical gap, column gap) tried in turn until the model fits the page
+SETTINGS = [(62, 16, 100), (58, 14, 100), (54, 12, 100), (50, 10, 100), (48, 8, 100), (46, 8, 100), (46, 6, 100)]
 
 
-def fit_oval(names):
-    for ow in range(164, 204, 4):
-        if all(len(wrap(n, FS, ow * WRAP_W)) <= 2 for n in names):
-            return ow, OH
-    return 204, 76
+def fits(lines, OW, OHm):
+    """Every line of text must sit inside the ellipse (corners of each line's box tested)."""
+    lh = FS * 1.22
+    n = len(lines)
+    for i, ln in enumerate(lines):
+        yo = (i - (n - 1) / 2) * lh
+        hw = tw(ln, FS) / 2
+        if (hw / (OW / 2)) ** 2 + ((abs(yo) + FS * 0.56) / (OHm / 2)) ** 2 > 0.88:
+            return False
+    return True
 
 
-COMPACT = {'on': False}
+def oval_lines(name, OW, OHm):
+    for c in ([name],) + tuple(wrap(name, FS, OW * f) for f in (0.84, 0.78, 0.72, 0.66, 0.6)):
+        if len(c) <= 2 and fits(c, OW, OHm):
+            return c
+    return None
 
 
-def layout_l2(m, force_left=False):
+def fit_oval(names, OHm):
+    for ow in range(150, 300, 4):
+        if all(oval_lines(n, ow, OHm) for n in names):
+            return ow
+    raise SystemExit('no oval width fits ' + str(names))
+
+
+def label_shift(side, lines, size, k):
+    """Offset of the label centre from the actor centre so the label stays clear of every association line:
+    lines leave the hand (23 k from the centre) away from the figure, the label sits on the far side of it."""
+    w = max(tw(x, size) for x in lines) + 3
+    if side == 'L':
+        return min(0.0, 23 * k - 4 - w / 2)
+    return max(0.0, w / 2 - 23 * k + 4)
+
+
+def layout_l2(m, OHs=62, vgs=16, GAPs=84, kx=0, cap=None):
     sub = {s['id']: s for s in m['subcases']}
     order = [s['id'] for s in m['subcases']]
     rels = m['relations']
     links = m['links']
     notes = m.get('actor_notes', {})
-    OW, OHm = fit_oval([s['name'] for s in m['subcases']])
-    vg = VGAP
-    if COMPACT['on'] and OHm <= 62:
-        OHm, vg = 54, 12
+    OHm, vg = OHs, vgs
+    OW = fit_oval([s['name'] for s in m['subcases']], OHm)
+    GAP = GAPs
+    olines = {s['name']: oval_lines(s['name'], OW, OHm) for s in m['subcases']}
     P = OHm + vg
     HR = P / 2.0
 
@@ -214,10 +265,13 @@ def layout_l2(m, force_left=False):
     for u, al in by_main.items():
         for a in al[1:]:
             uf[find(a)] = find(al[0])
-    votes = defaultdict(lambda: [0, 0])
+    # a group of actors that share a main oval stands on the right only if the design puts all of them on the
+    # right; a group that mixes the two sides stands on the left with the acting party
+    right_only = defaultdict(lambda: True)
     for a in actors:
-        votes[find(a)][0 if design_side[a] == 'L' else 1] += 1
-    aside = {a: ('R' if votes[find(a)][1] > votes[find(a)][0] and not force_left else 'L') for a in actors}
+        if design_side[a] == 'L':
+            right_only[find(a)] = False
+    aside = {a: ('R' if right_only[find(a)] else 'L') for a in actors}
     if all(v == 'R' for v in aside.values()):
         aside = {k: 'L' for k in aside}
     moved = [a for a in actors if aside[a] != design_side[a]]
@@ -266,32 +320,37 @@ def layout_l2(m, force_left=False):
     for v in order:
         if v in parent:
             children[parent[v]].append(v)
-    dl = max([depth[v] for v in depth if side[v] == 'L'] + [0])
-    dr = max([depth[v] for v in depth if side[v] == 'R'] + [0])
+    cdepth = {v: (depth[v] if cap is None else min(depth[v], cap)) for v in depth}
+    dl = max([cdepth[v] for v in depth if side[v] == 'L'] + [0])
+    dr = max([cdepth[v] for v in depth if side[v] == 'R'] + [0])
     if lists['R']:
-        K = max(dl + dr, dl + 1, dr + 1, 1)
+        # right mains sit in the last column, their children one column in; the columns may be shared with the left side
+        K = max(dl, dr, 1) + kx
     else:
         K = dl
     col = {}
     for v in depth:
-        col[v] = depth[v] if side[v] == 'L' else K - depth[v]
+        col[v] = cdepth[v] if side[v] == 'L' else K - cdepth[v]
 
     def need(n):
-        ch = children[n]
-        return 2 if not ch else max(2, sum(need(c) for c in ch))
+        tmp = {}
+        return rel_pos(n, 0, tmp)
 
     occ = defaultdict(list)    # col -> list of (lo, hi) in half rows
 
     def rel_pos(n, start, pos):
-        ch = children[n]
-        if not ch:
-            pos[n] = start + 1
-            return
+        """Place n and its descendants from half row `start`; returns the first free half row after them.
+        Children in the next column are centred on n; children that share n's column (a depth cap) go below it."""
+        nxt = [c for c in children[n] if col[c] != col[n]]
+        same = [c for c in children[n] if col[c] == col[n]]
         cur = start
-        for c in ch:
-            rel_pos(c, cur, pos)
-            cur += need(c)
-        pos[n] = sum(pos[c] for c in ch) / len(ch)
+        for c in nxt:
+            cur = rel_pos(c, cur, pos)
+        pos[n] = sum(pos[c] for c in nxt) / len(nxt) if nxt else start + 1
+        cur = max(cur, start + 2, int(math.ceil(pos[n])) + 1)
+        for c in same:
+            cur = rel_pos(c, cur + 1, pos)
+        return cur
 
     def free(pos):
         for n, c in pos.items():
@@ -309,14 +368,14 @@ def layout_l2(m, force_left=False):
             r = cursor
             while True:
                 pos = {}
-                rel_pos(mn, r, pos)
+                endr = rel_pos(mn, r, pos)
                 if free(pos):
                     break
                 r += 1
             for n, c in pos.items():
                 occ[col[n]].append((c - 1, c + 1))
             ypos.update(pos)
-            cursor = r + need(mn)
+            cursor = endr
             if i + 1 < len(lst) and frozenset((mn, lst[i + 1])) in pairs:
                 cursor += 1
     maxu = max(c for c in ypos.values()) + 1
@@ -324,14 +383,14 @@ def layout_l2(m, force_left=False):
     ncols = K + 1
     # actors: label wrapping and geometry
     def alabel(a):
-        ls = [a]
+        ls = wrap(a, FS, 100) if tw(a, FS) > 100 else [a]
         if a in notes:
-            ls += wrap('(' + notes[a] + ')', FS, 134)
+            ls += wrap('(' + notes[a] + ')', FS, 128)
         return ls
-    zone = {}
+    ext = {}      # distance from the actor centre to the canvas edge on its side
     for sd in ('L', 'R'):
         al = [a for a in actors if aside[a] == sd]
-        zone[sd] = max([max(tw(x, FS) for x in alabel(a)) for a in al] + [92]) + 14 if al else 0
+        ext[sd] = max([max(24 * ACT_K, max(tw(x, FS) for x in alabel(a)) + 3 - 19 * ACT_K) for a in al] + [0]) + 5 if al else 0
 
     title_lines = wrap(m['name'], TITLE_FS, ncols * OW + (ncols - 1) * GAP - 20, True)
     colw = ncols * OW + (ncols - 1) * GAP
@@ -339,19 +398,17 @@ def layout_l2(m, force_left=False):
     extra = (box_w - colw - 2 * BOXPADX) / 2
     header = HEADER + (len(title_lines) - 1) * TITLE_FS * 1.2
     box_h = header + maxu * HR + BOXPADB
-    lgap = 56 if zone['L'] else 12
-    rgap = 56 if zone['R'] else 12
-    bx = zone['L'] + lgap
-    by = 14
-    W = bx + box_w + rgap + zone['R'] + 6
+    lax = ext['L'] + 2                                  # left actor centre
+    bx = lax + 23 * ACT_K + HAND_GAP if ext['L'] else 12
+    by = 10
+    rax = bx + box_w + HAND_GAP + 23 * ACT_K            # right actor centre
+    W = (rax + ext['R'] + 2) if ext['R'] else bx + box_w + 12
     oval = {}
     for v in ypos:
         x = bx + extra + BOXPADX + OW / 2 + col[v] * (OW + GAP)
         oval[v] = (x, by + header + ypos[v] * HR)
 
     # actor positions (mean of their mains, stacked with a minimum spacing)
-    def block_h(a):
-        return 54 * ACT_K + 32 * ACT_K + 7 + len(alabel(a)) * FS * 1.2 + 10
     apos = {}
     canvas_bottom = 0
     for sd in ('L', 'R'):
@@ -380,20 +437,21 @@ def layout_l2(m, force_left=False):
             for a in al:
                 ys[a] += shift
         for a in al:
-            apos[a] = (zone[sd] / 2 + 2 if sd == 'L' else bx + box_w + rgap + zone[sd] / 2, ys[a])
+            apos[a] = (lax if sd == 'L' else rax, ys[a])
         if al:
             need_bottom = ys[al[-1]] + 54 * ACT_K + 7 + len(alabel(al[-1])) * FS * 1.2 + 8
             canvas_bottom = max(canvas_bottom, need_bottom + 8)
-    H = max(by + box_h + 14, canvas_bottom)
+    H = max(by + box_h + 10, canvas_bottom)
     return dict(m=m, sub=sub, oval=oval, OW=OW, OH=OHm, W=W, H=H, bx=bx, by=by, box_w=box_w, box_h=box_h,
                 title_lines=title_lines, actors=actors, aside=aside, apos=apos, alabel=alabel, links=links,
-                rels=rels, col=col, moved=moved, K=K, pairs=pairs, mains=set(mains), mside=mside)
+                rels=rels, col=col, moved=moved, K=K, pairs=pairs, mains=set(mains), mside=mside, olines=olines,
+                GAP=GAP)
 
 
 def draw_l2(L):
     W, H = L['W'], L['H']
     OW, OHm = L['OW'], L['OH']
-    s = 432.0 / W                                   # pt per px when placed 6 in wide
+    s = PT_PX                                       # pt per px at the one scale used for every model
     px = lambda pt: pt / s
     sw_box, sw_oval, sw_assoc, sw_dash, sw_actor = px(1.9), px(1.35), px(0.7), px(0.95), px(1.5)
     ahL, ahW = px(5.2), px(4.4)
@@ -441,12 +499,10 @@ def draw_l2(L):
     # ovals and their text
     for v, (x, y) in oval.items():
         svg.append(f'<ellipse cx="{x:.1f}" cy="{y:.1f}" rx="{OW / 2}" ry="{OHm / 2}" fill="{FILL}" stroke="{NAVY}" stroke-width="{sw_oval:.2f}"/>')
-        lines = wrap(sub[v]['name'], FS, OW * WRAP_W)
+        lines = L['olines'][sub[v]['name']]
         svg.append(text_lines(x, y, lines, FS, lh=FS * 1.22))
-        if len(lines) > 2 and OHm < 70:
-            issues.append(f'{v} needs {len(lines)} lines')
-        if max(tw(ln, FS) for ln in lines) > OW * 0.86:
-            issues.append(f'{v} text too wide for the oval')
+        if not fits(lines, OW, OHm):
+            issues.append(f'{v} text does not fit the oval')
 
     # labels: place along each arrow, avoid ovals, other labels and other lines
     placed = []     # rectangles (x0, y0, x1, y1)
@@ -522,9 +578,25 @@ def draw_l2(L):
     svg += deco
 
     # actors
+    lboxes = {}
     for a, (ax, ay) in L['apos'].items():
-        svg.append(actor_svg(ax, ay, L['alabel'](a), ACT_K, 0, sw_actor, FS))
+        ls = L['alabel'](a)
+        ldx = label_shift(L['aside'][a], ls, FS, ACT_K)
+        lboxes[a] = actor_label_box(ax, ay, ls, ACT_K, FS, ldx)
+        svg.append(actor_svg(ax, ay, ls, ACT_K, 0, sw_actor, FS, ldx))
     svg.append('</svg>')
+    # every association line against every actor label (own label included)
+    for name, sown, p0, p1, skip in segs:
+        if not name.startswith('assoc'):
+            continue
+        for a, bb in lboxes.items():
+            if seg_hits_box(p0, p1, bb):
+                issues.append(f'line {name} crosses the label of {a}')
+        if not (0 <= p0[0] <= W and 0 <= p1[0] <= W):
+            issues.append(f'line {name} leaves the canvas')
+    for a, bb in lboxes.items():
+        if bb[0] < 0 or bb[2] > W or bb[3] > H:
+            issues.append(f'label of {a} outside the canvas')
 
     # geometry check: every segment against every oval it does not end on
     for name, sown, p0, p1, skip in segs:
@@ -593,10 +665,27 @@ def draw_l1(d):
         x, y = pos[u['id']]
         svg.append(f'<ellipse cx="{x:.1f}" cy="{y:.1f}" rx="{OW / 2}" ry="{OHt / 2}" fill="{FILL}" stroke="{NAVY}" stroke-width="1.2"/>')
         svg.append(text_lines(x, y + 0.2, [u['name']], FS1))
+    LS = 8.2
+    alines = {a: (wrap(a, LS, 50) if tw(a, LS) > 50 else [a]) for a in apos}
+    lboxes = {}
     for a, (x, y) in apos.items():
-        svg.append(actor_svg(x, y, [a], kk, 0, 1.4, 8.2))
+        ldx = label_shift(side[a], alines[a], LS, kk)
+        lboxes[a] = actor_label_box(x, y, alines[a], kk, LS, ldx)
+        svg.append(actor_svg(x, y, alines[a], kk, 0, 1.4, LS, ldx))
     svg.append('</g></svg>')
     issues = []
+    # every association line against every actor label (own label included)
+    for a, u in l1['links']:
+        ax, ay = apos[a]
+        ox, oy = pos[u]
+        p0 = (ax + 23 * kk, ay) if side[a] == 'L' else (ax - 23 * kk, ay)
+        p1 = (ox - OW / 2, oy) if side[a] == 'L' else (ox + OW / 2, oy)
+        for b, bb in lboxes.items():
+            if seg_hits_box(p0, p1, bb):
+                issues.append(f'L1 line {a}->{u} crosses the label of {b}')
+    for b, bb in lboxes.items():
+        if bb[0] < 0 or bb[2] > W or bb[3] > H:
+            issues.append(f'L1 label of {b} outside the canvas')
     for u in ucs:
         if tw(u['name'], FS1) > OW * 0.88:
             issues.append(f'L1 text too wide: {u["name"]}')
@@ -608,13 +697,13 @@ def draw_l1(d):
 
 
 # ---------------------------------------------------------------- output
-def render(name, svg, W, H, target_w=2400):
+def render(name, svg, W, H, dpi=300.0, px_in=PX_IN):
     os.makedirs(WORK, exist_ok=True)
     open(f'{HERE}/{name}.svg', 'w', encoding='utf-8').write(svg)
     h = f'{WORK}/{name}.html'
     open(h, 'w', encoding='utf-8').write(
         f'<!doctype html><html><head><meta charset="utf-8"><style>html,body{{margin:0;padding:0;background:#fff}}svg{{display:block}}</style></head><body>{svg}</body></html>')
-    dsf = target_w / W
+    dsf = dpi / px_in
     subprocess.run([CHROME, '--headless=new', '--disable-gpu', '--hide-scrollbars', f'--screenshot={HERE}/{name}.png',
                     f'--window-size={math.ceil(W)},{math.ceil(H)}', f'--force-device-scale-factor={dsf:.4f}',
                     'file:///' + h], check=True, capture_output=True, timeout=90)
@@ -629,34 +718,53 @@ def main():
     only = sys.argv[1:]
     strings = set(['<<', '>>', 'includes', 'extends'])
     strings |= words_of([u['name'] for u in d['level1']['usecases']])
+    strings |= words_of(list(d['level1']['actors_left']) + list(d['level1']['actors_right']))
     for m in d['level2']:
         strings |= words_of([s['name'] for s in m['subcases']] + [m['name']] + list(m['actors_left']) + list(m['actors_right']))
         strings |= words_of(['(' + v + ')' for v in m.get('actor_notes', {}).values()])
         for a, v in m.get('actor_notes', {}).items():
             strings |= words_of([a])
     measure_all(strings)
+    total = {'n': 0, 'figs': 0}
+    sizes_path = f'{HERE}/figure-sizes.json'
+    sizes = json.load(open(sizes_path, encoding='utf-8')) if os.path.exists(sizes_path) else {}
     if not only or any('L1-main'.startswith(o) for o in only):
         svg, W, H, issues = draw_l1(d)
-        render('L1-main', svg, W, H, 2400 * W / 630)
-        print('L1-main', int(W), int(H), 'issues:', issues or 'none')
+        render('L1-main', svg, W, H, 300.0, 108.0)          # canvas px = 1.5 per pt, printed at 1 pt per drawing unit
+        sizes['L1-main.png'] = {'width_in': round(W / 108.0, 2), 'height_in': round(H / 108.0, 2)}
+        total['n'] += len(issues)
+        total['figs'] += 1
+        print('L1-main', int(W), int(H), f'print {W / 108.0:.2f} x {H / 108.0:.2f} in', 'issues:', issues or 'none')
     for i, m in enumerate(d['level2'], 1):
         name = f'L2-{i:02d}-{slug(m["name"])}'
         if only and not any(name.startswith(o) for o in only):
             continue
-        COMPACT['on'] = False
-        L = layout_l2(m)
-        if L['H'] / L['W'] > 1.25:
-            COMPACT['on'] = True
-            L = layout_l2(m)
-        if L['W'] > 1150:
-            L = layout_l2(m, True)
-            if L['H'] / L['W'] > 1.25:
-                COMPACT['on'] = True
-                L = layout_l2(m, True)
+        L, best = None, None
+        for cap in (None, 1):
+            for OHs, vgs, GAPs in SETTINGS:
+                c = layout_l2(m, OHs, vgs, GAPs, 0, cap)
+                over = max(c['W'] / MAX_W, c['H'] / MAX_H)
+                if best is None or over < best[0]:
+                    best = (over, c)
+                if over <= 1:
+                    L = c
+                    break
+            if L:
+                break
+        L = L or best[1]
         svg, issues = draw_l2(L)
+        if L['W'] > MAX_W or L['H'] > MAX_H:
+            issues.append(f'size {L["W"] / PX_IN:.2f} x {L["H"] / PX_IN:.2f} in over the limit')
         render(name, svg, L['W'], L['H'])
-        print(name, f'fig{m["figure"]}', int(L['W']), int(L['H']), f'cols={L["K"] + 1}', f'moved={L["moved"]}',
+        sizes[name + '.png'] = {'width_in': round(L['W'] / PX_IN, 2), 'height_in': round(L['H'] / PX_IN, 2)}
+        total['n'] += len(issues)
+        total['figs'] += 1
+        sd = lambda s_: [a for a in L['actors'] if L['aside'][a] == s_]
+        print(name, f'fig{m["figure"]}', int(L['W']), int(L['H']), f'print {L["W"] / PX_IN:.2f} x {L["H"] / PX_IN:.2f} in',
+              f'oval {L["OW"]}x{L["OH"]} text {FS * PT_PX:.2f}pt', f'cols={L["K"] + 1}', f'left={sd("L")} right={sd("R")}',
               'issues:', issues or 'none')
+    print(f'CHECK: {total["n"]} collisions (line vs oval, line vs actor label, label vs label, text vs oval, size) over {total["figs"]} figures')
+    json.dump(dict(sorted(sizes.items())), open(sizes_path, 'w', encoding='utf-8'), indent=1)
 
 
 if __name__ == '__main__':

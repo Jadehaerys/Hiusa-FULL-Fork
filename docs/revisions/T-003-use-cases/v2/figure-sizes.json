@@ -1,0 +1,86 @@
+{
+ "L1-main.png": {
+  "width_in": 5.61,
+  "height_in": 8.42
+ },
+ "L2-01-login-account.png": {
+  "width_in": 5.95,
+  "height_in": 4.13
+ },
+ "L2-02-manage-profile.png": {
+  "width_in": 4.5,
+  "height_in": 2.35
+ },
+ "L2-03-register-organization.png": {
+  "width_in": 4.89,
+  "height_in": 3.61
+ },
+ "L2-04-manage-accounts.png": {
+  "width_in": 5.37,
+  "height_in": 4.45
+ },
+ "L2-05-manage-transactions.png": {
+  "width_in": 4.28,
+  "height_in": 4.49
+ },
+ "L2-06-manage-budgets.png": {
+  "width_in": 5.11,
+  "height_in": 4.39
+ },
+ "L2-07-manage-financial-reports.png": {
+  "width_in": 4.89,
+  "height_in": 3.76
+ },
+ "L2-08-manage-events.png": {
+  "width_in": 4.89,
+  "height_in": 4.02
+ },
+ "L2-09-record-attendance.png": {
+  "width_in": 5.68,
+  "height_in": 3.64
+ },
+ "L2-10-manage-elections.png": {
+  "width_in": 4.54,
+  "height_in": 4.55
+ },
+ "L2-11-cast-vote.png": {
+  "width_in": 4.01,
+  "height_in": 4.25
+ },
+ "L2-12-manage-merchandise-orders.png": {
+  "width_in": 4.44,
+  "height_in": 4.45
+ },
+ "L2-13-manage-tasks.png": {
+  "width_in": 6.0,
+  "height_in": 4.3
+ },
+ "L2-14-manage-announcements.png": {
+  "width_in": 5.07,
+  "height_in": 4.54
+ },
+ "L2-15-view-announcements-and-notifications.png": {
+  "width_in": 4.55,
+  "height_in": 3.09
+ },
+ "L2-16-manage-approval-requests.png": {
+  "width_in": 4.01,
+  "height_in": 3.61
+ },
+ "L2-17-manage-semester-compliance.png": {
+  "width_in": 4.33,
+  "height_in": 4.33
+ },
+ "L2-18-manage-clearance.png": {
+  "width_in": 4.01,
+  "height_in": 3.38
+ },
+ "L2-19-file-grievance.png": {
+  "width_in": 4.01,
+  "height_in": 3.16
+ },
+ "L2-20-use-ai-assistant.png": {
+  "width_in": 4.34,
+  "height_in": 4.13
+ }
+}

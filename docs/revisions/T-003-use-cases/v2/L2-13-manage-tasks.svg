@@ -1,71 +1,71 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="922" height="834" viewBox="0 0 921.7 834.2">
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="644" viewBox="0 0 899.7 644.3">
 <rect width="100%" height="100%" fill="#fff"/>
-<rect x="191.7" y="14.0" width="712.0" height="790.0" rx="10.7" fill="#fff" stroke="#1D4066" stroke-width="4.05"/>
-<text x="547.7" y="38.0" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="18.5" font-weight="bold" fill="#000000" text-anchor="middle" dominant-baseline="central">Manage Tasks</text>
-<line x1="92.9" y1="551.9" x2="217.7" y2="263.2" stroke="#384048" stroke-width="1.49"/>
-<line x1="92.9" y1="551.9" x2="217.7" y2="507.0" stroke="#384048" stroke-width="1.49"/>
-<line x1="92.9" y1="551.9" x2="217.7" y2="585.0" stroke="#384048" stroke-width="1.49"/>
-<line x1="92.9" y1="551.9" x2="217.7" y2="663.0" stroke="#384048" stroke-width="1.49"/>
-<line x1="92.9" y1="551.9" x2="217.7" y2="741.0" stroke="#384048" stroke-width="1.49"/>
-<line x1="92.9" y1="741.0" x2="217.7" y2="741.0" stroke="#384048" stroke-width="1.49"/>
-<line x1="344.0" y1="237.2" x2="503.5" y2="143.1" stroke="#384048" stroke-width="2.03" stroke-dasharray="9.8 5.5"/>
-<polygon points="503.5,143.1 496.3,152.8 491.5,144.7" fill="#384048"/>
-<line x1="366.0" y1="245.0" x2="481.4" y2="213.2" stroke="#384048" stroke-width="2.03" stroke-dasharray="9.8 5.5"/>
-<polygon points="481.4,213.2 472.0,220.7 469.5,211.7" fill="#384048"/>
-<line x1="475.0" y1="297.7" x2="372.5" y2="277.6" stroke="#384048" stroke-width="2.03" stroke-dasharray="9.8 5.5"/>
-<polygon points="372.5,277.6 384.3,275.1 382.5,284.3" fill="#384048"/>
-<line x1="623.4" y1="300.1" x2="720.0" y2="284.9" stroke="#384048" stroke-width="2.03" stroke-dasharray="9.8 5.5"/>
-<polygon points="720.0,284.9 709.8,291.3 708.3,282.0" fill="#384048"/>
-<line x1="720.0" y1="339.1" x2="623.4" y2="323.9" stroke="#384048" stroke-width="2.03" stroke-dasharray="9.8 5.5"/>
-<polygon points="623.4,323.9 635.1,321.0 633.7,330.3" fill="#384048"/>
-<line x1="507.4" y1="402.0" x2="340.1" y2="290.2" stroke="#384048" stroke-width="2.03" stroke-dasharray="9.8 5.5"/>
-<polygon points="340.1,290.2 351.9,292.5 346.7,300.3" fill="#384048"/>
-<ellipse cx="547.7" cy="117.0" rx="82.0" ry="31.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.88"/>
-<text x="547.7" y="117.0" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Validate Task Details</text>
-<ellipse cx="547.7" cy="195.0" rx="82.0" ry="31.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.88"/>
-<text x="547.7" y="195.0" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Notify Assignee</text>
-<ellipse cx="795.7" cy="273.0" rx="82.0" ry="31.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.88"/>
-<text x="795.7" y="264.8" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Rank Officers by</text>
-<text x="795.7" y="281.2" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Weighted Score</text>
-<ellipse cx="795.7" cy="351.0" rx="82.0" ry="31.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.88"/>
-<text x="795.7" y="351.0" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Explain Ranking</text>
-<ellipse cx="547.7" cy="312.0" rx="82.0" ry="31.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.88"/>
-<text x="547.7" y="303.8" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Get Delegation</text>
-<text x="547.7" y="320.2" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Recommendation</text>
-<ellipse cx="547.7" cy="429.0" rx="82.0" ry="31.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.88"/>
-<text x="547.7" y="420.8" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Create Tasks</text>
-<text x="547.7" y="437.2" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">from Event Plan</text>
-<ellipse cx="299.7" cy="263.2" rx="82.0" ry="31.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.88"/>
-<text x="299.7" y="255.0" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Create and</text>
-<text x="299.7" y="271.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Assign Task</text>
-<ellipse cx="299.7" cy="507.0" rx="82.0" ry="31.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.88"/>
-<text x="299.7" y="507.0" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Edit Task</text>
-<ellipse cx="299.7" cy="585.0" rx="82.0" ry="31.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.88"/>
-<text x="299.7" y="585.0" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Delete Task</text>
-<ellipse cx="299.7" cy="663.0" rx="82.0" ry="31.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.88"/>
-<text x="299.7" y="663.0" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Track Task Progress</text>
-<ellipse cx="299.7" cy="741.0" rx="82.0" ry="31.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.88"/>
-<text x="299.7" y="741.0" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Update Task Status</text>
-<text x="408.8" y="164.8" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="11.5" fill="#384048" text-anchor="middle" dominant-baseline="central">&lt;&lt;<tspan font-weight="bold">includes</tspan>&gt;&gt;</text>
-<text x="429.2" y="248.8" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="11.5" fill="#384048" text-anchor="middle" dominant-baseline="central">&lt;&lt;<tspan font-weight="bold">includes</tspan>&gt;&gt;</text>
-<text x="427.1" y="270.7" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="11.5" fill="#384048" text-anchor="middle" dominant-baseline="central">&lt;&lt;<tspan font-weight="bold">extends</tspan>&gt;&gt;</text>
-<text x="669.2" y="276.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="11.5" fill="#384048" text-anchor="middle" dominant-baseline="central">&lt;&lt;<tspan font-weight="bold">includes</tspan>&gt;&gt;</text>
-<text x="669.3" y="347.2" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="11.5" fill="#384048" text-anchor="middle" dominant-baseline="central">&lt;&lt;<tspan font-weight="bold">extends</tspan>&gt;&gt;</text>
-<text x="407.1" y="371.1" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="11.5" fill="#384048" text-anchor="middle" dominant-baseline="central">&lt;&lt;<tspan font-weight="bold">extends</tspan>&gt;&gt;</text>
-<g stroke="#384048" stroke-width="3.20" stroke-linecap="round" fill="none">
-<circle cx="69.9" cy="530.9" r="11.5" fill="#fff"/>
-<line x1="69.9" y1="542.4" x2="69.9" y2="571.6"/>
-<line x1="46.9" y1="551.9" x2="92.9" y2="551.9"/>
-<line x1="69.9" y1="571.6" x2="46.3" y2="605.6"/>
-<line x1="69.9" y1="571.6" x2="93.5" y2="605.6"/>
+<rect x="149.7" y="10.0" width="738.0" height="594.0" rx="10.4" fill="#fff" stroke="#1D4066" stroke-width="3.96"/>
+<text x="518.7" y="34.0" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="19.0" font-weight="bold" fill="#000000" text-anchor="middle" dominant-baseline="central">Manage Tasks</text>
+<line x1="93.7" y1="418.5" x2="169.7" y2="196.5" stroke="#384048" stroke-width="1.46"/>
+<line x1="93.7" y1="418.5" x2="169.7" y2="384.0" stroke="#384048" stroke-width="1.46"/>
+<line x1="93.7" y1="418.5" x2="169.7" y2="444.0" stroke="#384048" stroke-width="1.46"/>
+<line x1="93.7" y1="418.5" x2="169.7" y2="504.0" stroke="#384048" stroke-width="1.46"/>
+<line x1="93.7" y1="418.5" x2="169.7" y2="564.0" stroke="#384048" stroke-width="1.46"/>
+<line x1="93.7" y1="564.0" x2="169.7" y2="564.0" stroke="#384048" stroke-width="1.46"/>
+<line x1="300.9" y1="176.1" x2="470.6" y2="104.4" stroke="#384048" stroke-width="1.98" stroke-dasharray="9.6 5.4"/>
+<polygon points="470.6,104.4 462.4,112.8 458.8,104.4" fill="#384048"/>
+<line x1="322.2" y1="182.8" x2="449.3" y2="157.7" stroke="#384048" stroke-width="1.98" stroke-dasharray="9.6 5.4"/>
+<polygon points="449.3,157.7 439.6,164.3 437.8,155.3" fill="#384048"/>
+<line x1="443.6" y1="223.4" x2="327.9" y2="207.1" stroke="#384048" stroke-width="1.98" stroke-dasharray="9.6 5.4"/>
+<polygon points="327.9,207.1 339.3,204.1 338.0,213.1" fill="#384048"/>
+<line x1="596.5" y1="225.2" x2="707.0" y2="212.8" stroke="#384048" stroke-width="1.98" stroke-dasharray="9.6 5.4"/>
+<polygon points="707.0,212.8 696.8,218.5 695.7,209.4" fill="#384048"/>
+<line x1="707.0" y1="255.2" x2="596.5" y2="242.8" stroke="#384048" stroke-width="1.98" stroke-dasharray="9.6 5.4"/>
+<polygon points="596.5,242.8 607.7,239.4 606.7,248.5" fill="#384048"/>
+<line x1="474.6" y1="302.8" x2="296.9" y2="217.7" stroke="#384048" stroke-width="1.98" stroke-dasharray="9.6 5.4"/>
+<polygon points="296.9,217.7 308.6,218.2 304.7,226.5" fill="#384048"/>
+<ellipse cx="518.7" cy="84.0" rx="83.0" ry="25.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.81"/>
+<text x="518.7" y="84.0" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Validate Task Details</text>
+<ellipse cx="518.7" cy="144.0" rx="83.0" ry="25.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.81"/>
+<text x="518.7" y="144.0" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Notify Assignee</text>
+<ellipse cx="784.7" cy="204.0" rx="83.0" ry="25.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.81"/>
+<text x="784.7" y="195.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Rank Officers by</text>
+<text x="784.7" y="212.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Weighted Score</text>
+<ellipse cx="784.7" cy="264.0" rx="83.0" ry="25.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.81"/>
+<text x="784.7" y="264.0" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Explain Ranking</text>
+<ellipse cx="518.7" cy="234.0" rx="83.0" ry="25.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.81"/>
+<text x="518.7" y="225.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Get Delegation</text>
+<text x="518.7" y="242.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Recommendation</text>
+<ellipse cx="518.7" cy="324.0" rx="83.0" ry="25.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.81"/>
+<text x="518.7" y="315.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Create Tasks</text>
+<text x="518.7" y="332.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">from Event Plan</text>
+<ellipse cx="252.7" cy="196.5" rx="83.0" ry="25.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.81"/>
+<text x="252.7" y="196.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Create and Assign Task</text>
+<ellipse cx="252.7" cy="384.0" rx="83.0" ry="25.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.81"/>
+<text x="252.7" y="384.0" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Edit Task</text>
+<ellipse cx="252.7" cy="444.0" rx="83.0" ry="25.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.81"/>
+<text x="252.7" y="444.0" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Delete Task</text>
+<ellipse cx="252.7" cy="504.0" rx="83.0" ry="25.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.81"/>
+<text x="252.7" y="504.0" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Track Task Progress</text>
+<ellipse cx="252.7" cy="564.0" rx="83.0" ry="25.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.81"/>
+<text x="252.7" y="564.0" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Update Task Status</text>
+<text x="376.0" y="117.2" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="11.5" fill="#384048" text-anchor="middle" dominant-baseline="central">&lt;&lt;<tspan font-weight="bold">includes</tspan>&gt;&gt;</text>
+<text x="389.2" y="187.6" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="11.5" fill="#384048" text-anchor="middle" dominant-baseline="central">&lt;&lt;<tspan font-weight="bold">includes</tspan>&gt;&gt;</text>
+<text x="422.6" y="205.0" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="11.5" fill="#384048" text-anchor="middle" dominant-baseline="central">&lt;&lt;<tspan font-weight="bold">extends</tspan>&gt;&gt;</text>
+<text x="650.1" y="204.6" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="11.5" fill="#384048" text-anchor="middle" dominant-baseline="central">&lt;&lt;<tspan font-weight="bold">includes</tspan>&gt;&gt;</text>
+<text x="650.1" y="263.2" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="11.5" fill="#384048" text-anchor="middle" dominant-baseline="central">&lt;&lt;<tspan font-weight="bold">extends</tspan>&gt;&gt;</text>
+<text x="374.6" y="283.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="11.5" fill="#384048" text-anchor="middle" dominant-baseline="central">&lt;&lt;<tspan font-weight="bold">extends</tspan>&gt;&gt;</text>
+<g stroke="#384048" stroke-width="3.12" stroke-linecap="round" fill="none">
+<circle cx="76.5" cy="402.8" r="8.6" fill="#fff"/>
+<line x1="76.5" y1="411.4" x2="76.5" y2="433.4"/>
+<line x1="59.2" y1="418.5" x2="93.7" y2="418.5"/>
+<line x1="76.5" y1="433.4" x2="58.8" y2="458.9"/>
+<line x1="76.5" y1="433.4" x2="94.2" y2="458.9"/>
 </g>
-<text x="69.9" y="620.8" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Organization Admin</text>
-<g stroke="#384048" stroke-width="3.20" stroke-linecap="round" fill="none">
-<circle cx="69.9" cy="720.0" r="11.5" fill="#fff"/>
-<line x1="69.9" y1="731.5" x2="69.9" y2="760.8"/>
-<line x1="46.9" y1="741.0" x2="92.9" y2="741.0"/>
-<line x1="69.9" y1="760.8" x2="46.3" y2="794.8"/>
-<line x1="69.9" y1="760.8" x2="93.5" y2="794.8"/>
+<text x="47.9" y="472.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Organization</text>
+<text x="47.9" y="489.3" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Admin</text>
+<g stroke="#384048" stroke-width="3.12" stroke-linecap="round" fill="none">
+<circle cx="76.5" cy="548.2" r="8.6" fill="#fff"/>
+<line x1="76.5" y1="556.9" x2="76.5" y2="578.9"/>
+<line x1="59.2" y1="564.0" x2="93.7" y2="564.0"/>
+<line x1="76.5" y1="578.9" x2="58.8" y2="604.4"/>
+<line x1="76.5" y1="578.9" x2="94.2" y2="604.4"/>
 </g>
-<text x="69.9" y="809.9" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">SBO Officer</text>
+<text x="51.6" y="618.0" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">SBO Officer</text>
 </svg>

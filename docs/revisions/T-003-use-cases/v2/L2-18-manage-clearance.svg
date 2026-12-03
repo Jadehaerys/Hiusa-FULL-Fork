@@ -1,65 +1,67 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1072" height="458" viewBox="0 0 1071.7 457.6">
+<svg xmlns="http://www.w3.org/2000/svg" width="602" height="507" viewBox="0 0 601.7 506.6">
 <rect width="100%" height="100%" fill="#fff"/>
-<rect x="162.0" y="14.0" width="712.0" height="400.0" rx="12.4" fill="#fff" stroke="#1D4066" stroke-width="4.71"/>
-<text x="518.0" y="38.0" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="18.5" font-weight="bold" fill="#000000" text-anchor="middle" dominant-baseline="central">Manage Clearance</text>
-<line x1="974.9" y1="364.4" x2="848.0" y2="117.0" stroke="#384048" stroke-width="1.74"/>
-<line x1="974.9" y1="364.4" x2="848.0" y2="195.0" stroke="#384048" stroke-width="1.74"/>
-<line x1="974.9" y1="364.4" x2="848.0" y2="273.0" stroke="#384048" stroke-width="1.74"/>
-<line x1="974.9" y1="364.4" x2="848.0" y2="351.0" stroke="#384048" stroke-width="1.74"/>
-<line x1="974.9" y1="116.0" x2="848.0" y2="195.0" stroke="#384048" stroke-width="1.74"/>
-<line x1="974.9" y1="116.0" x2="848.0" y2="273.0" stroke="#384048" stroke-width="1.74"/>
-<line x1="974.9" y1="240.2" x2="848.0" y2="195.0" stroke="#384048" stroke-width="1.74"/>
-<line x1="974.9" y1="240.2" x2="848.0" y2="273.0" stroke="#384048" stroke-width="1.74"/>
-<line x1="78.0" y1="117.0" x2="188.0" y2="117.0" stroke="#384048" stroke-width="1.74"/>
-<line x1="684.0" y1="117.0" x2="600.0" y2="117.0" stroke="#384048" stroke-width="2.36" stroke-dasharray="11.4 6.5"/>
-<polygon points="600.0,117.0 612.9,111.5 612.9,122.5" fill="#384048"/>
-<ellipse cx="270.0" cy="117.0" rx="82.0" ry="31.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="3.35"/>
-<text x="270.0" y="117.0" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">View Own Clearance</text>
-<ellipse cx="518.0" cy="117.0" rx="82.0" ry="31.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="3.35"/>
-<text x="518.0" y="108.8" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Sync Student</text>
-<text x="518.0" y="125.2" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Signature Lines</text>
-<ellipse cx="766.0" cy="117.0" rx="82.0" ry="31.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="3.35"/>
-<text x="766.0" y="108.8" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Open Clearance</text>
-<text x="766.0" y="125.2" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Period</text>
-<ellipse cx="766.0" cy="195.0" rx="82.0" ry="31.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="3.35"/>
-<text x="766.0" y="195.0" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Sign Clearance</text>
-<ellipse cx="766.0" cy="273.0" rx="82.0" ry="31.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="3.35"/>
-<text x="766.0" y="264.8" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Review Clearance</text>
-<text x="766.0" y="281.2" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Signatures</text>
-<ellipse cx="766.0" cy="351.0" rx="82.0" ry="31.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="3.35"/>
-<text x="766.0" y="342.8" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Close Clearance</text>
-<text x="766.0" y="359.2" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Period</text>
-<text x="642.0" y="127.1" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="11.5" fill="#384048" text-anchor="middle" dominant-baseline="central">&lt;&lt;<tspan font-weight="bold">includes</tspan>&gt;&gt;</text>
-<g stroke="#384048" stroke-width="3.72" stroke-linecap="round" fill="none">
-<circle cx="55.0" cy="96.0" r="11.5" fill="#fff"/>
-<line x1="55.0" y1="107.5" x2="55.0" y2="136.8"/>
-<line x1="32.0" y1="117.0" x2="78.0" y2="117.0"/>
-<line x1="55.0" y1="136.8" x2="31.4" y2="170.8"/>
-<line x1="55.0" y1="136.8" x2="78.6" y2="170.8"/>
+<rect x="149.7" y="10.0" width="440.0" height="444.0" rx="10.4" fill="#fff" stroke="#1D4066" stroke-width="3.96"/>
+<text x="369.7" y="34.0" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="19.0" font-weight="bold" fill="#000000" text-anchor="middle" dominant-baseline="central">Manage Clearance</text>
+<line x1="93.7" y1="426.3" x2="169.7" y2="93.0" stroke="#384048" stroke-width="1.46"/>
+<line x1="93.7" y1="426.3" x2="169.7" y2="171.0" stroke="#384048" stroke-width="1.46"/>
+<line x1="93.7" y1="426.3" x2="169.7" y2="327.0" stroke="#384048" stroke-width="1.46"/>
+<line x1="93.7" y1="426.3" x2="169.7" y2="405.0" stroke="#384048" stroke-width="1.46"/>
+<line x1="93.7" y1="186.6" x2="169.7" y2="171.0" stroke="#384048" stroke-width="1.46"/>
+<line x1="93.7" y1="186.6" x2="169.7" y2="327.0" stroke="#384048" stroke-width="1.46"/>
+<line x1="93.7" y1="306.4" x2="169.7" y2="171.0" stroke="#384048" stroke-width="1.46"/>
+<line x1="93.7" y1="306.4" x2="169.7" y2="327.0" stroke="#384048" stroke-width="1.46"/>
+<line x1="93.7" y1="83.5" x2="169.7" y2="249.0" stroke="#384048" stroke-width="1.46"/>
+<line x1="319.7" y1="93.0" x2="419.7" y2="93.0" stroke="#384048" stroke-width="1.98" stroke-dasharray="9.6 5.4"/>
+<polygon points="419.7,93.0 408.9,97.6 408.9,88.4" fill="#384048"/>
+<ellipse cx="494.7" cy="93.0" rx="75.0" ry="31.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.81"/>
+<text x="494.7" y="84.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Sync Student</text>
+<text x="494.7" y="101.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Signature Lines</text>
+<ellipse cx="244.7" cy="93.0" rx="75.0" ry="31.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.81"/>
+<text x="244.7" y="84.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Open Clearance</text>
+<text x="244.7" y="101.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Period</text>
+<ellipse cx="244.7" cy="171.0" rx="75.0" ry="31.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.81"/>
+<text x="244.7" y="171.0" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Sign Clearance</text>
+<ellipse cx="244.7" cy="249.0" rx="75.0" ry="31.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.81"/>
+<text x="244.7" y="249.0" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">View Own Clearance</text>
+<ellipse cx="244.7" cy="327.0" rx="75.0" ry="31.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.81"/>
+<text x="244.7" y="318.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Review Clearance</text>
+<text x="244.7" y="335.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Signatures</text>
+<ellipse cx="244.7" cy="405.0" rx="75.0" ry="31.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.81"/>
+<text x="244.7" y="396.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Close Clearance</text>
+<text x="244.7" y="413.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Period</text>
+<text x="369.7" y="82.9" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="11.5" fill="#384048" text-anchor="middle" dominant-baseline="central">&lt;&lt;<tspan font-weight="bold">includes</tspan>&gt;&gt;</text>
+<g stroke="#384048" stroke-width="3.12" stroke-linecap="round" fill="none">
+<circle cx="76.5" cy="67.8" r="8.6" fill="#fff"/>
+<line x1="76.5" y1="76.4" x2="76.5" y2="98.3"/>
+<line x1="59.2" y1="83.5" x2="93.7" y2="83.5"/>
+<line x1="76.5" y1="98.3" x2="58.8" y2="123.8"/>
+<line x1="76.5" y1="98.3" x2="94.2" y2="123.8"/>
 </g>
-<text x="55.0" y="185.9" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Student</text>
-<g stroke="#384048" stroke-width="3.72" stroke-linecap="round" fill="none">
-<circle cx="997.9" cy="95.0" r="11.5" fill="#fff"/>
-<line x1="997.9" y1="106.5" x2="997.9" y2="135.8"/>
-<line x1="974.9" y1="116.0" x2="1020.9" y2="116.0"/>
-<line x1="997.9" y1="135.8" x2="974.3" y2="169.8"/>
-<line x1="997.9" y1="135.8" x2="1021.5" y2="169.8"/>
+<text x="63.9" y="137.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Student</text>
+<g stroke="#384048" stroke-width="3.12" stroke-linecap="round" fill="none">
+<circle cx="76.5" cy="170.8" r="8.6" fill="#fff"/>
+<line x1="76.5" y1="179.4" x2="76.5" y2="201.4"/>
+<line x1="59.2" y1="186.6" x2="93.7" y2="186.6"/>
+<line x1="76.5" y1="201.4" x2="58.8" y2="226.9"/>
+<line x1="76.5" y1="201.4" x2="94.2" y2="226.9"/>
 </g>
-<text x="997.9" y="184.9" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Organization Admin</text>
-<g stroke="#384048" stroke-width="3.72" stroke-linecap="round" fill="none">
-<circle cx="997.9" cy="219.2" r="11.5" fill="#fff"/>
-<line x1="997.9" y1="230.7" x2="997.9" y2="260.0"/>
-<line x1="974.9" y1="240.2" x2="1020.9" y2="240.2"/>
-<line x1="997.9" y1="260.0" x2="974.3" y2="294.0"/>
-<line x1="997.9" y1="260.0" x2="1021.5" y2="294.0"/>
+<text x="47.9" y="240.6" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Organization</text>
+<text x="47.9" y="257.4" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Admin</text>
+<g stroke="#384048" stroke-width="3.12" stroke-linecap="round" fill="none">
+<circle cx="76.5" cy="290.7" r="8.6" fill="#fff"/>
+<line x1="76.5" y1="299.3" x2="76.5" y2="321.3"/>
+<line x1="59.2" y1="306.4" x2="93.7" y2="306.4"/>
+<line x1="76.5" y1="321.3" x2="58.8" y2="346.8"/>
+<line x1="76.5" y1="321.3" x2="94.2" y2="346.8"/>
 </g>
-<text x="997.9" y="309.1" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Department Head</text>
-<g stroke="#384048" stroke-width="3.72" stroke-linecap="round" fill="none">
-<circle cx="997.9" cy="343.4" r="11.5" fill="#fff"/>
-<line x1="997.9" y1="354.9" x2="997.9" y2="384.2"/>
-<line x1="974.9" y1="364.4" x2="1020.9" y2="364.4"/>
-<line x1="997.9" y1="384.2" x2="974.3" y2="418.2"/>
-<line x1="997.9" y1="384.2" x2="1021.5" y2="418.2"/>
+<text x="50.7" y="360.4" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Department</text>
+<text x="50.7" y="377.2" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Head</text>
+<g stroke="#384048" stroke-width="3.12" stroke-linecap="round" fill="none">
+<circle cx="76.5" cy="410.5" r="8.6" fill="#fff"/>
+<line x1="76.5" y1="419.1" x2="76.5" y2="441.1"/>
+<line x1="59.2" y1="426.3" x2="93.7" y2="426.3"/>
+<line x1="76.5" y1="441.1" x2="58.8" y2="466.6"/>
+<line x1="76.5" y1="441.1" x2="94.2" y2="466.6"/>
 </g>
-<text x="997.9" y="433.3" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">SAO</text>
+<text x="74.4" y="480.3" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">SAO</text>
 </svg>

@@ -1,85 +1,87 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1087" height="639" viewBox="0 0 1087.5 639.2">
+<svg xmlns="http://www.w3.org/2000/svg" width="734" height="602" viewBox="0 0 733.8 602.3">
 <rect width="100%" height="100%" fill="#fff"/>
-<rect x="191.7" y="14.0" width="712.0" height="595.0" rx="12.6" fill="#fff" stroke="#1D4066" stroke-width="4.78"/>
-<text x="547.7" y="38.0" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="18.5" font-weight="bold" fill="#000000" text-anchor="middle" dominant-baseline="central">Manage Events</text>
-<line x1="92.9" y1="344.5" x2="217.7" y2="117.0" stroke="#384048" stroke-width="1.76"/>
-<line x1="92.9" y1="344.5" x2="217.7" y2="312.0" stroke="#384048" stroke-width="1.76"/>
-<line x1="92.9" y1="344.5" x2="217.7" y2="234.0" stroke="#384048" stroke-width="1.76"/>
-<line x1="92.9" y1="344.5" x2="217.7" y2="390.0" stroke="#384048" stroke-width="1.76"/>
-<line x1="92.9" y1="344.5" x2="217.7" y2="468.0" stroke="#384048" stroke-width="1.76"/>
-<line x1="92.9" y1="344.5" x2="217.7" y2="546.0" stroke="#384048" stroke-width="1.76"/>
-<line x1="92.9" y1="546.0" x2="217.7" y2="546.0" stroke="#384048" stroke-width="1.76"/>
-<line x1="997.6" y1="116.0" x2="877.7" y2="117.0" stroke="#384048" stroke-width="1.76"/>
-<line x1="997.6" y1="240.2" x2="877.7" y2="117.0" stroke="#384048" stroke-width="1.76"/>
-<line x1="997.6" y1="240.2" x2="877.7" y2="195.0" stroke="#384048" stroke-width="1.76"/>
-<line x1="997.6" y1="240.2" x2="877.7" y2="273.0" stroke="#384048" stroke-width="1.76"/>
-<line x1="381.7" y1="117.0" x2="465.7" y2="117.0" stroke="#384048" stroke-width="2.39" stroke-dasharray="11.6 6.5"/>
-<polygon points="465.7,117.0 452.6,122.5 452.6,111.5" fill="#384048"/>
-<line x1="299.7" y1="203.0" x2="299.7" y2="148.0" stroke="#384048" stroke-width="2.39" stroke-dasharray="11.6 6.5"/>
-<polygon points="299.7,148.0 305.3,161.1 294.2,161.1" fill="#384048"/>
-<line x1="381.7" y1="546.0" x2="465.7" y2="546.0" stroke="#384048" stroke-width="2.39" stroke-dasharray="11.6 6.5"/>
-<polygon points="465.7,546.0 452.6,551.5 452.6,540.5" fill="#384048"/>
-<ellipse cx="547.7" cy="117.0" rx="82.0" ry="31.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="3.40"/>
-<text x="547.7" y="108.8" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Validate</text>
-<text x="547.7" y="125.2" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Event Details</text>
-<ellipse cx="299.7" cy="117.0" rx="82.0" ry="31.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="3.40"/>
-<text x="299.7" y="117.0" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Propose Event</text>
-<ellipse cx="299.7" cy="234.0" rx="82.0" ry="31.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="3.40"/>
-<text x="299.7" y="225.8" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Upload SAO</text>
-<text x="299.7" y="242.2" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Event Files</text>
-<ellipse cx="299.7" cy="312.0" rx="82.0" ry="31.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="3.40"/>
-<text x="299.7" y="303.8" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Assign Event</text>
-<text x="299.7" y="320.2" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Personnel</text>
-<ellipse cx="299.7" cy="390.0" rx="82.0" ry="31.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="3.40"/>
-<text x="299.7" y="390.0" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Generate Event Plan</text>
-<ellipse cx="299.7" cy="468.0" rx="82.0" ry="31.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="3.40"/>
-<text x="299.7" y="468.0" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Confirm Event Plan</text>
-<ellipse cx="547.7" cy="546.0" rx="82.0" ry="31.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="3.40"/>
-<text x="547.7" y="537.8" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Check Venue</text>
-<text x="547.7" y="554.2" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Availability</text>
-<ellipse cx="299.7" cy="546.0" rx="82.0" ry="31.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="3.40"/>
-<text x="299.7" y="546.0" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Book Venue</text>
-<ellipse cx="795.7" cy="117.0" rx="82.0" ry="31.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="3.40"/>
-<text x="795.7" y="108.8" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Review Event</text>
-<text x="795.7" y="125.2" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">and Files</text>
-<ellipse cx="795.7" cy="195.0" rx="82.0" ry="31.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="3.40"/>
-<text x="795.7" y="186.8" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Review Venue</text>
-<text x="795.7" y="203.2" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Booking</text>
-<ellipse cx="795.7" cy="273.0" rx="82.0" ry="31.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="3.40"/>
-<text x="795.7" y="273.0" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Manage Venues</text>
-<text x="423.7" y="106.9" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="11.5" fill="#384048" text-anchor="middle" dominant-baseline="central">&lt;&lt;<tspan font-weight="bold">includes</tspan>&gt;&gt;</text>
-<text x="258.5" y="175.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="11.5" fill="#384048" text-anchor="middle" dominant-baseline="central">&lt;&lt;<tspan font-weight="bold">extends</tspan>&gt;&gt;</text>
-<text x="423.7" y="535.9" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="11.5" fill="#384048" text-anchor="middle" dominant-baseline="central">&lt;&lt;<tspan font-weight="bold">includes</tspan>&gt;&gt;</text>
-<g stroke="#384048" stroke-width="3.78" stroke-linecap="round" fill="none">
-<circle cx="69.9" cy="323.5" r="11.5" fill="#fff"/>
-<line x1="69.9" y1="335.0" x2="69.9" y2="364.3"/>
-<line x1="46.9" y1="344.5" x2="92.9" y2="344.5"/>
-<line x1="69.9" y1="364.3" x2="46.3" y2="398.3"/>
-<line x1="69.9" y1="364.3" x2="93.5" y2="398.3"/>
+<rect x="149.7" y="10.0" width="440.0" height="561.0" rx="10.4" fill="#fff" stroke="#1D4066" stroke-width="3.96"/>
+<text x="369.7" y="34.0" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="19.0" font-weight="bold" fill="#000000" text-anchor="middle" dominant-baseline="central">Manage Events</text>
+<line x1="93.7" y1="320.5" x2="169.7" y2="93.0" stroke="#384048" stroke-width="1.46"/>
+<line x1="93.7" y1="320.5" x2="169.7" y2="288.0" stroke="#384048" stroke-width="1.46"/>
+<line x1="93.7" y1="320.5" x2="169.7" y2="210.0" stroke="#384048" stroke-width="1.46"/>
+<line x1="93.7" y1="320.5" x2="169.7" y2="366.0" stroke="#384048" stroke-width="1.46"/>
+<line x1="93.7" y1="320.5" x2="169.7" y2="444.0" stroke="#384048" stroke-width="1.46"/>
+<line x1="93.7" y1="320.5" x2="169.7" y2="522.0" stroke="#384048" stroke-width="1.46"/>
+<line x1="93.7" y1="522.0" x2="169.7" y2="522.0" stroke="#384048" stroke-width="1.46"/>
+<line x1="645.7" y1="150.1" x2="569.7" y2="171.0" stroke="#384048" stroke-width="1.46"/>
+<line x1="645.7" y1="269.9" x2="569.7" y2="171.0" stroke="#384048" stroke-width="1.46"/>
+<line x1="645.7" y1="269.9" x2="569.7" y2="249.0" stroke="#384048" stroke-width="1.46"/>
+<line x1="645.7" y1="269.9" x2="569.7" y2="327.0" stroke="#384048" stroke-width="1.46"/>
+<line x1="319.7" y1="93.0" x2="419.7" y2="93.0" stroke="#384048" stroke-width="1.98" stroke-dasharray="9.6 5.4"/>
+<polygon points="419.7,93.0 408.9,97.6 408.9,88.4" fill="#384048"/>
+<line x1="244.7" y1="179.0" x2="244.7" y2="124.0" stroke="#384048" stroke-width="1.98" stroke-dasharray="9.6 5.4"/>
+<polygon points="244.7,124.0 249.3,134.8 240.1,134.8" fill="#384048"/>
+<line x1="319.7" y1="522.0" x2="419.7" y2="522.0" stroke="#384048" stroke-width="1.98" stroke-dasharray="9.6 5.4"/>
+<polygon points="419.7,522.0 408.9,526.6 408.9,517.4" fill="#384048"/>
+<ellipse cx="494.7" cy="93.0" rx="75.0" ry="31.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.81"/>
+<text x="494.7" y="84.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Validate</text>
+<text x="494.7" y="101.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Event Details</text>
+<ellipse cx="244.7" cy="93.0" rx="75.0" ry="31.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.81"/>
+<text x="244.7" y="93.0" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Propose Event</text>
+<ellipse cx="244.7" cy="210.0" rx="75.0" ry="31.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.81"/>
+<text x="244.7" y="201.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Upload SAO</text>
+<text x="244.7" y="218.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Event Files</text>
+<ellipse cx="244.7" cy="288.0" rx="75.0" ry="31.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.81"/>
+<text x="244.7" y="279.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Assign Event</text>
+<text x="244.7" y="296.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Personnel</text>
+<ellipse cx="244.7" cy="366.0" rx="75.0" ry="31.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.81"/>
+<text x="244.7" y="366.0" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Generate Event Plan</text>
+<ellipse cx="244.7" cy="444.0" rx="75.0" ry="31.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.81"/>
+<text x="244.7" y="444.0" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Confirm Event Plan</text>
+<ellipse cx="494.7" cy="522.0" rx="75.0" ry="31.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.81"/>
+<text x="494.7" y="513.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Check Venue</text>
+<text x="494.7" y="530.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Availability</text>
+<ellipse cx="244.7" cy="522.0" rx="75.0" ry="31.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.81"/>
+<text x="244.7" y="522.0" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Book Venue</text>
+<ellipse cx="494.7" cy="171.0" rx="75.0" ry="31.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.81"/>
+<text x="494.7" y="162.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Review Event</text>
+<text x="494.7" y="179.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">and Files</text>
+<ellipse cx="494.7" cy="249.0" rx="75.0" ry="31.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.81"/>
+<text x="494.7" y="240.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Review Venue</text>
+<text x="494.7" y="257.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Booking</text>
+<ellipse cx="494.7" cy="327.0" rx="75.0" ry="31.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.81"/>
+<text x="494.7" y="327.0" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Manage Venues</text>
+<text x="369.7" y="82.9" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="11.5" fill="#384048" text-anchor="middle" dominant-baseline="central">&lt;&lt;<tspan font-weight="bold">includes</tspan>&gt;&gt;</text>
+<text x="203.5" y="151.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="11.5" fill="#384048" text-anchor="middle" dominant-baseline="central">&lt;&lt;<tspan font-weight="bold">extends</tspan>&gt;&gt;</text>
+<text x="369.7" y="511.9" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="11.5" fill="#384048" text-anchor="middle" dominant-baseline="central">&lt;&lt;<tspan font-weight="bold">includes</tspan>&gt;&gt;</text>
+<g stroke="#384048" stroke-width="3.12" stroke-linecap="round" fill="none">
+<circle cx="76.5" cy="304.8" r="8.6" fill="#fff"/>
+<line x1="76.5" y1="313.4" x2="76.5" y2="335.4"/>
+<line x1="59.2" y1="320.5" x2="93.7" y2="320.5"/>
+<line x1="76.5" y1="335.4" x2="58.8" y2="360.9"/>
+<line x1="76.5" y1="335.4" x2="94.2" y2="360.9"/>
 </g>
-<text x="69.9" y="413.4" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Organization Admin</text>
-<g stroke="#384048" stroke-width="3.78" stroke-linecap="round" fill="none">
-<circle cx="69.9" cy="525.0" r="11.5" fill="#fff"/>
-<line x1="69.9" y1="536.5" x2="69.9" y2="565.8"/>
-<line x1="46.9" y1="546.0" x2="92.9" y2="546.0"/>
-<line x1="69.9" y1="565.8" x2="46.3" y2="599.8"/>
-<line x1="69.9" y1="565.8" x2="93.5" y2="599.8"/>
+<text x="47.9" y="374.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Organization</text>
+<text x="47.9" y="391.3" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Admin</text>
+<g stroke="#384048" stroke-width="3.12" stroke-linecap="round" fill="none">
+<circle cx="76.5" cy="506.2" r="8.6" fill="#fff"/>
+<line x1="76.5" y1="514.9" x2="76.5" y2="536.9"/>
+<line x1="59.2" y1="522.0" x2="93.7" y2="522.0"/>
+<line x1="76.5" y1="536.9" x2="58.8" y2="562.4"/>
+<line x1="76.5" y1="536.9" x2="94.2" y2="562.4"/>
 </g>
-<text x="69.9" y="614.9" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">SBO Officer</text>
-<g stroke="#384048" stroke-width="3.78" stroke-linecap="round" fill="none">
-<circle cx="1020.6" cy="95.0" r="11.5" fill="#fff"/>
-<line x1="1020.6" y1="106.5" x2="1020.6" y2="135.8"/>
-<line x1="997.6" y1="116.0" x2="1043.6" y2="116.0"/>
-<line x1="1020.6" y1="135.8" x2="997.0" y2="169.8"/>
-<line x1="1020.6" y1="135.8" x2="1044.2" y2="169.8"/>
+<text x="51.6" y="576.0" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">SBO Officer</text>
+<g stroke="#384048" stroke-width="3.12" stroke-linecap="round" fill="none">
+<circle cx="663.0" cy="134.3" r="8.6" fill="#fff"/>
+<line x1="663.0" y1="142.9" x2="663.0" y2="164.9"/>
+<line x1="645.7" y1="150.1" x2="680.2" y2="150.1"/>
+<line x1="663.0" y1="164.9" x2="645.3" y2="190.4"/>
+<line x1="663.0" y1="164.9" x2="680.7" y2="190.4"/>
 </g>
-<text x="1020.6" y="184.9" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Department Head</text>
-<g stroke="#384048" stroke-width="3.78" stroke-linecap="round" fill="none">
-<circle cx="1020.6" cy="219.2" r="11.5" fill="#fff"/>
-<line x1="1020.6" y1="230.7" x2="1020.6" y2="260.0"/>
-<line x1="997.6" y1="240.2" x2="1043.6" y2="240.2"/>
-<line x1="1020.6" y1="260.0" x2="997.0" y2="294.0"/>
-<line x1="1020.6" y1="260.0" x2="1044.2" y2="294.0"/>
+<text x="688.8" y="204.1" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Department</text>
+<text x="688.8" y="220.9" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Head</text>
+<g stroke="#384048" stroke-width="3.12" stroke-linecap="round" fill="none">
+<circle cx="663.0" cy="254.2" r="8.6" fill="#fff"/>
+<line x1="663.0" y1="262.8" x2="663.0" y2="284.8"/>
+<line x1="645.7" y1="269.9" x2="680.2" y2="269.9"/>
+<line x1="663.0" y1="284.8" x2="645.3" y2="310.3"/>
+<line x1="663.0" y1="284.8" x2="680.7" y2="310.3"/>
 </g>
-<text x="1020.6" y="309.1" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">SAO</text>
+<text x="665.1" y="323.9" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">SAO</text>
 </svg>

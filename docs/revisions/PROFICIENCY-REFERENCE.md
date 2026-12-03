@@ -473,7 +473,7 @@ Tables
 45. Alpha and Acceptance checklists: bold term plus bracketed explanation, shaded group rows, blank rating cells (4 levels for alpha, 5 plus Comment for acceptance).
 Use case diagrams
 46. Main diagram on its own portrait page: one rounded navy system box with the logo inside at the top and no title, 12 use cases in a vertical stack, 5 actors (3 left, 2 right) with plain solid lines, no include or extend, caption "Figure N: Use Case Diagram of <System>".
-47. Treat the main diagram as level 1 and give every one of its use cases a level 2 "System Use Case Model" picture; split role-dependent use cases (the dashboard) into one model per role.
+47. Treat the main diagram as level 1 and give every one of its use cases a level 2 "System Use Case Model" picture; split role-dependent use cases (the dashboard) into one model per role. Jade's default ruling on design decision 2 (recorded 2026-12-03 by the orchestrator, open for him to overturn): the role dashboard stays folded into Login Account; no separate View Role-Based Dashboard use case or per-role dashboard models, because Jade's 2026-12-01 ruling is that Part 5 must be shorter (the panel said too many pages) and per-role dashboard models would add pages.
 48. Each model: rounded navy box with the bold use case name as title centred at the top, no logo, light-blue ellipses, stick-figure actors outside the box with a plain label.
 49. Each model has 3 to 13 ellipses; actor-linked ones are the main use cases, the others are sub use cases with no actor line.
 50. Include: dashed line, small filled arrowhead from base to included, `<<includes>>` on the line (spelled with an s, as in the reference). Extend: dashed, arrowhead from the optional behaviour to the base, `<<extends>>` on the line.
