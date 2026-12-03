@@ -2,8 +2,8 @@
 |---|---|
 | Use Case Name | Manage Financial Reports |
 | Purpose | To allow the organization to generate, check and submit a financial report, and the Department Head and SAO to approve it. |
-| Triggering Actor | Treasurer, Organization Admin, Department Head, SAO |
-| Brief Description | The Treasurer or Organization Admin generates a financial report from the ledger and reviews its checks. The Organization Admin submits it, the Department Head and then the SAO approve or return it, and the SAO sets the deadline. |
+| Triggering Actor | SBO Officer (Treasurer position), Organization Admin, Department Head, SAO |
+| Brief Description | The SBO Officer or Organization Admin generates a financial report from the ledger and reviews its checks. The Organization Admin submits it, the Department Head and then the SAO approve or return it, and the SAO sets the deadline. |
 | Precondition | The user is logged in and the ledger has transactions. |
 | Post-condition | The report is approved or returned. |
 

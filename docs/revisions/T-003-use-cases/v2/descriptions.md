@@ -1,6 +1,6 @@
 # T-003: Use Case Diagrams and Descriptions
 
-**Use Case Diagrams.** The use case diagrams show what each person can do in HIUSA and how each function is carried out. The system has six actors: the Student, the SBO Officer, the Treasurer (an SBO Officer whose position handles the finance functions of the organization), the Organization Admin, the Department Head and the Student Affairs Office (SAO). Their functions are grouped into twenty use cases, from Login Account and Manage Profile to Manage Transactions, Manage Elections and Use AI Assistant.
+**Use Case Diagrams.** The use case diagrams show what each person can do in HIUSA and how each function is carried out. The system has five actors: the Student, the SBO Officer, the Organization Admin, the Department Head and the Student Affairs Office (SAO). The finance use cases are carried out by the SBO Officer who holds the Treasurer position, together with the Organization Admin. Their functions are grouped into twenty use cases, from Login Account and Manage Profile to Manage Transactions, Manage Elections and Use AI Assistant.
 
 The diagrams (refer to Figures 20 to 40) begin with the main diagram in Figure 20, which lists the twenty use cases and the actors who reach each one. Figures 21 to 40 open each use case into a System Use Case Model. In each model the actors connect to the main use cases, and the sub use cases show the behaviour that is included in a main use case or that extends it. A description follows each model with its purpose, triggering actors, precondition and post-condition, and the steps taken by the user and by the system.
 
@@ -175,8 +175,8 @@ Archive or Restore Organization -> step 5.3
 |---|---|
 | Use Case Name | Manage Transactions |
 | Purpose | To enable finance officers to record finances and students to see receipts. |
-| Triggering Actor | Treasurer, Organization Admin, Student |
-| Brief Description | The Treasurer and Organization Admin record transactions, correct the ledger, record collections and issue invoices. The Organization Admin also verifies collections and manages cash advances. The Student views receipts. |
+| Triggering Actor | SBO Officer (Treasurer position), Organization Admin, Student |
+| Brief Description | The SBO Officer and Organization Admin record transactions, correct the ledger, record collections and issue invoices. The Admin verifies collections and manages cash advances. The Student views receipts. |
 | Precondition | The user is logged in with financial access. |
 | Post-condition | The records are stored and the ledger updated. |
 
@@ -217,9 +217,9 @@ View Fee Usage -> step 5.1
 | Field | Description |
 |---|---|
 | Use Case Name | Manage Budgets |
-| Purpose | To enable finance officers to propose budgets and Department Heads to decide them. |
-| Triggering Actor | Treasurer, Organization Admin, Department Head |
-| Brief Description | The Treasurer and Organization Admin create a budget after previewing the allocation, and the Department Head approves or returns it. For an approved budget they request advice and forecasts and view accuracy. |
+| Purpose | To let finance officers propose budgets and Department Heads decide them. |
+| Triggering Actor | SBO Officer (Treasurer position), Organization Admin, Department Head |
+| Brief Description | The SBO Officer and Organization Admin create a budget after previewing the allocation, and the Department Head approves or returns it. For approved budgets they request advice and forecasts and view accuracy. |
 | Precondition | The user is logged in with finance access. |
 | Post-condition | Decisions, advice and forecasts are stored. |
 
@@ -261,8 +261,8 @@ View Forecast Accuracy -> step 5.1
 |---|---|
 | Use Case Name | Manage Financial Reports |
 | Purpose | To allow the organization to generate, check and submit a financial report, and the Department Head and SAO to approve it. |
-| Triggering Actor | Treasurer, Organization Admin, Department Head, SAO |
-| Brief Description | The Treasurer or Organization Admin generates a financial report from the ledger and reviews its checks. The Organization Admin submits it, the Department Head and then the SAO approve or return it, and the SAO sets the deadline. |
+| Triggering Actor | SBO Officer (Treasurer position), Organization Admin, Department Head, SAO |
+| Brief Description | The SBO Officer or Organization Admin generates a financial report from the ledger and reviews its checks. The Organization Admin submits it, the Department Head and then the SAO approve or return it, and the SAO sets the deadline. |
 | Precondition | The user is logged in and the ledger has transactions. |
 | Post-condition | The report is approved or returned. |
 

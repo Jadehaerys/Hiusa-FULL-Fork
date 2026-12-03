@@ -12,7 +12,7 @@ This design copies that structure. Figure 20 becomes 20 user-goal use cases. Fig
 
 | Measure | Reference (Proficiency) | This design |
 |---|---|---|
-| Actors | 5 (3 left, 2 right) | 6 (4 left, 2 right): Student, SBO Officer, Treasurer, Organization Admin, Department Head, SAO |
+| Actors | 5 (3 left, 2 right) | 5 (3 left, 2 right): Student, SBO Officer, Organization Admin, Department Head, SAO |
 | Use cases on the main diagram | 12 | 20 |
 | Per use case models | 16 (the dashboard is split into 5) | 20 (one per use case, no splitting) |
 | Ovals per model | 3 to 13, median 7 | 6 to 13, median 9.5 |
@@ -20,11 +20,11 @@ This design copies that structure. Figure 20 becomes 20 user-goal use cases. Fig
 | Includes | 60 | 45 |
 | Extends | 18 | 37 |
 
-Why 20 and not 12: HIUSA has six actors and nine former modules (86 ovals in the old set) against the reference's five actors and a single evaluation workflow. Ten of the 20 use cases are small (6 to 9 ovals). No model exceeds the reference's maximum of 13. Merging further would push a model past 13 ovals (section 7 lists the cheapest merges and what each costs). The model count (20) is 4 above the reference's 16 figures, which is the number the page budget really depends on.
+Why 20 and not 12: HIUSA has nine former modules (86 ovals in the old set) against the reference's single evaluation workflow, though both have five actors. Ten of the 20 use cases are small (6 to 9 ovals). No model exceeds the reference's maximum of 13. Merging further would push a model past 13 ovals (section 7 lists the cheapest merges and what each costs). The model count (20) is 4 above the reference's 16 figures, which is the number the page budget really depends on.
 
 ## 2. Level 1 (Figure 20): use cases and actors
 
-One tall rounded boundary with the HIUSA logo at the top and no title text (guide 6.2), one vertical stack of ovals, plain solid lines, no include or extend, no stereotypes. Caption: `Figure 20: Use Case Diagram of HIUSA`. Actors left, top to bottom: Student, SBO Officer, Treasurer, Organization Admin. Actors right: Department Head, SAO.
+One tall rounded boundary with the HIUSA logo at the top and no title text (guide 6.2), one vertical stack of ovals, plain solid lines, no include or extend, no stereotypes. Caption: `Figure 20: Use Case Diagram of HIUSA`. Actors left, top to bottom: Student, SBO Officer, Organization Admin. Actors right: Department Head, SAO.
 
 | # | Use case (id) | Figure | Actors on the main diagram | Replaces (old modules) |
 |---|---|---|---|---|
@@ -32,9 +32,9 @@ One tall rounded boundary with the HIUSA logo at the top and no title text (guid
 | 2 | Manage Profile (uc02) | 22 | Student, SBO Officer, Organization Admin, Department Head, SAO | Members and Organizations |
 | 3 | Register Organization (uc03) | 23 | Student, Department Head, SAO | Members and Organizations |
 | 4 | Manage Accounts (uc04) | 24 | SBO Officer, Organization Admin, Department Head, SAO | Members and Organizations |
-| 5 | Manage Transactions (uc05) | 25 | Student, Treasurer, Organization Admin | Finance |
-| 6 | Manage Budgets (uc06) | 26 | Treasurer, Organization Admin, Department Head | Finance; AI Assistance |
-| 7 | Manage Financial Reports (uc07) | 27 | Treasurer, Organization Admin, Department Head, SAO | Finance; AI Assistance |
+| 5 | Manage Transactions (uc05) | 25 | Student, SBO Officer, Organization Admin | Finance |
+| 6 | Manage Budgets (uc06) | 26 | SBO Officer, Organization Admin, Department Head | Finance; AI Assistance |
+| 7 | Manage Financial Reports (uc07) | 27 | SBO Officer, Organization Admin, Department Head, SAO | Finance; AI Assistance |
 | 8 | Manage Events (uc08) | 28 | SBO Officer, Organization Admin, Department Head, SAO | Events and Attendance; AI Assistance |
 | 9 | Record Attendance (uc09) | 29 | Student, SBO Officer, Organization Admin, Department Head | Events and Attendance |
 | 10 | Manage Elections (uc10) | 30 | SBO Officer, Organization Admin, Department Head, SAO | Elections and Voting |
@@ -49,7 +49,7 @@ One tall rounded boundary with the HIUSA logo at the top and no title text (guid
 | 19 | File Grievance (uc19) | 39 | Student, Organization Admin, SAO | Approvals and Records |
 | 20 | Use AI Assistant (uc20) | 40 | Student, SBO Officer, Organization Admin, Department Head, SAO | AI Assistance |
 
-Line rule: an actor is linked to a use case when it is an actor of at least one main (actor-linked) oval inside that use case's model. The grouped actor All Users expands to Student, SBO Officer, Organization Admin, Department Head and SAO. The Treasurer is an SBO Officer whose position has the finance switch on, so it is drawn only on the finance use cases (as the current Figure 20 does) and acts as an SBO Officer elsewhere.
+Line rule: an actor is linked to a use case when it is an actor of at least one main (actor-linked) oval inside that use case's model. The grouped actor All Users expands to Student, SBO Officer, Organization Admin, Department Head and SAO. The Treasurer is not an actor. It is a position of the SBO Officer (the code has five roles, and the finance switch `officerCanHandleFinance()` is on for the Treasurer position), so the finance use cases show the SBO Officer.
 
 ## 3. Level 2 (Figures 21 to 40): one System Use Case Model per use case
 
@@ -125,50 +125,50 @@ Actors left: Organization Admin, SBO Officer. Actors right: Department Head, SAO
 
 ### Figure 25: System Use Case Model - Manage Transactions
 
-Actors left: Treasurer, Organization Admin, Student. Actors right: none. Ovals: 12 (includes 1, extends 2).
+Actors left: SBO Officer, Organization Admin, Student. Actors right: none. Ovals: 12 (includes 1, extends 2).
 
 | Id | Oval | Role in the picture | Relations | Actor lines |
 |---|---|---|---|---|
-| uc05.1 | Record Transaction | Main | includes Attach Receipt | Treasurer, Organization Admin |
+| uc05.1 | Record Transaction | Main | includes Attach Receipt | SBO Officer, Organization Admin |
 | uc05.2 | Attach Receipt | Included | included by Record Transaction | none |
-| uc05.3 | Review Ledger | Main | none | Treasurer, Organization Admin |
-| uc05.4 | Correct or Archive Transaction | Main | none | Treasurer, Organization Admin |
-| uc05.5 | Record Collection | Main | none | Treasurer, Organization Admin |
+| uc05.3 | Review Ledger | Main | none | SBO Officer, Organization Admin |
+| uc05.4 | Correct or Archive Transaction | Main | none | SBO Officer, Organization Admin |
+| uc05.5 | Record Collection | Main | none | SBO Officer, Organization Admin |
 | uc05.6 | Verify Collection | Main | none | Organization Admin |
-| uc05.7 | Issue Invoice | Main | none | Treasurer, Organization Admin |
-| uc05.8 | Record Invoice Payment | Main | none | Treasurer, Organization Admin |
+| uc05.7 | Issue Invoice | Main | none | SBO Officer, Organization Admin |
+| uc05.8 | Record Invoice Payment | Main | none | SBO Officer, Organization Admin |
 | uc05.9 | Manage Cash Advance | Main | none | Organization Admin |
-| uc05.10 | View Receipts and Statement | Main | extended by Download Receipt PDF, View Fee Usage | Treasurer, Organization Admin, Student |
+| uc05.10 | View Receipts and Statement | Main | extended by Download Receipt PDF, View Fee Usage | SBO Officer, Organization Admin, Student |
 | uc05.11 | Download Receipt PDF | Extending | extends View Receipts and Statement | none |
 | uc05.12 | View Fee Usage | Extending | extends View Receipts and Statement | none |
 
 ### Figure 26: System Use Case Model - Manage Budgets
 
-Actors left: Organization Admin, Treasurer. Actors right: Department Head. Ovals: 11 (includes 4, extends 2).
+Actors left: SBO Officer, Organization Admin. Actors right: Department Head. Ovals: 11 (includes 4, extends 2).
 
 | Id | Oval | Role in the picture | Relations | Actor lines |
 |---|---|---|---|---|
-| uc06.1 | Create Budget | Main | includes Preview Budget Allocation | Treasurer, Organization Admin |
+| uc06.1 | Create Budget | Main | includes Preview Budget Allocation | SBO Officer, Organization Admin |
 | uc06.2 | Preview Budget Allocation | Included | included by Create Budget | none |
 | uc06.3 | Submit Budget | Main | includes Request Department Head Approval | Organization Admin |
 | uc06.4 | Request Department Head Approval | Included | included by Submit Budget | none |
 | uc06.5 | Approve or Return Budget | Main | none | Department Head |
-| uc06.6 | Get Budget Advice | Main | includes Calculate Safe Spending Limit; extended by Explain Advice with AI | Treasurer, Organization Admin |
+| uc06.6 | Get Budget Advice | Main | includes Calculate Safe Spending Limit; extended by Explain Advice with AI | SBO Officer, Organization Admin |
 | uc06.7 | Calculate Safe Spending Limit | Included | included by Get Budget Advice | none |
 | uc06.8 | Explain Advice with AI | Extending | extends Get Budget Advice | none |
-| uc06.9 | Forecast Income and Expenses | Main | includes Compute Forecast; extended by View Forecast Accuracy | Treasurer, Organization Admin |
+| uc06.9 | Forecast Income and Expenses | Main | includes Compute Forecast; extended by View Forecast Accuracy | SBO Officer, Organization Admin |
 | uc06.10 | Compute Forecast | Included | included by Forecast Income and Expenses | none |
 | uc06.11 | View Forecast Accuracy | Extending | extends Forecast Income and Expenses | none |
 
 ### Figure 27: System Use Case Model - Manage Financial Reports
 
-Actors left: Treasurer, Organization Admin. Actors right: Department Head, SAO. Ovals: 9 (includes 2, extends 2).
+Actors left: SBO Officer, Organization Admin. Actors right: Department Head, SAO. Ovals: 9 (includes 2, extends 2).
 
 | Id | Oval | Role in the picture | Relations | Actor lines |
 |---|---|---|---|---|
-| uc07.1 | Generate Financial Report | Main | includes Run Report Checks | Treasurer, Organization Admin |
+| uc07.1 | Generate Financial Report | Main | includes Run Report Checks | SBO Officer, Organization Admin |
 | uc07.2 | Run Report Checks | Included | included by Generate Financial Report | none |
-| uc07.3 | Review Report Checks | Main | extended by Explain Checks with AI, Download Report PDF | Treasurer, Organization Admin |
+| uc07.3 | Review Report Checks | Main | extended by Explain Checks with AI, Download Report PDF | SBO Officer, Organization Admin |
 | uc07.4 | Explain Checks with AI | Extending | extends Review Report Checks | none |
 | uc07.5 | Submit Report | Main | includes Verify Ledger Unchanged | Organization Admin |
 | uc07.6 | Verify Ledger Unchanged | Included | included by Submit Report | none |
@@ -519,7 +519,7 @@ Validation and data-load ovals (Validate Credentials, Load Dashboard Data, Check
 2. Dashboard. The reference has a Role-Based Dashboard use case split into 5 models. HIUSA's old set had no dashboard oval (the landing page was a sentence inside Sign In and Manage Profile), so this design folds it into Login Account as Access Role-Based Dashboard including Load Dashboard Data. Jade's default ruling on design decision 2 (recorded 2026-12-03 by the orchestrator, open for him to overturn): the role dashboard stays folded into Login Account; no separate View Role-Based Dashboard use case or per-role dashboard models, because Jade's 2026-12-01 ruling is that Part 5 must be shorter (the panel said too many pages) and per-role dashboard models would add pages.
 3. Officer handover is homed under Manage Semester Compliance because it is the term end duty an organization owes the school (the handover has a compliance category and a renewal tracker). The alternative is a standalone use case Prepare Officer Handover (3 ovals), which would make 21 use cases.
 4. Sign up and invitation acceptance are drawn as extending ovals of Enter Login Credentials (the reference draws Reset Password the same way), so no Student line is needed to Sign Up with School Record and the model keeps one grouped actor.
-5. SBO Officer and Treasurer. They are drawn only where they have their own main ovals. Where an SBO Officer simply shares the Organization Admin's lines (for example submitting approval requests), the figure shows the Organization Admin only, as the current diagrams do.
+5. SBO Officer. It is drawn only where it has its own main ovals. The Treasurer is a position of the SBO Officer, not a separate actor, so the finance models show the SBO Officer. Where an SBO Officer simply shares the Organization Admin's lines (for example submitting approval requests), the figure shows the Organization Admin only, as the current diagrams do.
 6. Accuracy flags found while resolving sources, for the description writer: (a) a Department Head or SAO review of an event runs through the approval request chain, not through the event status route (that route is Organization Admin only); (b) budget advice figures come first from an external advice service and only fall back to the PHP rules, and the wording is then generated by a language model that is checked against the figures, so the old Figure 29 sentence that budget rules are computed by fixed rules without a language model should be checked against that service before it is repeated; (c) the Open Linked Page behaviour lives in the web client, so its source is a client file; every other source is on the server.
 7. The Steps tables are not part of this slice. Each model's description should map every oval to at least one step, group several ovals into one user step where they are one action (the reference's Manage Evaluations has 13 ovals and 5 user steps), and keep to 2 to 7 user steps and 3 to 12 system sub-steps.
 

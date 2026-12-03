@@ -86,7 +86,6 @@
     "actors_left": [
       "Student",
       "SBO Officer",
-      "Treasurer",
       "Organization Admin"
     ],
     "actors_right": [
@@ -167,7 +166,7 @@
         "uc05"
       ],
       [
-        "Treasurer",
+        "SBO Officer",
         "uc05"
       ],
       [
@@ -175,7 +174,7 @@
         "uc05"
       ],
       [
-        "Treasurer",
+        "SBO Officer",
         "uc06"
       ],
       [
@@ -187,7 +186,7 @@
         "uc06"
       ],
       [
-        "Treasurer",
+        "SBO Officer",
         "uc07"
       ],
       [
@@ -955,38 +954,38 @@
         }
       ],
       "actors_left": [
-        "Treasurer",
+        "SBO Officer",
         "Organization Admin",
         "Student"
       ],
       "actors_right": [],
       "links": [
         [
-          "Treasurer",
+          "SBO Officer",
           "uc05.1"
         ],
         [
-          "Treasurer",
+          "SBO Officer",
           "uc05.3"
         ],
         [
-          "Treasurer",
+          "SBO Officer",
           "uc05.4"
         ],
         [
-          "Treasurer",
+          "SBO Officer",
           "uc05.5"
         ],
         [
-          "Treasurer",
+          "SBO Officer",
           "uc05.7"
         ],
         [
-          "Treasurer",
+          "SBO Officer",
           "uc05.8"
         ],
         [
-          "Treasurer",
+          "SBO Officer",
           "uc05.10"
         ],
         [
@@ -1125,7 +1124,7 @@
         }
       ],
       "actors_left": [
-        "Treasurer",
+        "SBO Officer",
         "Organization Admin"
       ],
       "actors_right": [
@@ -1133,15 +1132,15 @@
       ],
       "links": [
         [
-          "Treasurer",
+          "SBO Officer",
           "uc06.1"
         ],
         [
-          "Treasurer",
+          "SBO Officer",
           "uc06.6"
         ],
         [
-          "Treasurer",
+          "SBO Officer",
           "uc06.9"
         ],
         [
@@ -1240,7 +1239,7 @@
         }
       ],
       "actors_left": [
-        "Treasurer",
+        "SBO Officer",
         "Organization Admin"
       ],
       "actors_right": [
@@ -1249,11 +1248,11 @@
       ],
       "links": [
         [
-          "Treasurer",
+          "SBO Officer",
           "uc07.1"
         ],
         [
-          "Treasurer",
+          "SBO Officer",
           "uc07.3"
         ],
         [

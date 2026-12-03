@@ -1,9 +1,9 @@
 | Field | Description |
 |---|---|
 | Use Case Name | Manage Budgets |
-| Purpose | To enable finance officers to propose budgets and Department Heads to decide them. |
-| Triggering Actor | Treasurer, Organization Admin, Department Head |
-| Brief Description | The Treasurer and Organization Admin create a budget after previewing the allocation, and the Department Head approves or returns it. For an approved budget they request advice and forecasts and view accuracy. |
+| Purpose | To let finance officers propose budgets and Department Heads decide them. |
+| Triggering Actor | SBO Officer (Treasurer position), Organization Admin, Department Head |
+| Brief Description | The SBO Officer and Organization Admin create a budget after previewing the allocation, and the Department Head approves or returns it. For approved budgets they request advice and forecasts and view accuracy. |
 | Precondition | The user is logged in with finance access. |
 | Post-condition | Decisions, advice and forecasts are stored. |
 

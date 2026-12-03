@@ -2,8 +2,8 @@
 |---|---|
 | Use Case Name | Manage Transactions |
 | Purpose | To enable finance officers to record finances and students to see receipts. |
-| Triggering Actor | Treasurer, Organization Admin, Student |
-| Brief Description | The Treasurer and Organization Admin record transactions, correct the ledger, record collections and issue invoices. The Organization Admin also verifies collections and manages cash advances. The Student views receipts. |
+| Triggering Actor | SBO Officer (Treasurer position), Organization Admin, Student |
+| Brief Description | The SBO Officer and Organization Admin record transactions, correct the ledger, record collections and issue invoices. The Admin verifies collections and manages cash advances. The Student views receipts. |
 | Precondition | The user is logged in with financial access. |
 | Post-condition | The records are stored and the ledger updated. |
 
