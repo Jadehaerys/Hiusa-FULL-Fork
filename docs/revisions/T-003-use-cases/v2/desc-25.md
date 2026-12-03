@@ -1,21 +1,21 @@
 | Field | Description |
 |---|---|
 | Use Case Name | Manage Transactions |
-| Purpose | To enable finance officers to record income, expenses, collections, invoices and cash advances, and students to see their receipts. |
+| Purpose | To enable finance officers to record finances and students to see receipts. |
 | Triggering Actor | Treasurer, Organization Admin, Student |
-| Brief Description | The Treasurer and Organization Admin record transactions with receipts, correct the ledger, record collections and issue invoices. The Organization Admin also verifies collections and manages cash advances. The Student views receipts and the statement. |
-| Precondition | The user is logged into the system with financial access. |
-| Post-condition | The records are stored and the ledger is updated. |
+| Brief Description | The Treasurer and Organization Admin record transactions, correct the ledger, record collections and issue invoices. The Organization Admin also verifies collections and manages cash advances. The Student views receipts. |
+| Precondition | The user is logged in with financial access. |
+| Post-condition | The records are stored and the ledger updated. |
 
 Steps
 
 | USER/S | SYSTEM |
 |---|---|
-| 1. The Treasurer or Organization Admin enters an income or expense, attaches the official receipt, which an expense requires, and submits. | 1.1. Displays the form with the categories.<br>1.2. Validates the details and refuses an expense with no receipt.<br>1.3. Stores the transaction, updates the ledger and the budget, and notifies the payer. |
-| 2. The Treasurer or Organization Admin opens the ledger and edits or archives a transaction with a reason. | 2.1. Displays the ledger with the category totals.<br>2.2. Lets only the recorder or the Admin change it, requires a reason and adjusts the budget. |
-| 3. The Treasurer or Organization Admin records a collection.<br>(For Organization Admin) The Admin verifies a collection recorded by someone else. | 3.1. Validates and stores the collection as pending.<br>3.2. Refuses the user's own collection, otherwise marks it verified and posts it as income. |
-| 4. The Treasurer or Organization Admin issues an invoice to a student and records its payments.<br>(For Organization Admin) The Admin requests a cash advance, which another Admin approves. | 4.1. Validates the invoice, stores it and notifies the student.<br>4.2. Refuses a payment above the balance, otherwise posts it as income.<br>4.3. Refuses approval of the user's own request, posts the release as an expense and each repayment as income. |
-| 5. The Student, Treasurer or Organization Admin opens the receipts and statement and downloads a receipt as a PDF. The Student also opens where fees go. | 5.1. Displays the receipts, the statement and, for the Student, how the fees were used.<br>5.2. Generates the receipt as a PDF. |
+| 1. The Treasurer or Organization Admin enters an income or expense, attaches the receipt, which an expense requires, and submits. | 1.1. Displays the form with categories.<br>1.2. Validates the details and refuses an expense without a receipt.<br>1.3. Stores the transaction, updates the ledger and notifies the payer. |
+| 2. The Treasurer or Organization Admin edits or archives a transaction with a reason. | 2.1. Displays the ledger with totals.<br>2.2. Lets only the recorder or Admin change it, requires a reason and adjusts the budget. |
+| 3. The Treasurer or Organization Admin records a collection.<br>(For Organization Admin) The Admin verifies a collection recorded by someone else. | 3.1. Stores the collection as pending.<br>3.2. Refuses the user's own collection, otherwise verifies it and posts income. |
+| 4. The Treasurer or Organization Admin issues an invoice to a student and records payments.<br>(For Organization Admin) The Admin requests a cash advance, which another Admin approves. | 4.1. Stores the invoice and notifies the student.<br>4.2. Refuses a payment above the balance, otherwise posts income.<br>4.3. Refuses the user's own approval, posts the release as expense and repayments as income. |
+| 5. The Student, Treasurer or Organization Admin opens the receipts and statement and downloads a receipt as a PDF. | 5.1. Displays the receipts, statement and, for the Student, fee usage.<br>5.2. Generates the receipt as a PDF. |
 
 <!-- SOURCES
 Paths are under C:/BSIT/React/Hiusa-FULL/server. Wording reused from D:/Claude/scratch/hiusa-t027/L2-2.detailed.md and descriptions.md Figure 22. The Treasurer is an SBO Officer whose position handles finance (routes/api.php:326 role ADMIN,SBO_OFFICER with finance.writer).

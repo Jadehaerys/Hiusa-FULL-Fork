@@ -1,21 +1,21 @@
 | Field | Description |
 |---|---|
 | Use Case Name | Manage Accounts |
-| Purpose | To allow authorized users to manage member accounts, fingerprints and the records that decide who may sign up. |
+| Purpose | To allow authorized users to manage accounts, fingerprints and sign-up records. |
 | Triggering Actor | Organization Admin, SBO Officer, Department Head, SAO |
-| Brief Description | The Organization Admin registers, imports and updates member accounts and, with the SBO Officer, enrolls fingerprints. The Department Head manages the student registry and who may apply to register an organization. The SAO manages the colleges and organizations. |
-| Precondition | The user is logged into the system with the permissions of the role. |
-| Post-condition | The changes are stored and shown in the lists. |
+| Brief Description | The Organization Admin registers, imports and updates member accounts and, with the SBO Officer, enrolls fingerprints. The Department Head manages the student registry and who may apply to register an organization. The SAO manages colleges and organizations. |
+| Precondition | The user is logged in with the permissions of the role. |
+| Post-condition | The changes are stored. |
 
 Steps
 
 | USER/S | SYSTEM |
 |---|---|
-| 1. The Organization Admin enters the details of a new Student or SBO Officer, or uploads a CSV file of members. | 1.1. Validates the details, such as an unused email and school ID.<br>1.2. For a file, checks every row and imports only if no row has an error.<br>1.3. Stores the account with a temporary password. |
-| 2. The Organization Admin edits a member, sets the account to inactive, or assigns a position and permissions. | 2.1. Validates the changes and refuses the ones the role may not make.<br>2.2. Refuses a change that leaves the organization without an active Admin.<br>2.3. Stores the change and records it in the audit log. |
-| 3. (For Organization Admin or SBO Officer) The user enrolls a member's fingerprint after the member agrees. | 3.1. Requires consent, stores only the encrypted template and confirms. |
-| 4. (For Department Head) The Department Head corrects a student record, invites a college member, or lets a student apply to register an organization. | 4.1. Validates the record and refuses a duplicate school ID.<br>4.2. Displays the college people, then mails a single-use invitation link.<br>4.3. Allows only a student of the college with no organization and notifies the student. |
-| 5. (For SAO) The SAO adds, edits or archives a college and invites its Department Head, or archives or restores an organization. | 5.1. Validates a unique college name and code, then creates the college.<br>5.2. Mails the link to the Department Head unless one is active.<br>5.3. Archives or restores the organization. |
+| 1. The Organization Admin enters a new Student or SBO Officer, or uploads a CSV file of members. | 1.1. Validates the details, such as an unused email.<br>1.2. For a file, imports only if no row has an error.<br>1.3. Stores the account with a temporary password. |
+| 2. The Organization Admin edits a member, deactivates the account, or assigns a position and permissions. | 2.1. Refuses changes the role may not make.<br>2.2. Refuses a change leaving no active Admin.<br>2.3. Stores and logs the change. |
+| 3. (For Organization Admin or SBO Officer) The user enrolls a member's fingerprint with the member's consent. | 3.1. Requires consent and stores only the encrypted template. |
+| 4. (For Department Head) The Department Head corrects a student record, invites a college member, or lets a student apply to register an organization. | 4.1. Validates the record and refuses a duplicate school ID.<br>4.2. Displays the college people and mails an invitation link.<br>4.3. Allows only a college student with no organization. |
+| 5. (For SAO) The SAO adds, edits or archives a college and invites its Department Head, or archives or restores an organization. | 5.1. Validates a unique name and code, then creates the college.<br>5.2. Mails the link unless a Department Head is active.<br>5.3. Archives or restores the organization. |
 
 <!-- SOURCES
 Step 1: 1.1 server/app/Http/Controllers/UserController.php:185-205 (memberRules with unique school_id and email at 471-479, assertStudentIsInRegistry at 205), server/app/Http/Controllers/UserController.php:180 (store). Student or SBO Officer only: UserController.php:196-202 (the Admin cannot name another organization head). 1.2 UserController.php:244-324 (CSV rows checked with the member rules, nothing written unless every row passes, dry_run only reports). 1.3 UserController.php:210-231 (must_change_password true, audit 'created').

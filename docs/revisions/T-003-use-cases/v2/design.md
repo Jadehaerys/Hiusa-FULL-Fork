@@ -53,9 +53,9 @@ Line rule: an actor is linked to a use case when it is an actor of at least one 
 
 ## 3. Level 2 (Figures 21 to 40): one System Use Case Model per use case
 
-Every model: rounded boundary with the use case name as its title, no logo, light-blue ovals, stick-figure actors, one drawing scale for every model (150 px per inch, oval text prints at 6.7 pt, so each picture is 4.0 to 6.0 in wide and 2.4 to 4.6 in tall, sizes in `figure-sizes.json`), caption `Figure N: System Use Case Model - <title>` (title bold underlined; plain spaced hyphen, no en dash). Main ovals have an actor line. Sub use cases have none: they are included (system part of a user action) or extending (optional behaviour). Include arrows point from the base oval to the included oval and carry `<<includes>>`. Extend arrows point from the extending oval to the base oval and carry `<<extends>>`.
+Every model: rounded boundary with the use case name as its title, no logo, light-blue ovals, stick-figure actors, one drawing scale for every model (150 px per inch, oval text prints at 6.7 pt, so each picture is 4.0 to 6.0 in wide and 2.3 to 4.6 in tall, sizes in `figure-sizes.json`), caption `Figure N: System Use Case Model - <title>` (title bold underlined; plain spaced hyphen, no en dash). Main ovals have an actor line. Sub use cases have none: they are included (system part of a user action) or extending (optional behaviour). Include arrows point from the base oval to the included oval and carry `<<includes>>`. Extend arrows point from the extending oval to the base oval and carry `<<extends>>`.
 
-### Figure 21: System Use Case Model – Login Account
+### Figure 21: System Use Case Model - Login Account
 
 Actors left: All Users (Students, SBO Officers, Organization Admins, Department Heads, and SAO). Actors right: none. Ovals: 11 (includes 5, extends 3).
 
@@ -73,7 +73,7 @@ Actors left: All Users (Students, SBO Officers, Organization Admins, Department 
 | uc01.10 | Load Dashboard Data | Included | included by Access Role-Based Dashboard | none |
 | uc01.11 | Sign Out | Main | none | All Users |
 
-### Figure 22: System Use Case Model – Manage Profile
+### Figure 22: System Use Case Model - Manage Profile
 
 Actors left: All Users (Students, SBO Officers, Organization Admins, Department Heads, and SAO). Actors right: none. Ovals: 6 (includes 3, extends 0).
 
@@ -86,7 +86,7 @@ Actors left: All Users (Students, SBO Officers, Organization Admins, Department 
 | uc02.5 | View My Profiles | Included | included by Switch Organization Profile | none |
 | uc02.6 | Switch Organization Profile | Main | includes View My Profiles | All Users |
 
-### Figure 23: System Use Case Model – Register Organization
+### Figure 23: System Use Case Model - Register Organization
 
 Actors left: Student. Actors right: Department Head, SAO. Ovals: 10 (includes 4, extends 2).
 
@@ -103,7 +103,7 @@ Actors left: Student. Actors right: Department Head, SAO. Ovals: 10 (includes 4,
 | uc03.9 | Create Organization and Admin Profile | Included | included by Approve, Return or Reject Application | none |
 | uc03.10 | Notify Applicant | Included | included by Endorse or Return Application, Approve, Return or Reject Application | none |
 
-### Figure 24: System Use Case Model – Manage Accounts
+### Figure 24: System Use Case Model - Manage Accounts
 
 Actors left: Organization Admin, SBO Officer. Actors right: Department Head, SAO. Ovals: 13 (includes 4, extends 0).
 
@@ -123,7 +123,7 @@ Actors left: Organization Admin, SBO Officer. Actors right: Department Head, SAO
 | uc04.12 | Archive or Restore Organization | Main | none | SAO |
 | uc04.13 | Send Invitation Link | Included | included by Manage Colleges, Manage College People | none |
 
-### Figure 25: System Use Case Model – Manage Transactions
+### Figure 25: System Use Case Model - Manage Transactions
 
 Actors left: Treasurer, Organization Admin, Student. Actors right: none. Ovals: 12 (includes 1, extends 2).
 
@@ -142,9 +142,9 @@ Actors left: Treasurer, Organization Admin, Student. Actors right: none. Ovals: 
 | uc05.11 | Download Receipt PDF | Extending | extends View Receipts and Statement | none |
 | uc05.12 | View Fee Usage | Extending | extends View Receipts and Statement | none |
 
-### Figure 26: System Use Case Model – Manage Budgets
+### Figure 26: System Use Case Model - Manage Budgets
 
-Actors left: Treasurer, Organization Admin. Actors right: Department Head. Ovals: 11 (includes 4, extends 2).
+Actors left: Organization Admin, Treasurer. Actors right: Department Head. Ovals: 11 (includes 4, extends 2).
 
 | Id | Oval | Role in the picture | Relations | Actor lines |
 |---|---|---|---|---|
@@ -160,7 +160,7 @@ Actors left: Treasurer, Organization Admin. Actors right: Department Head. Ovals
 | uc06.10 | Compute Forecast | Included | included by Forecast Income and Expenses | none |
 | uc06.11 | View Forecast Accuracy | Extending | extends Forecast Income and Expenses | none |
 
-### Figure 27: System Use Case Model – Manage Financial Reports
+### Figure 27: System Use Case Model - Manage Financial Reports
 
 Actors left: Treasurer, Organization Admin. Actors right: Department Head, SAO. Ovals: 9 (includes 2, extends 2).
 
@@ -176,7 +176,7 @@ Actors left: Treasurer, Organization Admin. Actors right: Department Head, SAO. 
 | uc07.8 | Download Report PDF | Extending | extends Review Report Checks | none |
 | uc07.9 | Set Report Deadline | Main | none | SAO |
 
-### Figure 28: System Use Case Model – Manage Events
+### Figure 28: System Use Case Model - Manage Events
 
 Actors left: Organization Admin, SBO Officer. Actors right: Department Head, SAO. Ovals: 11 (includes 2, extends 1).
 
@@ -194,9 +194,9 @@ Actors left: Organization Admin, SBO Officer. Actors right: Department Head, SAO
 | uc08.10 | Review Venue Booking | Main | none | SAO |
 | uc08.11 | Manage Venues | Main | none | SAO |
 
-### Figure 29: System Use Case Model – Record Attendance
+### Figure 29: System Use Case Model - Record Attendance
 
-Actors left: Student, SBO Officer, Organization Admin. Actors right: Department Head. Ovals: 9 (includes 3, extends 2).
+Actors left: Student, SBO Officer, Organization Admin, Department Head. Actors right: none. Ovals: 9 (includes 3, extends 2).
 
 | Id | Oval | Role in the picture | Relations | Actor lines |
 |---|---|---|---|---|
@@ -210,9 +210,9 @@ Actors left: Student, SBO Officer, Organization Admin. Actors right: Department 
 | uc09.8 | Confirm Student Match | Included | included by Check In by Fingerprint | none |
 | uc09.9 | View Attendance Summary | Main | none | Student, SBO Officer, Organization Admin, Department Head |
 
-### Figure 30: System Use Case Model – Manage Elections
+### Figure 30: System Use Case Model - Manage Elections
 
-Actors left: Organization Admin, SBO Officer. Actors right: Department Head, SAO. Ovals: 11 (includes 1, extends 1).
+Actors left: Organization Admin, Department Head, SBO Officer, SAO. Actors right: none. Ovals: 11 (includes 1, extends 1).
 
 | Id | Oval | Role in the picture | Relations | Actor lines |
 |---|---|---|---|---|
@@ -228,9 +228,9 @@ Actors left: Organization Admin, SBO Officer. Actors right: Department Head, SAO
 | uc10.10 | Resolve Tie | Main | extends Run Runoff | Department Head, SAO |
 | uc10.11 | Generate Election Report | Main | none | Organization Admin, SBO Officer, Department Head |
 
-### Figure 31: System Use Case Model – Cast Vote
+### Figure 31: System Use Case Model - Cast Vote
 
-Actors left: Student, SBO Officer, Organization Admin. Actors right: Department Head, SAO. Ovals: 7 (includes 3, extends 1).
+Actors left: Student, SBO Officer, Organization Admin, Department Head, SAO. Actors right: none. Ovals: 7 (includes 3, extends 1).
 
 | Id | Oval | Role in the picture | Relations | Actor lines |
 |---|---|---|---|---|
@@ -242,7 +242,7 @@ Actors left: Student, SBO Officer, Organization Admin. Actors right: Department 
 | uc11.6 | Issue Vote Receipt | Included | included by Cast Vote | none |
 | uc11.7 | View Election Results | Main | none | Student, SBO Officer, Organization Admin, Department Head, SAO |
 
-### Figure 32: System Use Case Model – Manage Merchandise Orders
+### Figure 32: System Use Case Model - Manage Merchandise Orders
 
 Actors left: Student, SBO Officer, Organization Admin. Actors right: none. Ovals: 11 (includes 2, extends 2).
 
@@ -260,7 +260,7 @@ Actors left: Student, SBO Officer, Organization Admin. Actors right: none. Ovals
 | uc12.10 | Manage Items and Stock | Main | none | Organization Admin |
 | uc12.11 | Set GCash Payment Details | Main | none | Organization Admin |
 
-### Figure 33: System Use Case Model – Manage Tasks
+### Figure 33: System Use Case Model - Manage Tasks
 
 Actors left: Organization Admin, SBO Officer. Actors right: none. Ovals: 11 (includes 3, extends 3).
 
@@ -278,7 +278,7 @@ Actors left: Organization Admin, SBO Officer. Actors right: none. Ovals: 11 (inc
 | uc13.10 | Track Task Progress | Main | none | Organization Admin |
 | uc13.11 | Update Task Status | Main | none | Organization Admin, SBO Officer |
 
-### Figure 34: System Use Case Model – Manage Announcements
+### Figure 34: System Use Case Model - Manage Announcements
 
 Actors left: SBO Officer, Organization Admin, Department Head. Actors right: SAO. Ovals: 9 (includes 1, extends 2).
 
@@ -294,7 +294,7 @@ Actors left: SBO Officer, Organization Admin, Department Head. Actors right: SAO
 | uc14.8 | Publish Official Announcement | Main | extended by Schedule Official Announcement | SAO |
 | uc14.9 | Schedule Official Announcement | Extending | extends Publish Official Announcement | none |
 
-### Figure 35: System Use Case Model – View Announcements and Notifications
+### Figure 35: System Use Case Model - View Announcements and Notifications
 
 Actors left: All Users (Students, SBO Officers, Organization Admins, Department Heads, and SAO). Actors right: none. Ovals: 7 (includes 1, extends 4).
 
@@ -308,9 +308,9 @@ Actors left: All Users (Students, SBO Officers, Organization Admins, Department 
 | uc15.6 | Set Notification Preferences | Extending | extends View Notifications | none |
 | uc15.7 | Open Linked Page | Extending | extends View Notifications | none |
 
-### Figure 36: System Use Case Model – Manage Approval Requests
+### Figure 36: System Use Case Model - Manage Approval Requests
 
-Actors left: Organization Admin. Actors right: Department Head, SAO. Ovals: 8 (includes 1, extends 3).
+Actors left: Organization Admin, Department Head, SAO. Actors right: none. Ovals: 8 (includes 1, extends 3).
 
 | Id | Oval | Role in the picture | Relations | Actor lines |
 |---|---|---|---|---|
@@ -323,9 +323,9 @@ Actors left: Organization Admin. Actors right: Department Head, SAO. Ovals: 8 (i
 | uc16.7 | View Audit Trail | Main | extended by Export Audit Log | Organization Admin, SAO |
 | uc16.8 | Export Audit Log | Extending | extends View Audit Trail | none |
 
-### Figure 37: System Use Case Model – Manage Semester Compliance
+### Figure 37: System Use Case Model - Manage Semester Compliance
 
-Actors left: Organization Admin. Actors right: Department Head, SAO. Ovals: 11 (includes 1, extends 2).
+Actors left: SAO, Department Head, Organization Admin. Actors right: none. Ovals: 11 (includes 1, extends 2).
 
 | Id | Oval | Role in the picture | Relations | Actor lines |
 |---|---|---|---|---|
@@ -341,9 +341,9 @@ Actors left: Organization Admin. Actors right: Department Head, SAO. Ovals: 11 (
 | uc17.10 | Acknowledge Handover | Main | none | Organization Admin |
 | uc17.11 | Draft Handover Note with AI | Extending | extends Prepare Officer Handover | none |
 
-### Figure 38: System Use Case Model – Manage Clearance
+### Figure 38: System Use Case Model - Manage Clearance
 
-Actors left: Student, Organization Admin. Actors right: Department Head, SAO. Ovals: 6 (includes 1, extends 0).
+Actors left: Student, Organization Admin, Department Head, SAO. Actors right: none. Ovals: 6 (includes 1, extends 0).
 
 | Id | Oval | Role in the picture | Relations | Actor lines |
 |---|---|---|---|---|
@@ -354,9 +354,9 @@ Actors left: Student, Organization Admin. Actors right: Department Head, SAO. Ov
 | uc18.5 | Review Clearance Signatures | Main | none | SAO, Organization Admin, Department Head |
 | uc18.6 | Close Clearance Period | Main | none | SAO |
 
-### Figure 39: System Use Case Model – File Grievance
+### Figure 39: System Use Case Model - File Grievance
 
-Actors left: Student. Actors right: Organization Admin, SAO. Ovals: 7 (includes 1, extends 2).
+Actors left: Student, Organization Admin, SAO. Actors right: none. Ovals: 7 (includes 1, extends 2).
 
 | Id | Oval | Role in the picture | Relations | Actor lines |
 |---|---|---|---|---|
@@ -368,7 +368,7 @@ Actors left: Student. Actors right: Organization Admin, SAO. Ovals: 7 (includes 
 | uc19.6 | Reclassify Grievance | Extending | extends Update Grievance Status | none |
 | uc19.7 | Withdraw Grievance | Main | none | Student |
 
-### Figure 40: System Use Case Model – Use AI Assistant
+### Figure 40: System Use Case Model - Use AI Assistant
 
 Actors left: All Users (Students, SBO Officers, Organization Admins, Department Heads, and SAO). Actors right: none. Ovals: 9 (includes 2, extends 3).
 
@@ -513,7 +513,7 @@ Validation and data-load ovals (Validate Credentials, Load Dashboard Data, Check
 - Every oval in a model is reachable from an actor-linked oval through the relations (checked by the build script), so no oval floats alone.
 - Sources in `design.json` are `path:line` and were resolved by a script against the current code, which asserts that each function or marker exists.
 
-## 7. Decisions to confirm
+## 7. Decisions
 
 1. Count. 20 use cases is 8 more than the reference's 12. Ten models have 6 to 9 ovals, none has more than 13. If the panel wants fewer, the cheapest merges are: Manage Clearance with File Grievance (13 ovals, but two unrelated goals); Manage Profile into Login Account (17 ovals, over the ceiling, so 4 ovals would have to become steps); Cast Vote into Manage Elections (18 ovals, 5 would have to become steps). None of these is recommended; the 20 chosen keep every model at 13 ovals or fewer and every old oval visible.
 2. Dashboard. The reference has a Role-Based Dashboard use case split into 5 models. HIUSA's old set had no dashboard oval (the landing page was a sentence inside Sign In and Manage Profile), so this design folds it into Login Account as Access Role-Based Dashboard including Load Dashboard Data. Jade's default ruling on design decision 2 (recorded 2026-12-03 by the orchestrator, open for him to overturn): the role dashboard stays folded into Login Account; no separate View Role-Based Dashboard use case or per-role dashboard models, because Jade's 2026-12-01 ruling is that Part 5 must be shorter (the panel said too many pages) and per-role dashboard models would add pages.

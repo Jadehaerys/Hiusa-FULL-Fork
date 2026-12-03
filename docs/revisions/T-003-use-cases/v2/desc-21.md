@@ -3,7 +3,7 @@
 | Use Case Name | Login Account |
 | Purpose | To allow users to sign in, sign up, recover their account, reach their dashboard and sign out. |
 | Triggering Actor | Student, SBO Officer, Organization Admin, Department Head, SAO |
-| Brief Description | Users sign in with their email or school ID and password. A new Student signs up with a school record, an invited Department Head opens an invitation link, and a user who forgot the password recovers it with a mailed link. Each user reaches the dashboard of the role. |
+| Brief Description | Users sign in with their email or school ID and password. A new Student signs up with a school record, an invited Department Head opens an invitation link, and a user who forgot the password recovers it with a mailed link. Each dashboard opens with the figures and waiting work of the role, such as review queues, approvals, money, tasks, fees and orders. |
 | Precondition | The user has an account, a school record, or an invitation link. |
 | Post-condition | The user is signed in, has a new password, or has signed out. |
 
@@ -23,7 +23,7 @@ Step 2: 2.1 server/app/Http/Controllers/UserController.php:842-857 (registerLook
 Step 3: 3.1 server/app/Http/Controllers/UserController.php:989-1032 (requestPasswordReset, identical message for unknown or inactive accounts), server/app/Services/PasswordResetService.php:21-54 (issues the token and mails the reset link).
 Step 4: 4.1 server/app/Http/Controllers/UserController.php:1053-1085 (resetPassword validates token and password min 8 confirmed, updates the password, deletes all tokens, returns "Password updated successfully").
 Step 5: 5.1 server/app/Http/Controllers/AdminDashboardController.php:24-37 (organization home figures), server/app/Services/Dashboard/DashboardBriefingService.php:83-93 (build per role). 5.2 UserController.php:1087-1093 (deletes the current access token, "Successfully logged out").
-Brief Description, last sentence: the dashboard sentence of docs/revisions/T-028-system-revisions.md 2.3 (role dashboards per step 5 sources).
+Brief Description, last sentence: the short form of the dashboard sentence of docs/revisions/T-028-system-revisions.md 2.3, identical there (role dashboards per step 5 sources).
 Oval mapping (oval -> step):
 Enter Login Credentials -> step 1.1
 Validate Credentials -> step 1.2

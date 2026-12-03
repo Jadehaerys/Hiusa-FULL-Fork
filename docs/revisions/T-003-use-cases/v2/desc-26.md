@@ -1,21 +1,21 @@
 | Field | Description |
 |---|---|
 | Use Case Name | Manage Budgets |
-| Purpose | To enable the Treasurer and Organization Admin to propose and monitor budgets, and Department Heads to approve or return them. |
+| Purpose | To enable finance officers to propose budgets and Department Heads to decide them. |
 | Triggering Actor | Treasurer, Organization Admin, Department Head |
-| Brief Description | The Treasurer and Organization Admin create a budget after previewing the recommended allocation, and the Department Head approves it or returns it. For an approved budget they request advice, forecast income and expenses and view forecast accuracy. |
-| Precondition | The user is logged into the system with finance access. |
-| Post-condition | Budgets are decided, and the advice and forecasts are stored. |
+| Brief Description | The Treasurer and Organization Admin create a budget after previewing the allocation, and the Department Head approves or returns it. For an approved budget they request advice and forecasts and view accuracy. |
+| Precondition | The user is logged in with finance access. |
+| Post-condition | Decisions, advice and forecasts are stored. |
 
 Steps
 
 | USER/S | SYSTEM |
 |---|---|
-| 1. The Treasurer or Organization Admin enters the budget title, allocated amount, warning threshold and, optionally, the event, and reviews the recommended allocation before saving the budget. | 1.1. Displays the recommended allocation, the safe spending limit and the reserve, calculated from the current forecast, the free money in the ledger and the budgets already waiting for approval, and shows how far the amount is above the recommendation, if it is.<br>1.2. Validates the budget and stores it as a draft when the Treasurer creates it, or sends it for approval when the Organization Admin creates it. |
-| 2. The Organization Admin submits a draft or returned budget for approval.<br>(For Department Head) The Department Head approves the budget or returns it with remarks. | 2.1. Refuses a budget that is not a draft or returned.<br>2.2. Sets the budget as pending and requests the approval of the Department Head.<br>2.3. Requires remarks for a return, sets the budget as approved or returned and notifies the requester. |
-| 3. The Treasurer or Organization Admin requests advice for an approved budget. | 3.1. Calculates the safe spending limit, recommended allocation and overspending risk from the balance and the forecast.<br>3.2. Words the advice with an AI language model, or keeps the rule-based text. |
-| 4. The Treasurer or Organization Admin requests a forecast of income and expenses. | 4.1. Projects next month's income, expenses and balance from the last 12 months.<br>4.2. Stores the forecast with its safe spending limit and risk. |
-| 5. (Optional) The user opens the forecast accuracy page. | 5.1. Displays each saved forecast beside what actually happened. |
+| 1. The Treasurer or Organization Admin enters the budget details and reviews the recommended allocation before saving. | 1.1. Displays the recommended allocation, the safe spending limit and the reserve, calculated from the current forecast, the free money in the ledger and the budgets already waiting for approval, and shows how far the amount is above the recommendation, if it is.<br>1.2. Validates the budget, stores it as a draft for the Treasurer or sends it for approval for the Organization Admin. |
+| 2. The Organization Admin submits a draft or returned budget for approval.<br>(For Department Head) The Department Head approves the budget or returns it with remarks. | 2.1. Refuses a budget that is not a draft or returned.<br>2.2. Sets the budget as pending and requests Department Head approval.<br>2.3. Requires remarks for a return, sets the status and notifies the requester. |
+| 3. The Treasurer or Organization Admin requests advice for an approved budget. | 3.1. Calculates the safe spending limit, allocation and risk.<br>3.2. Words the advice with an AI model or keeps the rule text. |
+| 4. The Treasurer or Organization Admin requests a forecast of income and expenses. | 4.1. Projects next month's income, expenses and balance.<br>4.2. Stores the forecast. |
+| 5. (Optional) The user opens the forecast accuracy page. | 5.1. Displays each forecast beside the actual result. |
 
 <!-- SOURCES
 Behaviour resolved against the code on 3 December 2026. Paths are relative to C:/BSIT/React/Hiusa-FULL. Reused wording: the steps for budget preview, submission, approval, advice and forecast of old L2-2 (D:/Claude/scratch/hiusa-t027/L2-2.detailed.md, old steps 12 to 16). Detail dropped as developer level: amount limits, the forecast API fallbacks, stored model details, audit rows. Step 1.1 is the text of docs/revisions/T-028-system-revisions.md section 3.4, verbatim.

@@ -38,7 +38,7 @@ Page numbers for Figures 102 and 103: the List of Figures prints 330 and 334, bu
 
 ### 2.3 Sentence for the Brief Description of Figure 21: System Use Case Model - Login Account
 
-Add at the end of the Brief Description: "Each dashboard opens with the figures and the waiting work that belong to the role, so that the SAO sees review queues, the Department Head sees approvals, the Admin and finance officers see money, the other officers see their own tasks and events, and the student sees fees, voting and orders."
+Add at the end of the Brief Description: "Each dashboard opens with the figures and waiting work of the role, such as review queues, approvals, money, tasks, fees and orders."
 
 ### 2.4 Paste-ready paragraph for Chapter IV (Objective 3, after the key-features discussion on page 673)
 
@@ -96,7 +96,7 @@ New Logic steps for Screen 34 (insert before the existing step 4):
 
 ### 3.4 Step 1.1 of Figure 26: System Use Case Model - Manage Budgets (T-003 holds the same edit)
 
-Step 1 of the Manage Budgets description already reads "The Treasurer or Organization Admin enters the budget title, allocated amount, warning threshold and, optionally, the event, and reviews the recommended allocation before saving the budget. (Create Budget)". Replace step 1.1, "Displays the recommended allocation for the entered amount without saving anything. (Preview Budget Allocation)", with: "1.1. Displays the recommended allocation, the safe spending limit and the reserve, calculated from the current forecast, the free money in the ledger and the budgets already waiting for approval, and shows how far the amount is above the recommendation, if it is. (Preview Budget Allocation)" Step 1.2 and the numbering of the later steps do not change. T-003 (Figure 26's description, step 1.1) holds the same edit, so the Part 6 text and the T-003 use case description read alike.
+Step 1 of the Manage Budgets description already reads "The Treasurer or Organization Admin enters the budget title, allocated amount, warning threshold and, optionally, the event, and reviews the recommended allocation before saving the budget.". Replace step 1.1, "Displays the recommended allocation for the entered amount without saving anything.", with: "1.1. Displays the recommended allocation, the safe spending limit and the reserve, calculated from the current forecast, the free money in the ledger and the budgets already waiting for approval, and shows how far the amount is above the recommendation, if it is." Step 1.2 and the numbering of the later steps do not change. T-003 (Figure 26's description, step 1.1) holds the same edit, so the Part 6 text and the T-003 use case description read alike.
 
 ### 3.5 Paste-ready paragraph for Chapter IV (Objective 3)
 

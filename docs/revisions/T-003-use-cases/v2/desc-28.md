@@ -1,9 +1,9 @@
 | Field | Description |
 |---|---|
 | Use Case Name | Manage Events |
-| Purpose | To enable organizations to propose and plan events and book venues, with review by the Department Head and SAO. |
+| Purpose | To enable organizations to propose events and book venues, reviewed by the Department Head and SAO. |
 | Triggering Actor | Organization Admin, SBO Officer, Department Head, SAO |
-| Brief Description | The Organization Admin proposes an event, uploads the SAO event files and generates an event plan, and the Department Head and SAO review the event. The Organization Admin and SBO Officer book a venue, and the SAO manages the venues. |
+| Brief Description | The Organization Admin proposes an event, uploads files and generates a plan, and the Department Head and SAO review it. Organizations book venues, which the SAO manages. |
 | Precondition | The user is logged into the system. |
 | Post-condition | Events, files, plans, bookings and decisions are stored. |
 
@@ -11,11 +11,11 @@ Steps
 
 | USER/S | SYSTEM |
 |---|---|
-| 1. The Organization Admin proposes an event by entering its information and assigns the event personnel. | 1.1. Displays the event records and the proposal form.<br>1.2. Validates the event details, venue, budget and semester dates, and displays an error message if invalid.<br>1.3. If valid, stores the event, submits it to the Department Head and records the personnel. |
-| 2. The Organization Admin uploads the SAO event files. | 2.1. Displays the SAO requirement checklist and stores the files. |
-| 3. (For Department Head) The Department Head reviews the event and its files and approves or returns it.<br>(For SAO) The SAO clears or returns the event. | 3.1. Retrieves the event and its files.<br>3.2. Requires remarks for a return, refuses a clearance the Department Head has not approved, stores the decision and notifies the organization. |
-| 4. The Organization Admin requests plan generation, then confirms the plan into tasks or discards it. | 4.1. Generates the timeline, phases and task checklist with an AI language model and saves a pending draft.<br>4.2. On confirmation, validates the deadlines and creates the tasks. |
-| 5. The Organization Admin or SBO Officer books a venue for a time on one day.<br>(For SAO) The SAO maintains the venue list and approves or returns bookings. | 5.1. Displays the active venues with their booked slots.<br>5.2. Validates the time window and overlaps, stores the booking as pending and notifies the SAO.<br>5.3. Stores the venue changes and refuses to delete a venue with bookings.<br>5.4. Refuses an approval that overlaps an approved booking and notifies the organization. |
+| 1. The Organization Admin proposes an event and assigns its personnel. | 1.1. Displays the event records and proposal form.<br>1.2. Validates the details, venue, budget and semester dates.<br>1.3. Stores the event, submits it to the Department Head and records the personnel. |
+| 2. The Organization Admin uploads the SAO event files. | 2.1. Displays the checklist and stores the files. |
+| 3. (For Department Head) The Department Head approves or returns the event.<br>(For SAO) The SAO clears or returns it. | 3.1. Retrieves the event and files.<br>3.2. Requires remarks for a return, refuses a clearance before Department Head approval, stores the decision and notifies the organization. |
+| 4. The Organization Admin requests a plan, then confirms it into tasks or discards it. | 4.1. Generates the plan with an AI language model and saves a pending draft.<br>4.2. On confirmation, validates the deadlines and creates the tasks. |
+| 5. The Organization Admin or SBO Officer books a venue for a time on one day.<br>(For SAO) The SAO maintains venues and approves or returns bookings. | 5.1. Displays the active venues with booked slots.<br>5.2. Validates the time window and overlaps, stores the booking as pending and notifies the SAO.<br>5.3. Stores venue changes, refusing deletion of booked venues.<br>5.4. Refuses an approval overlapping an approved booking and notifies the organization. |
 
 <!-- SOURCES
 Paths are under C:/BSIT/React/Hiusa-FULL/server. Wording reused from D:/Claude/scratch/hiusa-t027/L2-3.detailed.md (which holds the paper and code provenance) and descriptions.md Figure 23. Accuracy flag from design.md section 7.6(a): the Department Head and SAO review runs through the approval request chain, not the event status route.

@@ -1,21 +1,21 @@
 | Field | Description |
 |---|---|
 | Use Case Name | Manage Elections |
-| Purpose | To allow authorized users to create, approve, run and settle an election. |
+| Purpose | To enable authorized users to run and settle elections. |
 | Triggering Actor | Organization Admin, SBO Officer, Department Head, SAO |
-| Brief Description | The Organization Admin creates the election, manages the ballot and screens the candidates, and the Department Head approves it. Officers monitor the turnout without seeing who voted for whom, and a tie is settled after voting. |
-| Precondition | The user is logged into the system and a semester is active. |
-| Post-condition | The election records and decisions are saved. |
+| Brief Description | The Organization Admin creates the election, manages the ballot and screens candidates, and the Department Head approves it. Officers monitor turnout, and ties are settled. |
+| Precondition | The user is logged in and a semester is active. |
+| Post-condition | Election records and decisions are saved. |
 
 Steps
 
 | USER/S | SYSTEM |
 |---|---|
-| 1. The Organization Admin enters the election title, positions, schedule and rules, attaches the informative letter and submits the election. | 1.1. Validates the title, the positions and the dates against the semester.<br>1.2. Stores the election as a draft or as pending approval.<br>1.3. On submission, checks that the schedule and rules are complete, then requests the approval of the Department Head. |
-| 2. (For Department Head) The Department Head approves the election or returns it with remarks. | 2.1. Requires remarks for a return.<br>2.2. Records the decision, notifies the Organization Admin and, if approved, saves the rules as a version. |
-| 3. The Organization Admin adds the candidates and partylists and finalizes the ballot.<br>(For an election with filing) The Admin screens each application.<br>(Optional) The Admin suspends or cancels the election. | 3.1. Accepts only students and officers of the organization, and locks the ballot when every position has a candidate.<br>3.2. Requires notes for a correction or rejection, creates the candidate on approval and notifies the applicant.<br>3.3. Records the reason and halts or restores the election. |
-| 4. The Organization Admin or SBO Officer monitors the turnout and requests an election report. | 4.1. Counts the eligible voters and the ballots cast, never who voted for whom.<br>4.2. Builds the report, releasing the results only after voting closes. |
-| 5. After voting closes, the Organization Admin schedules a runoff.<br>(For Department Head or SAO) The user settles a remaining tie. | 5.1. Checks that the runoff starts in the future and stays inside the semester.<br>5.2. Records the winners with the explanation and the rule used. |
+| 1. The Organization Admin enters the title, positions, schedule and rules, attaches the letter and submits it. | 1.1. Validates the title, positions and dates against the semester.<br>1.2. Stores the election as a draft or pending approval.<br>1.3. On submission, checks the schedule and rules and requests Department Head approval. |
+| 2. (For Department Head) The Department Head approves or returns the election. | 2.1. Requires remarks for a return.<br>2.2. Records the decision, notifies the Admin and saves the approved rules as a version. |
+| 3. The Organization Admin adds candidates and partylists and finalizes the ballot.<br>(For filing) The Admin screens each application.<br>(Optional) The Admin suspends or cancels the election. | 3.1. Accepts only organization students and officers, and locks the ballot when positions are filled.<br>3.2. Requires notes for a correction or rejection, adds the approved candidate and notifies the applicant.<br>3.3. Records the reason and halts or restores it. |
+| 4. The Organization Admin or SBO Officer monitors turnout and requests a report. | 4.1. Counts eligible voters and ballots cast, never the choices.<br>4.2. Builds the report, releasing results only after voting closes. |
+| 5. After voting closes, the Organization Admin schedules a runoff.<br>(For Department Head or SAO) The user settles a tie. | 5.1. Checks that the runoff starts in the future and within the semester.<br>5.2. Records the winners, explanation and rule used. |
 
 <!-- SOURCES
 Step 1: 1.1 server/app/Http/Controllers/ElectionController.php:559-590 (title, positions, dates in order and inside the semester). 1.2 ElectionController.php:599-624 (status pending_approval, submitted_at null for a draft), :626-636 (positions, approval request only when not a draft). informative_letter: ElectionController.php:567. 1.3 ElectionController.php:1003-1042 (submit checks submissionProblems at 504-547: dates, rules, tie-break rule), :446-455 (requestApproval to the role in config approvals.routes.election), server/config/approvals.php:8 (election routed to DEPARTMENT_HEAD).

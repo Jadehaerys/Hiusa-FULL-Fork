@@ -1,9 +1,9 @@
 | Field | Description |
 |---|---|
 | Use Case Name | Record Attendance |
-| Purpose | To enable users to view the activity calendar and register for events, and officers to record attendance. |
+| Purpose | To enable users to register for events and officers to record attendance. |
 | Triggering Actor | Student, SBO Officer, Organization Admin, Department Head |
-| Brief Description | Users open the activity calendar and register for an approved event. The SBO Officer and Organization Admin record attendance by hand or by fingerprint. Users view the attendance summary within the scope of their role. |
+| Brief Description | Users open the calendar and register for an approved event. Officers record attendance by hand or fingerprint, and users view the attendance summary for their role. |
 | Precondition | The user is logged into the system and the event is approved or ongoing. |
 | Post-condition | Registrations and attendance are stored and the summary is displayed. |
 
@@ -12,10 +12,10 @@ Steps
 | USER/S | SYSTEM |
 |---|---|
 | 1. The user opens the Activity Calendar and selects an event. | 1.1. Displays the events that the role may see. |
-| 2. (For Student, SBO Officer, Organization Admin) The user registers for an approved event that has not started.<br>(Optional) The user cancels the registration. | 2.1. Checks that the event is approved, has not started and has capacity left.<br>2.2. Stores the registration and notifies the organizers when the capacity is reached.<br>2.3. Refuses a cancellation if the user attended or the event started, otherwise cancels it. |
-| 3. The SBO Officer or Organization Admin records a member as present, late, excused or absent. | 3.1. Displays the enrollment and dues standing of the member, which never blocks the check-in.<br>3.2. Validates the event and the member, refuses a duplicate and stores the record. |
-| 4. (Optional) The SBO Officer or Organization Admin scans a student's fingerprint and confirms the identified student. | 4.1. Matches the scan against the enrolled fingerprints and displays the identified student.<br>4.2. Accepts the confirmation within its time limit, and refuses it if the attendance changed.<br>4.3. Stores the check-in as present, or the check-out time. |
-| 5. The Student, SBO Officer, Organization Admin or Department Head opens the attendance summary. | 5.1. Displays every record of the event for the officers, and only the user's own records for the others. |
+| 2. (For Student, SBO Officer, Organization Admin) The user registers for an approved event that has not started.<br>(Optional) The user cancels the registration. | 2.1. Checks that the event is approved, has not started and has capacity left.<br>2.2. Stores the registration and notifies organizers at capacity.<br>2.3. Refuses a cancellation if the user attended or the event started, otherwise cancels it. |
+| 3. The SBO Officer or Organization Admin records a member as present, late, excused or absent. | 3.1. Displays the member's enrollment and dues standing, which never blocks check-in.<br>3.2. Validates the event and the member, refuses a duplicate and stores the record. |
+| 4. (Optional) The SBO Officer or Organization Admin scans a student's fingerprint and confirms the identified student. | 4.1. Matches the scan against the enrolled fingerprints and displays the identified student.<br>4.2. Accepts the confirmation within its time limit, and refuses it if attendance changed.<br>4.3. Stores the check-in as present, or the check-out time. |
+| 5. The Student, SBO Officer, Organization Admin or Department Head opens the attendance summary. | 5.1. Displays every event record for officers, and only the user's own for others. |
 
 <!-- SOURCES
 Behaviour resolved against the code on 3 December 2026. Paths are relative to C:/BSIT/React/Hiusa-FULL. Reused wording: the registration, attendance and fingerprint steps of old L2-3 (D:/Claude/scratch/hiusa-t027/L2-3.detailed.md, old steps 16 to 22). Detail dropped as developer level: matcher thresholds and the confirmation token, audit rows, filters and paging.

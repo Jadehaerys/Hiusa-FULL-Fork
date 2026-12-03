@@ -13,7 +13,7 @@ The diagrams (refer to Figures 20 to 40) begin with the main diagram in Figure 2
 | Use Case Name | Login Account |
 | Purpose | To allow users to sign in, sign up, recover their account, reach their dashboard and sign out. |
 | Triggering Actor | Student, SBO Officer, Organization Admin, Department Head, SAO |
-| Brief Description | Users sign in with their email or school ID and password. A new Student signs up with a school record, an invited Department Head opens an invitation link, and a user who forgot the password recovers it with a mailed link. Each user reaches the dashboard of the role. |
+| Brief Description | Users sign in with their email or school ID and password. A new Student signs up with a school record, an invited Department Head opens an invitation link, and a user who forgot the password recovers it with a mailed link. Each dashboard opens with the figures and waiting work of the role, such as review queues, approvals, money, tasks, fees and orders. |
 | Precondition | The user has an account, a school record, or an invitation link. |
 | Post-condition | The user is signed in, has a new password, or has signed out. |
 
@@ -33,7 +33,7 @@ Step 2: 2.1 server/app/Http/Controllers/UserController.php:842-857 (registerLook
 Step 3: 3.1 server/app/Http/Controllers/UserController.php:989-1032 (requestPasswordReset, identical message for unknown or inactive accounts), server/app/Services/PasswordResetService.php:21-54 (issues the token and mails the reset link).
 Step 4: 4.1 server/app/Http/Controllers/UserController.php:1053-1085 (resetPassword validates token and password min 8 confirmed, updates the password, deletes all tokens, returns "Password updated successfully").
 Step 5: 5.1 server/app/Http/Controllers/AdminDashboardController.php:24-37 (organization home figures), server/app/Services/Dashboard/DashboardBriefingService.php:83-93 (build per role). 5.2 UserController.php:1087-1093 (deletes the current access token, "Successfully logged out").
-Brief Description, last sentence: the dashboard sentence of docs/revisions/T-028-system-revisions.md 2.3 (role dashboards per step 5 sources).
+Brief Description, last sentence: the short form of the dashboard sentence of docs/revisions/T-028-system-revisions.md 2.3, identical there (role dashboards per step 5 sources).
 Oval mapping (oval -> step):
 Enter Login Credentials -> step 1.1
 Validate Credentials -> step 1.2
@@ -88,20 +88,20 @@ Switch Organization Profile -> step 4.4
 | Field | Description |
 |---|---|
 | Use Case Name | Register Organization |
-| Purpose | To enable Students to apply to register a student organization and Department Heads and the SAO to review it. |
+| Purpose | To enable Students to apply to register an organization and Department Heads and the SAO to review it. |
 | Triggering Actor | Student, Department Head, SAO |
-| Brief Description | The Student applies with the organization details and documents, tracks the application and resubmits it if it is returned. The Department Head endorses the application to the SAO or returns it, and the SAO approves, returns or rejects it. An approval creates the organization. |
-| Precondition | The user is logged into the system and the Student has been allowed to apply. |
+| Brief Description | The Student applies with the details and documents, tracks the application and resubmits it if returned. The Department Head endorses or returns it, and the SAO approves, returns or rejects it. An approval creates the organization. |
+| Precondition | The user is logged in and the Student has been allowed to apply. |
 | Post-condition | The decision is stored and the Student is notified. |
 
 Steps
 
 | USER/S | SYSTEM |
 |---|---|
-| 1. The Student enters the organization's name, acronym, description and position title, attaches each required document and submits. | 1.1. Displays the form with the required documents.<br>1.2. Validates the details and documents, and refuses a name or acronym already in use.<br>1.3. Stores the application as waiting for the Department Head and notifies the Department Heads. |
-| 2. The Student opens the application to follow its progress. | 2.1. Displays the status with the remarks of the reviewers. |
-| 3. The Department Head or the SAO opens a waiting application, marks each requirement as OK, missing or needs changes and, optionally, writes a note. | 3.1. Displays the application, its documents and its history.<br>3.2. Saves a note without changing the status. |
-| 4. (For Department Head) The Department Head endorses the application or returns it with remarks.<br>(For SAO) The SAO approves, returns or rejects it. | 4.1. Requires every requirement OK for an endorsement or approval, and a remark for a return or rejection.<br>4.2. Sets the application as waiting for the SAO, returned, approved or rejected.<br>4.3. If approved, creates the organization and an Organization Admin profile for the Student.<br>4.4. Stores the decision and notifies the Student. |
+| 1. The Student enters the organization's name, acronym, description and position title, attaches each required document and submits. | 1.1. Displays the form with the required documents.<br>1.2. Validates the details and documents, and refuses a name or acronym already in use.<br>1.3. Stores the application and notifies the Department Heads. |
+| 2. The Student opens the application to follow its progress. | 2.1. Displays the status and the reviewers' remarks. |
+| 3. The Department Head or the SAO opens a waiting application, marks each requirement as OK, missing or needs changes and, optionally, writes a note. | 3.1. Displays the application, documents and history.<br>3.2. Saves a note without changing the status. |
+| 4. (For Department Head) The Department Head endorses the application or returns it with remarks.<br>(For SAO) The SAO approves, returns or rejects it. | 4.1. Requires every requirement OK to endorse or approve, and a remark to return or reject.<br>4.2. Sets the status.<br>4.3. If approved, creates the organization and an Organization Admin profile for the Student.<br>4.4. Stores the decision and notifies the Student. |
 | 5. (For returned application) The Student corrects the application and resubmits it. | 5.1. Validates the changes, clears the earlier decision and returns the application to the Department Head. |
 
 <!-- SOURCES
@@ -130,21 +130,21 @@ Resubmit Returned Application -> step 5.1
 | Field | Description |
 |---|---|
 | Use Case Name | Manage Accounts |
-| Purpose | To allow authorized users to manage member accounts, fingerprints and the records that decide who may sign up. |
+| Purpose | To allow authorized users to manage accounts, fingerprints and sign-up records. |
 | Triggering Actor | Organization Admin, SBO Officer, Department Head, SAO |
-| Brief Description | The Organization Admin registers, imports and updates member accounts and, with the SBO Officer, enrolls fingerprints. The Department Head manages the student registry and who may apply to register an organization. The SAO manages the colleges and organizations. |
-| Precondition | The user is logged into the system with the permissions of the role. |
-| Post-condition | The changes are stored and shown in the lists. |
+| Brief Description | The Organization Admin registers, imports and updates member accounts and, with the SBO Officer, enrolls fingerprints. The Department Head manages the student registry and who may apply to register an organization. The SAO manages colleges and organizations. |
+| Precondition | The user is logged in with the permissions of the role. |
+| Post-condition | The changes are stored. |
 
 Steps
 
 | USER/S | SYSTEM |
 |---|---|
-| 1. The Organization Admin enters the details of a new Student or SBO Officer, or uploads a CSV file of members. | 1.1. Validates the details, such as an unused email and school ID.<br>1.2. For a file, checks every row and imports only if no row has an error.<br>1.3. Stores the account with a temporary password. |
-| 2. The Organization Admin edits a member, sets the account to inactive, or assigns a position and permissions. | 2.1. Validates the changes and refuses the ones the role may not make.<br>2.2. Refuses a change that leaves the organization without an active Admin.<br>2.3. Stores the change and records it in the audit log. |
-| 3. (For Organization Admin or SBO Officer) The user enrolls a member's fingerprint after the member agrees. | 3.1. Requires consent, stores only the encrypted template and confirms. |
-| 4. (For Department Head) The Department Head corrects a student record, invites a college member, or lets a student apply to register an organization. | 4.1. Validates the record and refuses a duplicate school ID.<br>4.2. Displays the college people, then mails a single-use invitation link.<br>4.3. Allows only a student of the college with no organization and notifies the student. |
-| 5. (For SAO) The SAO adds, edits or archives a college and invites its Department Head, or archives or restores an organization. | 5.1. Validates a unique college name and code, then creates the college.<br>5.2. Mails the link to the Department Head unless one is active.<br>5.3. Archives or restores the organization. |
+| 1. The Organization Admin enters a new Student or SBO Officer, or uploads a CSV file of members. | 1.1. Validates the details, such as an unused email.<br>1.2. For a file, imports only if no row has an error.<br>1.3. Stores the account with a temporary password. |
+| 2. The Organization Admin edits a member, deactivates the account, or assigns a position and permissions. | 2.1. Refuses changes the role may not make.<br>2.2. Refuses a change leaving no active Admin.<br>2.3. Stores and logs the change. |
+| 3. (For Organization Admin or SBO Officer) The user enrolls a member's fingerprint with the member's consent. | 3.1. Requires consent and stores only the encrypted template. |
+| 4. (For Department Head) The Department Head corrects a student record, invites a college member, or lets a student apply to register an organization. | 4.1. Validates the record and refuses a duplicate school ID.<br>4.2. Displays the college people and mails an invitation link.<br>4.3. Allows only a college student with no organization. |
+| 5. (For SAO) The SAO adds, edits or archives a college and invites its Department Head, or archives or restores an organization. | 5.1. Validates a unique name and code, then creates the college.<br>5.2. Mails the link unless a Department Head is active.<br>5.3. Archives or restores the organization. |
 
 <!-- SOURCES
 Step 1: 1.1 server/app/Http/Controllers/UserController.php:185-205 (memberRules with unique school_id and email at 471-479, assertStudentIsInRegistry at 205), server/app/Http/Controllers/UserController.php:180 (store). Student or SBO Officer only: UserController.php:196-202 (the Admin cannot name another organization head). 1.2 UserController.php:244-324 (CSV rows checked with the member rules, nothing written unless every row passes, dry_run only reports). 1.3 UserController.php:210-231 (must_change_password true, audit 'created').
@@ -174,21 +174,21 @@ Archive or Restore Organization -> step 5.3
 | Field | Description |
 |---|---|
 | Use Case Name | Manage Transactions |
-| Purpose | To enable finance officers to record income, expenses, collections, invoices and cash advances, and students to see their receipts. |
+| Purpose | To enable finance officers to record finances and students to see receipts. |
 | Triggering Actor | Treasurer, Organization Admin, Student |
-| Brief Description | The Treasurer and Organization Admin record transactions with receipts, correct the ledger, record collections and issue invoices. The Organization Admin also verifies collections and manages cash advances. The Student views receipts and the statement. |
-| Precondition | The user is logged into the system with financial access. |
-| Post-condition | The records are stored and the ledger is updated. |
+| Brief Description | The Treasurer and Organization Admin record transactions, correct the ledger, record collections and issue invoices. The Organization Admin also verifies collections and manages cash advances. The Student views receipts. |
+| Precondition | The user is logged in with financial access. |
+| Post-condition | The records are stored and the ledger updated. |
 
 Steps
 
 | USER/S | SYSTEM |
 |---|---|
-| 1. The Treasurer or Organization Admin enters an income or expense, attaches the official receipt, which an expense requires, and submits. | 1.1. Displays the form with the categories.<br>1.2. Validates the details and refuses an expense with no receipt.<br>1.3. Stores the transaction, updates the ledger and the budget, and notifies the payer. |
-| 2. The Treasurer or Organization Admin opens the ledger and edits or archives a transaction with a reason. | 2.1. Displays the ledger with the category totals.<br>2.2. Lets only the recorder or the Admin change it, requires a reason and adjusts the budget. |
-| 3. The Treasurer or Organization Admin records a collection.<br>(For Organization Admin) The Admin verifies a collection recorded by someone else. | 3.1. Validates and stores the collection as pending.<br>3.2. Refuses the user's own collection, otherwise marks it verified and posts it as income. |
-| 4. The Treasurer or Organization Admin issues an invoice to a student and records its payments.<br>(For Organization Admin) The Admin requests a cash advance, which another Admin approves. | 4.1. Validates the invoice, stores it and notifies the student.<br>4.2. Refuses a payment above the balance, otherwise posts it as income.<br>4.3. Refuses approval of the user's own request, posts the release as an expense and each repayment as income. |
-| 5. The Student, Treasurer or Organization Admin opens the receipts and statement and downloads a receipt as a PDF. The Student also opens where fees go. | 5.1. Displays the receipts, the statement and, for the Student, how the fees were used.<br>5.2. Generates the receipt as a PDF. |
+| 1. The Treasurer or Organization Admin enters an income or expense, attaches the receipt, which an expense requires, and submits. | 1.1. Displays the form with categories.<br>1.2. Validates the details and refuses an expense without a receipt.<br>1.3. Stores the transaction, updates the ledger and notifies the payer. |
+| 2. The Treasurer or Organization Admin edits or archives a transaction with a reason. | 2.1. Displays the ledger with totals.<br>2.2. Lets only the recorder or Admin change it, requires a reason and adjusts the budget. |
+| 3. The Treasurer or Organization Admin records a collection.<br>(For Organization Admin) The Admin verifies a collection recorded by someone else. | 3.1. Stores the collection as pending.<br>3.2. Refuses the user's own collection, otherwise verifies it and posts income. |
+| 4. The Treasurer or Organization Admin issues an invoice to a student and records payments.<br>(For Organization Admin) The Admin requests a cash advance, which another Admin approves. | 4.1. Stores the invoice and notifies the student.<br>4.2. Refuses a payment above the balance, otherwise posts income.<br>4.3. Refuses the user's own approval, posts the release as expense and repayments as income. |
+| 5. The Student, Treasurer or Organization Admin opens the receipts and statement and downloads a receipt as a PDF. | 5.1. Displays the receipts, statement and, for the Student, fee usage.<br>5.2. Generates the receipt as a PDF. |
 
 <!-- SOURCES
 Paths are under C:/BSIT/React/Hiusa-FULL/server. Wording reused from D:/Claude/scratch/hiusa-t027/L2-2.detailed.md and descriptions.md Figure 22. The Treasurer is an SBO Officer whose position handles finance (routes/api.php:326 role ADMIN,SBO_OFFICER with finance.writer).
@@ -217,21 +217,21 @@ View Fee Usage -> step 5.1
 | Field | Description |
 |---|---|
 | Use Case Name | Manage Budgets |
-| Purpose | To enable the Treasurer and Organization Admin to propose and monitor budgets, and Department Heads to approve or return them. |
+| Purpose | To enable finance officers to propose budgets and Department Heads to decide them. |
 | Triggering Actor | Treasurer, Organization Admin, Department Head |
-| Brief Description | The Treasurer and Organization Admin create a budget after previewing the recommended allocation, and the Department Head approves it or returns it. For an approved budget they request advice, forecast income and expenses and view forecast accuracy. |
-| Precondition | The user is logged into the system with finance access. |
-| Post-condition | Budgets are decided, and the advice and forecasts are stored. |
+| Brief Description | The Treasurer and Organization Admin create a budget after previewing the allocation, and the Department Head approves or returns it. For an approved budget they request advice and forecasts and view accuracy. |
+| Precondition | The user is logged in with finance access. |
+| Post-condition | Decisions, advice and forecasts are stored. |
 
 Steps
 
 | USER/S | SYSTEM |
 |---|---|
-| 1. The Treasurer or Organization Admin enters the budget title, allocated amount, warning threshold and, optionally, the event, and reviews the recommended allocation before saving the budget. | 1.1. Displays the recommended allocation, the safe spending limit and the reserve, calculated from the current forecast, the free money in the ledger and the budgets already waiting for approval, and shows how far the amount is above the recommendation, if it is.<br>1.2. Validates the budget and stores it as a draft when the Treasurer creates it, or sends it for approval when the Organization Admin creates it. |
-| 2. The Organization Admin submits a draft or returned budget for approval.<br>(For Department Head) The Department Head approves the budget or returns it with remarks. | 2.1. Refuses a budget that is not a draft or returned.<br>2.2. Sets the budget as pending and requests the approval of the Department Head.<br>2.3. Requires remarks for a return, sets the budget as approved or returned and notifies the requester. |
-| 3. The Treasurer or Organization Admin requests advice for an approved budget. | 3.1. Calculates the safe spending limit, recommended allocation and overspending risk from the balance and the forecast.<br>3.2. Words the advice with an AI language model, or keeps the rule-based text. |
-| 4. The Treasurer or Organization Admin requests a forecast of income and expenses. | 4.1. Projects next month's income, expenses and balance from the last 12 months.<br>4.2. Stores the forecast with its safe spending limit and risk. |
-| 5. (Optional) The user opens the forecast accuracy page. | 5.1. Displays each saved forecast beside what actually happened. |
+| 1. The Treasurer or Organization Admin enters the budget details and reviews the recommended allocation before saving. | 1.1. Displays the recommended allocation, the safe spending limit and the reserve, calculated from the current forecast, the free money in the ledger and the budgets already waiting for approval, and shows how far the amount is above the recommendation, if it is.<br>1.2. Validates the budget, stores it as a draft for the Treasurer or sends it for approval for the Organization Admin. |
+| 2. The Organization Admin submits a draft or returned budget for approval.<br>(For Department Head) The Department Head approves the budget or returns it with remarks. | 2.1. Refuses a budget that is not a draft or returned.<br>2.2. Sets the budget as pending and requests Department Head approval.<br>2.3. Requires remarks for a return, sets the status and notifies the requester. |
+| 3. The Treasurer or Organization Admin requests advice for an approved budget. | 3.1. Calculates the safe spending limit, allocation and risk.<br>3.2. Words the advice with an AI model or keeps the rule text. |
+| 4. The Treasurer or Organization Admin requests a forecast of income and expenses. | 4.1. Projects next month's income, expenses and balance.<br>4.2. Stores the forecast. |
+| 5. (Optional) The user opens the forecast accuracy page. | 5.1. Displays each forecast beside the actual result. |
 
 <!-- SOURCES
 Behaviour resolved against the code on 3 December 2026. Paths are relative to C:/BSIT/React/Hiusa-FULL. Reused wording: the steps for budget preview, submission, approval, advice and forecast of old L2-2 (D:/Claude/scratch/hiusa-t027/L2-2.detailed.md, old steps 12 to 16). Detail dropped as developer level: amount limits, the forecast API fallbacks, stored model details, audit rows. Step 1.1 is the text of docs/revisions/T-028-system-revisions.md section 3.4, verbatim.
@@ -300,9 +300,9 @@ Set Report Deadline -> step 5.1
 | Field | Description |
 |---|---|
 | Use Case Name | Manage Events |
-| Purpose | To enable organizations to propose and plan events and book venues, with review by the Department Head and SAO. |
+| Purpose | To enable organizations to propose events and book venues, reviewed by the Department Head and SAO. |
 | Triggering Actor | Organization Admin, SBO Officer, Department Head, SAO |
-| Brief Description | The Organization Admin proposes an event, uploads the SAO event files and generates an event plan, and the Department Head and SAO review the event. The Organization Admin and SBO Officer book a venue, and the SAO manages the venues. |
+| Brief Description | The Organization Admin proposes an event, uploads files and generates a plan, and the Department Head and SAO review it. Organizations book venues, which the SAO manages. |
 | Precondition | The user is logged into the system. |
 | Post-condition | Events, files, plans, bookings and decisions are stored. |
 
@@ -310,11 +310,11 @@ Steps
 
 | USER/S | SYSTEM |
 |---|---|
-| 1. The Organization Admin proposes an event by entering its information and assigns the event personnel. | 1.1. Displays the event records and the proposal form.<br>1.2. Validates the event details, venue, budget and semester dates, and displays an error message if invalid.<br>1.3. If valid, stores the event, submits it to the Department Head and records the personnel. |
-| 2. The Organization Admin uploads the SAO event files. | 2.1. Displays the SAO requirement checklist and stores the files. |
-| 3. (For Department Head) The Department Head reviews the event and its files and approves or returns it.<br>(For SAO) The SAO clears or returns the event. | 3.1. Retrieves the event and its files.<br>3.2. Requires remarks for a return, refuses a clearance the Department Head has not approved, stores the decision and notifies the organization. |
-| 4. The Organization Admin requests plan generation, then confirms the plan into tasks or discards it. | 4.1. Generates the timeline, phases and task checklist with an AI language model and saves a pending draft.<br>4.2. On confirmation, validates the deadlines and creates the tasks. |
-| 5. The Organization Admin or SBO Officer books a venue for a time on one day.<br>(For SAO) The SAO maintains the venue list and approves or returns bookings. | 5.1. Displays the active venues with their booked slots.<br>5.2. Validates the time window and overlaps, stores the booking as pending and notifies the SAO.<br>5.3. Stores the venue changes and refuses to delete a venue with bookings.<br>5.4. Refuses an approval that overlaps an approved booking and notifies the organization. |
+| 1. The Organization Admin proposes an event and assigns its personnel. | 1.1. Displays the event records and proposal form.<br>1.2. Validates the details, venue, budget and semester dates.<br>1.3. Stores the event, submits it to the Department Head and records the personnel. |
+| 2. The Organization Admin uploads the SAO event files. | 2.1. Displays the checklist and stores the files. |
+| 3. (For Department Head) The Department Head approves or returns the event.<br>(For SAO) The SAO clears or returns it. | 3.1. Retrieves the event and files.<br>3.2. Requires remarks for a return, refuses a clearance before Department Head approval, stores the decision and notifies the organization. |
+| 4. The Organization Admin requests a plan, then confirms it into tasks or discards it. | 4.1. Generates the plan with an AI language model and saves a pending draft.<br>4.2. On confirmation, validates the deadlines and creates the tasks. |
+| 5. The Organization Admin or SBO Officer books a venue for a time on one day.<br>(For SAO) The SAO maintains venues and approves or returns bookings. | 5.1. Displays the active venues with booked slots.<br>5.2. Validates the time window and overlaps, stores the booking as pending and notifies the SAO.<br>5.3. Stores venue changes, refusing deletion of booked venues.<br>5.4. Refuses an approval overlapping an approved booking and notifies the organization. |
 
 <!-- SOURCES
 Paths are under C:/BSIT/React/Hiusa-FULL/server. Wording reused from D:/Claude/scratch/hiusa-t027/L2-3.detailed.md (which holds the paper and code provenance) and descriptions.md Figure 23. Accuracy flag from design.md section 7.6(a): the Department Head and SAO review runs through the approval request chain, not the event status route.
@@ -342,9 +342,9 @@ Manage Venues -> step 5.3
 | Field | Description |
 |---|---|
 | Use Case Name | Record Attendance |
-| Purpose | To enable users to view the activity calendar and register for events, and officers to record attendance. |
+| Purpose | To enable users to register for events and officers to record attendance. |
 | Triggering Actor | Student, SBO Officer, Organization Admin, Department Head |
-| Brief Description | Users open the activity calendar and register for an approved event. The SBO Officer and Organization Admin record attendance by hand or by fingerprint. Users view the attendance summary within the scope of their role. |
+| Brief Description | Users open the calendar and register for an approved event. Officers record attendance by hand or fingerprint, and users view the attendance summary for their role. |
 | Precondition | The user is logged into the system and the event is approved or ongoing. |
 | Post-condition | Registrations and attendance are stored and the summary is displayed. |
 
@@ -353,10 +353,10 @@ Steps
 | USER/S | SYSTEM |
 |---|---|
 | 1. The user opens the Activity Calendar and selects an event. | 1.1. Displays the events that the role may see. |
-| 2. (For Student, SBO Officer, Organization Admin) The user registers for an approved event that has not started.<br>(Optional) The user cancels the registration. | 2.1. Checks that the event is approved, has not started and has capacity left.<br>2.2. Stores the registration and notifies the organizers when the capacity is reached.<br>2.3. Refuses a cancellation if the user attended or the event started, otherwise cancels it. |
-| 3. The SBO Officer or Organization Admin records a member as present, late, excused or absent. | 3.1. Displays the enrollment and dues standing of the member, which never blocks the check-in.<br>3.2. Validates the event and the member, refuses a duplicate and stores the record. |
-| 4. (Optional) The SBO Officer or Organization Admin scans a student's fingerprint and confirms the identified student. | 4.1. Matches the scan against the enrolled fingerprints and displays the identified student.<br>4.2. Accepts the confirmation within its time limit, and refuses it if the attendance changed.<br>4.3. Stores the check-in as present, or the check-out time. |
-| 5. The Student, SBO Officer, Organization Admin or Department Head opens the attendance summary. | 5.1. Displays every record of the event for the officers, and only the user's own records for the others. |
+| 2. (For Student, SBO Officer, Organization Admin) The user registers for an approved event that has not started.<br>(Optional) The user cancels the registration. | 2.1. Checks that the event is approved, has not started and has capacity left.<br>2.2. Stores the registration and notifies organizers at capacity.<br>2.3. Refuses a cancellation if the user attended or the event started, otherwise cancels it. |
+| 3. The SBO Officer or Organization Admin records a member as present, late, excused or absent. | 3.1. Displays the member's enrollment and dues standing, which never blocks check-in.<br>3.2. Validates the event and the member, refuses a duplicate and stores the record. |
+| 4. (Optional) The SBO Officer or Organization Admin scans a student's fingerprint and confirms the identified student. | 4.1. Matches the scan against the enrolled fingerprints and displays the identified student.<br>4.2. Accepts the confirmation within its time limit, and refuses it if attendance changed.<br>4.3. Stores the check-in as present, or the check-out time. |
+| 5. The Student, SBO Officer, Organization Admin or Department Head opens the attendance summary. | 5.1. Displays every event record for officers, and only the user's own for others. |
 
 <!-- SOURCES
 Behaviour resolved against the code on 3 December 2026. Paths are relative to C:/BSIT/React/Hiusa-FULL. Reused wording: the registration, attendance and fingerprint steps of old L2-3 (D:/Claude/scratch/hiusa-t027/L2-3.detailed.md, old steps 16 to 22). Detail dropped as developer level: matcher thresholds and the confirmation token, audit rows, filters and paging.
@@ -383,21 +383,21 @@ View Attendance Summary -> step 5.1
 | Field | Description |
 |---|---|
 | Use Case Name | Manage Elections |
-| Purpose | To allow authorized users to create, approve, run and settle an election. |
+| Purpose | To enable authorized users to run and settle elections. |
 | Triggering Actor | Organization Admin, SBO Officer, Department Head, SAO |
-| Brief Description | The Organization Admin creates the election, manages the ballot and screens the candidates, and the Department Head approves it. Officers monitor the turnout without seeing who voted for whom, and a tie is settled after voting. |
-| Precondition | The user is logged into the system and a semester is active. |
-| Post-condition | The election records and decisions are saved. |
+| Brief Description | The Organization Admin creates the election, manages the ballot and screens candidates, and the Department Head approves it. Officers monitor turnout, and ties are settled. |
+| Precondition | The user is logged in and a semester is active. |
+| Post-condition | Election records and decisions are saved. |
 
 Steps
 
 | USER/S | SYSTEM |
 |---|---|
-| 1. The Organization Admin enters the election title, positions, schedule and rules, attaches the informative letter and submits the election. | 1.1. Validates the title, the positions and the dates against the semester.<br>1.2. Stores the election as a draft or as pending approval.<br>1.3. On submission, checks that the schedule and rules are complete, then requests the approval of the Department Head. |
-| 2. (For Department Head) The Department Head approves the election or returns it with remarks. | 2.1. Requires remarks for a return.<br>2.2. Records the decision, notifies the Organization Admin and, if approved, saves the rules as a version. |
-| 3. The Organization Admin adds the candidates and partylists and finalizes the ballot.<br>(For an election with filing) The Admin screens each application.<br>(Optional) The Admin suspends or cancels the election. | 3.1. Accepts only students and officers of the organization, and locks the ballot when every position has a candidate.<br>3.2. Requires notes for a correction or rejection, creates the candidate on approval and notifies the applicant.<br>3.3. Records the reason and halts or restores the election. |
-| 4. The Organization Admin or SBO Officer monitors the turnout and requests an election report. | 4.1. Counts the eligible voters and the ballots cast, never who voted for whom.<br>4.2. Builds the report, releasing the results only after voting closes. |
-| 5. After voting closes, the Organization Admin schedules a runoff.<br>(For Department Head or SAO) The user settles a remaining tie. | 5.1. Checks that the runoff starts in the future and stays inside the semester.<br>5.2. Records the winners with the explanation and the rule used. |
+| 1. The Organization Admin enters the title, positions, schedule and rules, attaches the letter and submits it. | 1.1. Validates the title, positions and dates against the semester.<br>1.2. Stores the election as a draft or pending approval.<br>1.3. On submission, checks the schedule and rules and requests Department Head approval. |
+| 2. (For Department Head) The Department Head approves or returns the election. | 2.1. Requires remarks for a return.<br>2.2. Records the decision, notifies the Admin and saves the approved rules as a version. |
+| 3. The Organization Admin adds candidates and partylists and finalizes the ballot.<br>(For filing) The Admin screens each application.<br>(Optional) The Admin suspends or cancels the election. | 3.1. Accepts only organization students and officers, and locks the ballot when positions are filled.<br>3.2. Requires notes for a correction or rejection, adds the approved candidate and notifies the applicant.<br>3.3. Records the reason and halts or restores it. |
+| 4. The Organization Admin or SBO Officer monitors turnout and requests a report. | 4.1. Counts eligible voters and ballots cast, never the choices.<br>4.2. Builds the report, releasing results only after voting closes. |
+| 5. After voting closes, the Organization Admin schedules a runoff.<br>(For Department Head or SAO) The user settles a tie. | 5.1. Checks that the runoff starts in the future and within the semester.<br>5.2. Records the winners, explanation and rule used. |
 
 <!-- SOURCES
 Step 1: 1.1 server/app/Http/Controllers/ElectionController.php:559-590 (title, positions, dates in order and inside the semester). 1.2 ElectionController.php:599-624 (status pending_approval, submitted_at null for a draft), :626-636 (positions, approval request only when not a draft). informative_letter: ElectionController.php:567. 1.3 ElectionController.php:1003-1042 (submit checks submissionProblems at 504-547: dates, rules, tie-break rule), :446-455 (requestApproval to the role in config approvals.routes.election), server/config/approvals.php:8 (election routed to DEPARTMENT_HEAD).
