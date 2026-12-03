@@ -1,0 +1,316 @@
+{
+  "source_pdf": "baseline.pdf, the capstone master PAIRFECT-HIUSA-shared-snapshot-2026-12-03.docx rendered by Word (1208 pages); pages 1148 to 1158 come from a copy of the master with the 17 tracked insertions rejected",
+  "files": [
+    {
+      "file": "unit-authentication.pdf",
+      "title": "HIUSA testing evidence, Authentication and Account Management Module",
+      "level": "Unit Testing",
+      "source": "Appendix D of the capstone paper",
+      "module": "Authentication and Account Management Module",
+      "first_case_id": "CASE-001",
+      "last_case_id": "CASE-015",
+      "cases": 15,
+      "pages": 27,
+      "source_pdf_pages": [
+        775,
+        801
+      ],
+      "source_printed_pages": [
+        731,
+        757
+      ],
+      "tracked_insertions_rejected_on_pages": [],
+      "table_92_rows": 15,
+      "table_92_passed": 15,
+      "table_92_failed": 0
+    },
+    {
+      "file": "unit-dashboard-ask-ai.pdf",
+      "title": "HIUSA testing evidence, Dashboard and Ask AI Module",
+      "level": "Unit Testing",
+      "source": "Appendix D of the capstone paper",
+      "module": "Dashboard and Ask AI Module",
+      "first_case_id": "CASE-016",
+      "last_case_id": "CASE-021",
+      "cases": 6,
+      "pages": 12,
+      "source_pdf_pages": [
+        802,
+        813
+      ],
+      "source_printed_pages": [
+        758,
+        769
+      ],
+      "tracked_insertions_rejected_on_pages": [],
+      "table_92_rows": 6,
+      "table_92_passed": 6,
+      "table_92_failed": 0
+    },
+    {
+      "file": "unit-announcements.pdf",
+      "title": "HIUSA testing evidence, Announcements and Notifications Module",
+      "level": "Unit Testing",
+      "source": "Appendix D of the capstone paper",
+      "module": "Announcements and Notifications Module",
+      "first_case_id": "CASE-022",
+      "last_case_id": "CASE-032",
+      "cases": 11,
+      "pages": 22,
+      "source_pdf_pages": [
+        814,
+        835
+      ],
+      "source_printed_pages": [
+        770,
+        791
+      ],
+      "tracked_insertions_rejected_on_pages": [],
+      "table_92_rows": 11,
+      "table_92_passed": 11,
+      "table_92_failed": 0
+    },
+    {
+      "file": "unit-elections.pdf",
+      "title": "HIUSA testing evidence, Elections and Officer Transition Module",
+      "level": "Unit Testing",
+      "source": "Appendix D of the capstone paper",
+      "module": "Elections and Officer Transition Module",
+      "first_case_id": "CASE-033",
+      "last_case_id": "CASE-055",
+      "cases": 23,
+      "pages": 46,
+      "source_pdf_pages": [
+        836,
+        881
+      ],
+      "source_printed_pages": [
+        792,
+        837
+      ],
+      "tracked_insertions_rejected_on_pages": [],
+      "table_92_rows": 23,
+      "table_92_passed": 23,
+      "table_92_failed": 0
+    },
+    {
+      "file": "unit-events-venues.pdf",
+      "title": "HIUSA testing evidence, Events and Venues Module",
+      "level": "Unit Testing",
+      "source": "Appendix D of the capstone paper",
+      "module": "Events and Venues Module",
+      "first_case_id": "CASE-056",
+      "last_case_id": "CASE-074",
+      "cases": 19,
+      "pages": 38,
+      "source_pdf_pages": [
+        882,
+        919
+      ],
+      "source_printed_pages": [
+        838,
+        875
+      ],
+      "tracked_insertions_rejected_on_pages": [],
+      "table_92_rows": 19,
+      "table_92_passed": 19,
+      "table_92_failed": 0
+    },
+    {
+      "file": "unit-finance.pdf",
+      "title": "HIUSA testing evidence, Finance Module",
+      "level": "Unit Testing",
+      "source": "Appendix D of the capstone paper",
+      "module": "Finance Module",
+      "first_case_id": "CASE-075",
+      "last_case_id": "CASE-100",
+      "cases": 26,
+      "pages": 53,
+      "source_pdf_pages": [
+        920,
+        972
+      ],
+      "source_printed_pages": [
+        876,
+        928
+      ],
+      "tracked_insertions_rejected_on_pages": [],
+      "table_92_rows": 26,
+      "table_92_passed": 26,
+      "table_92_failed": 0
+    },
+    {
+      "file": "unit-tasks.pdf",
+      "title": "HIUSA testing evidence, Tasks Module",
+      "level": "Unit Testing",
+      "source": "Appendix D of the capstone paper",
+      "module": "Tasks Module",
+      "first_case_id": "CASE-101",
+      "last_case_id": "CASE-110",
+      "cases": 10,
+      "pages": 20,
+      "source_pdf_pages": [
+        973,
+        992
+      ],
+      "source_printed_pages": [
+        929,
+        948
+      ],
+      "tracked_insertions_rejected_on_pages": [],
+      "table_92_rows": 10,
+      "table_92_passed": 10,
+      "table_92_failed": 0
+    },
+    {
+      "file": "unit-merchandise.pdf",
+      "title": "HIUSA testing evidence, Merchandise Module",
+      "level": "Unit Testing",
+      "source": "Appendix D of the capstone paper",
+      "module": "Merchandise Module",
+      "first_case_id": "CASE-111",
+      "last_case_id": "CASE-127",
+      "cases": 17,
+      "pages": 34,
+      "source_pdf_pages": [
+        993,
+        1026
+      ],
+      "source_printed_pages": [
+        949,
+        982
+      ],
+      "tracked_insertions_rejected_on_pages": [],
+      "table_92_rows": 17,
+      "table_92_passed": 17,
+      "table_92_failed": 0
+    },
+    {
+      "file": "unit-approvals.pdf",
+      "title": "HIUSA testing evidence, Approvals Module",
+      "level": "Unit Testing",
+      "source": "Appendix D of the capstone paper",
+      "module": "Approvals Module",
+      "first_case_id": "CASE-128",
+      "last_case_id": "CASE-137",
+      "cases": 10,
+      "pages": 20,
+      "source_pdf_pages": [
+        1027,
+        1046
+      ],
+      "source_printed_pages": [
+        983,
+        1002
+      ],
+      "tracked_insertions_rejected_on_pages": [],
+      "table_92_rows": 10,
+      "table_92_passed": 10,
+      "table_92_failed": 0
+    },
+    {
+      "file": "unit-organization-governance.pdf",
+      "title": "HIUSA testing evidence, Organization Governance Module",
+      "level": "Unit Testing",
+      "source": "Appendix D of the capstone paper",
+      "module": "Organization Governance Module",
+      "first_case_id": "CASE-138",
+      "last_case_id": "CASE-156",
+      "cases": 19,
+      "pages": 38,
+      "source_pdf_pages": [
+        1047,
+        1084
+      ],
+      "source_printed_pages": [
+        1003,
+        1040
+      ],
+      "tracked_insertions_rejected_on_pages": [],
+      "table_92_rows": 19,
+      "table_92_passed": 19,
+      "table_92_failed": 0
+    },
+    {
+      "file": "unit-compliance-records.pdf",
+      "title": "HIUSA testing evidence, Compliance and Records Module",
+      "level": "Unit Testing",
+      "source": "Appendix D of the capstone paper",
+      "module": "Compliance and Records Module",
+      "first_case_id": "CASE-157",
+      "last_case_id": "CASE-166",
+      "cases": 10,
+      "pages": 20,
+      "source_pdf_pages": [
+        1085,
+        1104
+      ],
+      "source_printed_pages": [
+        1041,
+        1060
+      ],
+      "tracked_insertions_rejected_on_pages": [],
+      "table_92_rows": 10,
+      "table_92_passed": 10,
+      "table_92_failed": 0
+    },
+    {
+      "file": "unit-grievances-clearance.pdf",
+      "title": "HIUSA testing evidence, Grievances and Clearance Module",
+      "level": "Unit Testing",
+      "source": "Appendix D of the capstone paper",
+      "module": "Grievances and Clearance Module",
+      "first_case_id": "CASE-167",
+      "last_case_id": "CASE-179",
+      "cases": 13,
+      "pages": 26,
+      "source_pdf_pages": [
+        1105,
+        1130
+      ],
+      "source_printed_pages": [
+        1061,
+        1086
+      ],
+      "tracked_insertions_rejected_on_pages": [],
+      "table_92_rows": 13,
+      "table_92_passed": 13,
+      "table_92_failed": 0
+    },
+    {
+      "file": "integration.pdf",
+      "title": "HIUSA testing evidence, Integration Testing",
+      "level": "Integration Testing",
+      "source": "Appendix E of the capstone paper",
+      "module": "All modules",
+      "first_case_id": "INT-001",
+      "last_case_id": "INT-030",
+      "cases": 30,
+      "pages": 64,
+      "source_pdf_pages": [
+        1131,
+        1194
+      ],
+      "source_printed_pages": [
+        1087,
+        1150
+      ],
+      "tracked_insertions_rejected_on_pages": [
+        1148,
+        1149,
+        1150,
+        1151,
+        1152,
+        1153,
+        1154,
+        1155,
+        1156,
+        1157,
+        1158
+      ],
+      "table_93_rows": 30,
+      "table_93_passed": 30,
+      "table_93_failed": 0
+    }
+  ]
+}
