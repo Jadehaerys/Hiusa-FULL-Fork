@@ -4,16 +4,16 @@
 | Purpose | To enable the SAO, Department Heads and organizations to manage the semester calendar, compliance documents and officer handover. |
 | Triggering Actor | Organization Admin, Department Head, SAO |
 | Brief Description | The SAO manages semesters and reviews documents. The Organization Admin uploads documents and prepares the officer handover. The Department Head and SAO view the status. |
-| Precondition | The user is logged into the system with access to semester compliance. |
+| Precondition | The user is logged in with access to semester compliance. |
 | Post-condition | The calendar, documents, decisions and handover items are stored and the status is displayed. |
 
 Steps
 
 | USER/S | SYSTEM |
 |---|---|
-| 1. (For SAO) Creates an academic year with its semesters, activates one and adds a requirement type. | 1.1. Checks that the dates do not overlap and saves them.<br>1.2. On activation, refuses a semester that has not started or has an election open.<br>1.3. Saves the requirement type and notifies the organization administrators. |
-| 2. (For Organization Admin) Uploads the requirement document, optionally with an AI-drafted narrative. | 2.1. Drafts the narrative for editing, or from a template.<br>2.2. Checks the file and the open semester, stores it as submitted and notifies the SAO. |
-| 3. The user opens Manage Semester Compliance.<br>(For Department Head and SAO) Sends a reminder.<br>(For SAO) Approves or returns a document. | 3.1. Displays each requirement type with its deadline and status.<br>3.2. Refuses a reminder for an approved requirement, otherwise publishes it as an announcement.<br>3.3. Requires remarks for a return and notifies the administrators. |
+| 1. (For SAO) Creates an academic year with its semesters, activates one and adds a requirement type. | 1.1. Checks that the dates do not overlap and saves them.<br>1.2. On activation, refuses a semester that has not started or has an open election.<br>1.3. Saves the requirement type and notifies the organization administrators. |
+| 2. (For Organization Admin) Uploads the requirement document, optionally with an AI-drafted narrative. | 2.1. Drafts the narrative for editing, or from a template.<br>2.2. Checks the file and semester, stores it and notifies the SAO. |
+| 3. The user opens Manage Semester Compliance.<br>(For Department Head and SAO) Sends a reminder.<br>(For SAO) Approves or returns a document. | 3.1. Displays each requirement type with its deadline and status.<br>3.2. Refuses a reminder for an approved requirement, otherwise publishes an announcement.<br>3.3. Requires remarks for a return and notifies the administrators. |
 | 4. (For Organization Admin) Prepares a handover item, optionally with an AI-drafted note. | 4.1. Drafts the note from the figures of the term, or from a template.<br>4.2. Saves the item as prepared and notifies the incoming officers. |
 | 5. (For incoming Organization Admin) Acknowledges a prepared item. | 5.1. Accepts an incoming officer whose term has started, once for each item, and notifies the preparer. |
 

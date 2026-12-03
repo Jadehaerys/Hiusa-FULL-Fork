@@ -4,17 +4,17 @@
 | Purpose | To allow the organization to generate, check and submit a financial report, and the Department Head and SAO to approve it. |
 | Triggering Actor | Treasurer, Organization Admin, Department Head, SAO |
 | Brief Description | The Treasurer or Organization Admin generates a financial report from the ledger and reviews its checks. The Organization Admin submits it, the Department Head and then the SAO approve or return it, and the SAO sets the deadline. |
-| Precondition | The user is logged into the system and the ledger has transactions. |
-| Post-condition | The report is stored and is approved or returned. |
+| Precondition | The user is logged in and the ledger has transactions. |
+| Post-condition | The report is approved or returned. |
 
 Steps
 
 | USER/S | SYSTEM |
 |---|---|
-| 1. The Treasurer or Organization Admin selects the report type and period and generates the report. | 1.1. Compiles the transactions, collections, budgets and forecast of the period.<br>1.2. Saves the draft and runs the report checks, such as missing receipts. |
-| 2. The Treasurer or Organization Admin reviews the findings and, optionally, requests an explanation or downloads the report. | 2.1. Displays each finding, the most urgent first.<br>2.2. Words the findings with an AI language model, or shows the rules list.<br>2.3. Generates the report as a PDF file. |
-| 3. The Organization Admin attaches the supporting documents and submits the report. | 3.1. Refuses the submission if the ledger changed after the report was generated.<br>3.2. Stores the documents, sets the report as pending and requests the approval of the Department Head. |
-| 4. The Department Head or SAO approves the report or returns it with remarks. | 4.1. Requires remarks for a return.<br>4.2. Records the decision: the Department Head forwards an approved report to the SAO, and the SAO marks it approved.<br>4.3. If returned, sets the report as returned and notifies the requester. |
+| 1. The Treasurer or Organization Admin selects the report type and period and generates the report. | 1.1. Compiles the transactions, collections, budgets and forecast.<br>1.2. Saves the draft and runs the report checks. |
+| 2. The Treasurer or Organization Admin reviews the findings and optionally requests an explanation or downloads the report. | 2.1. Displays each finding, the most urgent first.<br>2.2. Words the findings with an AI model, or shows the rules list.<br>2.3. Generates the report as a PDF file. |
+| 3. The Organization Admin attaches the supporting documents and submits the report. | 3.1. Refuses the submission if the ledger changed after the report was generated.<br>3.2. Stores the documents, sets the report as pending and requests Department Head approval. |
+| 4. The Department Head or SAO approves the report or returns it with remarks. | 4.1. Requires remarks for a return.<br>4.2. Records the decision: the Department Head forwards an approved report to the SAO, which marks it approved.<br>4.3. If returned, sets the report as returned and notifies the requester. |
 | 5. (For SAO) The SAO sets the report due date. | 5.1. Validates that the date is today or later and stores it. |
 
 <!-- SOURCES

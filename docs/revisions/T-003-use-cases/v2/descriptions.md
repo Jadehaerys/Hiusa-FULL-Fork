@@ -15,17 +15,17 @@ The diagrams (refer to Figures 20 to 40) begin with the main diagram in Figure 2
 | Triggering Actor | Student, SBO Officer, Organization Admin, Department Head, SAO |
 | Brief Description | Users sign in with their email or school ID and password. A new Student signs up with a school record, an invited Department Head opens an invitation link, and a user who forgot the password recovers it with a mailed link. Each dashboard opens with the figures and waiting work of the role, such as review queues, approvals, money, tasks, fees and orders. |
 | Precondition | The user has an account, a school record, or an invitation link. |
-| Post-condition | The user is signed in, has a new password, or has signed out. |
+| Post-condition | The user is signed in, has a new password or is signed out. |
 
 Steps
 
 | USER/S | SYSTEM |
 |---|---|
-| 1. The user enters the email or school ID and the password and submits. | 1.1. Displays the login form.<br>1.2. Checks the credentials.<br>1.3. If invalid, inactive or locked after too many attempts, displays a message and prompts retry.<br>1.4. If valid, creates a session and determines the role. |
-| 2. (For Student) The Student enters the school ID, birth date, email and password and accepts the Data Privacy Notice.<br>(For Department Head) The Department Head opens the invitation link and enters the account details. | 2.1. Looks up the school record, or displays a message if none matches.<br>2.2. Creates the Student account and signs the Student in.<br>2.3. For an invitation link, checks that it is unused, then creates the Department Head account. |
-| 3. If the login fails, the user selects Recover Account and enters the email or school ID. | 3.1. Mails a reset link when an active account matches. |
-| 4. The user opens the link and enters a new password. | 4.1. Validates the link, updates the password and ends the earlier sessions. |
-| 5. The user reaches the dashboard and later selects Sign Out. | 5.1. Loads the figures and waiting work of the role.<br>5.2. Ends the session. |
+| 1. The user enters the email or school ID and password. | 1.1. Displays the login form.<br>1.2. Checks the credentials.<br>1.3. If invalid, inactive or locked, displays a message.<br>1.4. If valid, creates a session for the role. |
+| 2. (For Student) Enters the school ID, birth date, email and password and accepts the Data Privacy Notice.<br>(For Department Head) Opens the invitation link and enters the account details. | 2.1. Looks up the school record, or displays a message.<br>2.2. Creates the account and signs the Student in.<br>2.3. Checks the link is unused and creates the Department Head account. |
+| 3. The user selects Recover Account and enters the email or school ID. | 3.1. Mails a reset link to an active account. |
+| 4. The user opens the link and enters a new password. | 4.1. Validates the link, updates the password and ends other sessions. |
+| 5. The user reaches the dashboard and selects Sign Out. | 5.1. Loads the figures and waiting work of the role.<br>5.2. Ends the session. |
 
 <!-- SOURCES
 Step 1: 1.1 server/app/Http/Controllers/UserController.php:884-890 (login takes identifier or school_id and password). 1.2 UserController.php:918 (Hash::check against the stored password hash). 1.3 UserController.php:910-916 (too many failed attempts, 429), :920-927 (incorrect credentials message), :934-955 (archived college, inactive organization, inactive account messages). 1.4 UserController.php:957-977 (profile chosen, token issued with the user payload and role).
@@ -263,17 +263,17 @@ View Forecast Accuracy -> step 5.1
 | Purpose | To allow the organization to generate, check and submit a financial report, and the Department Head and SAO to approve it. |
 | Triggering Actor | Treasurer, Organization Admin, Department Head, SAO |
 | Brief Description | The Treasurer or Organization Admin generates a financial report from the ledger and reviews its checks. The Organization Admin submits it, the Department Head and then the SAO approve or return it, and the SAO sets the deadline. |
-| Precondition | The user is logged into the system and the ledger has transactions. |
-| Post-condition | The report is stored and is approved or returned. |
+| Precondition | The user is logged in and the ledger has transactions. |
+| Post-condition | The report is approved or returned. |
 
 Steps
 
 | USER/S | SYSTEM |
 |---|---|
-| 1. The Treasurer or Organization Admin selects the report type and period and generates the report. | 1.1. Compiles the transactions, collections, budgets and forecast of the period.<br>1.2. Saves the draft and runs the report checks, such as missing receipts. |
-| 2. The Treasurer or Organization Admin reviews the findings and, optionally, requests an explanation or downloads the report. | 2.1. Displays each finding, the most urgent first.<br>2.2. Words the findings with an AI language model, or shows the rules list.<br>2.3. Generates the report as a PDF file. |
-| 3. The Organization Admin attaches the supporting documents and submits the report. | 3.1. Refuses the submission if the ledger changed after the report was generated.<br>3.2. Stores the documents, sets the report as pending and requests the approval of the Department Head. |
-| 4. The Department Head or SAO approves the report or returns it with remarks. | 4.1. Requires remarks for a return.<br>4.2. Records the decision: the Department Head forwards an approved report to the SAO, and the SAO marks it approved.<br>4.3. If returned, sets the report as returned and notifies the requester. |
+| 1. The Treasurer or Organization Admin selects the report type and period and generates the report. | 1.1. Compiles the transactions, collections, budgets and forecast.<br>1.2. Saves the draft and runs the report checks. |
+| 2. The Treasurer or Organization Admin reviews the findings and optionally requests an explanation or downloads the report. | 2.1. Displays each finding, the most urgent first.<br>2.2. Words the findings with an AI model, or shows the rules list.<br>2.3. Generates the report as a PDF file. |
+| 3. The Organization Admin attaches the supporting documents and submits the report. | 3.1. Refuses the submission if the ledger changed after the report was generated.<br>3.2. Stores the documents, sets the report as pending and requests Department Head approval. |
+| 4. The Department Head or SAO approves the report or returns it with remarks. | 4.1. Requires remarks for a return.<br>4.2. Records the decision: the Department Head forwards an approved report to the SAO, which marks it approved.<br>4.3. If returned, sets the report as returned and notifies the requester. |
 | 5. (For SAO) The SAO sets the report due date. | 5.1. Validates that the date is today or later and stores it. |
 
 <!-- SOURCES
@@ -675,16 +675,16 @@ Oval: Export Audit Log -> step 5.2
 | Purpose | To enable the SAO, Department Heads and organizations to manage the semester calendar, compliance documents and officer handover. |
 | Triggering Actor | Organization Admin, Department Head, SAO |
 | Brief Description | The SAO manages semesters and reviews documents. The Organization Admin uploads documents and prepares the officer handover. The Department Head and SAO view the status. |
-| Precondition | The user is logged into the system with access to semester compliance. |
+| Precondition | The user is logged in with access to semester compliance. |
 | Post-condition | The calendar, documents, decisions and handover items are stored and the status is displayed. |
 
 Steps
 
 | USER/S | SYSTEM |
 |---|---|
-| 1. (For SAO) Creates an academic year with its semesters, activates one and adds a requirement type. | 1.1. Checks that the dates do not overlap and saves them.<br>1.2. On activation, refuses a semester that has not started or has an election open.<br>1.3. Saves the requirement type and notifies the organization administrators. |
-| 2. (For Organization Admin) Uploads the requirement document, optionally with an AI-drafted narrative. | 2.1. Drafts the narrative for editing, or from a template.<br>2.2. Checks the file and the open semester, stores it as submitted and notifies the SAO. |
-| 3. The user opens Manage Semester Compliance.<br>(For Department Head and SAO) Sends a reminder.<br>(For SAO) Approves or returns a document. | 3.1. Displays each requirement type with its deadline and status.<br>3.2. Refuses a reminder for an approved requirement, otherwise publishes it as an announcement.<br>3.3. Requires remarks for a return and notifies the administrators. |
+| 1. (For SAO) Creates an academic year with its semesters, activates one and adds a requirement type. | 1.1. Checks that the dates do not overlap and saves them.<br>1.2. On activation, refuses a semester that has not started or has an open election.<br>1.3. Saves the requirement type and notifies the organization administrators. |
+| 2. (For Organization Admin) Uploads the requirement document, optionally with an AI-drafted narrative. | 2.1. Drafts the narrative for editing, or from a template.<br>2.2. Checks the file and semester, stores it and notifies the SAO. |
+| 3. The user opens Manage Semester Compliance.<br>(For Department Head and SAO) Sends a reminder.<br>(For SAO) Approves or returns a document. | 3.1. Displays each requirement type with its deadline and status.<br>3.2. Refuses a reminder for an approved requirement, otherwise publishes an announcement.<br>3.3. Requires remarks for a return and notifies the administrators. |
 | 4. (For Organization Admin) Prepares a handover item, optionally with an AI-drafted note. | 4.1. Drafts the note from the figures of the term, or from a template.<br>4.2. Saves the item as prepared and notifies the incoming officers. |
 | 5. (For incoming Organization Admin) Acknowledges a prepared item. | 5.1. Accepts an incoming officer whose term has started, once for each item, and notifies the preparer. |
 

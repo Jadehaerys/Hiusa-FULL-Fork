@@ -5,17 +5,17 @@
 | Triggering Actor | Student, SBO Officer, Organization Admin, Department Head, SAO |
 | Brief Description | Users sign in with their email or school ID and password. A new Student signs up with a school record, an invited Department Head opens an invitation link, and a user who forgot the password recovers it with a mailed link. Each dashboard opens with the figures and waiting work of the role, such as review queues, approvals, money, tasks, fees and orders. |
 | Precondition | The user has an account, a school record, or an invitation link. |
-| Post-condition | The user is signed in, has a new password, or has signed out. |
+| Post-condition | The user is signed in, has a new password or is signed out. |
 
 Steps
 
 | USER/S | SYSTEM |
 |---|---|
-| 1. The user enters the email or school ID and the password and submits. | 1.1. Displays the login form.<br>1.2. Checks the credentials.<br>1.3. If invalid, inactive or locked after too many attempts, displays a message and prompts retry.<br>1.4. If valid, creates a session and determines the role. |
-| 2. (For Student) The Student enters the school ID, birth date, email and password and accepts the Data Privacy Notice.<br>(For Department Head) The Department Head opens the invitation link and enters the account details. | 2.1. Looks up the school record, or displays a message if none matches.<br>2.2. Creates the Student account and signs the Student in.<br>2.3. For an invitation link, checks that it is unused, then creates the Department Head account. |
-| 3. If the login fails, the user selects Recover Account and enters the email or school ID. | 3.1. Mails a reset link when an active account matches. |
-| 4. The user opens the link and enters a new password. | 4.1. Validates the link, updates the password and ends the earlier sessions. |
-| 5. The user reaches the dashboard and later selects Sign Out. | 5.1. Loads the figures and waiting work of the role.<br>5.2. Ends the session. |
+| 1. The user enters the email or school ID and password. | 1.1. Displays the login form.<br>1.2. Checks the credentials.<br>1.3. If invalid, inactive or locked, displays a message.<br>1.4. If valid, creates a session for the role. |
+| 2. (For Student) Enters the school ID, birth date, email and password and accepts the Data Privacy Notice.<br>(For Department Head) Opens the invitation link and enters the account details. | 2.1. Looks up the school record, or displays a message.<br>2.2. Creates the account and signs the Student in.<br>2.3. Checks the link is unused and creates the Department Head account. |
+| 3. The user selects Recover Account and enters the email or school ID. | 3.1. Mails a reset link to an active account. |
+| 4. The user opens the link and enters a new password. | 4.1. Validates the link, updates the password and ends other sessions. |
+| 5. The user reaches the dashboard and selects Sign Out. | 5.1. Loads the figures and waiting work of the role.<br>5.2. Ends the session. |
 
 <!-- SOURCES
 Step 1: 1.1 server/app/Http/Controllers/UserController.php:884-890 (login takes identifier or school_id and password). 1.2 UserController.php:918 (Hash::check against the stored password hash). 1.3 UserController.php:910-916 (too many failed attempts, 429), :920-927 (incorrect credentials message), :934-955 (archived college, inactive organization, inactive account messages). 1.4 UserController.php:957-977 (profile chosen, token issued with the user payload and role).
