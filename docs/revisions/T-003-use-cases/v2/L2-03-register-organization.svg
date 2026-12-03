@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1058" height="506" viewBox="0 0 1057.7 506.0">
+<rect width="100%" height="100%" fill="#fff"/>
+<rect x="162.0" y="14.0" width="712.0" height="478.0" rx="12.2" fill="#fff" stroke="#1D4066" stroke-width="4.65"/>
+<text x="518.0" y="38.0" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="18.5" font-weight="bold" fill="#000000" text-anchor="middle" dominant-baseline="central">Register Organization</text>
+<line x1="78.0" y1="214.5" x2="188.0" y2="156.0" stroke="#384048" stroke-width="1.71"/>
+<line x1="78.0" y1="214.5" x2="188.0" y2="273.0" stroke="#384048" stroke-width="1.71"/>
+<line x1="967.9" y1="269.4" x2="848.0" y2="273.0" stroke="#384048" stroke-width="1.71"/>
+<line x1="967.9" y1="269.4" x2="848.0" y2="351.0" stroke="#384048" stroke-width="1.71"/>
+<line x1="967.9" y1="393.6" x2="848.0" y2="273.0" stroke="#384048" stroke-width="1.71"/>
+<line x1="967.9" y1="393.6" x2="848.0" y2="429.0" stroke="#384048" stroke-width="1.71"/>
+<line x1="345.7" y1="144.1" x2="442.3" y2="128.9" stroke="#384048" stroke-width="2.33" stroke-dasharray="11.3 6.4"/>
+<polygon points="442.3,128.9 430.5,136.2 428.9,125.6" fill="#384048"/>
+<line x1="442.3" y1="183.1" x2="345.7" y2="167.9" stroke="#384048" stroke-width="2.33" stroke-dasharray="11.3 6.4"/>
+<polygon points="345.7,167.9 359.1,164.6 357.5,175.2" fill="#384048"/>
+<line x1="600.0" y1="273.0" x2="684.0" y2="273.0" stroke="#384048" stroke-width="2.33" stroke-dasharray="11.3 6.4"/>
+<polygon points="684.0,273.0 671.3,278.4 671.3,267.6" fill="#384048"/>
+<line x1="684.0" y1="351.0" x2="600.0" y2="351.0" stroke="#384048" stroke-width="2.33" stroke-dasharray="11.3 6.4"/>
+<polygon points="600.0,351.0 612.7,345.6 612.7,356.4" fill="#384048"/>
+<line x1="703.0" y1="409.2" x2="581.0" y2="370.8" stroke="#384048" stroke-width="2.33" stroke-dasharray="11.3 6.4"/>
+<polygon points="581.0,370.8 594.8,369.5 591.6,379.8" fill="#384048"/>
+<line x1="684.0" y1="429.0" x2="600.0" y2="429.0" stroke="#384048" stroke-width="2.33" stroke-dasharray="11.3 6.4"/>
+<polygon points="600.0,429.0 612.7,423.6 612.7,434.4" fill="#384048"/>
+<ellipse cx="518.0" cy="117.0" rx="82.0" ry="31.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="3.31"/>
+<text x="518.0" y="108.8" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Validate Application</text>
+<text x="518.0" y="125.2" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Documents</text>
+<ellipse cx="518.0" cy="195.0" rx="82.0" ry="31.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="3.31"/>
+<text x="518.0" y="186.8" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Resubmit Returned</text>
+<text x="518.0" y="203.2" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Application</text>
+<ellipse cx="270.0" cy="156.0" rx="82.0" ry="31.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="3.31"/>
+<text x="270.0" y="147.8" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Apply to Register</text>
+<text x="270.0" y="164.2" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Organization</text>
+<ellipse cx="270.0" cy="273.0" rx="82.0" ry="31.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="3.31"/>
+<text x="270.0" y="264.8" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Track Application</text>
+<text x="270.0" y="281.2" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Status</text>
+<ellipse cx="518.0" cy="273.0" rx="82.0" ry="31.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="3.31"/>
+<text x="518.0" y="264.8" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Comment on</text>
+<text x="518.0" y="281.2" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Application</text>
+<ellipse cx="766.0" cy="273.0" rx="82.0" ry="31.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="3.31"/>
+<text x="766.0" y="264.8" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Review Application</text>
+<text x="766.0" y="281.2" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Documents</text>
+<ellipse cx="518.0" cy="351.0" rx="82.0" ry="31.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="3.31"/>
+<text x="518.0" y="351.0" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Notify Applicant</text>
+<ellipse cx="766.0" cy="351.0" rx="82.0" ry="31.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="3.31"/>
+<text x="766.0" y="342.8" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Endorse or Return</text>
+<text x="766.0" y="359.2" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Application</text>
+<ellipse cx="518.0" cy="429.0" rx="82.0" ry="31.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="3.31"/>
+<text x="518.0" y="420.8" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Create Organization</text>
+<text x="518.0" y="437.2" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">and Admin Profile</text>
+<ellipse cx="766.0" cy="429.0" rx="82.0" ry="31.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="3.31"/>
+<text x="766.0" y="420.8" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Approve, Return or</text>
+<text x="766.0" y="437.2" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Reject Application</text>
+<text x="391.5" y="120.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="11.5" fill="#384048" text-anchor="middle" dominant-baseline="central">&lt;&lt;<tspan font-weight="bold">includes</tspan>&gt;&gt;</text>
+<text x="391.5" y="191.2" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="11.5" fill="#384048" text-anchor="middle" dominant-baseline="central">&lt;&lt;<tspan font-weight="bold">extends</tspan>&gt;&gt;</text>
+<text x="642.0" y="262.9" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="11.5" fill="#384048" text-anchor="middle" dominant-baseline="central">&lt;&lt;<tspan font-weight="bold">extends</tspan>&gt;&gt;</text>
+<text x="642.0" y="340.9" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="11.5" fill="#384048" text-anchor="middle" dominant-baseline="central">&lt;&lt;<tspan font-weight="bold">includes</tspan>&gt;&gt;</text>
+<rect x="600.7" y="382.9" width="82.5" height="14.2" fill="#fff"/>
+<text x="642.0" y="390.0" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="11.5" fill="#384048" text-anchor="middle" dominant-baseline="central">&lt;&lt;<tspan font-weight="bold">includes</tspan>&gt;&gt;</text>
+<text x="642.0" y="439.1" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="11.5" fill="#384048" text-anchor="middle" dominant-baseline="central">&lt;&lt;<tspan font-weight="bold">includes</tspan>&gt;&gt;</text>
+<g stroke="#384048" stroke-width="3.67" stroke-linecap="round" fill="none">
+<circle cx="55.0" cy="193.5" r="11.5" fill="#fff"/>
+<line x1="55.0" y1="205.0" x2="55.0" y2="234.3"/>
+<line x1="32.0" y1="214.5" x2="78.0" y2="214.5"/>
+<line x1="55.0" y1="234.3" x2="31.4" y2="268.3"/>
+<line x1="55.0" y1="234.3" x2="78.6" y2="268.3"/>
+</g>
+<text x="55.0" y="283.4" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Student</text>
+<g stroke="#384048" stroke-width="3.67" stroke-linecap="round" fill="none">
+<circle cx="990.9" cy="248.4" r="11.5" fill="#fff"/>
+<line x1="990.9" y1="259.9" x2="990.9" y2="289.2"/>
+<line x1="967.9" y1="269.4" x2="1013.9" y2="269.4"/>
+<line x1="990.9" y1="289.2" x2="967.3" y2="323.2"/>
+<line x1="990.9" y1="289.2" x2="1014.5" y2="323.2"/>
+</g>
+<text x="990.9" y="338.3" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Department Head</text>
+<g stroke="#384048" stroke-width="3.67" stroke-linecap="round" fill="none">
+<circle cx="990.9" cy="372.6" r="11.5" fill="#fff"/>
+<line x1="990.9" y1="384.1" x2="990.9" y2="413.4"/>
+<line x1="967.9" y1="393.6" x2="1013.9" y2="393.6"/>
+<line x1="990.9" y1="413.4" x2="967.3" y2="447.4"/>
+<line x1="990.9" y1="413.4" x2="1014.5" y2="447.4"/>
+</g>
+<text x="990.9" y="462.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">SAO</text>
+</svg>

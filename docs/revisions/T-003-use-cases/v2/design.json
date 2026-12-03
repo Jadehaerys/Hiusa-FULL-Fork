@@ -1,0 +1,2829 @@
+{
+  "level1": {
+    "title": "HIUSA",
+    "usecases": [
+      {
+        "id": "uc01",
+        "name": "Login Account"
+      },
+      {
+        "id": "uc02",
+        "name": "Manage Profile"
+      },
+      {
+        "id": "uc03",
+        "name": "Register Organization"
+      },
+      {
+        "id": "uc04",
+        "name": "Manage Accounts"
+      },
+      {
+        "id": "uc05",
+        "name": "Manage Transactions"
+      },
+      {
+        "id": "uc06",
+        "name": "Manage Budgets"
+      },
+      {
+        "id": "uc07",
+        "name": "Manage Financial Reports"
+      },
+      {
+        "id": "uc08",
+        "name": "Manage Events"
+      },
+      {
+        "id": "uc09",
+        "name": "Record Attendance"
+      },
+      {
+        "id": "uc10",
+        "name": "Manage Elections"
+      },
+      {
+        "id": "uc11",
+        "name": "Cast Vote"
+      },
+      {
+        "id": "uc12",
+        "name": "Manage Merchandise Orders"
+      },
+      {
+        "id": "uc13",
+        "name": "Manage Tasks"
+      },
+      {
+        "id": "uc14",
+        "name": "Manage Announcements"
+      },
+      {
+        "id": "uc15",
+        "name": "View Announcements and Notifications"
+      },
+      {
+        "id": "uc16",
+        "name": "Manage Approval Requests"
+      },
+      {
+        "id": "uc17",
+        "name": "Manage Semester Compliance"
+      },
+      {
+        "id": "uc18",
+        "name": "Manage Clearance"
+      },
+      {
+        "id": "uc19",
+        "name": "File Grievance"
+      },
+      {
+        "id": "uc20",
+        "name": "Use AI Assistant"
+      }
+    ],
+    "actors_left": [
+      "Student",
+      "SBO Officer",
+      "Treasurer",
+      "Organization Admin"
+    ],
+    "actors_right": [
+      "Department Head",
+      "SAO"
+    ],
+    "links": [
+      [
+        "Student",
+        "uc01"
+      ],
+      [
+        "SBO Officer",
+        "uc01"
+      ],
+      [
+        "Organization Admin",
+        "uc01"
+      ],
+      [
+        "Department Head",
+        "uc01"
+      ],
+      [
+        "SAO",
+        "uc01"
+      ],
+      [
+        "Student",
+        "uc02"
+      ],
+      [
+        "SBO Officer",
+        "uc02"
+      ],
+      [
+        "Organization Admin",
+        "uc02"
+      ],
+      [
+        "Department Head",
+        "uc02"
+      ],
+      [
+        "SAO",
+        "uc02"
+      ],
+      [
+        "Student",
+        "uc03"
+      ],
+      [
+        "Department Head",
+        "uc03"
+      ],
+      [
+        "SAO",
+        "uc03"
+      ],
+      [
+        "SBO Officer",
+        "uc04"
+      ],
+      [
+        "Organization Admin",
+        "uc04"
+      ],
+      [
+        "Department Head",
+        "uc04"
+      ],
+      [
+        "SAO",
+        "uc04"
+      ],
+      [
+        "Student",
+        "uc05"
+      ],
+      [
+        "Treasurer",
+        "uc05"
+      ],
+      [
+        "Organization Admin",
+        "uc05"
+      ],
+      [
+        "Treasurer",
+        "uc06"
+      ],
+      [
+        "Organization Admin",
+        "uc06"
+      ],
+      [
+        "Department Head",
+        "uc06"
+      ],
+      [
+        "Treasurer",
+        "uc07"
+      ],
+      [
+        "Organization Admin",
+        "uc07"
+      ],
+      [
+        "Department Head",
+        "uc07"
+      ],
+      [
+        "SAO",
+        "uc07"
+      ],
+      [
+        "SBO Officer",
+        "uc08"
+      ],
+      [
+        "Organization Admin",
+        "uc08"
+      ],
+      [
+        "Department Head",
+        "uc08"
+      ],
+      [
+        "SAO",
+        "uc08"
+      ],
+      [
+        "Student",
+        "uc09"
+      ],
+      [
+        "SBO Officer",
+        "uc09"
+      ],
+      [
+        "Organization Admin",
+        "uc09"
+      ],
+      [
+        "Department Head",
+        "uc09"
+      ],
+      [
+        "SBO Officer",
+        "uc10"
+      ],
+      [
+        "Organization Admin",
+        "uc10"
+      ],
+      [
+        "Department Head",
+        "uc10"
+      ],
+      [
+        "SAO",
+        "uc10"
+      ],
+      [
+        "Student",
+        "uc11"
+      ],
+      [
+        "SBO Officer",
+        "uc11"
+      ],
+      [
+        "Organization Admin",
+        "uc11"
+      ],
+      [
+        "Department Head",
+        "uc11"
+      ],
+      [
+        "SAO",
+        "uc11"
+      ],
+      [
+        "Student",
+        "uc12"
+      ],
+      [
+        "SBO Officer",
+        "uc12"
+      ],
+      [
+        "Organization Admin",
+        "uc12"
+      ],
+      [
+        "SBO Officer",
+        "uc13"
+      ],
+      [
+        "Organization Admin",
+        "uc13"
+      ],
+      [
+        "SBO Officer",
+        "uc14"
+      ],
+      [
+        "Organization Admin",
+        "uc14"
+      ],
+      [
+        "Department Head",
+        "uc14"
+      ],
+      [
+        "SAO",
+        "uc14"
+      ],
+      [
+        "Student",
+        "uc15"
+      ],
+      [
+        "SBO Officer",
+        "uc15"
+      ],
+      [
+        "Organization Admin",
+        "uc15"
+      ],
+      [
+        "Department Head",
+        "uc15"
+      ],
+      [
+        "SAO",
+        "uc15"
+      ],
+      [
+        "Organization Admin",
+        "uc16"
+      ],
+      [
+        "Department Head",
+        "uc16"
+      ],
+      [
+        "SAO",
+        "uc16"
+      ],
+      [
+        "Organization Admin",
+        "uc17"
+      ],
+      [
+        "Department Head",
+        "uc17"
+      ],
+      [
+        "SAO",
+        "uc17"
+      ],
+      [
+        "Student",
+        "uc18"
+      ],
+      [
+        "Organization Admin",
+        "uc18"
+      ],
+      [
+        "Department Head",
+        "uc18"
+      ],
+      [
+        "SAO",
+        "uc18"
+      ],
+      [
+        "Student",
+        "uc19"
+      ],
+      [
+        "Organization Admin",
+        "uc19"
+      ],
+      [
+        "SAO",
+        "uc19"
+      ],
+      [
+        "Student",
+        "uc20"
+      ],
+      [
+        "SBO Officer",
+        "uc20"
+      ],
+      [
+        "Organization Admin",
+        "uc20"
+      ],
+      [
+        "Department Head",
+        "uc20"
+      ],
+      [
+        "SAO",
+        "uc20"
+      ]
+    ]
+  },
+  "level2": [
+    {
+      "figure": 21,
+      "usecase_id": "uc01",
+      "name": "Login Account",
+      "subcases": [
+        {
+          "id": "uc01.1",
+          "name": "Enter Login Credentials",
+          "source": "server/app/Http/Controllers/UserController.php:884"
+        },
+        {
+          "id": "uc01.2",
+          "name": "Validate Credentials",
+          "source": "server/app/Http/Controllers/UserController.php:918"
+        },
+        {
+          "id": "uc01.3",
+          "name": "Sign Up with School Record",
+          "source": "server/app/Http/Controllers/UserController.php:860"
+        },
+        {
+          "id": "uc01.4",
+          "name": "Look Up School Record",
+          "source": "server/app/Http/Controllers/UserController.php:842"
+        },
+        {
+          "id": "uc01.5",
+          "name": "Accept Invitation Link",
+          "source": "server/app/Http/Controllers/DepartmentHeadInvitationController.php:330"
+        },
+        {
+          "id": "uc01.6",
+          "name": "Recover Account",
+          "source": "server/app/Http/Controllers/UserController.php:989"
+        },
+        {
+          "id": "uc01.7",
+          "name": "Send Reset Link",
+          "source": "server/app/Services/PasswordResetService.php:21"
+        },
+        {
+          "id": "uc01.8",
+          "name": "Reset Password",
+          "source": "server/app/Http/Controllers/UserController.php:1053"
+        },
+        {
+          "id": "uc01.9",
+          "name": "Access Role-Based Dashboard",
+          "source": "server/app/Http/Controllers/AdminDashboardController.php:24"
+        },
+        {
+          "id": "uc01.10",
+          "name": "Load Dashboard Data",
+          "source": "server/app/Services/Dashboard/DashboardBriefingService.php:83"
+        },
+        {
+          "id": "uc01.11",
+          "name": "Sign Out",
+          "source": "server/app/Http/Controllers/UserController.php:1087"
+        }
+      ],
+      "relations": [
+        {
+          "from": "uc01.1",
+          "to": "uc01.2",
+          "type": "include"
+        },
+        {
+          "from": "uc01.3",
+          "to": "uc01.1",
+          "type": "extend"
+        },
+        {
+          "from": "uc01.5",
+          "to": "uc01.1",
+          "type": "extend"
+        },
+        {
+          "from": "uc01.6",
+          "to": "uc01.1",
+          "type": "extend"
+        },
+        {
+          "from": "uc01.6",
+          "to": "uc01.7",
+          "type": "include"
+        },
+        {
+          "from": "uc01.6",
+          "to": "uc01.8",
+          "type": "include"
+        },
+        {
+          "from": "uc01.9",
+          "to": "uc01.10",
+          "type": "include"
+        },
+        {
+          "from": "uc01.3",
+          "to": "uc01.4",
+          "type": "include"
+        }
+      ],
+      "actors_left": [
+        "All Users"
+      ],
+      "actors_right": [],
+      "links": [
+        [
+          "All Users",
+          "uc01.1"
+        ],
+        [
+          "All Users",
+          "uc01.9"
+        ],
+        [
+          "All Users",
+          "uc01.11"
+        ]
+      ],
+      "actor_notes": {
+        "All Users": "Students, SBO Officers, Organization Admins, Department Heads, and SAO"
+      }
+    },
+    {
+      "figure": 22,
+      "usecase_id": "uc02",
+      "name": "Manage Profile",
+      "subcases": [
+        {
+          "id": "uc02.1",
+          "name": "Edit Profile Details",
+          "source": "server/app/Http/Controllers/UserController.php:1096"
+        },
+        {
+          "id": "uc02.2",
+          "name": "Validate Profile Changes",
+          "source": "server/app/Http/Controllers/UserController.php:1100"
+        },
+        {
+          "id": "uc02.3",
+          "name": "Change Password",
+          "source": "server/app/Http/Controllers/UserController.php:1134"
+        },
+        {
+          "id": "uc02.4",
+          "name": "Validate Current Password",
+          "source": "server/app/Http/Controllers/UserController.php:1139"
+        },
+        {
+          "id": "uc02.5",
+          "name": "View My Profiles",
+          "source": "server/app/Http/Controllers/AccountProfileController.php:25"
+        },
+        {
+          "id": "uc02.6",
+          "name": "Switch Organization Profile",
+          "source": "server/app/Http/Controllers/AccountProfileController.php:38"
+        }
+      ],
+      "relations": [
+        {
+          "from": "uc02.1",
+          "to": "uc02.2",
+          "type": "include"
+        },
+        {
+          "from": "uc02.3",
+          "to": "uc02.4",
+          "type": "include"
+        },
+        {
+          "from": "uc02.6",
+          "to": "uc02.5",
+          "type": "include"
+        }
+      ],
+      "actors_left": [
+        "All Users"
+      ],
+      "actors_right": [],
+      "links": [
+        [
+          "All Users",
+          "uc02.1"
+        ],
+        [
+          "All Users",
+          "uc02.3"
+        ],
+        [
+          "All Users",
+          "uc02.6"
+        ]
+      ],
+      "actor_notes": {
+        "All Users": "Students, SBO Officers, Organization Admins, Department Heads, and SAO"
+      }
+    },
+    {
+      "figure": 23,
+      "usecase_id": "uc03",
+      "name": "Register Organization",
+      "subcases": [
+        {
+          "id": "uc03.1",
+          "name": "Apply to Register Organization",
+          "source": "server/app/Http/Controllers/OrganizationApplicationController.php:79"
+        },
+        {
+          "id": "uc03.2",
+          "name": "Validate Application Documents",
+          "source": "server/app/Http/Controllers/OrganizationApplicationController.php:90"
+        },
+        {
+          "id": "uc03.3",
+          "name": "Resubmit Returned Application",
+          "source": "server/app/Http/Controllers/OrganizationApplicationController.php:152"
+        },
+        {
+          "id": "uc03.4",
+          "name": "Track Application Status",
+          "source": "server/app/Http/Controllers/OrganizationApplicationController.php:62"
+        },
+        {
+          "id": "uc03.5",
+          "name": "Review Application Documents",
+          "source": "server/app/Http/Controllers/OrganizationApplicationReviewController.php:72"
+        },
+        {
+          "id": "uc03.6",
+          "name": "Comment on Application",
+          "source": "server/app/Http/Controllers/OrganizationApplicationReviewController.php:230"
+        },
+        {
+          "id": "uc03.7",
+          "name": "Endorse or Return Application",
+          "source": "server/app/Http/Controllers/OrganizationApplicationReviewController.php:209"
+        },
+        {
+          "id": "uc03.8",
+          "name": "Approve, Return or Reject Application",
+          "source": "server/app/Http/Controllers/OrganizationApplicationReviewController.php:210"
+        },
+        {
+          "id": "uc03.9",
+          "name": "Create Organization and Admin Profile",
+          "source": "server/app/Http/Controllers/OrganizationApplicationReviewController.php:284"
+        },
+        {
+          "id": "uc03.10",
+          "name": "Notify Applicant",
+          "source": "server/app/Http/Controllers/OrganizationApplicationReviewController.php:307"
+        }
+      ],
+      "relations": [
+        {
+          "from": "uc03.1",
+          "to": "uc03.2",
+          "type": "include"
+        },
+        {
+          "from": "uc03.3",
+          "to": "uc03.1",
+          "type": "extend"
+        },
+        {
+          "from": "uc03.6",
+          "to": "uc03.5",
+          "type": "extend"
+        },
+        {
+          "from": "uc03.7",
+          "to": "uc03.10",
+          "type": "include"
+        },
+        {
+          "from": "uc03.8",
+          "to": "uc03.10",
+          "type": "include"
+        },
+        {
+          "from": "uc03.8",
+          "to": "uc03.9",
+          "type": "include"
+        }
+      ],
+      "actors_left": [
+        "Student"
+      ],
+      "actors_right": [
+        "Department Head",
+        "SAO"
+      ],
+      "links": [
+        [
+          "Student",
+          "uc03.1"
+        ],
+        [
+          "Student",
+          "uc03.4"
+        ],
+        [
+          "Department Head",
+          "uc03.5"
+        ],
+        [
+          "Department Head",
+          "uc03.7"
+        ],
+        [
+          "SAO",
+          "uc03.5"
+        ],
+        [
+          "SAO",
+          "uc03.8"
+        ]
+      ]
+    },
+    {
+      "figure": 24,
+      "usecase_id": "uc04",
+      "name": "Manage Accounts",
+      "subcases": [
+        {
+          "id": "uc04.1",
+          "name": "Register Member Account",
+          "source": "server/app/Http/Controllers/UserController.php:180"
+        },
+        {
+          "id": "uc04.2",
+          "name": "Validate Account Details",
+          "source": "server/app/Http/Controllers/UserController.php:185"
+        },
+        {
+          "id": "uc04.3",
+          "name": "Import Member Accounts",
+          "source": "server/app/Http/Controllers/UserController.php:244"
+        },
+        {
+          "id": "uc04.4",
+          "name": "Update or Deactivate Member Account",
+          "source": "server/app/Http/Controllers/UserController.php:492"
+        },
+        {
+          "id": "uc04.5",
+          "name": "Assign Positions and Permissions",
+          "source": "server/app/Http/Controllers/AccountProfileController.php:300"
+        },
+        {
+          "id": "uc04.6",
+          "name": "Enroll Fingerprint",
+          "source": "server/app/Http/Controllers/FingerprintController.php:33"
+        },
+        {
+          "id": "uc04.7",
+          "name": "Store Fingerprint Template",
+          "source": "server/app/Http/Controllers/FingerprintController.php:69"
+        },
+        {
+          "id": "uc04.8",
+          "name": "Manage Student Registry",
+          "source": "server/app/Http/Controllers/StudentRegistryController.php:67"
+        },
+        {
+          "id": "uc04.9",
+          "name": "Manage College People",
+          "source": "server/app/Http/Controllers/CollegePeopleController.php:28"
+        },
+        {
+          "id": "uc04.10",
+          "name": "Grant Right to Apply",
+          "source": "server/app/Http/Controllers/ApplicantGrantController.php:42"
+        },
+        {
+          "id": "uc04.11",
+          "name": "Manage Colleges",
+          "source": "server/app/Http/Controllers/CollegeController.php:38"
+        },
+        {
+          "id": "uc04.12",
+          "name": "Archive or Restore Organization",
+          "source": "server/app/Http/Controllers/OrganizationLifecycleController.php:119"
+        },
+        {
+          "id": "uc04.13",
+          "name": "Send Invitation Link",
+          "source": "server/app/Http/Controllers/DepartmentHeadInvitationController.php:76"
+        }
+      ],
+      "relations": [
+        {
+          "from": "uc04.1",
+          "to": "uc04.2",
+          "type": "include"
+        },
+        {
+          "from": "uc04.6",
+          "to": "uc04.7",
+          "type": "include"
+        },
+        {
+          "from": "uc04.11",
+          "to": "uc04.13",
+          "type": "include"
+        },
+        {
+          "from": "uc04.9",
+          "to": "uc04.13",
+          "type": "include"
+        }
+      ],
+      "actors_left": [
+        "Organization Admin",
+        "SBO Officer"
+      ],
+      "actors_right": [
+        "Department Head",
+        "SAO"
+      ],
+      "links": [
+        [
+          "Organization Admin",
+          "uc04.1"
+        ],
+        [
+          "Organization Admin",
+          "uc04.3"
+        ],
+        [
+          "Organization Admin",
+          "uc04.4"
+        ],
+        [
+          "Organization Admin",
+          "uc04.5"
+        ],
+        [
+          "Organization Admin",
+          "uc04.6"
+        ],
+        [
+          "SBO Officer",
+          "uc04.6"
+        ],
+        [
+          "Department Head",
+          "uc04.8"
+        ],
+        [
+          "Department Head",
+          "uc04.9"
+        ],
+        [
+          "Department Head",
+          "uc04.10"
+        ],
+        [
+          "SAO",
+          "uc04.11"
+        ],
+        [
+          "SAO",
+          "uc04.12"
+        ]
+      ]
+    },
+    {
+      "figure": 25,
+      "usecase_id": "uc05",
+      "name": "Manage Transactions",
+      "subcases": [
+        {
+          "id": "uc05.1",
+          "name": "Record Transaction",
+          "source": "server/app/Http/Controllers/TransactionController.php:270"
+        },
+        {
+          "id": "uc05.2",
+          "name": "Attach Receipt",
+          "source": "server/app/Http/Controllers/TransactionController.php:274"
+        },
+        {
+          "id": "uc05.3",
+          "name": "Review Ledger",
+          "source": "server/app/Http/Controllers/TransactionController.php:56"
+        },
+        {
+          "id": "uc05.4",
+          "name": "Correct or Archive Transaction",
+          "source": "server/app/Http/Controllers/TransactionController.php:353"
+        },
+        {
+          "id": "uc05.5",
+          "name": "Record Collection",
+          "source": "server/app/Http/Controllers/FinancialAccountabilityController.php:117"
+        },
+        {
+          "id": "uc05.6",
+          "name": "Verify Collection",
+          "source": "server/app/Http/Controllers/FinancialAccountabilityController.php:139"
+        },
+        {
+          "id": "uc05.7",
+          "name": "Issue Invoice",
+          "source": "server/app/Http/Controllers/FinancialAccountabilityController.php:408"
+        },
+        {
+          "id": "uc05.8",
+          "name": "Record Invoice Payment",
+          "source": "server/app/Http/Controllers/FinancialAccountabilityController.php:452"
+        },
+        {
+          "id": "uc05.9",
+          "name": "Manage Cash Advance",
+          "source": "server/app/Http/Controllers/FinancialAccountabilityController.php:188"
+        },
+        {
+          "id": "uc05.10",
+          "name": "View Receipts and Statement",
+          "source": "server/app/Http/Controllers/TransactionController.php:501"
+        },
+        {
+          "id": "uc05.11",
+          "name": "Download Receipt PDF",
+          "source": "server/app/Http/Controllers/TransactionController.php:514"
+        },
+        {
+          "id": "uc05.12",
+          "name": "View Fee Usage",
+          "source": "server/app/Http/Controllers/StudentFeeUsageController.php:10"
+        }
+      ],
+      "relations": [
+        {
+          "from": "uc05.1",
+          "to": "uc05.2",
+          "type": "include"
+        },
+        {
+          "from": "uc05.11",
+          "to": "uc05.10",
+          "type": "extend"
+        },
+        {
+          "from": "uc05.12",
+          "to": "uc05.10",
+          "type": "extend"
+        }
+      ],
+      "actors_left": [
+        "Treasurer",
+        "Organization Admin",
+        "Student"
+      ],
+      "actors_right": [],
+      "links": [
+        [
+          "Treasurer",
+          "uc05.1"
+        ],
+        [
+          "Treasurer",
+          "uc05.3"
+        ],
+        [
+          "Treasurer",
+          "uc05.4"
+        ],
+        [
+          "Treasurer",
+          "uc05.5"
+        ],
+        [
+          "Treasurer",
+          "uc05.7"
+        ],
+        [
+          "Treasurer",
+          "uc05.8"
+        ],
+        [
+          "Treasurer",
+          "uc05.10"
+        ],
+        [
+          "Organization Admin",
+          "uc05.1"
+        ],
+        [
+          "Organization Admin",
+          "uc05.3"
+        ],
+        [
+          "Organization Admin",
+          "uc05.4"
+        ],
+        [
+          "Organization Admin",
+          "uc05.5"
+        ],
+        [
+          "Organization Admin",
+          "uc05.6"
+        ],
+        [
+          "Organization Admin",
+          "uc05.7"
+        ],
+        [
+          "Organization Admin",
+          "uc05.8"
+        ],
+        [
+          "Organization Admin",
+          "uc05.9"
+        ],
+        [
+          "Organization Admin",
+          "uc05.10"
+        ],
+        [
+          "Student",
+          "uc05.10"
+        ]
+      ]
+    },
+    {
+      "figure": 26,
+      "usecase_id": "uc06",
+      "name": "Manage Budgets",
+      "subcases": [
+        {
+          "id": "uc06.1",
+          "name": "Create Budget",
+          "source": "server/app/Http/Controllers/BudgetController.php:82"
+        },
+        {
+          "id": "uc06.2",
+          "name": "Preview Budget Allocation",
+          "source": "server/app/Http/Controllers/BudgetController.php:68"
+        },
+        {
+          "id": "uc06.3",
+          "name": "Submit Budget",
+          "source": "server/app/Http/Controllers/BudgetController.php:217"
+        },
+        {
+          "id": "uc06.4",
+          "name": "Request Department Head Approval",
+          "source": "server/app/Http/Controllers/BudgetController.php:236"
+        },
+        {
+          "id": "uc06.5",
+          "name": "Approve or Return Budget",
+          "source": "server/app/Http/Controllers/ApprovalRequestController.php:177"
+        },
+        {
+          "id": "uc06.6",
+          "name": "Get Budget Advice",
+          "source": "server/app/Http/Controllers/BudgetController.php:303"
+        },
+        {
+          "id": "uc06.7",
+          "name": "Calculate Safe Spending Limit",
+          "source": "server/app/Services/BudgetAdviceRules.php:25"
+        },
+        {
+          "id": "uc06.8",
+          "name": "Explain Advice with AI",
+          "source": "server/app/Http/Controllers/BudgetController.php:355"
+        },
+        {
+          "id": "uc06.9",
+          "name": "Forecast Income and Expenses",
+          "source": "server/app/Http/Controllers/FinancialForecastController.php:81"
+        },
+        {
+          "id": "uc06.10",
+          "name": "Compute Forecast",
+          "source": "server/app/Services/Finance/ForecastModel.php:93"
+        },
+        {
+          "id": "uc06.11",
+          "name": "View Forecast Accuracy",
+          "source": "server/app/Http/Controllers/FinancialForecastController.php:47"
+        }
+      ],
+      "relations": [
+        {
+          "from": "uc06.1",
+          "to": "uc06.2",
+          "type": "include"
+        },
+        {
+          "from": "uc06.3",
+          "to": "uc06.4",
+          "type": "include"
+        },
+        {
+          "from": "uc06.6",
+          "to": "uc06.7",
+          "type": "include"
+        },
+        {
+          "from": "uc06.8",
+          "to": "uc06.6",
+          "type": "extend"
+        },
+        {
+          "from": "uc06.9",
+          "to": "uc06.10",
+          "type": "include"
+        },
+        {
+          "from": "uc06.11",
+          "to": "uc06.9",
+          "type": "extend"
+        }
+      ],
+      "actors_left": [
+        "Treasurer",
+        "Organization Admin"
+      ],
+      "actors_right": [
+        "Department Head"
+      ],
+      "links": [
+        [
+          "Treasurer",
+          "uc06.1"
+        ],
+        [
+          "Treasurer",
+          "uc06.6"
+        ],
+        [
+          "Treasurer",
+          "uc06.9"
+        ],
+        [
+          "Organization Admin",
+          "uc06.1"
+        ],
+        [
+          "Organization Admin",
+          "uc06.3"
+        ],
+        [
+          "Organization Admin",
+          "uc06.6"
+        ],
+        [
+          "Organization Admin",
+          "uc06.9"
+        ],
+        [
+          "Department Head",
+          "uc06.5"
+        ]
+      ]
+    },
+    {
+      "figure": 27,
+      "usecase_id": "uc07",
+      "name": "Manage Financial Reports",
+      "subcases": [
+        {
+          "id": "uc07.1",
+          "name": "Generate Financial Report",
+          "source": "server/app/Http/Controllers/FinancialReportController.php:106"
+        },
+        {
+          "id": "uc07.2",
+          "name": "Run Report Checks",
+          "source": "server/app/Services/Finance/FinancialReportChecks.php:62"
+        },
+        {
+          "id": "uc07.3",
+          "name": "Review Report Checks",
+          "source": "server/app/Http/Controllers/FinancialReportController.php:411"
+        },
+        {
+          "id": "uc07.4",
+          "name": "Explain Checks with AI",
+          "source": "server/app/Http/Controllers/FinancialReportController.php:421"
+        },
+        {
+          "id": "uc07.5",
+          "name": "Submit Report",
+          "source": "server/app/Http/Controllers/FinancialReportController.php:515"
+        },
+        {
+          "id": "uc07.6",
+          "name": "Verify Ledger Unchanged",
+          "source": "server/app/Http/Controllers/FinancialReportController.php:552"
+        },
+        {
+          "id": "uc07.7",
+          "name": "Approve or Return Report",
+          "source": "server/app/Http/Controllers/ApprovalRequestController.php:177"
+        },
+        {
+          "id": "uc07.8",
+          "name": "Download Report PDF",
+          "source": "server/app/Http/Controllers/FinancialReportController.php:367"
+        },
+        {
+          "id": "uc07.9",
+          "name": "Set Report Deadline",
+          "source": "server/app/Http/Controllers/FinancialReportDeadlineController.php:23"
+        }
+      ],
+      "relations": [
+        {
+          "from": "uc07.1",
+          "to": "uc07.2",
+          "type": "include"
+        },
+        {
+          "from": "uc07.4",
+          "to": "uc07.3",
+          "type": "extend"
+        },
+        {
+          "from": "uc07.5",
+          "to": "uc07.6",
+          "type": "include"
+        },
+        {
+          "from": "uc07.8",
+          "to": "uc07.3",
+          "type": "extend"
+        }
+      ],
+      "actors_left": [
+        "Treasurer",
+        "Organization Admin"
+      ],
+      "actors_right": [
+        "Department Head",
+        "SAO"
+      ],
+      "links": [
+        [
+          "Treasurer",
+          "uc07.1"
+        ],
+        [
+          "Treasurer",
+          "uc07.3"
+        ],
+        [
+          "Organization Admin",
+          "uc07.1"
+        ],
+        [
+          "Organization Admin",
+          "uc07.3"
+        ],
+        [
+          "Organization Admin",
+          "uc07.5"
+        ],
+        [
+          "Department Head",
+          "uc07.7"
+        ],
+        [
+          "SAO",
+          "uc07.7"
+        ],
+        [
+          "SAO",
+          "uc07.9"
+        ]
+      ]
+    },
+    {
+      "figure": 28,
+      "usecase_id": "uc08",
+      "name": "Manage Events",
+      "subcases": [
+        {
+          "id": "uc08.1",
+          "name": "Propose Event",
+          "source": "server/app/Http/Controllers/EventController.php:264"
+        },
+        {
+          "id": "uc08.2",
+          "name": "Validate Event Details",
+          "source": "server/app/Http/Controllers/EventController.php:270"
+        },
+        {
+          "id": "uc08.3",
+          "name": "Assign Event Personnel",
+          "source": "server/app/Http/Controllers/EventPersonnelController.php:75"
+        },
+        {
+          "id": "uc08.4",
+          "name": "Upload SAO Event Files",
+          "source": "server/app/Http/Controllers/EventRequirementController.php:183"
+        },
+        {
+          "id": "uc08.5",
+          "name": "Review Event and Files",
+          "source": "server/app/Services/EventFileReview.php:64"
+        },
+        {
+          "id": "uc08.6",
+          "name": "Generate Event Plan",
+          "source": "server/app/Http/Controllers/EventController.php:807"
+        },
+        {
+          "id": "uc08.7",
+          "name": "Confirm Event Plan",
+          "source": "server/app/Http/Controllers/EventController.php:968"
+        },
+        {
+          "id": "uc08.8",
+          "name": "Book Venue",
+          "source": "server/app/Http/Controllers/VenueBookingController.php:67"
+        },
+        {
+          "id": "uc08.9",
+          "name": "Check Venue Availability",
+          "source": "server/app/Http/Controllers/VenueController.php:14"
+        },
+        {
+          "id": "uc08.10",
+          "name": "Review Venue Booking",
+          "source": "server/app/Http/Controllers/VenueBookingController.php:164"
+        },
+        {
+          "id": "uc08.11",
+          "name": "Manage Venues",
+          "source": "server/app/Http/Controllers/VenueController.php:67"
+        }
+      ],
+      "relations": [
+        {
+          "from": "uc08.1",
+          "to": "uc08.2",
+          "type": "include"
+        },
+        {
+          "from": "uc08.4",
+          "to": "uc08.1",
+          "type": "extend"
+        },
+        {
+          "from": "uc08.8",
+          "to": "uc08.9",
+          "type": "include"
+        }
+      ],
+      "actors_left": [
+        "Organization Admin",
+        "SBO Officer"
+      ],
+      "actors_right": [
+        "Department Head",
+        "SAO"
+      ],
+      "links": [
+        [
+          "Organization Admin",
+          "uc08.1"
+        ],
+        [
+          "Organization Admin",
+          "uc08.3"
+        ],
+        [
+          "Organization Admin",
+          "uc08.4"
+        ],
+        [
+          "Organization Admin",
+          "uc08.6"
+        ],
+        [
+          "Organization Admin",
+          "uc08.7"
+        ],
+        [
+          "Organization Admin",
+          "uc08.8"
+        ],
+        [
+          "SBO Officer",
+          "uc08.8"
+        ],
+        [
+          "Department Head",
+          "uc08.5"
+        ],
+        [
+          "SAO",
+          "uc08.5"
+        ],
+        [
+          "SAO",
+          "uc08.10"
+        ],
+        [
+          "SAO",
+          "uc08.11"
+        ]
+      ]
+    },
+    {
+      "figure": 29,
+      "usecase_id": "uc09",
+      "name": "Record Attendance",
+      "subcases": [
+        {
+          "id": "uc09.1",
+          "name": "View Activity Calendar",
+          "source": "server/app/Http/Controllers/EventController.php:58"
+        },
+        {
+          "id": "uc09.2",
+          "name": "Register for Event",
+          "source": "server/app/Http/Controllers/EventRegistrationController.php:19"
+        },
+        {
+          "id": "uc09.3",
+          "name": "Check Event Capacity",
+          "source": "server/app/Http/Controllers/EventRegistrationController.php:53"
+        },
+        {
+          "id": "uc09.4",
+          "name": "Cancel Event Registration",
+          "source": "server/app/Http/Controllers/EventRegistrationController.php:101"
+        },
+        {
+          "id": "uc09.5",
+          "name": "Record Attendance",
+          "source": "server/app/Http/Controllers/EventController.php:1440"
+        },
+        {
+          "id": "uc09.6",
+          "name": "Check Attendance Eligibility",
+          "source": "server/app/Http/Controllers/EventController.php:1304"
+        },
+        {
+          "id": "uc09.7",
+          "name": "Check In by Fingerprint",
+          "source": "server/app/Http/Controllers/FingerprintController.php:124"
+        },
+        {
+          "id": "uc09.8",
+          "name": "Confirm Student Match",
+          "source": "server/app/Http/Controllers/FingerprintController.php:176"
+        },
+        {
+          "id": "uc09.9",
+          "name": "View Attendance Summary",
+          "source": "server/app/Http/Controllers/EventController.php:1358"
+        }
+      ],
+      "relations": [
+        {
+          "from": "uc09.2",
+          "to": "uc09.3",
+          "type": "include"
+        },
+        {
+          "from": "uc09.4",
+          "to": "uc09.2",
+          "type": "extend"
+        },
+        {
+          "from": "uc09.5",
+          "to": "uc09.6",
+          "type": "include"
+        },
+        {
+          "from": "uc09.7",
+          "to": "uc09.5",
+          "type": "extend"
+        },
+        {
+          "from": "uc09.7",
+          "to": "uc09.8",
+          "type": "include"
+        }
+      ],
+      "actors_left": [
+        "Student",
+        "SBO Officer",
+        "Organization Admin"
+      ],
+      "actors_right": [
+        "Department Head"
+      ],
+      "links": [
+        [
+          "Student",
+          "uc09.1"
+        ],
+        [
+          "Student",
+          "uc09.2"
+        ],
+        [
+          "Student",
+          "uc09.9"
+        ],
+        [
+          "SBO Officer",
+          "uc09.1"
+        ],
+        [
+          "SBO Officer",
+          "uc09.2"
+        ],
+        [
+          "SBO Officer",
+          "uc09.5"
+        ],
+        [
+          "SBO Officer",
+          "uc09.9"
+        ],
+        [
+          "Organization Admin",
+          "uc09.1"
+        ],
+        [
+          "Organization Admin",
+          "uc09.2"
+        ],
+        [
+          "Organization Admin",
+          "uc09.5"
+        ],
+        [
+          "Organization Admin",
+          "uc09.9"
+        ],
+        [
+          "Department Head",
+          "uc09.1"
+        ],
+        [
+          "Department Head",
+          "uc09.9"
+        ]
+      ]
+    },
+    {
+      "figure": 30,
+      "usecase_id": "uc10",
+      "name": "Manage Elections",
+      "subcases": [
+        {
+          "id": "uc10.1",
+          "name": "Create Election",
+          "source": "server/app/Http/Controllers/ElectionController.php:550"
+        },
+        {
+          "id": "uc10.2",
+          "name": "Validate Election Details",
+          "source": "server/app/Http/Controllers/ElectionController.php:559"
+        },
+        {
+          "id": "uc10.3",
+          "name": "Submit Election for Approval",
+          "source": "server/app/Http/Controllers/ElectionController.php:1003"
+        },
+        {
+          "id": "uc10.4",
+          "name": "Approve or Return Election",
+          "source": "server/app/Http/Controllers/ApprovalRequestController.php:177"
+        },
+        {
+          "id": "uc10.5",
+          "name": "Manage Ballot",
+          "source": "server/app/Http/Controllers/ElectionController.php:1402"
+        },
+        {
+          "id": "uc10.6",
+          "name": "Suspend or Cancel Election",
+          "source": "server/app/Http/Controllers/ElectionGovernanceController.php:30"
+        },
+        {
+          "id": "uc10.7",
+          "name": "Screen Candidates and Partylists",
+          "source": "server/app/Http/Controllers/ElectionApplicationController.php:406"
+        },
+        {
+          "id": "uc10.8",
+          "name": "Monitor Voters and Turnout",
+          "source": "server/app/Http/Controllers/ElectionBallotController.php:177"
+        },
+        {
+          "id": "uc10.9",
+          "name": "Run Runoff",
+          "source": "server/app/Http/Controllers/ElectionResultsController.php:150"
+        },
+        {
+          "id": "uc10.10",
+          "name": "Resolve Tie",
+          "source": "server/app/Http/Controllers/ElectionResultsController.php:217"
+        },
+        {
+          "id": "uc10.11",
+          "name": "Generate Election Report",
+          "source": "server/app/Http/Controllers/ElectionReportController.php:61"
+        }
+      ],
+      "relations": [
+        {
+          "from": "uc10.1",
+          "to": "uc10.2",
+          "type": "include"
+        },
+        {
+          "from": "uc10.10",
+          "to": "uc10.9",
+          "type": "extend"
+        }
+      ],
+      "actors_left": [
+        "Organization Admin",
+        "SBO Officer"
+      ],
+      "actors_right": [
+        "Department Head",
+        "SAO"
+      ],
+      "links": [
+        [
+          "Organization Admin",
+          "uc10.1"
+        ],
+        [
+          "Organization Admin",
+          "uc10.3"
+        ],
+        [
+          "Organization Admin",
+          "uc10.5"
+        ],
+        [
+          "Organization Admin",
+          "uc10.6"
+        ],
+        [
+          "Organization Admin",
+          "uc10.7"
+        ],
+        [
+          "Organization Admin",
+          "uc10.8"
+        ],
+        [
+          "Organization Admin",
+          "uc10.9"
+        ],
+        [
+          "Organization Admin",
+          "uc10.11"
+        ],
+        [
+          "SBO Officer",
+          "uc10.8"
+        ],
+        [
+          "SBO Officer",
+          "uc10.11"
+        ],
+        [
+          "Department Head",
+          "uc10.4"
+        ],
+        [
+          "Department Head",
+          "uc10.10"
+        ],
+        [
+          "Department Head",
+          "uc10.11"
+        ],
+        [
+          "SAO",
+          "uc10.10"
+        ]
+      ]
+    },
+    {
+      "figure": 31,
+      "usecase_id": "uc11",
+      "name": "Cast Vote",
+      "subcases": [
+        {
+          "id": "uc11.1",
+          "name": "File Candidacy or Partylist",
+          "source": "server/app/Http/Controllers/ElectionApplicationController.php:88"
+        },
+        {
+          "id": "uc11.2",
+          "name": "Check Filing Eligibility",
+          "source": "server/app/Services/ElectionApplicationService.php:96"
+        },
+        {
+          "id": "uc11.3",
+          "name": "Withdraw Candidacy",
+          "source": "server/app/Http/Controllers/ElectionApplicationController.php:204"
+        },
+        {
+          "id": "uc11.4",
+          "name": "Cast Vote",
+          "source": "server/app/Http/Controllers/ElectionBallotController.php:33"
+        },
+        {
+          "id": "uc11.5",
+          "name": "Check One Vote per Position",
+          "source": "server/app/Http/Controllers/ElectionBallotController.php:64"
+        },
+        {
+          "id": "uc11.6",
+          "name": "Issue Vote Receipt",
+          "source": "server/app/Http/Controllers/ElectionBallotController.php:77"
+        },
+        {
+          "id": "uc11.7",
+          "name": "View Election Results",
+          "source": "server/app/Http/Controllers/ElectionResultsController.php:32"
+        }
+      ],
+      "relations": [
+        {
+          "from": "uc11.1",
+          "to": "uc11.2",
+          "type": "include"
+        },
+        {
+          "from": "uc11.3",
+          "to": "uc11.1",
+          "type": "extend"
+        },
+        {
+          "from": "uc11.4",
+          "to": "uc11.5",
+          "type": "include"
+        },
+        {
+          "from": "uc11.4",
+          "to": "uc11.6",
+          "type": "include"
+        }
+      ],
+      "actors_left": [
+        "Student",
+        "SBO Officer",
+        "Organization Admin"
+      ],
+      "actors_right": [
+        "Department Head",
+        "SAO"
+      ],
+      "links": [
+        [
+          "Student",
+          "uc11.1"
+        ],
+        [
+          "Student",
+          "uc11.4"
+        ],
+        [
+          "Student",
+          "uc11.7"
+        ],
+        [
+          "SBO Officer",
+          "uc11.1"
+        ],
+        [
+          "SBO Officer",
+          "uc11.4"
+        ],
+        [
+          "SBO Officer",
+          "uc11.7"
+        ],
+        [
+          "Organization Admin",
+          "uc11.1"
+        ],
+        [
+          "Organization Admin",
+          "uc11.4"
+        ],
+        [
+          "Organization Admin",
+          "uc11.7"
+        ],
+        [
+          "Department Head",
+          "uc11.7"
+        ],
+        [
+          "SAO",
+          "uc11.7"
+        ]
+      ]
+    },
+    {
+      "figure": 32,
+      "usecase_id": "uc12",
+      "name": "Manage Merchandise Orders",
+      "subcases": [
+        {
+          "id": "uc12.1",
+          "name": "Place Order",
+          "source": "server/app/Http/Controllers/OrderController.php:411"
+        },
+        {
+          "id": "uc12.2",
+          "name": "Check Stock",
+          "source": "server/app/Http/Controllers/OrderController.php:468"
+        },
+        {
+          "id": "uc12.3",
+          "name": "Submit GCash Proof",
+          "source": "server/app/Http/Controllers/OrderController.php:536"
+        },
+        {
+          "id": "uc12.4",
+          "name": "Cancel Order",
+          "source": "server/app/Http/Controllers/OrderController.php:613"
+        },
+        {
+          "id": "uc12.5",
+          "name": "Track Order",
+          "source": "server/app/Http/Controllers/OrderController.php:63"
+        },
+        {
+          "id": "uc12.6",
+          "name": "Verify Payment and Update Order",
+          "source": "server/app/Http/Controllers/OrderController.php:679"
+        },
+        {
+          "id": "uc12.7",
+          "name": "Claim Order by Token",
+          "source": "server/app/Http/Controllers/OrderController.php:880"
+        },
+        {
+          "id": "uc12.8",
+          "name": "Verify Token",
+          "source": "server/app/Http/Controllers/OrderController.php:944"
+        },
+        {
+          "id": "uc12.9",
+          "name": "View Order Analytics and Export",
+          "source": "server/app/Http/Controllers/OrderController.php:112"
+        },
+        {
+          "id": "uc12.10",
+          "name": "Manage Items and Stock",
+          "source": "server/app/Http/Controllers/MerchandiseController.php:67"
+        },
+        {
+          "id": "uc12.11",
+          "name": "Set GCash Payment Details",
+          "source": "server/app/Http/Controllers/GcashSettingsController.php:40"
+        }
+      ],
+      "relations": [
+        {
+          "from": "uc12.1",
+          "to": "uc12.2",
+          "type": "include"
+        },
+        {
+          "from": "uc12.3",
+          "to": "uc12.1",
+          "type": "extend"
+        },
+        {
+          "from": "uc12.4",
+          "to": "uc12.1",
+          "type": "extend"
+        },
+        {
+          "from": "uc12.7",
+          "to": "uc12.8",
+          "type": "include"
+        }
+      ],
+      "actors_left": [
+        "Student",
+        "SBO Officer",
+        "Organization Admin"
+      ],
+      "actors_right": [],
+      "links": [
+        [
+          "Student",
+          "uc12.1"
+        ],
+        [
+          "Student",
+          "uc12.5"
+        ],
+        [
+          "SBO Officer",
+          "uc12.1"
+        ],
+        [
+          "SBO Officer",
+          "uc12.5"
+        ],
+        [
+          "SBO Officer",
+          "uc12.6"
+        ],
+        [
+          "SBO Officer",
+          "uc12.7"
+        ],
+        [
+          "SBO Officer",
+          "uc12.9"
+        ],
+        [
+          "Organization Admin",
+          "uc12.1"
+        ],
+        [
+          "Organization Admin",
+          "uc12.5"
+        ],
+        [
+          "Organization Admin",
+          "uc12.6"
+        ],
+        [
+          "Organization Admin",
+          "uc12.7"
+        ],
+        [
+          "Organization Admin",
+          "uc12.9"
+        ],
+        [
+          "Organization Admin",
+          "uc12.10"
+        ],
+        [
+          "Organization Admin",
+          "uc12.11"
+        ]
+      ]
+    },
+    {
+      "figure": 33,
+      "usecase_id": "uc13",
+      "name": "Manage Tasks",
+      "subcases": [
+        {
+          "id": "uc13.1",
+          "name": "Create and Assign Task",
+          "source": "server/app/Http/Controllers/TaskController.php:135"
+        },
+        {
+          "id": "uc13.2",
+          "name": "Validate Task Details",
+          "source": "server/app/Http/Controllers/TaskController.php:142"
+        },
+        {
+          "id": "uc13.3",
+          "name": "Notify Assignee",
+          "source": "server/app/Http/Controllers/TaskController.php:985"
+        },
+        {
+          "id": "uc13.4",
+          "name": "Get Delegation Recommendation",
+          "source": "server/app/Http/Controllers/TaskController.php:235"
+        },
+        {
+          "id": "uc13.5",
+          "name": "Rank Officers by Weighted Score",
+          "source": "server/app/Services/TaskDelegationService.php:71"
+        },
+        {
+          "id": "uc13.6",
+          "name": "Explain Ranking",
+          "source": "server/app/Services/TaskDelegationService.php:387"
+        },
+        {
+          "id": "uc13.7",
+          "name": "Create Tasks from Event Plan",
+          "source": "server/app/Http/Controllers/EventController.php:968"
+        },
+        {
+          "id": "uc13.8",
+          "name": "Edit Task",
+          "source": "server/app/Http/Controllers/TaskController.php:261"
+        },
+        {
+          "id": "uc13.9",
+          "name": "Delete Task",
+          "source": "server/app/Http/Controllers/TaskController.php:350"
+        },
+        {
+          "id": "uc13.10",
+          "name": "Track Task Progress",
+          "source": "server/app/Http/Controllers/TaskController.php:46"
+        },
+        {
+          "id": "uc13.11",
+          "name": "Update Task Status",
+          "source": "server/app/Http/Controllers/TaskController.php:381"
+        }
+      ],
+      "relations": [
+        {
+          "from": "uc13.1",
+          "to": "uc13.2",
+          "type": "include"
+        },
+        {
+          "from": "uc13.1",
+          "to": "uc13.3",
+          "type": "include"
+        },
+        {
+          "from": "uc13.4",
+          "to": "uc13.1",
+          "type": "extend"
+        },
+        {
+          "from": "uc13.4",
+          "to": "uc13.5",
+          "type": "include"
+        },
+        {
+          "from": "uc13.6",
+          "to": "uc13.4",
+          "type": "extend"
+        },
+        {
+          "from": "uc13.7",
+          "to": "uc13.1",
+          "type": "extend"
+        }
+      ],
+      "actors_left": [
+        "Organization Admin",
+        "SBO Officer"
+      ],
+      "actors_right": [],
+      "links": [
+        [
+          "Organization Admin",
+          "uc13.1"
+        ],
+        [
+          "Organization Admin",
+          "uc13.8"
+        ],
+        [
+          "Organization Admin",
+          "uc13.9"
+        ],
+        [
+          "Organization Admin",
+          "uc13.10"
+        ],
+        [
+          "Organization Admin",
+          "uc13.11"
+        ],
+        [
+          "SBO Officer",
+          "uc13.11"
+        ]
+      ]
+    },
+    {
+      "figure": 34,
+      "usecase_id": "uc14",
+      "name": "Manage Announcements",
+      "subcases": [
+        {
+          "id": "uc14.1",
+          "name": "Write Announcement",
+          "source": "server/app/Http/Controllers/AnnouncementController.php:391"
+        },
+        {
+          "id": "uc14.2",
+          "name": "Edit or Delete Announcement",
+          "source": "server/app/Http/Controllers/AnnouncementController.php:500"
+        },
+        {
+          "id": "uc14.3",
+          "name": "Generate AI Draft",
+          "source": "server/app/Http/Controllers/AnnouncementController.php:50"
+        },
+        {
+          "id": "uc14.4",
+          "name": "Check Daily Quota",
+          "source": "server/app/Http/Controllers/AnnouncementController.php:45"
+        },
+        {
+          "id": "uc14.5",
+          "name": "Submit Announcement for Approval",
+          "source": "server/app/Http/Controllers/AnnouncementController.php:468"
+        },
+        {
+          "id": "uc14.6",
+          "name": "Approve and Publish Announcement",
+          "source": "server/app/Http/Controllers/AnnouncementController.php:667"
+        },
+        {
+          "id": "uc14.7",
+          "name": "Publish Announcement",
+          "source": "server/app/Http/Controllers/AnnouncementController.php:427"
+        },
+        {
+          "id": "uc14.8",
+          "name": "Publish Official Announcement",
+          "source": "server/app/Http/Controllers/GlobalAnnouncementController.php:43"
+        },
+        {
+          "id": "uc14.9",
+          "name": "Schedule Official Announcement",
+          "source": "server/app/Http/Controllers/GlobalAnnouncementController.php:141"
+        }
+      ],
+      "relations": [
+        {
+          "from": "uc14.3",
+          "to": "uc14.1",
+          "type": "extend"
+        },
+        {
+          "from": "uc14.3",
+          "to": "uc14.4",
+          "type": "include"
+        },
+        {
+          "from": "uc14.9",
+          "to": "uc14.8",
+          "type": "extend"
+        }
+      ],
+      "actors_left": [
+        "SBO Officer",
+        "Organization Admin",
+        "Department Head"
+      ],
+      "actors_right": [
+        "SAO"
+      ],
+      "links": [
+        [
+          "SBO Officer",
+          "uc14.1"
+        ],
+        [
+          "SBO Officer",
+          "uc14.2"
+        ],
+        [
+          "SBO Officer",
+          "uc14.5"
+        ],
+        [
+          "Organization Admin",
+          "uc14.1"
+        ],
+        [
+          "Organization Admin",
+          "uc14.2"
+        ],
+        [
+          "Organization Admin",
+          "uc14.6"
+        ],
+        [
+          "Organization Admin",
+          "uc14.7"
+        ],
+        [
+          "Department Head",
+          "uc14.1"
+        ],
+        [
+          "Department Head",
+          "uc14.2"
+        ],
+        [
+          "Department Head",
+          "uc14.7"
+        ],
+        [
+          "SAO",
+          "uc14.8"
+        ]
+      ]
+    },
+    {
+      "figure": 35,
+      "usecase_id": "uc15",
+      "name": "View Announcements and Notifications",
+      "subcases": [
+        {
+          "id": "uc15.1",
+          "name": "View Announcement Feed",
+          "source": "server/app/Http/Controllers/AnnouncementController.php:170"
+        },
+        {
+          "id": "uc15.2",
+          "name": "Record Announcement View",
+          "source": "server/app/Http/Controllers/AnnouncementController.php:327"
+        },
+        {
+          "id": "uc15.3",
+          "name": "React to Announcement",
+          "source": "server/app/Http/Controllers/AnnouncementController.php:351"
+        },
+        {
+          "id": "uc15.4",
+          "name": "View Notifications",
+          "source": "server/app/Http/Controllers/NotificationController.php:13"
+        },
+        {
+          "id": "uc15.5",
+          "name": "Mark Notifications as Read",
+          "source": "server/app/Http/Controllers/NotificationController.php:67"
+        },
+        {
+          "id": "uc15.6",
+          "name": "Set Notification Preferences",
+          "source": "server/app/Http/Controllers/NotificationController.php:40"
+        },
+        {
+          "id": "uc15.7",
+          "name": "Open Linked Page",
+          "source": "client/src/utils/notificationLinks.js:42"
+        }
+      ],
+      "relations": [
+        {
+          "from": "uc15.1",
+          "to": "uc15.2",
+          "type": "include"
+        },
+        {
+          "from": "uc15.3",
+          "to": "uc15.1",
+          "type": "extend"
+        },
+        {
+          "from": "uc15.5",
+          "to": "uc15.4",
+          "type": "extend"
+        },
+        {
+          "from": "uc15.6",
+          "to": "uc15.4",
+          "type": "extend"
+        },
+        {
+          "from": "uc15.7",
+          "to": "uc15.4",
+          "type": "extend"
+        }
+      ],
+      "actors_left": [
+        "All Users"
+      ],
+      "actors_right": [],
+      "links": [
+        [
+          "All Users",
+          "uc15.1"
+        ],
+        [
+          "All Users",
+          "uc15.4"
+        ]
+      ],
+      "actor_notes": {
+        "All Users": "Students, SBO Officers, Organization Admins, Department Heads, and SAO"
+      }
+    },
+    {
+      "figure": 36,
+      "usecase_id": "uc16",
+      "name": "Manage Approval Requests",
+      "subcases": [
+        {
+          "id": "uc16.1",
+          "name": "Submit Approval Request",
+          "source": "server/config/approvals.php:4"
+        },
+        {
+          "id": "uc16.2",
+          "name": "Track Approval Request",
+          "source": "server/app/Http/Controllers/ApprovalRequestController.php:51"
+        },
+        {
+          "id": "uc16.3",
+          "name": "Review Approval Request",
+          "source": "server/app/Http/Controllers/ApprovalRequestController.php:177"
+        },
+        {
+          "id": "uc16.4",
+          "name": "Require Remarks for Return",
+          "source": "server/app/Http/Controllers/ApprovalRequestController.php:213"
+        },
+        {
+          "id": "uc16.5",
+          "name": "Draft Review Note with AI",
+          "source": "server/app/Http/Controllers/ReviewNoteDraftController.php:25"
+        },
+        {
+          "id": "uc16.6",
+          "name": "Mark Reviewed Files",
+          "source": "server/app/Http/Controllers/ApprovalRequestController.php:307"
+        },
+        {
+          "id": "uc16.7",
+          "name": "View Audit Trail",
+          "source": "server/app/Http/Controllers/FinancialAccountabilityController.php:497"
+        },
+        {
+          "id": "uc16.8",
+          "name": "Export Audit Log",
+          "source": "server/app/Http/Controllers/FinancialAccountabilityController.php:507"
+        }
+      ],
+      "relations": [
+        {
+          "from": "uc16.3",
+          "to": "uc16.4",
+          "type": "include"
+        },
+        {
+          "from": "uc16.5",
+          "to": "uc16.3",
+          "type": "extend"
+        },
+        {
+          "from": "uc16.6",
+          "to": "uc16.3",
+          "type": "extend"
+        },
+        {
+          "from": "uc16.8",
+          "to": "uc16.7",
+          "type": "extend"
+        }
+      ],
+      "actors_left": [
+        "Organization Admin"
+      ],
+      "actors_right": [
+        "Department Head",
+        "SAO"
+      ],
+      "links": [
+        [
+          "Organization Admin",
+          "uc16.1"
+        ],
+        [
+          "Organization Admin",
+          "uc16.2"
+        ],
+        [
+          "Organization Admin",
+          "uc16.3"
+        ],
+        [
+          "Organization Admin",
+          "uc16.7"
+        ],
+        [
+          "Department Head",
+          "uc16.3"
+        ],
+        [
+          "SAO",
+          "uc16.3"
+        ],
+        [
+          "SAO",
+          "uc16.7"
+        ]
+      ]
+    },
+    {
+      "figure": 37,
+      "usecase_id": "uc17",
+      "name": "Manage Semester Compliance",
+      "subcases": [
+        {
+          "id": "uc17.1",
+          "name": "Manage Academic Years and Semesters",
+          "source": "server/app/Http/Controllers/AcademicYearController.php:32"
+        },
+        {
+          "id": "uc17.2",
+          "name": "Check Semester Dates",
+          "source": "server/app/Http/Controllers/AcademicSemesterController.php:70"
+        },
+        {
+          "id": "uc17.3",
+          "name": "Add Requirement Type",
+          "source": "server/app/Http/Controllers/ComplianceController.php:83"
+        },
+        {
+          "id": "uc17.4",
+          "name": "Send Compliance Reminder",
+          "source": "server/app/Http/Controllers/ComplianceReminderController.php:19"
+        },
+        {
+          "id": "uc17.5",
+          "name": "Upload Compliance Document",
+          "source": "server/app/Http/Controllers/ComplianceController.php:506"
+        },
+        {
+          "id": "uc17.6",
+          "name": "Draft Semester Narrative with AI",
+          "source": "server/app/Http/Controllers/SemesterNarrativeController.php:20"
+        },
+        {
+          "id": "uc17.7",
+          "name": "Review Compliance Document",
+          "source": "server/app/Http/Controllers/ComplianceController.php:729"
+        },
+        {
+          "id": "uc17.8",
+          "name": "View Compliance Status",
+          "source": "server/app/Http/Controllers/ComplianceController.php:373"
+        },
+        {
+          "id": "uc17.9",
+          "name": "Prepare Officer Handover",
+          "source": "server/app/Http/Controllers/OfficerTransitionController.php:152"
+        },
+        {
+          "id": "uc17.10",
+          "name": "Acknowledge Handover",
+          "source": "server/app/Http/Controllers/OfficerTransitionController.php:200"
+        },
+        {
+          "id": "uc17.11",
+          "name": "Draft Handover Note with AI",
+          "source": "server/app/Http/Controllers/OfficerTransitionController.php:108"
+        }
+      ],
+      "relations": [
+        {
+          "from": "uc17.1",
+          "to": "uc17.2",
+          "type": "include"
+        },
+        {
+          "from": "uc17.6",
+          "to": "uc17.5",
+          "type": "extend"
+        },
+        {
+          "from": "uc17.11",
+          "to": "uc17.9",
+          "type": "extend"
+        }
+      ],
+      "actors_left": [
+        "Organization Admin"
+      ],
+      "actors_right": [
+        "Department Head",
+        "SAO"
+      ],
+      "links": [
+        [
+          "Organization Admin",
+          "uc17.5"
+        ],
+        [
+          "Organization Admin",
+          "uc17.8"
+        ],
+        [
+          "Organization Admin",
+          "uc17.9"
+        ],
+        [
+          "Organization Admin",
+          "uc17.10"
+        ],
+        [
+          "Department Head",
+          "uc17.4"
+        ],
+        [
+          "Department Head",
+          "uc17.8"
+        ],
+        [
+          "SAO",
+          "uc17.1"
+        ],
+        [
+          "SAO",
+          "uc17.3"
+        ],
+        [
+          "SAO",
+          "uc17.4"
+        ],
+        [
+          "SAO",
+          "uc17.7"
+        ],
+        [
+          "SAO",
+          "uc17.8"
+        ]
+      ]
+    },
+    {
+      "figure": 38,
+      "usecase_id": "uc18",
+      "name": "Manage Clearance",
+      "subcases": [
+        {
+          "id": "uc18.1",
+          "name": "Open Clearance Period",
+          "source": "server/app/Http/Controllers/ClearanceController.php:39"
+        },
+        {
+          "id": "uc18.2",
+          "name": "Sync Student Signature Lines",
+          "source": "server/app/Http/Controllers/ClearanceController.php:208"
+        },
+        {
+          "id": "uc18.3",
+          "name": "Sign Clearance",
+          "source": "server/app/Http/Controllers/ClearanceController.php:415"
+        },
+        {
+          "id": "uc18.4",
+          "name": "View Own Clearance",
+          "source": "server/app/Http/Controllers/ClearanceController.php:350"
+        },
+        {
+          "id": "uc18.5",
+          "name": "Review Clearance Signatures",
+          "source": "server/app/Http/Controllers/ClearanceController.php:380"
+        },
+        {
+          "id": "uc18.6",
+          "name": "Close Clearance Period",
+          "source": "server/app/Http/Controllers/ClearanceController.php:168"
+        }
+      ],
+      "relations": [
+        {
+          "from": "uc18.1",
+          "to": "uc18.2",
+          "type": "include"
+        }
+      ],
+      "actors_left": [
+        "Student",
+        "Organization Admin"
+      ],
+      "actors_right": [
+        "Department Head",
+        "SAO"
+      ],
+      "links": [
+        [
+          "SAO",
+          "uc18.1"
+        ],
+        [
+          "SAO",
+          "uc18.3"
+        ],
+        [
+          "SAO",
+          "uc18.5"
+        ],
+        [
+          "SAO",
+          "uc18.6"
+        ],
+        [
+          "Organization Admin",
+          "uc18.3"
+        ],
+        [
+          "Organization Admin",
+          "uc18.5"
+        ],
+        [
+          "Department Head",
+          "uc18.3"
+        ],
+        [
+          "Department Head",
+          "uc18.5"
+        ],
+        [
+          "Student",
+          "uc18.4"
+        ]
+      ]
+    },
+    {
+      "figure": 39,
+      "usecase_id": "uc19",
+      "name": "File Grievance",
+      "subcases": [
+        {
+          "id": "uc19.1",
+          "name": "File Grievance",
+          "source": "server/app/Http/Controllers/GrievanceController.php:138"
+        },
+        {
+          "id": "uc19.2",
+          "name": "Classify Grievance",
+          "source": "server/app/Http/Controllers/GrievanceController.php:417"
+        },
+        {
+          "id": "uc19.3",
+          "name": "File Anonymously",
+          "source": "server/app/Http/Controllers/GrievanceController.php:144"
+        },
+        {
+          "id": "uc19.4",
+          "name": "Track Grievance",
+          "source": "server/app/Http/Controllers/GrievanceController.php:67"
+        },
+        {
+          "id": "uc19.5",
+          "name": "Update Grievance Status",
+          "source": "server/app/Http/Controllers/GrievanceController.php:242"
+        },
+        {
+          "id": "uc19.6",
+          "name": "Reclassify Grievance",
+          "source": "server/app/Http/Controllers/GrievanceController.php:306"
+        },
+        {
+          "id": "uc19.7",
+          "name": "Withdraw Grievance",
+          "source": "server/app/Http/Controllers/GrievanceController.php:341"
+        }
+      ],
+      "relations": [
+        {
+          "from": "uc19.1",
+          "to": "uc19.2",
+          "type": "include"
+        },
+        {
+          "from": "uc19.3",
+          "to": "uc19.1",
+          "type": "extend"
+        },
+        {
+          "from": "uc19.6",
+          "to": "uc19.5",
+          "type": "extend"
+        }
+      ],
+      "actors_left": [
+        "Student"
+      ],
+      "actors_right": [
+        "Organization Admin",
+        "SAO"
+      ],
+      "links": [
+        [
+          "Student",
+          "uc19.1"
+        ],
+        [
+          "Student",
+          "uc19.4"
+        ],
+        [
+          "Student",
+          "uc19.7"
+        ],
+        [
+          "Organization Admin",
+          "uc19.4"
+        ],
+        [
+          "Organization Admin",
+          "uc19.5"
+        ],
+        [
+          "SAO",
+          "uc19.4"
+        ],
+        [
+          "SAO",
+          "uc19.5"
+        ]
+      ]
+    },
+    {
+      "figure": 40,
+      "usecase_id": "uc20",
+      "name": "Use AI Assistant",
+      "subcases": [
+        {
+          "id": "uc20.1",
+          "name": "Ask AI Assistant",
+          "source": "server/app/Http/Controllers/AskAiController.php:57"
+        },
+        {
+          "id": "uc20.2",
+          "name": "Accept Data Privacy Notice",
+          "source": "server/app/Http/Controllers/PrivacyConsentController.php:16"
+        },
+        {
+          "id": "uc20.3",
+          "name": "Generate Text with Claude or Groq",
+          "source": "server/app/Services/GroqResponsesService.php:102"
+        },
+        {
+          "id": "uc20.4",
+          "name": "Attach File to Question",
+          "source": "server/app/Services/Ai/AskAiAttachments.php:31"
+        },
+        {
+          "id": "uc20.5",
+          "name": "Propose Action",
+          "source": "server/app/Services/Ai/AskAiActions.php:648"
+        },
+        {
+          "id": "uc20.6",
+          "name": "Confirm Proposed Action",
+          "source": "server/app/Http/Controllers/AskAiActionController.php:24"
+        },
+        {
+          "id": "uc20.7",
+          "name": "Cancel Proposed Action",
+          "source": "server/app/Http/Controllers/AskAiActionController.php:67"
+        },
+        {
+          "id": "uc20.8",
+          "name": "View Conversation History",
+          "source": "server/app/Http/Controllers/AskAiController.php:155"
+        },
+        {
+          "id": "uc20.9",
+          "name": "Record Output Outcome",
+          "source": "server/app/Http/Controllers/AiOutputOutcomeController.php:17"
+        }
+      ],
+      "relations": [
+        {
+          "from": "uc20.1",
+          "to": "uc20.2",
+          "type": "include"
+        },
+        {
+          "from": "uc20.1",
+          "to": "uc20.3",
+          "type": "include"
+        },
+        {
+          "from": "uc20.4",
+          "to": "uc20.1",
+          "type": "extend"
+        },
+        {
+          "from": "uc20.5",
+          "to": "uc20.1",
+          "type": "extend"
+        },
+        {
+          "from": "uc20.7",
+          "to": "uc20.6",
+          "type": "extend"
+        }
+      ],
+      "actors_left": [
+        "All Users"
+      ],
+      "actors_right": [],
+      "links": [
+        [
+          "All Users",
+          "uc20.1"
+        ],
+        [
+          "All Users",
+          "uc20.6"
+        ],
+        [
+          "All Users",
+          "uc20.8"
+        ],
+        [
+          "All Users",
+          "uc20.9"
+        ]
+      ],
+      "actor_notes": {
+        "All Users": "Students, SBO Officers, Organization Admins, Department Heads, and SAO"
+      }
+    }
+  ]
+}

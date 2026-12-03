@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="932" height="662" viewBox="0 0 931.5 662.0">
+<rect width="100%" height="100%" fill="#fff"/>
+<rect x="201.5" y="14.0" width="712.0" height="634.0" rx="10.8" fill="#fff" stroke="#1D4066" stroke-width="4.10"/>
+<text x="557.5" y="38.0" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="18.5" font-weight="bold" fill="#000000" text-anchor="middle" dominant-baseline="central">Login Account</text>
+<line x1="97.8" y1="445.2" x2="227.5" y2="243.8" stroke="#384048" stroke-width="1.51"/>
+<line x1="97.8" y1="445.2" x2="227.5" y2="507.0" stroke="#384048" stroke-width="1.51"/>
+<line x1="97.8" y1="445.2" x2="227.5" y2="585.0" stroke="#384048" stroke-width="1.51"/>
+<line x1="358.3" y1="218.8" x2="508.8" y2="141.9" stroke="#384048" stroke-width="2.05" stroke-dasharray="9.9 5.6"/>
+<polygon points="508.8,141.9 501.0,151.3 496.6,142.8" fill="#384048"/>
+<line x1="484.8" y1="209.3" x2="382.3" y2="229.4" stroke="#384048" stroke-width="2.05" stroke-dasharray="9.9 5.6"/>
+<polygon points="382.3,229.4 392.4,222.6 394.2,231.9" fill="#384048"/>
+<line x1="479.3" y1="263.8" x2="387.8" y2="253.0" stroke="#384048" stroke-width="2.05" stroke-dasharray="9.9 5.6"/>
+<polygon points="387.8,253.0 399.5,249.6 398.4,259.0" fill="#384048"/>
+<line x1="513.3" y1="363.9" x2="353.8" y2="269.8" stroke="#384048" stroke-width="2.05" stroke-dasharray="9.9 5.6"/>
+<polygon points="353.8,269.8 365.9,271.5 361.0,279.6" fill="#384048"/>
+<line x1="633.3" y1="378.1" x2="729.8" y2="362.9" stroke="#384048" stroke-width="2.05" stroke-dasharray="9.9 5.6"/>
+<polygon points="729.8,362.9 719.5,369.3 718.0,360.0" fill="#384048"/>
+<line x1="633.3" y1="401.9" x2="729.8" y2="417.1" stroke="#384048" stroke-width="2.05" stroke-dasharray="9.9 5.6"/>
+<polygon points="729.8,417.1 718.0,420.0 719.5,410.7" fill="#384048"/>
+<line x1="391.5" y1="507.0" x2="475.5" y2="507.0" stroke="#384048" stroke-width="2.05" stroke-dasharray="9.9 5.6"/>
+<polygon points="475.5,507.0 464.3,511.7 464.3,502.3" fill="#384048"/>
+<line x1="639.5" y1="195.0" x2="723.5" y2="195.0" stroke="#384048" stroke-width="2.05" stroke-dasharray="9.9 5.6"/>
+<polygon points="723.5,195.0 712.3,199.7 712.3,190.3" fill="#384048"/>
+<ellipse cx="557.5" cy="117.0" rx="82.0" ry="31.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.91"/>
+<text x="557.5" y="117.0" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Validate Credentials</text>
+<ellipse cx="805.5" cy="195.0" rx="82.0" ry="31.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.91"/>
+<text x="805.5" y="186.8" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Look Up</text>
+<text x="805.5" y="203.2" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">School Record</text>
+<ellipse cx="557.5" cy="195.0" rx="82.0" ry="31.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.91"/>
+<text x="557.5" y="186.8" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Sign Up with</text>
+<text x="557.5" y="203.2" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">School Record</text>
+<ellipse cx="557.5" cy="273.0" rx="82.0" ry="31.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.91"/>
+<text x="557.5" y="264.8" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Accept</text>
+<text x="557.5" y="281.2" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Invitation Link</text>
+<ellipse cx="805.5" cy="351.0" rx="82.0" ry="31.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.91"/>
+<text x="805.5" y="351.0" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Send Reset Link</text>
+<ellipse cx="805.5" cy="429.0" rx="82.0" ry="31.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.91"/>
+<text x="805.5" y="429.0" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Reset Password</text>
+<ellipse cx="557.5" cy="390.0" rx="82.0" ry="31.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.91"/>
+<text x="557.5" y="390.0" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Recover Account</text>
+<ellipse cx="309.5" cy="243.8" rx="82.0" ry="31.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.91"/>
+<text x="309.5" y="235.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Enter Login</text>
+<text x="309.5" y="252.0" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Credentials</text>
+<ellipse cx="557.5" cy="507.0" rx="82.0" ry="31.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.91"/>
+<text x="557.5" y="507.0" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Load Dashboard Data</text>
+<ellipse cx="309.5" cy="507.0" rx="82.0" ry="31.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.91"/>
+<text x="309.5" y="498.8" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Access Role-Based</text>
+<text x="309.5" y="515.2" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Dashboard</text>
+<ellipse cx="309.5" cy="585.0" rx="82.0" ry="31.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.91"/>
+<text x="309.5" y="585.0" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Sign Out</text>
+<text x="421.0" y="155.9" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="11.5" fill="#384048" text-anchor="middle" dominant-baseline="central">&lt;&lt;<tspan font-weight="bold">includes</tspan>&gt;&gt;</text>
+<text x="436.9" y="236.3" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="11.5" fill="#384048" text-anchor="middle" dominant-baseline="central">&lt;&lt;<tspan font-weight="bold">extends</tspan>&gt;&gt;</text>
+<text x="431.8" y="272.8" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="11.5" fill="#384048" text-anchor="middle" dominant-baseline="central">&lt;&lt;<tspan font-weight="bold">extends</tspan>&gt;&gt;</text>
+<text x="419.1" y="341.3" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="11.5" fill="#384048" text-anchor="middle" dominant-baseline="central">&lt;&lt;<tspan font-weight="bold">extends</tspan>&gt;&gt;</text>
+<text x="679.0" y="354.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="11.5" fill="#384048" text-anchor="middle" dominant-baseline="central">&lt;&lt;<tspan font-weight="bold">includes</tspan>&gt;&gt;</text>
+<text x="684.1" y="393.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="11.5" fill="#384048" text-anchor="middle" dominant-baseline="central">&lt;&lt;<tspan font-weight="bold">includes</tspan>&gt;&gt;</text>
+<text x="433.5" y="496.9" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="11.5" fill="#384048" text-anchor="middle" dominant-baseline="central">&lt;&lt;<tspan font-weight="bold">includes</tspan>&gt;&gt;</text>
+<text x="681.5" y="184.9" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="11.5" fill="#384048" text-anchor="middle" dominant-baseline="central">&lt;&lt;<tspan font-weight="bold">includes</tspan>&gt;&gt;</text>
+<g stroke="#384048" stroke-width="3.23" stroke-linecap="round" fill="none">
+<circle cx="74.8" cy="424.2" r="11.5" fill="#fff"/>
+<line x1="74.8" y1="435.8" x2="74.8" y2="465.1"/>
+<line x1="51.8" y1="445.2" x2="97.8" y2="445.2"/>
+<line x1="74.8" y1="465.1" x2="51.2" y2="499.1"/>
+<line x1="74.8" y1="465.1" x2="98.4" y2="499.1"/>
+</g>
+<text x="74.8" y="514.1" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">All Users</text>
+<text x="74.8" y="530.4" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">(Students, SBO</text>
+<text x="74.8" y="546.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Officers, Organization</text>
+<text x="74.8" y="562.8" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Admins, Department</text>
+<text x="74.8" y="578.9" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Heads, and SAO)</text>
+</svg>

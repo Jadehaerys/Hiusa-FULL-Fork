@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="674" height="818" viewBox="0 0 673.7 818.0">
+<rect width="100%" height="100%" fill="#fff"/>
+<rect x="191.7" y="14.0" width="464.0" height="790.0" rx="7.8" fill="#fff" stroke="#1D4066" stroke-width="2.96"/>
+<text x="423.7" y="38.0" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="18.5" font-weight="bold" fill="#000000" text-anchor="middle" dominant-baseline="central">Manage Merchandise Orders</text>
+<line x1="92.9" y1="259.1" x2="217.7" y2="195.0" stroke="#384048" stroke-width="1.09"/>
+<line x1="92.9" y1="259.1" x2="217.7" y2="351.0" stroke="#384048" stroke-width="1.09"/>
+<line x1="92.9" y1="399.5" x2="217.7" y2="195.0" stroke="#384048" stroke-width="1.09"/>
+<line x1="92.9" y1="399.5" x2="217.7" y2="351.0" stroke="#384048" stroke-width="1.09"/>
+<line x1="92.9" y1="399.5" x2="217.7" y2="429.0" stroke="#384048" stroke-width="1.09"/>
+<line x1="92.9" y1="399.5" x2="217.7" y2="507.0" stroke="#384048" stroke-width="1.09"/>
+<line x1="92.9" y1="399.5" x2="217.7" y2="585.0" stroke="#384048" stroke-width="1.09"/>
+<line x1="92.9" y1="523.7" x2="217.7" y2="195.0" stroke="#384048" stroke-width="1.09"/>
+<line x1="92.9" y1="523.7" x2="217.7" y2="351.0" stroke="#384048" stroke-width="1.09"/>
+<line x1="92.9" y1="523.7" x2="217.7" y2="429.0" stroke="#384048" stroke-width="1.09"/>
+<line x1="92.9" y1="523.7" x2="217.7" y2="507.0" stroke="#384048" stroke-width="1.09"/>
+<line x1="92.9" y1="523.7" x2="217.7" y2="585.0" stroke="#384048" stroke-width="1.09"/>
+<line x1="92.9" y1="523.7" x2="217.7" y2="663.0" stroke="#384048" stroke-width="1.09"/>
+<line x1="92.9" y1="523.7" x2="217.7" y2="741.0" stroke="#384048" stroke-width="1.09"/>
+<line x1="362.8" y1="175.2" x2="484.7" y2="136.8" stroke="#384048" stroke-width="1.48" stroke-dasharray="7.2 4.1"/>
+<polygon points="484.7,136.8 478.0,142.5 475.9,136.0" fill="#384048"/>
+<line x1="465.7" y1="195.0" x2="381.7" y2="195.0" stroke="#384048" stroke-width="1.48" stroke-dasharray="7.2 4.1"/>
+<polygon points="381.7,195.0 389.8,191.6 389.8,198.4" fill="#384048"/>
+<line x1="484.7" y1="253.2" x2="362.8" y2="214.8" stroke="#384048" stroke-width="1.48" stroke-dasharray="7.2 4.1"/>
+<polygon points="362.8,214.8 371.5,214.0 369.5,220.5" fill="#384048"/>
+<line x1="381.7" y1="507.0" x2="465.7" y2="507.0" stroke="#384048" stroke-width="1.48" stroke-dasharray="7.2 4.1"/>
+<polygon points="465.7,507.0 457.6,510.4 457.6,503.6" fill="#384048"/>
+<ellipse cx="547.7" cy="117.0" rx="82.0" ry="31.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.11"/>
+<text x="547.7" y="117.0" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Check Stock</text>
+<ellipse cx="547.7" cy="195.0" rx="82.0" ry="31.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.11"/>
+<text x="547.7" y="195.0" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Submit GCash Proof</text>
+<ellipse cx="547.7" cy="273.0" rx="82.0" ry="31.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.11"/>
+<text x="547.7" y="273.0" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Cancel Order</text>
+<ellipse cx="299.7" cy="195.0" rx="82.0" ry="31.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.11"/>
+<text x="299.7" y="195.0" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Place Order</text>
+<ellipse cx="299.7" cy="351.0" rx="82.0" ry="31.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.11"/>
+<text x="299.7" y="351.0" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Track Order</text>
+<ellipse cx="299.7" cy="429.0" rx="82.0" ry="31.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.11"/>
+<text x="299.7" y="420.8" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Verify Payment</text>
+<text x="299.7" y="437.2" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">and Update Order</text>
+<ellipse cx="547.7" cy="507.0" rx="82.0" ry="31.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.11"/>
+<text x="547.7" y="507.0" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Verify Token</text>
+<ellipse cx="299.7" cy="507.0" rx="82.0" ry="31.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.11"/>
+<text x="299.7" y="498.8" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Claim Order</text>
+<text x="299.7" y="515.2" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">by Token</text>
+<ellipse cx="299.7" cy="585.0" rx="82.0" ry="31.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.11"/>
+<text x="299.7" y="576.8" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">View Order</text>
+<text x="299.7" y="593.2" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Analytics and Export</text>
+<ellipse cx="299.7" cy="663.0" rx="82.0" ry="31.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.11"/>
+<text x="299.7" y="654.8" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Manage Items</text>
+<text x="299.7" y="671.2" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">and Stock</text>
+<ellipse cx="299.7" cy="741.0" rx="82.0" ry="31.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.11"/>
+<text x="299.7" y="732.8" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Set GCash</text>
+<text x="299.7" y="749.2" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Payment Details</text>
+<text x="417.2" y="135.3" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="11.5" fill="#384048" text-anchor="middle" dominant-baseline="central">&lt;&lt;<tspan font-weight="bold">includes</tspan>&gt;&gt;</text>
+<text x="423.7" y="205.1" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="11.5" fill="#384048" text-anchor="middle" dominant-baseline="central">&lt;&lt;<tspan font-weight="bold">extends</tspan>&gt;&gt;</text>
+<text x="417.4" y="254.2" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="11.5" fill="#384048" text-anchor="middle" dominant-baseline="central">&lt;&lt;<tspan font-weight="bold">extends</tspan>&gt;&gt;</text>
+<text x="423.7" y="496.9" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="11.5" fill="#384048" text-anchor="middle" dominant-baseline="central">&lt;&lt;<tspan font-weight="bold">includes</tspan>&gt;&gt;</text>
+<g stroke="#384048" stroke-width="2.34" stroke-linecap="round" fill="none">
+<circle cx="69.9" cy="238.1" r="11.5" fill="#fff"/>
+<line x1="69.9" y1="249.6" x2="69.9" y2="278.9"/>
+<line x1="46.9" y1="259.1" x2="92.9" y2="259.1"/>
+<line x1="69.9" y1="278.9" x2="46.3" y2="312.9"/>
+<line x1="69.9" y1="278.9" x2="93.5" y2="312.9"/>
+</g>
+<text x="69.9" y="328.0" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Student</text>
+<g stroke="#384048" stroke-width="2.34" stroke-linecap="round" fill="none">
+<circle cx="69.9" cy="378.5" r="11.5" fill="#fff"/>
+<line x1="69.9" y1="390.0" x2="69.9" y2="419.3"/>
+<line x1="46.9" y1="399.5" x2="92.9" y2="399.5"/>
+<line x1="69.9" y1="419.3" x2="46.3" y2="453.3"/>
+<line x1="69.9" y1="419.3" x2="93.5" y2="453.3"/>
+</g>
+<text x="69.9" y="468.4" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">SBO Officer</text>
+<g stroke="#384048" stroke-width="2.34" stroke-linecap="round" fill="none">
+<circle cx="69.9" cy="502.7" r="11.5" fill="#fff"/>
+<line x1="69.9" y1="514.2" x2="69.9" y2="543.5"/>
+<line x1="46.9" y1="523.7" x2="92.9" y2="523.7"/>
+<line x1="69.9" y1="543.5" x2="46.3" y2="577.5"/>
+<line x1="69.9" y1="543.5" x2="93.5" y2="577.5"/>
+</g>
+<text x="69.9" y="592.6" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Organization Admin</text>
+</svg>

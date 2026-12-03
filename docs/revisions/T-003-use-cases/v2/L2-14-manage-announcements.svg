@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="958" height="585" viewBox="0 0 957.7 585.0">
+<rect width="100%" height="100%" fill="#fff"/>
+<rect x="191.7" y="14.0" width="748.0" height="556.0" rx="11.1" fill="#fff" stroke="#1D4066" stroke-width="4.21"/>
+<text x="565.7" y="38.0" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="18.5" font-weight="bold" fill="#000000" text-anchor="middle" dominant-baseline="central">Manage Announcements</text>
+<line x1="92.9" y1="119.2" x2="217.7" y2="117.0" stroke="#384048" stroke-width="1.55"/>
+<line x1="92.9" y1="119.2" x2="217.7" y2="195.0" stroke="#384048" stroke-width="1.55"/>
+<line x1="92.9" y1="119.2" x2="217.7" y2="273.0" stroke="#384048" stroke-width="1.55"/>
+<line x1="92.9" y1="367.6" x2="217.7" y2="117.0" stroke="#384048" stroke-width="1.55"/>
+<line x1="92.9" y1="367.6" x2="217.7" y2="195.0" stroke="#384048" stroke-width="1.55"/>
+<line x1="92.9" y1="367.6" x2="217.7" y2="351.0" stroke="#384048" stroke-width="1.55"/>
+<line x1="92.9" y1="367.6" x2="217.7" y2="429.0" stroke="#384048" stroke-width="1.55"/>
+<line x1="92.9" y1="243.4" x2="217.7" y2="117.0" stroke="#384048" stroke-width="1.55"/>
+<line x1="92.9" y1="243.4" x2="217.7" y2="195.0" stroke="#384048" stroke-width="1.55"/>
+<line x1="92.9" y1="243.4" x2="217.7" y2="429.0" stroke="#384048" stroke-width="1.55"/>
+<line x1="92.9" y1="491.8" x2="217.7" y2="507.0" stroke="#384048" stroke-width="1.55"/>
+<line x1="477.7" y1="117.0" x2="393.7" y2="117.0" stroke="#384048" stroke-width="2.11" stroke-dasharray="10.2 5.8"/>
+<polygon points="393.7,117.0 405.3,112.1 405.3,121.9" fill="#384048"/>
+<line x1="653.7" y1="117.0" x2="737.7" y2="117.0" stroke="#384048" stroke-width="2.11" stroke-dasharray="10.2 5.8"/>
+<polygon points="737.7,117.0 726.2,121.9 726.2,112.1" fill="#384048"/>
+<line x1="477.7" y1="507.0" x2="393.7" y2="507.0" stroke="#384048" stroke-width="2.11" stroke-dasharray="10.2 5.8"/>
+<polygon points="393.7,507.0 405.3,502.1 405.3,511.9" fill="#384048"/>
+<ellipse cx="825.7" cy="117.0" rx="88.0" ry="31.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.99"/>
+<text x="825.7" y="117.0" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Check Daily Quota</text>
+<ellipse cx="565.7" cy="117.0" rx="88.0" ry="31.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.99"/>
+<text x="565.7" y="117.0" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Generate AI Draft</text>
+<ellipse cx="305.7" cy="117.0" rx="88.0" ry="31.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.99"/>
+<text x="305.7" y="117.0" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Write Announcement</text>
+<ellipse cx="305.7" cy="195.0" rx="88.0" ry="31.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.99"/>
+<text x="305.7" y="186.8" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Edit or Delete</text>
+<text x="305.7" y="203.2" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Announcement</text>
+<ellipse cx="305.7" cy="273.0" rx="88.0" ry="31.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.99"/>
+<text x="305.7" y="264.8" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Submit Announcement</text>
+<text x="305.7" y="281.2" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">for Approval</text>
+<ellipse cx="305.7" cy="351.0" rx="88.0" ry="31.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.99"/>
+<text x="305.7" y="342.8" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Approve and Publish</text>
+<text x="305.7" y="359.2" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Announcement</text>
+<ellipse cx="305.7" cy="429.0" rx="88.0" ry="31.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.99"/>
+<text x="305.7" y="429.0" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Publish Announcement</text>
+<ellipse cx="565.7" cy="507.0" rx="88.0" ry="31.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.99"/>
+<text x="565.7" y="498.8" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Schedule Official</text>
+<text x="565.7" y="515.2" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Announcement</text>
+<ellipse cx="305.7" cy="507.0" rx="88.0" ry="31.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.99"/>
+<text x="305.7" y="498.8" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Publish Official</text>
+<text x="305.7" y="515.2" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Announcement</text>
+<text x="435.7" y="127.1" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="11.5" fill="#384048" text-anchor="middle" dominant-baseline="central">&lt;&lt;<tspan font-weight="bold">extends</tspan>&gt;&gt;</text>
+<text x="695.7" y="106.9" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="11.5" fill="#384048" text-anchor="middle" dominant-baseline="central">&lt;&lt;<tspan font-weight="bold">includes</tspan>&gt;&gt;</text>
+<text x="435.7" y="517.1" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="11.5" fill="#384048" text-anchor="middle" dominant-baseline="central">&lt;&lt;<tspan font-weight="bold">extends</tspan>&gt;&gt;</text>
+<g stroke="#384048" stroke-width="3.33" stroke-linecap="round" fill="none">
+<circle cx="69.9" cy="98.2" r="11.5" fill="#fff"/>
+<line x1="69.9" y1="109.7" x2="69.9" y2="139.0"/>
+<line x1="46.9" y1="119.2" x2="92.9" y2="119.2"/>
+<line x1="69.9" y1="139.0" x2="46.3" y2="173.0"/>
+<line x1="69.9" y1="139.0" x2="93.5" y2="173.0"/>
+</g>
+<text x="69.9" y="188.1" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">SBO Officer</text>
+<g stroke="#384048" stroke-width="3.33" stroke-linecap="round" fill="none">
+<circle cx="69.9" cy="222.4" r="11.5" fill="#fff"/>
+<line x1="69.9" y1="233.9" x2="69.9" y2="263.2"/>
+<line x1="46.9" y1="243.4" x2="92.9" y2="243.4"/>
+<line x1="69.9" y1="263.2" x2="46.3" y2="297.2"/>
+<line x1="69.9" y1="263.2" x2="93.5" y2="297.2"/>
+</g>
+<text x="69.9" y="312.3" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Department Head</text>
+<g stroke="#384048" stroke-width="3.33" stroke-linecap="round" fill="none">
+<circle cx="69.9" cy="346.6" r="11.5" fill="#fff"/>
+<line x1="69.9" y1="358.1" x2="69.9" y2="387.4"/>
+<line x1="46.9" y1="367.6" x2="92.9" y2="367.6"/>
+<line x1="69.9" y1="387.4" x2="46.3" y2="421.4"/>
+<line x1="69.9" y1="387.4" x2="93.5" y2="421.4"/>
+</g>
+<text x="69.9" y="436.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Organization Admin</text>
+<g stroke="#384048" stroke-width="3.33" stroke-linecap="round" fill="none">
+<circle cx="69.9" cy="470.8" r="11.5" fill="#fff"/>
+<line x1="69.9" y1="482.3" x2="69.9" y2="511.6"/>
+<line x1="46.9" y1="491.8" x2="92.9" y2="491.8"/>
+<line x1="69.9" y1="511.6" x2="46.3" y2="545.6"/>
+<line x1="69.9" y1="511.6" x2="93.5" y2="545.6"/>
+</g>
+<text x="69.9" y="560.7" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="13.5" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">SAO</text>
+</svg>

@@ -1,0 +1,32 @@
+| Field | Description |
+|---|---|
+| Use Case Name | Manage Budgets |
+| Purpose | To enable the Treasurer and Organization Admin to propose, submit and monitor budgets, and Department Heads to approve or return them. |
+| Triggering Actor | Treasurer, Organization Admin, Department Head |
+| Brief Description | The Treasurer and Organization Admin create a budget after previewing the recommended allocation, and the Organization Admin submits it to the Department Head, who approves it or returns it with remarks. For an approved budget they request advice with a safe spending limit, forecast income and expenses, and view how accurate the earlier forecasts were. |
+| Precondition | The user is logged into the system with finance access for the organization or the college. |
+| Post-condition | Budgets are created, submitted and decided as specified, and the advice and forecasts are stored and displayed. |
+
+Steps
+
+| USER/S | SYSTEM |
+|---|---|
+| 1. The Treasurer or Organization Admin enters the budget title, allocated amount, warning threshold and, optionally, the event, and reviews the recommended allocation before saving the budget. (Create Budget) | 1.1. Displays the recommended allocation for the entered amount without saving anything. (Preview Budget Allocation)<br>1.2. Validates the budget and stores it as a draft when the Treasurer creates it, or sends it for approval when the Organization Admin creates it. |
+| 2. The Organization Admin submits a draft or returned budget for approval. (Submit Budget) | 2.1. Refuses a budget that is not a draft or returned, and refreshes its allocation advice.<br>2.2. Sets the budget as pending and requests the approval of the Department Head. (Request Department Head Approval) |
+| 3. The Department Head reviews the budget and approves it or returns it with remarks. (Approve or Return Budget) | 3.1. Requires remarks for a return.<br>3.2. Sets the budget as approved or returned and notifies the requester. |
+| 4. The Treasurer or Organization Admin selects an approved budget and requests advice. (Get Budget Advice) | 4.1. Refuses advice for a budget that is not approved, then calculates the safe spending limit, recommended allocation and overspending risk from the remaining balance and the current forecast, or from the balance alone if there is no forecast. (Calculate Safe Spending Limit)<br>4.2. Words the advice with an AI language model and displays it, or keeps the rule-based text if no model answers or the wording changes a figure. (Explain Advice with AI) |
+| 5. The Treasurer or Organization Admin requests a forecast of income and expenses. (Forecast Income and Expenses) | 5.1. Reads the recorded transactions of up to the last 12 months, leaves out the current month, and projects next month's income, expenses and balance from their trend. (Compute Forecast)<br>5.2. Stores the forecast with its safe spending limit and risk, and displays it with a summary worded by an AI language model, or a rule-based text if none is available. |
+| 6. (Optional) The Treasurer, Organization Admin or Department Head opens the forecast accuracy page. (View Forecast Accuracy) | 6.1. Displays each saved forecast beside what actually happened, with a backtest of the method, for every organization the user may read. |
+
+<!-- SOURCES
+Behaviour resolved against the code on 3 December 2026. Paths are relative to C:/BSIT/React/Hiusa-FULL. Reused wording: the steps for budget preview, submission, approval, advice and forecast of old L2-2 (D:/Claude/scratch/hiusa-t027/L2-2.detailed.md, old steps 12 to 16). Detail dropped as developer level: amount limits, the forecast API fallbacks, stored model details, audit rows.
+Precondition: server/routes/api.php:310-316 (budget routes: roles ADMIN, SBO_OFFICER with finance.writer for writes, DEPARTMENT_HEAD for reading), :350-352 (forecast routes).
+Step 1: server/app/Http/Controllers/BudgetController.php:68-80 (allocation preview, nothing saved), :84-90 (validation of title, allocated amount, warning threshold, event, semester), :96 (draft for an SBO Officer), :100-109 (allocation advice stored, status draft or submitted), :111-119 (an approval request is created at once when the budget is not a draft), :533-536 (pending_department_head).
+Step 1 oval Preview Budget Allocation: server/app/Http/Controllers/BudgetController.php:68-80.
+Step 2: server/app/Http/Controllers/BudgetController.php:227-228 (only a draft or returned budget, message "Only a draft or a returned budget can be submitted."), :232-234 (allocation advice refreshed), :236-247 (approval request created for the role in config/approvals.php or restarted at the Department Head), server/routes/api.php:314 (role ADMIN). Oval Request Department Head Approval: server/app/Http/Controllers/BudgetController.php:236-246 and server/config/approvals.php:6 (budget routed to DEPARTMENT_HEAD).
+Step 3: server/app/Http/Controllers/ApprovalRequestController.php:211-214 (remarks required when rejected), :267-285 (decision stored, approval or rejection applied, requester notified), :485-520 (approveBudget sets submission_status approved when budget_final is null, server/config/approvals.php:17), :700-702 (rejection returns the budget).
+Step 4: server/app/Http/Controllers/BudgetController.php:313-315 (advice only once approved), :317-319 (current forecast or balance alone), :335-340 (advice from the advice service, rule based fallback), :375-381 (limit, allocation and risk stored); rules server/app/Services/BudgetAdviceRules.php:25-64 (available amount, safe limit at 0.8 of it, recommended allocation, risk).
+Step 4 oval Explain Advice with AI: server/app/Http/Controllers/BudgetController.php:355-373 (wording generated inside the advice request; dropped when a figure changes, rule text stands).
+Step 5: server/app/Http/Controllers/FinancialForecastController.php:81-95 (12 months by default, next month as the target, current month left out), :97 and :105 (confidence note: the current unfinished month is left out of the trend), :133-141 (advice and summary), :163-199 (forecast stored with the safe spending limit and risk); server/app/Services/Finance/ForecastModel.php:93-107 (ordinary least squares trend for income and expense). Oval Compute Forecast: the same lines.
+Step 6: server/app/Http/Controllers/FinancialForecastController.php:46-63 (accuracy: saved forecasts against the actual months and a backtest per readable organization), server/routes/api.php:351 (roles ADMIN, SBO_OFFICER, DEPARTMENT_HEAD).
+-->

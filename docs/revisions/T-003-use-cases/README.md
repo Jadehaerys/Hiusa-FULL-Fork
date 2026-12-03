@@ -1,5 +1,7 @@
 # T-003: Level 1 and Level 2 use case diagrams
 
+Superseded on 3 December 2026 by the set in `v2/`: the main diagram (Figure 20) with 20 verb-first use cases and 20 System Use Case Models (Figures 21 to 40), each followed by a description, built to `docs/revisions/PROFICIENCY-REFERENCE.md` (sections 6 and 7). The design is `v2/design.md`, the text is `v2/descriptions.md`, the renderer is `v2/draw_v2.py`. The nine-module set below is kept as the previous version.
+
 Panel 1 comment: "modify the use case. Use level 1 and level 2 use case." The panel also found the paper had too many pages, and the research group found the first redraw (27 diagrams) "more complicated" than their earlier figures.
 
 This set replaces about 49 old figures (old Figures 20 to 68 of the PAIRFECT list) with 10: one Level 1 diagram (Figure 20) and nine Level 2 diagrams (Figures 21 to 29), exactly one per module. That answers the panel's page-count concern. Each Level 2 diagram is sized for about half a portrait page so the written use case description can sit under it; the Level 1 diagram takes one page.

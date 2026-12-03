@@ -9,7 +9,7 @@ Panel 1 (29 November 2026): "improve the dashboard for each users, reflect the i
 | Change | Chapter III (design) | Chapter IV (results) |
 |---|---|---|
 | A. Role dashboards | Analysis-Design Phase, Storyboard, "Dashboard and Ask AI Module", Screens 8 to 12 (SAO, Admin, Department Head, Officer, Student), Figures 76 to 80, printed pages 247 to 258 | "Top/Key Features of the Proposed System", discussion on pages 671 to 673 (the Objective 3 results in the T-011 outline, section 5), after the officer and student paragraphs |
-| B. Budget allocation on the proposal | Analysis-Design Phase, AI System Architecture, financial forecasting paragraph, pages 86 to 87; Storyboard, Finance Module, Screen 34 "Budget Allocation", Figure 102, pages 305 to 307; the use case Figure 22: Level 2 (Finance), step 4 (owned by T-003, see 3.4) | Same Objective 3 discussion, after the paragraph on role dashboards |
+| B. Budget allocation on the proposal | Analysis-Design Phase, AI System Architecture, financial forecasting paragraph, pages 86 to 87; Storyboard, Finance Module, Screen 34 "Budget Allocation", Figure 102, pages 305 to 307; the use case Figure 26: System Use Case Model - Manage Budgets, step 1 (owned by T-003, see 3.4) | Same Objective 3 discussion, after the paragraph on role dashboards |
 | C. Predicted versus actual forecasting | Storyboard, Finance Module, Screen 35 "Financial Insights", Figure 103, pages 307 to 308; AI System Architecture, page 87 | "Mechanism or Techniques of the Proposed System" (Objective 2 results), in the new engineering-verification subsection on the forecast hold-out benchmark (T-011 section 4.2, Table 118), as the paragraph that follows the table |
 
 Why the split. A dashboard and a budget form are features that were defined and developed (Objective 3). The forecast and its accuracy are a mechanism (Objective 2), and the on-screen display uses the same rolling hold-out as the benchmark in Table 118, so it sits beside that table. The dashboard figures are in Chapter III because the paper already shows one figure per role dashboard there (Figures 76 to 80); those figures show the earlier screens and should be replaced.
@@ -21,7 +21,7 @@ Page numbers for Figures 102 and 103: the List of Figures prints 330 and 334, bu
 ### 2.1 Where it goes
 
 - Chapter III, Storyboard (page 233 on), Module "Dashboard and Ask AI Module". Replace the Description paragraph of Screens 8 to 12 with the five paragraphs below, replace the images of Figures 76 to 80 (pages 247, 250, 253, 255 and 257), and rebuild the ITEMS tables and Logic lists that follow each figure from the new screens (they list the old tiles, for example "Registered, Active and Inactive" for the SAO and "Organization indicators" for the Admin).
-- Chapter III, use case Figure 21: Level 2 (Members and Organizations): add one sentence at the end of the Brief Description, text in 2.3. T-003 holds the same edit in its use case descriptions.
+- Chapter III, use case Figure 21: System Use Case Model - Login Account: add one sentence at the end of the Brief Description, text in 2.3. T-003 holds the same edit in its use case descriptions.
 - Chapter IV, "Top/Key Features of the Proposed System", discussion on pages 671 to 673: add the paragraph in 2.4.
 
 ### 2.2 Paste-ready text for Screens 8 to 12 (replaces each Description)
@@ -36,7 +36,7 @@ Page numbers for Figures 102 and 103: the List of Figures prints 330 and 334, bu
 
 **Screen 12, Student Dashboard (replaces the description on pages 257 to 258).** This screen is the landing page of a student. It shows Fees owed and Fees paid from the student's statement of account, an Election card that names the open election, says when voting closes and offers Cast vote while the student is able to vote, Your orders for merchandise orders, and From your organization, which lists the next events and the latest announcements with links to the activity calendar and to all announcements. Each block that cannot be loaded shows its own message and a retry button.
 
-### 2.3 Sentence for the Brief Description of Figure 21: Level 2 (Members and Organizations)
+### 2.3 Sentence for the Brief Description of Figure 21: System Use Case Model - Login Account
 
 Add at the end of the Brief Description: "Each dashboard opens with the figures and the waiting work that belong to the role, so that the SAO sees review queues, the Department Head sees approvals, the Admin and finance officers see money, the other officers see their own tasks and events, and the student sees fees, voting and orders."
 
@@ -74,7 +74,7 @@ The screens show the seeded demonstration accounts of a local copy of the build 
 
 - Chapter III, AI System Architecture, financial forecasting paragraph, pages 86 to 87: replace the sentence that begins "The Admin then requests a budget risk advisory" with the text in 3.2.
 - Chapter III, Storyboard, Finance Module, Screen 34 "Budget Allocation" (page 305, Figure 102, Logic on pages 306 to 307): replace the Description with 3.3 and add the new Logic steps and the new figures in 3.6. The existing Logic steps 4 and 5 (Get advice on an approved budget) stay, because that action still exists for approved budgets.
-- Chapter III, use case Figure 22: Level 2 (Finance), which replaces "Generate Financial Forecasts and Budget Advice": step 4 shows the recommended allocation before a budget is created. T-003 owns the use cases; the edit is to step 4.1, text in 3.4.
+- Chapter III, use case Figure 26: System Use Case Model - Manage Budgets, which covers the old use case "Generate Financial Forecasts and Budget Advice": step 1 shows the recommended allocation before a budget is created. T-003 owns the use cases; the edit is to step 1.1, text in 3.4.
 - Chapter IV, "Top/Key Features of the Proposed System", after the paragraph on role dashboards: paragraph in 3.5.
 
 ### 3.2 Replacement sentence for AI System Architecture (pages 86 to 87)
@@ -94,9 +94,9 @@ New Logic steps for Screen 34 (insert before the existing step 4):
 3. When the amount is above the recommendation, the panel shows how far above; when the recommendation is zero, Use recommended amount is switched off.
 4. Submit for approval saves the budget together with the recommendation that applied at that moment, so that the Department Head later sees what was proposed, what was recommended and the difference, even if the ledger changes afterward.
 
-### 3.4 Step 4.1 of Figure 22: Level 2 (Finance) (T-003 seam)
+### 3.4 Step 1.1 of Figure 26: System Use Case Model - Manage Budgets (T-003 seam)
 
-Step 4 of the Finance description already reads "The Treasurer or Organization Admin previews the allocation and creates a budget, and the Organization Admin submits it". Replace step 4.1, "Displays the recommended allocation.", with: "4.1 Displays the recommended allocation, the safe spending limit and the reserve, calculated from the current forecast, the free money in the ledger and the budgets already waiting for approval, and shows how far the amount is above the recommendation, if it is." Steps 4.2 and 4.3 and the numbering of the later steps do not change.
+Step 1 of the Manage Budgets description already reads "The Treasurer or Organization Admin enters the budget title, allocated amount, warning threshold and, optionally, the event, and reviews the recommended allocation before saving the budget. (Create Budget)". Replace step 1.1, "Displays the recommended allocation for the entered amount without saving anything. (Preview Budget Allocation)", with: "1.1. Displays the recommended allocation, the safe spending limit and the reserve, calculated from the current forecast, the free money in the ledger and the budgets already waiting for approval, and shows how far the amount is above the recommendation, if it is. (Preview Budget Allocation)" Step 1.2 and the numbering of the later steps do not change.
 
 ### 3.5 Paste-ready paragraph for Chapter IV (Objective 3)
 
