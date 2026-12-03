@@ -1,0 +1,91 @@
+% HIUSA AI system architecture, redrawn as vector from the project paper's Figure 19.
+% Needs: tikz with libraries positioning, fit, arrows.meta, calc, backgrounds (loaded by each master file).
+% Facts that differ from the paper's Figure 19, checked in the server code: the forecast fits the last 12 months
+% by default (FinancialForecastController::generate, ForecastModel::DEFAULT_MONTHS) and projects the next month
+% (target period = current month + 1); fit quality is rated only from 4 months (MIN_SAMPLE_MONTHS_FOR_FIT_ASSESSMENT).
+\begingroup
+\hyphenpenalty=10000 \exhyphenpenalty=10000
+\newcommand{\bi}[1]{\par\hangindent=0.55em\hangafter=1\noindent\textbullet\hspace{0.2em}#1}
+\newcommand{\bt}[1]{\textbf{#1}\par\vspace{0.1ex}}
+\newcommand{\bu}[1]{\underline{#1}\par\vspace{0.1ex}}
+\tikzset{
+  figtext/.style={font=\fontsize{6.4}{7.4}\selectfont, align=left, inner sep=2.2pt},
+  hdr/.style={figtext, anchor=north west, align=center, font=\fontsize{7.2}{8.4}\selectfont\bfseries, inner sep=2.5pt},
+  sub/.style={figtext, anchor=north west, draw, rounded corners=1.6pt, line width=0.5pt},
+  frame/.style={draw, rounded corners=2.5pt, line width=0.9pt, inner sep=2.2pt},
+  bigarrow/.style={-{Triangle[length=2.6mm,width=3.6mm]}, line width=2.4pt},
+  smallarrow/.style={-{Stealth[length=1.6mm,width=1.8mm]}, line width=0.7pt},
+}
+\begin{tikzpicture}[x=1cm,y=1cm]
+% ---------- column 1: data sources
+\def\cwa{2.62}
+\node[hdr, text width=\cwa cm] (h1) at (0.15,0) {DATA SOURCES};
+\fill[green!45!black] ([yshift=-0.2mm]h1.south west) rectangle ([yshift=-1.4mm]h1.south east);
+\node[sub, draw=green!45!black, text width=\cwa cm, anchor=north west] (a1) at ([yshift=-2.4mm]h1.south west) {\bt{Financial Records}\bi{Transactions (income, expense)}\bi{Budgets and warning threshold}\bi{Committed spending}};
+\node[sub, draw=green!45!black, text width=\cwa cm] (a2) at ([yshift=-1.6mm]a1.south west) {\bt{Event Records}\bi{Event details}\bi{Schedules and venue}\bi{Registrations and attendance}};
+\node[sub, draw=green!45!black, text width=\cwa cm] (a3) at ([yshift=-1.6mm]a2.south west) {\bt{Officer / Task Records}\bi{Position and account status}\bi{Open task count}\bi{Completed and overdue history}\bi{Date of last assignment}};
+\node[sub, draw=green!45!black, text width=\cwa cm] (a4) at ([yshift=-1.6mm]a3.south west) {\bt{Text Inputs}\bi{Announcement details}\bi{Report data}\bi{Grievance title and description}};
+\node[frame, fit=(h1)(a1)(a2)(a3)(a4)] (f1) {};
+% ---------- column 2: data processing
+\def\cwb{2.72}
+\node[hdr, text width=\cwb cm] (h2) at (3.6,0) {DATA PROCESSING LAYER};
+\fill[blue!70] ([yshift=-0.2mm]h2.south west) rectangle ([yshift=-1.4mm]h2.south east);
+\node[sub, draw=blue!70, text width=\cwb cm, anchor=north west] (b1) at ([yshift=-2.4mm]h2.south west) {\bt{Data Collection}\bi{Controllers retrieve the records from MySQL}\bi{Gather the user input}};
+\node[sub, draw=blue!70, text width=\cwb cm] (b2) at ([yshift=-3.4mm]b1.south west) {\bt{Data Validation}\bi{Check the engine reply is complete and for the requested period}\bi{Else switch to the PHP fallback}};
+\node[sub, draw=blue!70, text width=\cwb cm] (b3) at ([yshift=-3.4mm]b2.south west) {\bt{Data Preparation}\bi{Financial totals}\bi{Budget comparison}\bi{Event context}\bi{Officer scores}\bi{Text content}};
+\node[sub, draw=blue!70, text width=\cwb cm] (b4) at ([yshift=-3.4mm]b3.south west) {\bt{Data Storage}\bi{MySQL database}\bi{Input and output of every AI call in ai\_outputs}};
+\draw[smallarrow] (b1.south) -- (b2.north);
+\draw[smallarrow] (b2.south) -- (b3.north);
+\draw[smallarrow] (b3.south) -- (b4.north);
+\node[frame, fit=(h2)(b1)(b2)(b3)(b4)] (f2) {};
+% ---------- column 3: AI layer
+\def\cwc{4.18}
+\node[hdr, text width=\cwc cm] (h3) at (7.15,0) {AI LAYER};
+\fill[black] ([yshift=-0.2mm]h3.south west) rectangle ([yshift=-1.4mm]h3.south east);
+\node[sub, draw=blue!70, text width=\cwc cm, anchor=north west] (c1) at ([yshift=-2.4mm]h3.south west) {\bt{Financial Forecasting Engine}\bu{OLS linear regression}Functions:\bi{Income and expense forecast for the next month}\bi{Fitted on the last 12 months of history (default)}\bi{Fit quality rated from 4 months of history}};
+\node[sub, draw=blue!70, text width=\cwc cm] (c2) at ([yshift=-1.6mm]c1.south west) {\bt{Budget Advisory Engine}\bu{Deterministic rule set}Functions:\bi{Safe spending limit}\bi{Recommended allocation and reserve}\bi{Risk level: low, medium or high}};
+\node[sub, draw=blue!70, text width=\cwc cm] (c3) at ([yshift=-1.6mm]c2.south west) {\bt{Task Delegation Engine}\bu{Eligibility gate and four weighted factors}Functions:\bi{Role, workload, performance, recency}\bi{Officer ranking and best-fit officer}};
+\node[sub, draw=blue!70, text width=\cwc cm] (c4) at ([yshift=-1.6mm]c3.south west) {\bt{Grievance Classification}\bu{Rule-based keyword classifier}Functions:\bi{Urgency and category}};
+\node[sub, draw=blue!70, text width=\cwc cm] (c5) at ([yshift=-1.6mm]c4.south west) {\bt{Laravel PHP Fallback}Same four computations in PHP, used when the service is down, times out or sends an unusable reply\bi{Task ranking scored by the PHP task delegation service}\bi{Automated parity test compares both engines}};
+\node[sub, draw=blue!70, text width=1.15cm, minimum height=1.1cm, align=center] (p1) at ([yshift=-1.6mm]c5.south west) {\textbf{Claude API}\par Sonnet 5.5};
+\node[sub, draw=blue!70, text width=1.15cm, minimum height=1.1cm, align=center, anchor=north] (p2) at ([yshift=-1.6mm]c5.south) {\textbf{Groq API}\par fallback if Claude fails};
+\node[sub, draw=blue!70, text width=1.15cm, minimum height=1.1cm, align=center, anchor=north east] (p3) at ([yshift=-1.6mm]c5.south east) {\textbf{PHP template}\par no AI, last resort};
+\draw[smallarrow] (p1.east) -- (p2.west);
+\draw[smallarrow] (p2.east) -- (p3.west);
+\node[sub, draw=blue!70, text width=\cwc cm, anchor=north west] (c6) at ([yshift=-1.6mm]p2.south -| c5.west) {\bt{Language model}\bi{Announcement draft}\bi{Event plan: to-do list and timeline}\bi{Plain-language explanation of forecast, advice and ranking}\bi{Financial report summary and Ask AI answers}\bi{Drafts and explains only; every figure is checked against the computed facts and never changed}};
+\node[frame, fit=(h3)(c1)(c2)(c3)(c4)(c5)(p1)(p3)(c6)] (f3) {};
+% ---------- column 4: analytics and decision
+\def\cwd{2.52}
+\node[hdr, text width=\cwd cm] (h4) at (12.1,0) {ANALYTICS \&\\DECISION LAYER};
+\fill[violet!80!black] ([yshift=-0.2mm]h4.south west) rectangle ([yshift=-1.4mm]h4.south east);
+\node[sub, draw=violet!80!black, text width=\cwd cm, anchor=north west] (d1) at ([yshift=-2.4mm]h4.south west) {\bt{Financial Analysis}\bi{Income and expense forecast}\bi{Safe spending limit}\bi{Recommended allocation, reserve}\bi{Risk level and alerts}};
+\node[sub, draw=violet!80!black, text width=\cwd cm] (d2) at ([yshift=-1.6mm]d1.south west) {\bt{Event Analysis}\bi{Event plan and timeline}\bi{Checklist and resources}};
+\node[sub, draw=violet!80!black, text width=\cwd cm] (d3) at ([yshift=-1.6mm]d2.south west) {\bt{Task Analysis}\bi{Officer ranking}\bi{Best-fit officer}\bi{Plain-language explanation}};
+\node[sub, draw=violet!80!black, text width=\cwd cm] (d4) at ([yshift=-1.6mm]d3.south west) {\bt{Grievance Triage}\bi{Urgency level}\bi{Category}};
+\node[sub, draw=violet!80!black, text width=\cwd cm] (d5) at ([yshift=-1.6mm]d4.south west) {\bt{Text Outputs}\bi{Announcement draft}\bi{Financial report summary}\bi{Ask AI answer}};
+\node[frame, fit=(h4)(d1)(d2)(d3)(d4)(d5)] (f4) {};
+% ---------- column 5: presentation
+\def\cwe{2.18}
+\node[hdr, text width=\cwe cm] (h5) at (15.45,0) {PRESENTATION LAYER};
+\fill[orange!85!yellow] ([yshift=-0.2mm]h5.south west) rectangle ([yshift=-1.4mm]h5.south east);
+\node[sub, draw=orange!85!yellow, text width=\cwe cm, anchor=north west] (e1) at ([yshift=-2.4mm]h5.south west) {\bi{Organization Admin Dashboard}\bi{Financial Insights}\bi{Budget Allocation Advice}\bi{Task Board recommendation}\bi{Event Planner}\bi{Draft Announcements}\bi{Financial Report Summary}\bi{Grievance review}\bi{Ask AI Assistant}\bi{SBO Officer Dashboard}\bi{Department Head Dashboard}\bi{Approvals Support}};
+\node[frame, fit=(h5)(e1)] (f5) {};
+% ---------- big arrows between layers
+\coordinate (ay) at (0,-5.2);
+\draw[bigarrow] ([xshift=0.4mm]f1.east |- ay) -- ([xshift=-0.4mm]f2.west |- ay);
+\draw[bigarrow] ([xshift=0.4mm]f2.east |- ay) -- ([xshift=-0.4mm]f3.west |- ay);
+\draw[bigarrow] ([xshift=0.4mm]f3.east |- ay) -- ([xshift=-0.4mm]f4.west |- ay);
+\draw[bigarrow] ([xshift=0.4mm]f4.east |- ay) -- ([xshift=-0.4mm]f5.west |- ay);
+% ---------- computed outputs
+\node[figtext, draw, dashed, line width=0.8pt, rounded corners=2.5pt, inner sep=4pt, anchor=north, text width=14.4cm] (out) at ($(f3.south)+(0,-0.8)$) {%
+\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.12}\centering\fontsize{6.8}{8}\selectfont\bfseries
+\begin{tabular}{@{}p{3.4cm}p{3.4cm}p{3.4cm}p{3.4cm}@{}}
+\centering Forecast & \centering Safe Spending Limit & \centering Recommended Allocation & \centering\arraybackslash Reserve\\
+\centering Risk Level & \centering Budget Advice & \centering Officer Ranking & \centering\arraybackslash Best-Fit Officer\\
+\centering AI Explanation & \centering Event Plan & \centering Timeline & \centering\arraybackslash Checklist\\
+\centering Announcement Draft & \centering Report Summary & \centering Grievance Urgency & \centering\arraybackslash Grievance Category\\
+\end{tabular}};
+\draw[-{Stealth[length=2mm,width=2.4mm]}, line width=1.1pt] ($(f1.south west)+(0.5,0)$) |- (out.west);
+\draw[-{Stealth[length=2mm,width=2.4mm]}, line width=1.1pt] (out.east) -| ($(f5.south east)+(-0.5,0)$);
+\end{tikzpicture}
+\endgroup

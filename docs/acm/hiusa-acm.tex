@@ -1,0 +1,91 @@
+% ACM version (acmart, sigconf). The body, abstract and keywords are shared with the IEEE version:
+% docs/ieee/body.tex, docs/ieee/abstract.tex and docs/ieee/keywords.tex are input from here, so the two cannot drift.
+\documentclass[sigconf,nonacm]{acmart}
+
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{positioning,fit,arrows.meta,calc,backgrounds}
+\setlist[enumerate]{leftmargin=*,itemsep=0pt,topsep=2pt,parsep=0pt}
+\setlist[itemize]{leftmargin=*,itemsep=0pt,topsep=2pt,parsep=0pt}
+
+% No publication metadata: this is a preprint, so no copyright block, rights form, DOI or reference format box.
+\settopmatter{printacmref=false}
+\setcopyright{none}
+\renewcommand\footnotetextcopyrightpermission[1]{}
+\pagestyle{plain}
+\setlength{\emergencystretch}{2em}
+\setlength{\dbltextfloatsep}{16pt plus 2pt minus 4pt}
+
+% Differences between the two masters: figure folder and the word used for a figure.
+\newcommand{\figdir}{../ieee/figures/}
+\newcommand{\figabbr}{Figure}
+
+\begin{document}
+
+\title{HIUSA: An AI-Integrated Student Governance and Financial Management System}
+
+\author{John Carlo L. Borgueta}
+\affiliation{%
+  \department{College of Computer Studies}
+  \institution{University of Cebu Lapu-Lapu and Mandaue}
+  \country{Philippines}}
+
+\author{Ayn Lorebelle E. Cavan}
+\affiliation{%
+  \department{College of Computer Studies}
+  \institution{University of Cebu Lapu-Lapu and Mandaue}
+  \country{Philippines}}
+
+\author{Mary Jasmin P. Ompad}
+\affiliation{%
+  \department{College of Computer Studies}
+  \institution{University of Cebu Lapu-Lapu and Mandaue}
+  \country{Philippines}}
+
+\author{Jade Mykel R. Ventic}
+\affiliation{%
+  \department{College of Computer Studies}
+  \institution{University of Cebu Lapu-Lapu and Mandaue}
+  \country{Philippines}}
+
+\renewcommand{\shortauthors}{Borgueta et al.}
+
+\begin{abstract}
+\input{../ieee/abstract}
+\end{abstract}
+
+\begin{CCSXML}
+<ccs2012>
+<concept>
+<concept_id>10002951.10003227</concept_id>
+<concept_desc>Information systems~Information systems applications</concept_desc>
+<concept_significance>500</concept_significance>
+</concept>
+<concept>
+<concept_id>10011007.10011074</concept_id>
+<concept_desc>Software and its engineering~Software creation and management</concept_desc>
+<concept_significance>300</concept_significance>
+</concept>
+<concept>
+<concept_id>10010405.10010489</concept_id>
+<concept_desc>Applied computing~Education</concept_desc>
+<concept_significance>300</concept_significance>
+</concept>
+</ccs2012>
+\end{CCSXML}
+
+\ccsdesc[500]{Information systems~Information systems applications}
+\ccsdesc[300]{Software and its engineering~Software creation and management}
+\ccsdesc[300]{Applied computing~Education}
+
+\keywords{\input{../ieee/keywords}}
+
+\maketitle
+
+\input{../ieee/body}
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{refs}
+
+\end{document}

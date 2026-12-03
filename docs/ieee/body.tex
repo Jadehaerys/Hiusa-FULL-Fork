@@ -1,0 +1,211 @@
+\section{Introduction}\label{sec:intro}
+Student governance gives students a formal means to take part in institutional decision-making and to represent their interests to university administrators~\cite{matthews2023}. In Philippine higher education institutions, Student Body Organizations (SBOs) commonly serve as the representative bodies of the student population, and at UCLM they conduct governance, financial, and organizational functions.
+
+The study's own survey at UCLM describes how SBOs work today. Of 398 included respondents (186 students, 204 SBO Officers, and eight SBO Advisers), officers strongly agreed that they review financial transactions through paper records, spreadsheets, or separate digital files (M = 4.38, SD = 0.79) and that preparing financial reports requires substantial manual work (M = 4.35, SD = 0.81). Students strongly agreed that they receive announcements through social media, messaging applications, or email (M = 4.44, SD = 0.69). Advisers gave their highest rating to the statement that financial records from previous officers are not always preserved during leadership transitions (M = 4.75, SD = 0.46). Means of 4.21 to 5.00 are read as Strongly Agree. Digital tools are common but not integrated: 127 of the 204 officers (62.25\%) use digital tools at least once a week, yet they still report separate platforms and manual reports. These are respondents' perceptions of current practice. They do not measure time lost, errors, or approval turnaround.
+
+The literature reports similar conditions. Governance structures can keep records, communication, and documents on multiple unintegrated platforms~\cite{mujahidin2026}. Philippine student organizations are described as relying on spreadsheets and paper-based liquidation reports for financial monitoring~\cite{alarcon2026,aquino2025}, and difficulties in financial recording and report preparation in student organizations have been reported~\cite{defianto2025}. Students rely on several channels to receive information from their institution~\cite{gilani2024}, and leadership transitions put institutional knowledge at risk~\cite{mutya2025,vanderwalt2026}. Earlier systems improved specific functions such as financial management, workflow automation, attendance monitoring, and online voting, but they often operate as standalone solutions that lack integration and intelligent decision support.
+
+HIUSA responds to this gap with one platform for an Automated Digital Ledger, biometric attendance, secure online voting, tokenized merchandise queuing, inventory, document management, and event management, together with an OLS forecasting model, a rule-based budget advisory, a Rule-Based Weighted Scoring algorithm for task delegation, and a large language model for drafting and explanation. The system is intended to bring the records and routine workflows of student organizations into one place, with the aim of reducing the repeated manual work that officers report and of making records easier to hand over between administrations. The study does not measure staff time before and after adoption.
+
+The general objective is to analyze, design, and develop a student body organization management system that uses AI-integrated digital functionalities to help SBOs at UCLM. The specific objectives are to
+\begin{enumerate}
+\item identify and assess current student governance and financial management practices of SBOs at UCLM;
+\item determine the mechanisms or techniques to be used for financial management, events and attendance, task and workflow management, elections, merchandise, announcements, and approvals;
+\item define and develop the best features of the proposed system; and
+\item evaluate the level of acceptability of the proposed system.
+\end{enumerate}
+This paper reports what was evaluated for each objective and states plainly what was not.
+
+\section{Related Work}
+\subsection{Forecasting, Decision Support, and Language Models}
+OLS fits a straight-line model to past data by minimizing the total squared error, and its output is easy to interpret. Hjalmarsson and Kiss used OLS in a study of long-term predictive regression~\cite{hjalmarsson2022}, and Caboverde applied it to the profit growth of small and medium-sized businesses in Metro Manila, Metro Cebu, and Metro Davao~\cite{caboverde2022}. Rule-based decision support with weighted criteria gives transparent and explainable recommendations. Zhu et al.\ combined variable precision rough sets with stochastic multi-objective acceptability analysis to rank alternatives~\cite{zhu2022}, and Chen and Utama combined fuzzy logic with Simple Additive Weighting to rank employees on several weighted criteria~\cite{chen2022}.
+
+Large language models (LLMs) condense and generate structured text. Zhang et al.\ found that instruction-tuned LLMs can produce news summaries comparable to human-written ones in coherence and informativeness~\cite{zhang2024}. Zytek et al.\ and Martens et al.\ used LLMs to turn technical explanations of model predictions into natural-language narratives~\cite{zytek2024,martens2025}; in the tabular-data experiment of the latter, more than 90\% of participants found the SHAP-based narratives convincing. These studies concern summarization and explanation. HIUSA uses an LLM only to draft or explain, so that the calculated figures stay under the control of the server. This study has not measured whether its drafts save officers time or improve decisions.
+
+\subsection{Access Control and Information Security}
+Access control defines which users may reach which resources and perform which actions~\cite{mollakuqe2024}. Saltzer and Schroeder set out least privilege and separation of privilege as design principles~\cite{saltzer1975}. Sandhu et al.\ presented role-based access control (RBAC), in which permissions attach to roles~\cite{sandhu1996}, and Ferraiolo et al.\ proposed a unified NIST model with hierarchical and constrained roles, including separation of duty~\cite{ferraiolo2001}. A role check alone is not enough: the OWASP Top 10 for 2021 ranks Broken Access Control first, with an average incidence rate of 3.81\% in the applications tested~\cite{owasp2021}, and Flores found 94.12\% of 17 Philippine state university and college websites vulnerable to it~\cite{flores2024}. Studies of university systems cover identity management and authorization practice~\cite{mollakuqe2024} and blockchain-based voting for university elections~\cite{chaabane2022}. In the Philippines, Republic Act No.~10173 requires reasonable and appropriate organizational, physical, and technical measures to protect personal information~\cite{ra10173}. The HIUSA study adopts four design expectations from this literature: permissions assigned through roles, least privilege and separation of duties, authorization checked against the record and not only the role, and security measures that are organizational as well as technical.
+
+\subsection{Comparison with Specialized Systems}
+Table~\ref{tab:compare} compares HIUSA with four systems on the function each was built for: electronic voting~\cite{tabanao2025}, campus event management~\cite{ainul2025}, online ordering with pickup tokens~\cite{kolte2025}, and sales, stock, and income reporting~\cite{illustrisimo2026}. For each, HIUSA includes a module that performs the same function. The comparison shows that HIUSA covers these functions. It does not show that HIUSA performs any of them better than the specialized system, because no head-to-head test was carried out. The evidence for HIUSA's own versions of these functions is respondents' agreement with the proposed features and the engineering checks in Section~\ref{sec:results}.
+
+HIUSA combines these functions in one system for four reasons that follow from its design: one membership record serves every module, income and expense from every source go to one ledger, requests of every kind follow one approval chain, and every module writes to one audit trail. These are reasons for integration, not results. Integration also has costs: it enlarges the scope that must be tested, and a fault in a shared component, such as the account or approval service, can affect several functions at once.
+
+\begin{table*}[!t]
+\caption{Comparative matrix of HIUSA and four specialized systems}
+\label{tab:compare}
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.21\textwidth}>{\raggedright\arraybackslash}p{0.14\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\raggedright\arraybackslash}p{0.13\textwidth}>{\raggedright\arraybackslash}p{0.10\textwidth}}
+\hline
+\textbf{Related study} & \textbf{Features} & \textbf{Limitations} & \textbf{Platform details} & \textbf{Support} & \textbf{Monetization scheme}\\
+\hline
+Student Government E-Voting Application for NORSU-Guihulngan Campus~\cite{tabanao2025}\newline \url{https://doi.org/10.69569/jip.2024.0675}\newline 2025\newline Tabanao, E. G. V., and Cece, J. C. L. & Eligible students authenticate their identities, access electronic ballots, and cast their votes; the system automates vote counting and election result generation. & Focuses primarily on election management. & Centralized digital platform that replaces paper-based voting. & Maintenance only: the application was rated ``Very Maintainable'' (grand mean 3.54), and the authors recommend that developers and administrators collaborate on regular updates. & Not stated in the source.\\
+UTHM Campus Event Management System~\cite{ainul2025}\newline \url{https://periodical.uthm.edu.my/index.php/aitcs/article/view/20219}\newline 2025\newline Ainul Hisham, A. A., and Mohd Zin, N. A. & Students access information about student organizations, browse upcoming events, and register for campus activities; organizers manage event schedules, participant registration, and organizational information. & Focuses primarily on campus event administration and student engagement. & Centralized platform developed using the Prototype Model; user acceptance testing gave an overall satisfaction rate of 84.8\%. & Not stated in the source; only future development (mobile access and analytics modules) is mentioned. & Not stated in the source.\\
+KDK College Canteen Ordering Portal~\cite{kolte2025}\newline \url{https://doi.org/10.17148/IJARCCE.2025.1411151}\newline 2025\newline Kolte, R., Sheikh, H., Sahu, K., Khobragade, A., and Ghorpade, P. & Students scan QR codes, browse food items, place orders, and pay online; the system generates a unique digital token that canteen personnel verify at pickup; administrators update menu items, monitor orders, track payments, and keep transaction records. & Focuses primarily on campus food ordering and token-based pickup. & Centralized digital platform reached through QR codes displayed on tables or notice boards. & Maintenance only: one sentence states that regular maintenance ensures smooth performance, security, and usability. & Not stated in the source.\\
+Computerized Sales and Inventory System with Stock Monitoring and Income Reporting~\cite{illustrisimo2026}\newline \url{https://doi.org/10.47760/ijcsmc.2026.v15i04.011}\newline 2026\newline Illustrisimo, N. B., and nine co-authors & Authorized personnel record sales transactions; the system updates inventory levels after every purchase, calculates income, and generates financial reports; supplier, product, transaction, and user information are kept in one place. & Focuses primarily on sales processing, stock monitoring, and income reporting for a retail business. & Centralized digital platform that replaces handwritten sales records and manual inventory logs. & User training and ongoing maintenance are named as life-cycle stages. & Not stated in the source.\\
+HIUSA: An AI-Integrated Student Governance and Financial Management System\newline \url{https://13.228.227.182}\newline 2026\newline Borgueta, J. C. L., Cavan, A. L. E., Ompad, M. J. P., and Ventic, J. M. R. & Twelve modules, with OLS financial forecasting, a budget advisory, Rule-Based Weighted Scoring for task delegation, and Large Language Model drafting. & Does not integrate with institutional systems; biometric attendance depends on the DigitalPersona reader, its device agent, and the fingerprint matching service; hands-on acceptance testing has not yet been done. & Web-based platform with a React frontend, Laravel backend, MySQL database, and Python-based AI service, deployed on an AWS Lightsail production server. & User Guide and Installation Guide in the project paper. & \\
+\hline
+\end{tabular}
+\end{table*}
+
+\section{Methodology}
+\subsection{Research Design and Environment}
+The study used a descriptive-quantitative design to examine current practices, problems, user needs, and perceptions of the proposed system without manipulating the conditions studied. It followed an Input-Process-Output framework. The setting is UCLM, near the Mactan Bridge between Lapu-Lapu City and Mandaue City. Because the study also develops HIUSA, it used an iterative development approach in which the system is tested and improved across successive sprints.
+
+\subsection{Respondents}
+Respondents were students, current and former SBO Officers, and current and former SBO Advisers from the Senior High School Department and eight colleges of UCLM. Sincerity-checking questions, presented as pairs of oppositely worded statements, were placed in Sections B, C, and D. Respondents who failed two or more direct checks were classified as invalid, responses with less than 80 percent of the items answered were excluded, and neutral responses, unanswered items, and single inconsistencies were reviewed rather than automatically rejected. Of 456 responses collected, 398 (87.28\%) were included and 58 (12.72\%) were excluded. The included responses consisted of 186 student responses, eight SBO Adviser responses, and 204 SBO Officer responses, of which 197 were strictly valid and seven were provisionally included. The provisional tier was applied to the officer responses only; student and adviser responses were screened by the exclusion rule alone. By group, the sample comprised 186 students (46.73\%), 204 SBO Officers (51.26\%), and eight SBO Advisers (2.01\%). The project paper states neither the sampling method nor the population sizes. Recomputed from the raw officer export with and without the seven provisional responses, none of the 52 officer items changes its interpretation band, and the largest change in any item mean is 0.088.
+
+\subsection{Instrument and Statistical Treatment}
+The instrument was a structured questionnaire in digital and printed formats with five sections: A, demographic and respondent information; B, current processes and problems; C, perceptions of the proposed mechanisms and techniques; D, key features of HIUSA; and E, open-ended comments. Sections B to D used a five-point Likert scale from Strongly Agree (5) to Strongly Disagree (1). Responses were summarized with frequency, percentage, and weighted mean. Means were read with the bands 4.21 to 5.00 Strongly Agree, 3.41 to 4.20 Agree, 2.61 to 3.40 undecided, 1.81 to 2.60 Disagreed but not completely, and 1.00 to 1.80 Completely disagreed. This scale is the only rule the study uses to read acceptability; it sets no separate threshold. Authorized historical records from the Philippine Society of Information Technology Students (PSITS) served as supplementary references for design and testing. The study followed Republic Act No.~10173 and was approved by the University's Research Ethics Committee on September 2, 2026.
+
+\subsection{Software Development Life Cycle}
+The team used Agile development~\cite{ghimire2022} in six phases: meeting, planning, designing, development, testing, and evaluation. Planning produced a Business Model Canvas, functional decomposition diagrams, user stories, and a Gantt chart. The system was built incrementally in sprints with React.js for the frontend and Laravel for the backend. After each sprint the new features were tested with unit, integration, and functional review, supported by automated suites for the client (Vitest), server (PHPUnit), AI service (pytest), and end-to-end journeys (Playwright), and by a catalogue of 791 manual test cases grouped by role, prepared for manual execution and not yet run. Alpha testing by the four proponents and user acceptance testing by stakeholders are planned instruments; their rating forms are still blank (Section~\ref{sec:results}).
+
+\section{System Design and Implementation}
+\subsection{Architecture and Modules}
+HIUSA is a client-server web application. A React.js client talks to a Laravel server, which uses a MySQL database and calls a dedicated Python service for the forecast, budget advice, and task ranking. \figabbr~\ref{fig:arch} shows the five layers: data sources, data processing, AI, analytics and decision, and presentation. The system has twelve functional modules: authentication and account management; the dashboard and Ask AI; announcements and notifications; elections and officer transition; events and venues; finance; tasks; merchandise; approvals; organization governance; compliance and records; and grievances and clearance. Biometric attendance uses the DigitalPersona 4500 fingerprint reader.
+
+\begin{figure*}[!t]
+\centering
+\resizebox{\textwidth}{!}{\input{\figdir architecture-tikz}}
+\caption{HIUSA AI system architecture, redrawn from the project paper (Figure 19) with the forecast window and horizon corrected to the server code: the last twelve months by default, and the next month.}
+\label{fig:arch}
+\end{figure*}
+
+\subsection{Roles and Access Control}
+The use case diagram (\figabbr~\ref{fig:uc}) has five actors: Student, SBO Officer, Organization Admin, Department Head, and the Student Affairs Office (SAO). The Treasurer is an SBO Officer position, the faculty adviser holds an Organization Admin seat titled Adviser, and office staff added by a Department Head act with the Department Head's reach in their own name. The SAO is the institution-level user; it opens the academic year, sets requirements, and approves organization applications and financial reports with the Department Head. The Department Head oversees one college, and the Organization Admin heads one organization. Officers reach only the areas that the organization head or the Department Head ticks for them, and an officer with every area ticked is not limited. An officer whose position does not handle finance does not see the finance tiles on the dashboard and cannot prepare a budget; an officer whose position handles finance, such as the Treasurer, records transactions and prepares budgets, and only the Organization Admin submits a budget or a financial report.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth,trim=40 30 10 30,clip]{\figdir use-case-l1.png}
+\caption{Level 1 use case diagram of HIUSA with five actors and twenty use cases.}
+\label{fig:uc}
+\end{figure}
+
+Access control is applied in the server, not only in the interface. A request is refused unless the signed-in role is allowed for that function; a user acts only on the organizations in their own scope, and only the Department Head and office staff widen to the organizations of their college; changes are refused when an organization is archived; a user who has not accepted the current Data Privacy Notice is refused the AI-assisted features; submitted documents are opened only through the user's own session; actions are written to an audit log with the old and new values; and sign-in sessions expire. Newly cast ballots do not carry the voter's identity on the vote record, but they are not unlinkable at the database level, and votes cast before the change keep the voter's identity. This describes where controls are implemented. It is not a penetration test or an independent security review.
+
+\subsection{AI Components}
+\textit{Forecasting.} The server aggregates the ledger into monthly totals of income and of expense, excluding cash advances, and fits two OLS lines against time over the last twelve months by default:
+\begin{equation}
+b_1=\frac{\sum (x-\bar{x})(y-\bar{y})}{\sum (x-\bar{x})^2},\quad b_0=\bar{y}-b_1\bar{x},\quad \hat{y}=b_0+b_1x.
+\end{equation}
+The result is a projected income, expense, and balance for the next month. If the Python service is unavailable, the server computes the same result with an equivalent PHP fallback, and automated tests run both engines on the same data.
+
+\textit{Budget advisory.} A deterministic rule set combines the forecast, the free money in the ledger, and the amounts already waiting for approval into a safe spending limit, a recommended allocation, a reserve, and a risk level (low, medium, or high). The safe spending limit is 80 percent of the funds expected to be available, and zero when that amount is negative. The recommended allocation is the safe limit but never more than the money that is free now, and the reserve is the free money that is not recommended.
+
+\textit{Task delegation.} An eligibility gate excludes officers whose account or position is inactive or who already hold five open tasks. Each remaining officer is scored as
+\begin{equation}
+S=0.35R+0.30W+0.20P+0.15C,
+\end{equation}
+where $R$ is the role match, $W$ the workload score, $P$ the performance score, and $C$ the recency score, each on a scale of 0 to 100. The weights are configurable. The highest scorer is the recommendation, and the Organization Admin keeps the final decision.
+
+\textit{Language model layer.} Only the Laravel server calls a model provider. Claude Sonnet 5.5 (\texttt{claude-sonnet-5-5}) is asked first. If it is not configured or does not answer in time, the request passes to the Groq API, whose default model in production is \texttt{openai/\allowbreak gpt-oss-120b}; Claude has a 25 second share and Groq 12 seconds of one 37 second deadline, except that a streamed Ask AI answer may stay open for up to 75 seconds and the event plan has its own 45 second deadline. When neither answers, a built-in template is used. Four controls limit generated text. The instructions tell the model to use only the supplied facts. A numeric guard rejects an explanation that contains a number not in the supplied facts, and other guards reject text that contradicts a decision or runs over its length limit. The model receives only facts the server has already calculated, so it cannot change a forecast, a score, a balance, or an approval. A generated text is stored with its engine and status and is shown in an editable field, so a person decides before anything is saved or sent. The language model supports eleven features, including announcement drafts, event plans, explanations of forecasts and budget advice, financial report summaries and pre-checks, review remarks, semester narratives, handover notes, and the Ask AI assistant.
+
+\subsection{Budget Allocation, Forecast Display, and Dashboards}
+After the final defense, three changes were made in answer to the panel. First, the budget form shows a recommended allocation, safe spending limit, and reserve before a budget is proposed. The recommendation is saved with the proposal, so the approver sees the amount proposed, the amount recommended, and the difference. It is advice and not a limit. Second, a section titled ``How close the forecast comes'' (\figabbr~\ref{fig:forecast}) replays the forecast on every finished month, using only earlier months, and sets each answer beside the actual income and expenses and beside two plain guesses, repeating last month and the average of earlier months. A month is measured only when at least two earlier months with entries are available, and results are shown only once three months have been measured. Third, each role opens on the figures and waiting work it acts on first (\figabbr~\ref{fig:dash}): the SAO sees review queues, the Department Head the requests waiting for a decision, the Organization Admin the balance, safe amount to spend, and payments to verify, an officer personal tasks and events, and a student fees, the open election, and orders.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.85\textwidth,trim=15 242 17 268,clip]{\figdir forecast-predicted-vs-actual.png}
+\caption{Predicted and actual income and expenses by month, from the forecast accuracy section, filled with demonstration ledger entries. The figures describe no organization and are not a result.}
+\label{fig:forecast}
+\end{figure*}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.85\textwidth,trim=270 190 10 330,clip]{\figdir dashboard-admin.png}
+\caption{Organization Admin dashboard (tiles and lists), shown with seeded demonstration data.}
+\label{fig:dash}
+\end{figure*}
+
+\section{Results by Objective}\label{sec:results}
+Three kinds of evidence are kept apart. A survey shows what respondents believe about proposed functions, an engineering check shows whether a function does what it is meant to do on a stated data set, and an AI evaluation shows whether generated text stays within the supplied facts. A respondent's agreement is not a test result, and a passed test is not evidence that users will accept the function. Table~\ref{tab:survey} gives the survey means and Table~\ref{tab:status} the status of every evaluation. The mechanism grand means exclude the control item of each sincerity-check pair.
+
+\begin{table}[!t]
+\caption{Perceived acceptability: grand means (SD) of the proposed mechanisms and key features}
+\label{tab:survey}
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lcccc}
+\hline
+\textbf{Group} & \textbf{n} & \textbf{Mechanisms} & \textbf{Key features} & \textbf{Band}\\
+\hline
+Students & 186 & 4.42 (0.68) & 4.40 (0.72) & Strongly Agree\\
+SBO Officers & 204 & 4.39 (0.76) & 4.37 (0.77) & Strongly Agree\\
+SBO Advisers & 8 & 4.45 (0.49) & 4.56 (0.50) & Strongly Agree\\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Objective 1: Current Practices}
+SBOs at UCLM, as their students, officers, and advisers report, rely on separate communication platforms, spreadsheets, and manual procedures for finances, announcements, events and attendance, tasks, and approvals. Beyond the financial and announcement items in Section~\ref{sec:intro}, students strongly agreed that their attendance is recorded through paper lists, online forms, or other separate methods (M = 4.45, SD = 0.69), and officers strongly agreed that they plan events through meetings, group chats, or shared documents (M = 4.28, SD = 0.83) and that leadership transitions sometimes leave previous records incomplete or unavailable (M = 4.40, SD = 0.79). Each group disagreed with the positively worded counterparts of these statements (means from 1.63 to 1.88; every item fell in the 1.00 to 1.80 band except one adviser item, which fell in the 1.81 to 2.60 band). The groups agree with one another, each group disagreed with the reverse-worded counterparts, and respondents who failed two or more sincerity checks were excluded, which lowers the chance that the pattern comes from indiscriminate agreement. The SAO was not a respondent group, so the study has no direct report of its experience, and the results are perceptions, not measured time or errors.
+
+\subsection{Objective 2: Mechanisms and Techniques}
+Respondents strongly agreed with the proposed mechanisms (Table~\ref{tab:survey}). The performance of two mechanisms was examined.
+
+\textit{Forecast.} The accuracy of the OLS forecast on an organization's own records is not yet established. The only ledger available was the pre-reset database, whose entries are seed and test entries (12 and 6 of its 18). A rolling-origin, one-month-ahead hold-out scored no month in its first run and one month in its second (November 2026): the income mean absolute error (MAE) was 9005 against 995 for repeating last month and 5245 for repeating the mean, and the expense MAE was 200 against 24800 and 31050. The model was closer than both baselines on expense and further than both on income. One scored month is not a benchmark, and no claim of beating or losing to the baselines can be made. The Python forecast path gave the same numbers. The system now measures accuracy automatically as finished months accrue.
+
+\textit{Language model features.} Each of eight features was run once through Claude on invented demonstration data, and every Claude answer passed the check that each number exists in the input (8 of 8). For the three newer features, held-out sets of 47 test cases in four feature groups were scored with automatic checks. Claude, which the system asks first, was called on 44 of the 47 cases; 27 of its answers were accepted and served, and 25 of those 27 passed every check. The system's guards rejected 17 of the 44 Claude answers and replaced them with the template, as the live system does. Groq (\texttt{openai/\allowbreak gpt-oss-20b}, the model that answered in these runs) answered 40 of 47 cases after two reruns, and 35 of those 40 passed every check. The template answered all 47 and 42 passed, which measures the fallback and not a model. These are automatic faithfulness checks. No person rated the writing, and the reason for each guard rejection is not logged.
+
+\subsection{Objective 3: Features Defined and Developed}
+The study defined and built the features as twelve integrated modules. Respondents strongly agreed with the key features the questionnaire covered (Table~\ref{tab:survey}); it had no statements on grievances, clearance, compliance, venue booking, organization governance, Ask AI, or the other drafting features, so those modules rest on test records only.
+
+\textit{Ledger.} The database refuses a duplicate receipt reference. Five ledger test classes passed (42 tests, 393 assertions). A reconciliation of order, ledger, and report on a local copy of the small pre-reset database passed 13 checks and failed none across five check types, although two of the five (invoice payments and report totals) had no records to test. In a test on invented data in an in-memory database, an approved merchandise payment reached the monthly report exactly once.
+
+\textit{Other automated checks.} One continuous-integration run passed PHPUnit (3987 passed, 10 skipped), Vitest (4464 passed), pytest (83 passed), and Playwright (127 passed, 0 failed). Automated tests on invented data refused a second ballot and gave an exact tally, refused repeat merchandise claims, and found cross-organization access refused.
+
+\textit{Dashboards.} The redesigned dashboards were opened for each role on the deployed system at a desktop width and a phone width, and the pages loaded without errors and without sideways scrolling. This checks that the screens work. The study did not measure whether officers find what they need faster, so the redesign is reported as a change made in answer to the panel and not as a measured improvement.
+
+\textit{Fingerprint attendance.} Fingerprint attendance has not been tested on a physical reader, so the survey ratings of that feature are not backed by a hardware result.
+
+\subsection{Objective 4: Acceptability}
+On the evidence that exists, the level of acceptability of HIUSA is strong perceived acceptability and not yet tested acceptance. Students, SBO Officers, and SBO Advisers strongly agreed with the proposed mechanisms and key features (Table~\ref{tab:survey}), and the seven provisionally included officer responses do not change this: officer grand means are 4.3948 with and 4.4034 without them for mechanisms, and 4.3702 with and 4.3799 without them for key features. Acceptance by hands-on use has not been measured. The rating forms for alpha testing and user acceptance testing are blank, and no organizational decision-maker has recorded a rating after using the system. Table~\ref{tab:status} states what each evaluation shows and what it leaves open.
+
+\begin{table*}[!t]
+\caption{Evaluation status: feature, build or engine, dataset, test performed, result, and remaining limitation}
+\label{tab:status}
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.105\textwidth}>{\raggedright\arraybackslash}p{0.14\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.205\textwidth}>{\raggedright\arraybackslash}p{0.14\textwidth}}
+\hline
+\textbf{Feature} & \textbf{Build or engine} & \textbf{Dataset} & \textbf{Test performed} & \textbf{Result} & \textbf{Remaining limitation}\\
+\hline
+Perceived acceptability & Questionnaire, five-point Likert scale, weighted means and bands & 186 students, 204 officers, 8 advisers & Ratings of the proposed mechanisms and key features; recomputed without the 7 provisional officer responses & Mechanisms and key features Strongly Agree in all groups (Table~\ref{tab:survey}); 0 of 52 officer items change band & Ratings of described features, not use of the system; only 8 advisers\\
+Exactly-once ledger posting & Laravel ledger with unique indexes on receipt and payment reference & Invented fixtures; unique indexes on the pre-reset database & Five PHPUnit ledger test classes; index check on the database & 42 tests passed, 393 assertions; both unique indexes present & Tests run on in-memory SQLite; concurrency not stress-tested\\
+Ledger reconciliation & Check of order, ledger, and report totals & Pre-reset database copy: 18 ledger rows, 3 orders, 4 budgets & Five types of check run on a local copy & 13 passed, 0 failed across 5 checks & 2 of 5 checks had nothing to test; seed and test entries, not an organization's money\\
+Forecast accuracy & OLS forecast, Python service with PHP fallback & Same database, 1 of 11 organizations & Rolling-origin, one-month-ahead hold-out against two baselines (last month, mean) & 1 scored month; income MAE 9005 (baselines 995 and 5245), expense MAE 200 (24800 and 31050) & n = 1; not a benchmark; accuracy on real records not established\\
+AI faithfulness, 8 features & Language model layer, Claude Sonnet 5.5 first & Invented demonstration data & One call per feature; automatic check that every number exists in the input & Claude: 8 of 8 passed the number check & Not a sample; writing quality not rated\\
+AI faithfulness, held-out & Claude Sonnet 5.5, Groq (\texttt{openai/\allowbreak gpt-oss-20b}), built-in template & 47 test cases, 4 feature groups & Automatic checks and the system's guards on held-out sets & Claude: 44 calls, 27 served, 25 passed all checks, 17 rejected by guards. Groq: 40 answered, 35 passed. Template: 47 answered, 42 passed & Automatic checks only; template rows measure the fallback; rejection reasons not logged\\
+AI draft quality & Language model layer & None & None run & No result & Needs a rubric and blind raters\\
+Automated suites & PHPUnit, Vitest, pytest, Playwright & One CI run, 6 of 6 jobs & Full suites run in continuous integration & PHPUnit 3987 passed; Vitest 4464; pytest 83; Playwright 127 passed, 0 failed & One run; counts are not feature results\\
+Fingerprint attendance & DigitalPersona 4500 reader & None on a physical reader & None run & No result & Physical-reader test not done\\
+Alpha and acceptance testing & Whole system; rating forms for proponents and decision-makers & Proponents; decision-makers & Alpha testing and user acceptance testing, both planned & Pending: both rating forms are blank & This is the evidence Objective 4 lacks\\
+\hline
+\end{tabular}
+\end{table*}
+
+\section{Discussion and Limitations}
+The results support a modest reading. Respondents agree that current practice is fragmented and that the proposed mechanisms and features are relevant. The study does not show that HIUSA reduces staff time, workload, or errors, or that it improves efficiency, transparency, or accountability; those effects were not measured and are left for implementation testing. The survey rates proposed functionality and not independently verified system outcomes. A successful ledger posting, an accurate forecast, a well-written AI draft, and a user's willingness to adopt the platform are four different results, and only the first has evidence here.
+
+Several things were not evaluated. Forecast accuracy on an organization's own records is not established, and until organizations record more months the forecast is best read as a rough guide, not a basis for approving spending. The quality of generated drafts was not rated. Fingerprint attendance was not tested on a physical reader. Hands-on acceptance testing with organizational decision-makers has not been done. The Groq results were measured on \texttt{openai/\allowbreak gpt-oss-20b}, while production uses \texttt{openai/\allowbreak gpt-oss-120b}. The reconciliation was run on seed and test entries, and two of its five checks had nothing to test. Access control was checked with automated tests and not with a penetration test or an independent audit.
+
+The survey has its own limits. The sampling method and population sizes are not stated, so the representativeness of 398 respondents is unknown. Eight advisers is a small group. Seven officer responses were provisionally included, although excluding them changes no item band. Open-ended comments (Section E) are not reported. The three Section B grand means printed in the project paper average all items without reverse-coding the positively worded counterparts, so this paper quotes item means for current practice and not those grand means. The system is built for the structure of UCLM's SBOs, depends on the quality of historical data and on external language model services, and has no direct integration with the university's enrollment, student information, or accounting systems.
+
+\section{Conclusion}
+The study reached one conclusion for each objective.
+
+\textit{Objective 1.} SBOs at UCLM, as their students, officers, and advisers report, rely on separate platforms, spreadsheets, and manual procedures. This is evidence of how respondents perceive current processes. The study makes no claim about time saved.
+
+\textit{Objective 2.} The study determined the mechanisms HIUSA uses: OLS forecasting and rule-based budget advisory for finance, Rule-Based Weighted Scoring for tasks, and a language model layer with guards for drafting and explanation. Respondents strongly agreed with them. The accuracy of the forecast on an organization's own records is not yet established, and the language features were checked only for faithfulness to the supplied facts.
+
+\textit{Objective 3.} The study defined and built twelve integrated modules, and respondents strongly agreed with the key features the questionnaire covered. An approved merchandise payment reaches the ledger and the financial report once, on invented test data. Fingerprint attendance remains untested on a physical reader.
+
+\textit{Objective 4.} Perceived acceptability is strong in all three groups. Acceptance by hands-on use was not tested, so the study establishes perceived acceptability and not demonstrated acceptance.
+
+HIUSA is an initial step toward a more comprehensive and intelligent student governance system and not a complete solution. Forecast accuracy, the quality of generated drafts, fingerprint behavior on a physical reader, and the reactions of decision-makers who use the system remain to be evaluated, and final decisions remain under the control of authorized personnel.

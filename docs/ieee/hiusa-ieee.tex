@@ -1,0 +1,45 @@
+% IEEE conference version. The body, abstract and keywords live in body.tex, abstract.tex and
+% keywords.tex, which docs/acm/hiusa-acm.tex also inputs, so the two versions cannot drift.
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{fontspec}
+\setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setmonofont{texgyrecursor}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=MatchLowercase]
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{url}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{positioning,fit,arrows.meta,calc,backgrounds}
+\setlist[enumerate]{leftmargin=*,itemsep=0pt,topsep=2pt,parsep=0pt}
+\setlist[itemize]{leftmargin=*,itemsep=0pt,topsep=2pt,parsep=0pt}
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+
+% Differences between the two masters: figure folder and the word used for a figure.
+\newcommand{\figdir}{figures/}
+\newcommand{\figabbr}{Fig.}
+
+\raggedbottom
+\begin{document}
+
+\title{HIUSA: An AI-Integrated Student Governance\\and Financial Management System}
+
+\author{\IEEEauthorblockN{John Carlo L. Borgueta, Ayn Lorebelle E. Cavan, Mary Jasmin P. Ompad, and Jade Mykel R. Ventic}
+\IEEEauthorblockA{College of Computer Studies\\
+University of Cebu Lapu-Lapu and Mandaue, Philippines}}
+
+\maketitle
+
+\par\noindent\begingroup\footnotesize\bfseries\textit{Abstract.} \input{abstract}\par\endgroup
+
+\par\vspace{0.5\baselineskip}\noindent\begingroup\footnotesize\bfseries\textit{Index Terms.} \input{keywords}\par\endgroup\vspace{0.5\baselineskip}
+
+\input{body}
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}
