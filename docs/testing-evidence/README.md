@@ -1,6 +1,6 @@
 # Testing evidence
 
-Per-test-case evidence of the HIUSA capstone paper: the screenshot pages of Appendix D (unit testing, Table 92) and Appendix E (integration testing, Table 93), split by module. The pages are copied unchanged from the paper, with a small footer added at the bottom. Tables 92 to 95 themselves stay in Chapter III of the paper.
+Per-test-case evidence of the HIUSA capstone paper: the screenshot pages of Appendix D (unit testing, Table 92) and Appendix E (integration testing, Table 93), split by module. The pages are copied unchanged from the paper, with a small footer added at the bottom. Figures are numbered D.n (Appendix D) and E.n (Appendix E) within this evidence set; the numbers are continuous across the files in case order. Tables 92 to 95 themselves stay in Chapter III of the paper.
 
 ## Files
 

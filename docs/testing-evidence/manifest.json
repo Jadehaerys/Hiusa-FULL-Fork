@@ -22,7 +22,11 @@
       "tracked_insertions_rejected_on_pages": [],
       "table_92_rows": 15,
       "table_92_passed": 15,
-      "table_92_failed": 0
+      "table_92_failed": 0,
+      "figure_range": [
+        "D.1",
+        "D.45"
+      ]
     },
     {
       "file": "unit-dashboard-ask-ai.pdf",
@@ -45,7 +49,11 @@
       "tracked_insertions_rejected_on_pages": [],
       "table_92_rows": 6,
       "table_92_passed": 6,
-      "table_92_failed": 0
+      "table_92_failed": 0,
+      "figure_range": [
+        "D.46",
+        "D.63"
+      ]
     },
     {
       "file": "unit-announcements.pdf",
@@ -68,7 +76,11 @@
       "tracked_insertions_rejected_on_pages": [],
       "table_92_rows": 11,
       "table_92_passed": 11,
-      "table_92_failed": 0
+      "table_92_failed": 0,
+      "figure_range": [
+        "D.64",
+        "D.96"
+      ]
     },
     {
       "file": "unit-elections.pdf",
@@ -91,7 +103,11 @@
       "tracked_insertions_rejected_on_pages": [],
       "table_92_rows": 23,
       "table_92_passed": 23,
-      "table_92_failed": 0
+      "table_92_failed": 0,
+      "figure_range": [
+        "D.97",
+        "D.165"
+      ]
     },
     {
       "file": "unit-events-venues.pdf",
@@ -114,7 +130,11 @@
       "tracked_insertions_rejected_on_pages": [],
       "table_92_rows": 19,
       "table_92_passed": 19,
-      "table_92_failed": 0
+      "table_92_failed": 0,
+      "figure_range": [
+        "D.166",
+        "D.222"
+      ]
     },
     {
       "file": "unit-finance.pdf",
@@ -137,7 +157,11 @@
       "tracked_insertions_rejected_on_pages": [],
       "table_92_rows": 26,
       "table_92_passed": 26,
-      "table_92_failed": 0
+      "table_92_failed": 0,
+      "figure_range": [
+        "D.223",
+        "D.300"
+      ]
     },
     {
       "file": "unit-tasks.pdf",
@@ -160,7 +184,11 @@
       "tracked_insertions_rejected_on_pages": [],
       "table_92_rows": 10,
       "table_92_passed": 10,
-      "table_92_failed": 0
+      "table_92_failed": 0,
+      "figure_range": [
+        "D.301",
+        "D.330"
+      ]
     },
     {
       "file": "unit-merchandise.pdf",
@@ -183,7 +211,11 @@
       "tracked_insertions_rejected_on_pages": [],
       "table_92_rows": 17,
       "table_92_passed": 17,
-      "table_92_failed": 0
+      "table_92_failed": 0,
+      "figure_range": [
+        "D.331",
+        "D.381"
+      ]
     },
     {
       "file": "unit-approvals.pdf",
@@ -206,7 +238,11 @@
       "tracked_insertions_rejected_on_pages": [],
       "table_92_rows": 10,
       "table_92_passed": 10,
-      "table_92_failed": 0
+      "table_92_failed": 0,
+      "figure_range": [
+        "D.382",
+        "D.411"
+      ]
     },
     {
       "file": "unit-organization-governance.pdf",
@@ -229,7 +265,11 @@
       "tracked_insertions_rejected_on_pages": [],
       "table_92_rows": 19,
       "table_92_passed": 19,
-      "table_92_failed": 0
+      "table_92_failed": 0,
+      "figure_range": [
+        "D.412",
+        "D.468"
+      ]
     },
     {
       "file": "unit-compliance-records.pdf",
@@ -252,7 +292,11 @@
       "tracked_insertions_rejected_on_pages": [],
       "table_92_rows": 10,
       "table_92_passed": 10,
-      "table_92_failed": 0
+      "table_92_failed": 0,
+      "figure_range": [
+        "D.469",
+        "D.498"
+      ]
     },
     {
       "file": "unit-grievances-clearance.pdf",
@@ -275,7 +319,11 @@
       "tracked_insertions_rejected_on_pages": [],
       "table_92_rows": 13,
       "table_92_passed": 13,
-      "table_92_failed": 0
+      "table_92_failed": 0,
+      "figure_range": [
+        "D.499",
+        "D.537"
+      ]
     },
     {
       "file": "integration.pdf",
@@ -310,7 +358,12 @@
       ],
       "table_93_rows": 30,
       "table_93_passed": 30,
-      "table_93_failed": 0
+      "table_93_failed": 0,
+      "figure_range": [
+        "E.1",
+        "E.94"
+      ]
     }
-  ]
+  ],
+  "figures_renumbered": "Figure captions renumbered on 2026-12-04: D.1 to D.537 across the 12 unit files in CASE order (Appendix D), E.1 to E.94 in integration.pdf (Appendix E). The per-file range is in figure_range. The old paper figure numbers and printed page numbers no longer appear in the files; source_printed_pages and source_pdf_pages describe where the pages came from in the old 1208-page render."
 }
