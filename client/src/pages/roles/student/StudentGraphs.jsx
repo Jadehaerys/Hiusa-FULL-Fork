@@ -172,6 +172,7 @@ export default function StudentGraphs() {
           {data && (
             <ColumnChart
               stacked
+              integer
               columns={data.byMonth.map((month) => ({ label: monthLabel(month.period), values: { attended: month.attended, missed: month.missed } }))}
               series={[
                 { key: 'attended', label: 'Attended', tone: 'success' },

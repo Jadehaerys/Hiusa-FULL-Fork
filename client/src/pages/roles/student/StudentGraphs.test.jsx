@@ -92,6 +92,16 @@ describe('StudentGraphs', () => {
     expect(within(months).getByText(/Dec is the month so far\./)).toHaveClass('sr-only');
   });
 
+  it('labels the attendance axis with whole numbers only', async () => {
+    renderGraphs();
+    await screen.findByText('₱1,100.00');
+
+    const months = panel(MONTHS_PANEL);
+    expect(within(months).getByText('6')).toBeInTheDocument();
+    expect(within(months).queryByText('2.5')).not.toBeInTheDocument();
+    expect(within(months).queryByText('0.5')).not.toBeInTheDocument();
+  });
+
   it('compares this month with last month only when both have recorded events', async () => {
     renderGraphs();
     await screen.findByText('₱1,100.00');

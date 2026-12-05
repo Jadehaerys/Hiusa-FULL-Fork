@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { PAGE_TINT, seriesColor } from './palette';
 
-export default function Donut({ segments = [], centerValue, centerLabel, title, description, valueFormat }) {
+export default function Donut({ segments = [], centerValue, centerLabel, title, description, valueFormat, centerFormat }) {
   const [activeIndex, setActiveIndex] = useState(null);
   const format = valueFormat || ((amount) => amount.toLocaleString());
   const safeSegments = segments
@@ -67,7 +67,7 @@ export default function Donut({ segments = [], centerValue, centerLabel, title, 
               ))}
             </svg>
             <div className="absolute inset-0 grid place-content-center text-center">
-              <p className="text-2xl font-semibold tabular-nums text-ink">{format(centerValue ?? total)}</p>
+              <p className="text-2xl font-semibold tabular-nums text-ink">{(centerFormat || format)(centerValue ?? total)}</p>
               {centerLabel && <p className="max-w-20 text-xs font-semibold leading-4 text-ink-muted">{centerLabel}</p>}
             </div>
             {activeSegment && (

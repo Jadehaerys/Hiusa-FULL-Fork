@@ -23,6 +23,9 @@ const MONEY_SERIES = [
   { key: 'expense', label: 'Expense', tone: 'danger' },
 ];
 
+// The ring's hole is about 88px wide; a full peso amount spills over it.
+const centerPeso = (value) => compactPeso(value).replace(/\.00$/, '');
+
 function ForecastPanel() {
   const [state, setState] = useState({ status: 'loading', block: null });
   const [attempt, setAttempt] = useState(0);
@@ -127,7 +130,7 @@ export default function FinanceGraphs({ finance, budget, loading = false }) {
         empty={categories.some((entry) => Number(entry.total) > 0) ? null : 'No income was recorded in the last 6 months.'}
         summary={incomeSummary(categories)}
       >
-        <Donut segments={categories.map((entry) => ({ label: categoryLabel(entry.category), value: entry.total }))} valueFormat={peso} centerLabel="Income" />
+        <Donut segments={categories.map((entry) => ({ label: categoryLabel(entry.category), value: entry.total }))} valueFormat={peso} centerFormat={centerPeso} centerLabel="Income" />
       </ChartPanel>
 
       <ForecastPanel />

@@ -12,6 +12,7 @@ use App\Models\Notification;
 use App\Models\Organization;
 use App\Models\OrganizationApplication;
 use App\Models\User;
+use App\Services\Dashboard\DashboardBriefingService;
 use App\Services\PasswordResetService;
 use App\Support\MonthWindow;
 use Illuminate\Http\JsonResponse;
@@ -27,13 +28,16 @@ class SystemAdministrationController extends Controller
 {
     private const ACTIVE_HEAD_EXISTS = 'This college already has an active Department Head. Deactivate the current one first.';
 
-    public function __construct(private readonly PasswordResetService $passwordResetService) {}
+    public function __construct(
+        private readonly PasswordResetService $passwordResetService,
+        private readonly DashboardBriefingService $briefing,
+    ) {}
 
     public function overview(Request $request)
     {
         $request->validate(['graphs' => ['sometimes', 'boolean']]);
         if ($request->boolean('graphs')) {
-            return response()->json(['graphs' => $this->overviewGraphs()]);
+            return response()->json(['graphs' => $this->overviewGraphs($request->user())]);
         }
 
         $organizationId = $request->integer('organization_id') ?: null;
@@ -81,7 +85,7 @@ class SystemAdministrationController extends Controller
     }
 
     /** University-wide figures for the Graphs view; the organization filter of the overview does not apply. */
-    private function overviewGraphs(): array
+    private function overviewGraphs(User $user): array
     {
         $window = [MonthWindow::start(), MonthWindow::end()];
 
@@ -112,8 +116,6 @@ class SystemAdministrationController extends Controller
             ->selectRaw('status, count(*) as total')
             ->groupBy('status')
             ->pluck('total', 'status');
-        $waiting = ApprovalRequest::where('required_role', 'SUPER_ADMIN')->where('status', 'pending')->count()
-            + OrganizationApplication::where('status', 'pending_sao')->count();
 
         return [
             'organizations_by_status' => collect(['pending', 'returned', 'active', 'archived'])->mapWithKeys(fn ($status) => [$status => (int) $lifecycle->get($status, 0)])->all(),
@@ -121,7 +123,7 @@ class SystemAdministrationController extends Controller
             'applications_by_month' => MonthWindow::fill($applications, ['in_review', 'approved', 'not_approved'], MonthWindow::DEFAULT_MONTHS, null, counts: true),
             'colleges' => $colleges,
             'approvals_by_status' => collect(['pending', 'approved', 'rejected'])->mapWithKeys(fn ($status) => [$status => (int) $approvals->get($status, 0)])->all(),
-            'waiting' => $waiting,
+            'waiting' => $this->briefing->saoWaitingTotal($user),
         ];
     }
 

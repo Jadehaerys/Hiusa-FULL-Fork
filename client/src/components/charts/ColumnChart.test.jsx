@@ -57,6 +57,22 @@ describe('ColumnChart', () => {
     expect(screen.getAllByText('1k').length).toBeGreaterThan(0);
   });
 
+  it('keeps every gridline of a count chart a whole number', () => {
+    const axisOf = (columns, integer) => {
+      const { container, unmount } = render(<ColumnChart columns={columns} series={SERIES} stacked integer={integer} />);
+      const labels = [...container.querySelectorAll('div[aria-hidden="true"].relative.min-w-14 > span')].map((node) => node.textContent);
+      unmount();
+      return labels;
+    };
+    const one = [{ label: 'Oct', values: { income: 1, expense: 0 } }];
+    const three = [{ label: 'Oct', values: { income: 2, expense: 1 } }];
+
+    expect(axisOf(one, false)).toEqual(['1', '0.5', '0']);
+    expect(axisOf(one, true)).toEqual(['2', '1', '0']);
+    expect(axisOf(three, true)).toEqual(['6', '3', '0']);
+    expect(axisOf([{ label: 'Oct', values: { income: 40, expense: 5 } }], true)).toEqual(['50', '25', '0']);
+  });
+
   it('shows a quiet empty line instead of a flat chart when nothing was recorded', () => {
     render(<ColumnChart title="Income and expense by month" columns={COLUMNS.slice(2)} series={SERIES} />);
 

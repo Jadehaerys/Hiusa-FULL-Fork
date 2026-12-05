@@ -95,7 +95,7 @@ export default function OfficerGraphs() {
               empty={hasAnyAmount(completed, ['completed']) ? null : 'You finished no tasks in the last 6 months.'}
               summary={countSummary(completed, 'completed', 'task')}
             >
-              <ColumnChart columns={monthColumns(completed, ['completed'])} series={COMPLETED} />
+              <ColumnChart columns={monthColumns(completed, ['completed'])} series={COMPLETED} integer />
             </ChartPanel>
           </>
         )}
@@ -106,7 +106,7 @@ export default function OfficerGraphs() {
             summary={countSummary(handled, 'events', 'event')}
             className="sm:col-span-2"
           >
-            <ColumnChart columns={monthColumns(handled, ['events'])} series={EVENTS} />
+            <ColumnChart columns={monthColumns(handled, ['events'])} series={EVENTS} integer />
           </ChartPanel>
         )}
         {finance && <FinanceGraphs finance={finance} />}

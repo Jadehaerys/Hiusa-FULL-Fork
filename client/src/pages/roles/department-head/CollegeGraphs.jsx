@@ -107,6 +107,7 @@ export default function CollegeGraphs() {
           <ColumnChart
             columns={events.map((row) => ({ label: monthLabel(row.period), values: { events: row.events } }))}
             series={[{ key: 'events', label: 'Events', tone: 'brand' }]}
+            integer
           />
         </ChartPanel>
 
@@ -116,7 +117,7 @@ export default function CollegeGraphs() {
           empty={organizations.length === 0 ? 'No student organizations in this college yet.' : null}
           summary={organizations.length > 0 ? standingSummary(standing) : undefined}
         >
-          <Donut segments={standing} centerLabel="Organizations" />
+          <Donut segments={standing} centerLabel="Total" />
         </ChartPanel>
 
         <ChartPanel

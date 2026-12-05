@@ -33,6 +33,7 @@ describe('FinanceGraphs', () => {
     expect(screen.getByRole('meter', { name: 'All approved budgets' })).toHaveAttribute('aria-valuemax', '10000');
     expect(screen.getByRole('meter', { name: 'Foundation Day' })).toHaveAttribute('aria-valuenow', '3300');
     expect(screen.getByRole('img', { name: 'Dues, ₱4,000.00, 100%' })).toBeInTheDocument();
+    expect(screen.getByText('₱4K')).toBeInTheDocument();
     await screen.findAllByText('Predicted income');
   });
 

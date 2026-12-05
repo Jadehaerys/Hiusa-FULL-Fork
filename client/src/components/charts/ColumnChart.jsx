@@ -13,13 +13,20 @@ function axisMax(value) {
   return step * 10 ** exponent;
 }
 
-const toAmount = (value) => Math.max(0, Number(value) || 0);
+// A count never reads as half a person: the top is kept even so the middle gridline is a whole number too.
+const integerAxisMax = (value) => {
+  const top = axisMax(value);
+  return top % 2 === 0 ? top : top + 1;
+};
+
+const toAmount =(value) => Math.max(0, Number(value) || 0);
 
 // Columns per period, drawn as plain blocks so axis text never scales with the screen. Each `column` is
 // { label, values: { [seriesKey]: number } }. `stacked` piles the series; otherwise they stand side by side.
 // `line` ({ label, values: number[] }, one value per column) draws one trend over the columns on the same scale.
 // `axisFormat` shortens the gridline labels (money axes read better compact); the tooltip and table keep `valueFormat`.
-export default function ColumnChart({ columns = [], series = [], line, stacked = false, valueFormat, axisFormat, title, description }) {
+// `integer` is for counts: every gridline label is a whole number.
+export default function ColumnChart({ columns = [], series = [], line, stacked = false, integer = false, valueFormat, axisFormat, title, description }) {
   const [activeIndex, setActiveIndex] = useState(null);
   const format = valueFormat || ((amount) => String(amount));
   const formatAxis = axisFormat || format;
@@ -35,7 +42,7 @@ export default function ColumnChart({ columns = [], series = [], line, stacked =
     ...rows.map((row) => (stacked ? row.amounts.reduce((sum, amount) => sum + amount, 0) : Math.max(0, ...row.amounts))),
     ...lineValues,
   );
-  const top = axisMax(tallest);
+  const top = integer ? integerAxisMax(tallest) : axisMax(tallest);
   const hasData = tallest > 0;
   const percent = (amount) => `${(amount / top) * 100}%`;
   const linePoints = lineValues.map((amount, index) => `${((index + 0.5) / rows.length) * 100},${100 - (amount / top) * 100}`).join(' ');

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   adminKpis,
+  balanceChange,
   budgetSummary,
   categoryLabel,
   countSummary,
@@ -69,10 +70,25 @@ describe('graph support', () => {
     const tiles = adminKpis({ balance: 12500.5, budget: { allocated: 10000, spent: 2500 }, graphs: { finance: { by_month: rows } } });
 
     expect(tiles.map((tile) => tile.label)).toEqual(['Balance', 'Income this month', 'Expenses this month', 'Budget used']);
-    expect(tiles[0].change).toMatchObject({ delta: '+120%', deltaTone: 'positive' });
+    expect(tiles[0].change).toMatchObject({ delta: '+₱1,100.00 (10%)', deltaDirection: 'up', deltaTone: 'positive', period: 'vs end of last month' });
     expect(tiles[1].change).toMatchObject({ delta: '+50%', deltaTone: 'positive' });
     expect(tiles[2].change).toMatchObject({ delta: '-20%', deltaDirection: 'down', deltaTone: 'positive' });
     expect(tiles[3]).toMatchObject({ value: '25%', context: '₱2,500.00 of ₱10,000.00 approved' });
     expect(adminKpis({ balance: 0, budget: { allocated: 0, spent: 0 }, graphs: { finance: { by_month: rows } } })[3]).toMatchObject({ value: 'None', context: 'No approved budget yet' });
+  });
+
+  it('compares the balance with last month\'s closing balance, never net flow with net flow', () => {
+    // Last month's net was +500 and this month's is -100: net against net would read as a 120% fall.
+    const flipped = [{ period: '2026-11', income: 1000, expense: 500 }, { period: '2026-12', income: 400, expense: 500 }];
+    const fall = balanceChange(10000, flipped);
+    expect(fall).toEqual({ delta: '-₱100.00 (1%)', deltaDirection: 'down', deltaTone: 'negative', period: 'vs end of last month' });
+
+    // Last month closed at zero: an amount only, no percent.
+    expect(balanceChange(2300, [{ period: '2026-12', income: 2300, expense: 0 }]).delta).toBe('+₱2,300.00');
+    // Last month closed negative: still an amount only.
+    expect(balanceChange(500, [{ period: '2026-12', income: 800, expense: 0 }]).delta).toBe('+₱800.00');
+    expect(balanceChange(1000, [{ period: '2026-12', income: 500, expense: 500 }]).context).toBe('No change vs end of last month');
+    expect(balanceChange(1000, []).context).toBe('No earlier figure to compare');
+    expect(balanceChange(null, rows).context).toBe('No earlier figure to compare');
   });
 });

@@ -85,12 +85,33 @@ export function forecastSeries(rows) {
   ];
 }
 
+// The balance is a stock, not a flow: it is compared with what it closed at last month (today's balance less this
+// month's net), never with last month's net flow, which flips sign and gives a meaningless percent. The size is always
+// an amount; the percent is added only when last month closed above zero.
+export function balanceChange(balance, rows = []) {
+  const net = netOf(rows[rows.length - 1]);
+  const period = 'vs end of last month';
+  if (net === null || balance === null || balance === undefined || balance === '' || !Number.isFinite(Number(balance))) {
+    return { context: 'No earlier figure to compare' };
+  }
+  if (net === 0) return { context: `No change ${period}` };
+
+  const closing = Number(balance) - net;
+  const percent = closing > 0 ? ` (${Math.round((Math.abs(net) / closing) * 100)}%)` : '';
+  return {
+    delta: `${net > 0 ? '+' : '-'}${peso(Math.abs(net))}${percent}`,
+    deltaDirection: net > 0 ? 'up' : 'down',
+    deltaTone: net > 0 ? 'positive' : 'negative',
+    period,
+  };
+}
+
 export function balanceKpi(balance, rows = []) {
   return {
     key: 'balance',
     label: 'Balance',
     value: peso(balance),
-    change: kpiChange(netOf(rows[rows.length - 1]), netOf(rows[rows.length - 2]), { format: peso }),
+    change: balanceChange(balance, rows),
   };
 }
 

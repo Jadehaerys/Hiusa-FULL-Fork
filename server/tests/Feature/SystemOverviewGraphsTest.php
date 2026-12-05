@@ -7,6 +7,8 @@ use App\Models\College;
 use App\Models\Organization;
 use App\Models\OrganizationApplication;
 use App\Models\User;
+use App\Models\Venue;
+use App\Models\VenueBooking;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
 use Laravel\Sanctum\Sanctum;
@@ -214,6 +216,29 @@ class SystemOverviewGraphsTest extends TestCase
         $graphs = $this->graphs();
 
         $this->assertSame(['pending' => 1, 'approved' => 2, 'rejected' => 1], $graphs['approvals_by_status']);
+    }
+
+    public function test_waiting_is_the_same_total_the_sao_overview_needs_your_action_adds_up(): void
+    {
+        $ccs = College::create(['name' => 'College of Computer Studies', 'code' => 'CCS']);
+        $requester = User::factory()->admin()->create(['organization_id' => $this->organization($ccs, 'active')->id]);
+        $venue = Venue::create(['name' => 'Main Gymnasium', 'location' => 'Campus', 'capacity' => 500, 'is_active' => true]);
+        foreach (['pending', 'pending', 'approved'] as $status) {
+            VenueBooking::create(['venue_id' => $venue->id, 'organization_id' => $requester->organization_id, 'start_time' => now()->addWeek(), 'end_time' => now()->addWeek()->addHours(2), 'status' => $status, 'requested_by' => $requester->school_id]);
+        }
+        $this->organization($ccs, 'pending');
+        $this->application($ccs, 'pending_sao', '2026-12-04 08:00:00');
+        $this->application($ccs, 'pending_sao', '2026-12-05 08:00:00');
+        $this->application($ccs, 'pending_dean', '2026-12-05 08:00:00');
+        $this->approval('SUPER_ADMIN', 'pending', '2026-12-03 08:00:00');
+        $this->approval('SUPER_ADMIN', 'pending', '2026-12-03 09:00:00')->update(['assigned_approver' => User::factory()->superAdmin()->create(['organization_id' => $this->director->organization_id])->id]);
+
+        $attention = collect($this->getJson('/api/dashboard/briefing')->assertOk()->json('attention'))
+            ->reject(fn ($item) => $item['type'] === 'financial_report_due');
+        $overviewTotal = $attention->sum(fn ($item) => $item['count'] ?? 1);
+
+        $this->assertSame(6, $overviewTotal);
+        $this->assertSame($overviewTotal, $this->graphs()['waiting']);
     }
 
     public function test_waiting_adds_every_pending_sao_request_to_applications_with_the_sao(): void

@@ -67,7 +67,7 @@ describe('CollegeGraphs', () => {
     const standing = panel('Are my organizations in good standing?');
     expect(within(standing).getByTitle('Active').closest('div')).toHaveTextContent('2');
     expect(within(standing).getByTitle('Archived').closest('div')).toHaveTextContent('1');
-    expect(within(standing).getByText('Organizations')).toBeInTheDocument();
+    expect(within(standing).getByText('Total')).toBeInTheDocument();
     expect(within(standing).getByText('4 student organizations in the college: 2 active, 1 pending, 1 archived.')).toBeInTheDocument();
 
     const events = panel('How many events did the college hold each month in the last 6 months?');

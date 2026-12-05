@@ -92,6 +92,22 @@ class DashboardBriefingService
         };
     }
 
+    /**
+     * Everything that waits on the SAO, the figure the SAO overview's "Needs your action" adds up: the SUPER_ADMIN
+     * approvals assigned to this user or to no one, plus every SAO queue (applications, registrations, venue bookings,
+     * compliance, urgent grievances, clearances). Counted in full, not from the capped attention list. Overdue financial
+     * reports are a state of an organization, not something to decide, and are not part of it.
+     */
+    public function saoWaitingTotal(User $user): int
+    {
+        $approvals = ApprovalRequest::where('required_role', 'SUPER_ADMIN')
+            ->where('status', 'pending')
+            ->where(fn ($q) => $q->whereNull('assigned_approver')->orWhere('assigned_approver', $user->id))
+            ->count();
+
+        return $approvals + (int) array_sum(array_column($this->saoQueuesAttention(), 'count'));
+    }
+
     // ---------------------------------------------------------------
     // Per-role assembly
     // ---------------------------------------------------------------

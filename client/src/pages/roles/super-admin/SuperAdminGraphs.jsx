@@ -71,7 +71,7 @@ export default function SuperAdminGraphs() {
       <KpiRow label="Key figures">
         <KpiTile label="Active organizations" value={organizations.active} context={`of ${sumValues(organizations)} organizations`} to={`${ORGANIZATIONS_PATH}?status=active`} />
         <KpiTile label="Applications this month" value={thisMonth} change={kpiChange(thisMonth, lastMonth, { higherIsBetter: null })} to="/dashboard/organization-applications" />
-        <KpiTile label="Waiting on the SAO" value={waiting} context={waiting === 0 ? 'Nothing waiting' : undefined} to={`${ORGANIZATIONS_PATH}?status=pending`} />
+        <KpiTile label="Waiting on the SAO" value={waiting} context={waiting === 0 ? 'Nothing waiting' : undefined} to="/dashboard/super-admin?view=overview" />
         <KpiTile label="Colleges" value={collegesTotal} to="/dashboard/super-admin/colleges" />
       </KpiRow>
 
@@ -82,7 +82,7 @@ export default function SuperAdminGraphs() {
           summary={applicationsSummary(months)}
           empty={noApplications ? 'No organization applications were submitted in the last 6 months.' : null}
         >
-          <ColumnChart stacked series={APPLICATION_SERIES} columns={months.map((month) => ({ label: monthLabel(month.period), values: month }))} />
+          <ColumnChart stacked integer series={APPLICATION_SERIES} columns={months.map((month) => ({ label: monthLabel(month.period), values: month }))} />
         </ChartPanel>
 
         <ChartPanel
@@ -90,7 +90,7 @@ export default function SuperAdminGraphs() {
           summary={organizationsSummary(organizations)}
           empty={sumValues(organizations) === 0 ? 'No student organizations are registered yet.' : null}
         >
-          <Donut segments={organizationSegments(organizations)} centerLabel="Organizations" />
+          <Donut segments={organizationSegments(organizations)} centerLabel="Total" />
         </ChartPanel>
 
         <ChartPanel
@@ -98,7 +98,7 @@ export default function SuperAdminGraphs() {
           summary={colleges.length > 0 ? collegesSummary(colleges) : undefined}
           empty={colleges.length === 0 ? 'No college has an active organization yet.' : null}
         >
-          <BarList items={colleges.map((college) => ({ label: college.code, title: college.name, value: college.active }))} />
+          <BarList items={colleges.map((college) => ({ label: college.code, title: college.name, value: college.active, tone: 'brand' }))} />
         </ChartPanel>
 
         <ChartPanel

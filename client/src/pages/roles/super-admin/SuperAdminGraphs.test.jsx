@@ -75,7 +75,7 @@ describe('SuperAdminGraphs', () => {
     expect(tiles.map((tile) => [tile.textContent, tile.getAttribute('href')])).toEqual([
       ['Active organizations9of 15 organizations', '/dashboard/super-admin/organizations?status=active'],
       ['Applications this month3-25%vs last month', '/dashboard/organization-applications'],
-      ['Waiting on the SAO3', '/dashboard/super-admin/organizations?status=pending'],
+      ['Waiting on the SAO3', '/dashboard/super-admin?view=overview'],
       ['Colleges6', '/dashboard/super-admin/colleges'],
     ]);
   });
@@ -95,7 +95,7 @@ describe('SuperAdminGraphs', () => {
     const states = panel('How many organizations are in each state?');
     expect(within(states).getByRole('img', { name: 'Active, 9, 60%' })).toBeInTheDocument();
     expect(within(states).getByRole('img', { name: 'Archived, 3, 20%' })).toBeInTheDocument();
-    expect(within(states).getByText('Organizations')).toBeInTheDocument();
+    expect(within(states).getByText('Total')).toBeInTheDocument();
 
     const applications = panel('Are applications arriving and getting through in the last 6 months?');
     expect(applications).toHaveClass('sm:col-span-2');
@@ -105,6 +105,10 @@ describe('SuperAdminGraphs', () => {
 
     const colleges = panel('Which colleges have the most active organizations?');
     expect(within(colleges).getAllByRole('listitem').map((row) => row.textContent)).toEqual(['CCS4', 'CBE2']);
+
+    const bars = colleges.querySelectorAll('li div[style*="width"]');
+    expect(bars).toHaveLength(2);
+    bars.forEach((bar) => expect(bar.style.backgroundColor).toBe('rgb(11, 142, 208)'));
 
     const approvals = panel('How did the SAO approvals go in the last 6 months?');
     expect(within(approvals).getByRole('img', { name: 'Approved, 5, 63%' })).toBeInTheDocument();

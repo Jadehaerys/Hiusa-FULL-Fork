@@ -59,7 +59,7 @@ describe('AdminGraphs', () => {
     const summary = within(await screen.findByRole('region', { name: 'Organization summary' }));
     await screen.findByText('₱12,500.50');
 
-    expect(summary.getByText('Balance').parentElement).toHaveTextContent('+120%');
+    expect(summary.getByText('Balance').parentElement).toHaveTextContent('+₱1,100.00 (10%)vs end of last month');
     expect(summary.getByText('Income this month').parentElement).toHaveTextContent('₱1,500.00+50%vs last month');
     expect(summary.getByText('Expenses this month').parentElement).toHaveTextContent('₱400.00-20%vs last month');
     expect(summary.getByText('Budget used').parentElement).toHaveTextContent('25%₱2,500.00 of ₱10,000.00 approved');
