@@ -23,6 +23,8 @@ The revised group paper is delivered: 699-page PDF (sha256 ae7305d8) over the ol
 - T-031 [Planned] Paper, optional: timed before-and-after staff-time comparison (group)
 - T-032 [Planned] Ops: SAO activates semester 2 on 1 January 2027
 - T-043 [In progress] Drive: every deliverable in Google Drive; final paper still to come
+- T-046 [Planned] Paper: use case actor labels centered under the stick figures, all 21 figures, swap in paper and part files
+- T-047 [Planned] System: graphs on every role dashboard (Jade's reference style), deploy, refresh paper screenshots
 - T-045 [Planned] Paper, group: content only the group can write (addendum section 14)
 - Closed this session: T-035 (delivered, review clean, sha256 ae7305d8 / 5a84bd79), T-038 (13 evidence links, HTTP 200), T-041 (role names), T-044 (5 added, 4 to group list), T-039 (commit 3fe5dd28, tectonic 0 errors / 0 overfull / 0 undefined, Drive 1rQjLTZXFpvlR2yY_XglibOLg7I1S5-67), T-042 (commit 3fe5dd28, Drive 1TxUxrOrvfK2NQPTdNI7-scDjj8olFCjc)
 
@@ -39,7 +41,7 @@ The revised group paper is delivered: 699-page PDF (sha256 ae7305d8) over the ol
 - Nothing running.
 
 ## The very next action
-Jade drags the two files in "C:/Users/JM/Downloads/HIUSA Drive upload (2026-12-03)/" into Drive folder 1UbSSRO-LOLVZJ-ScGo998AQvjt6WPMVh (connector limit about 7 MB; the docx is 37 MB and the PDF 72 MB), then T-043 closes. Then the group works the T-045 list.
+T-047: write the per-role dashboard graph spec from the real dashboard endpoints, then build.
 
 ## Commands to get back to green
 ```bash
@@ -81,9 +83,12 @@ Read first: docs/HANDOFF.md, then the top and section 15 of D:/Claude/scratch/hi
 Objective: deliver the group's capstone paper with every post-defense revision applied, accurate on every page, formatted to the school manual, in Jade's Drive for him to check; IEEE and ACM are done (3fe5dd28).
 
 Tasks in order:
-1. T-043: ask Jade whether he dragged "C:/Users/JM/Downloads/HIUSA Drive upload (2026-12-03)/" into Drive folder 1UbSSRO-LOLVZJ-ScGo998AQvjt6WPMVh; close with the Drive file links once he has.
-2. T-045: give the group the list: addendum section 14, the 47 pictures with old role labels (D:/Claude/scratch/hiusa-fullpaper/checkpoints/SR.manifest.json), the 4 unfound citations, the blank IEEE Table I Monetization cell, the 22 held items in checkpoints/CHANGE-LOG.md.
-3. T-026: cleanup after Jade signs off the paper.
+1. T-047 (first, group is filming soon): graphs on every role dashboard. Panel 1 said "improve the dashboard for each user, reflect the important information"; the group says the dashboards still have no graphs; Jade ruled 2026-12-06 with a reference picture (Metabase-style): a big KPI number with change vs the previous period, a progress-to-goal bar, bars plus a line over time, a donut by category, stacked bars per period. Map to each role's real data (SAO: organizations and approvals by status, college comparison; Department Head: college orgs, events, budgets; Organization Admin and finance officer: income vs expense per month, budget used vs allocated, collections by category, forecast vs actual; officer: tasks by status, events; student: fees paid, events attended, elections). Reuse client/src/components/charts (TrendChart, FinancialForecastChart) and the existing dashboard endpoints first; HIUSA palette only (CLAUDE.md), Poppins, plain labels, empty states, mobile one column. Plan the per-role spec first (ui-ux-architect gate), build with builder-lean slices on disjoint role folders under client/src/pages/roles, one Opus review, vitest --maxWorkers=4, e2e per tests.yml, deploy per CLAUDE.md established patterns (dump first), prove with screenshots of each role's dashboard on https://13.228.227.182. Then refresh the dashboard screenshots in the paper (T-028).
+2. T-046: use case figures: every actor label (e.g. "All Users") centered under its stick figure in all figures; sources docs/revisions/T-003-use-cases (draw_figures.py, _style.iuml, *.puml, v2/). Re-render, look at every PNG, then swap the pictures (same size) in D:/Claude/scratch/hiusa-fullpaper/working.docx, the T-003 part and the combined revisions docx in Downloads, re-export the PDF, page count unchanged, copy to "C:/Users/JM/Downloads/HIUSA Drive upload (2026-12-03)/".
+3. T-043: ask Jade whether he dragged the Drive upload folder into Drive folder 1UbSSRO-LOLVZJ-ScGo998AQvjt6WPMVh; close with links.
+4. T-045: give the group the list (addendum section 14, the 47 pictures with old role labels in checkpoints/SR.manifest.json, 4 unfound citations, blank IEEE Table I Monetization cell, held items in checkpoints/CHANGE-LOG.md).
+5. T-026: cleanup after sign-off.
+Evidence PDFs already number their own figures (D.n, E.n), commit c12db74b.
 
 Never: edit the live OneDrive paper or the read-only master; em or en dashes; a done-claim without a check that can fail; git add -A.
 ```
