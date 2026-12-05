@@ -1,15 +1,28 @@
 import { useEffect, useState } from 'react';
 import { getBriefing } from '../../../services/dashboardService';
+import DashboardViewSwitch from '../../../components/dashboard/DashboardViewSwitch';
 import SetupChecklist from '../../../components/dashboard/SetupChecklist';
 import { readSetupHidden, shapeSetup, writeSetupHidden } from '../../../components/dashboard/setupSteps.js';
+import useDashboardView from '../../../components/dashboard/useDashboardView';
 import { ErrorState, Skeleton } from '../../../components/ui';
 import { storedUser } from '../../../utils/collegeIdentity';
+import CollegeGraphs from '../department-head/CollegeGraphs';
 import CollegeOversightHome from '../department-head/CollegeOversightHome';
 
 // What the dean's office staff land on. They act with the dean's reach over the college, so the page is the dean's:
 // what waits on them, then how the college's organizations stand. Above it sits only their own short first-run list
 // (a contact number, then the applications), which goes away once it is done or hidden.
 export default function OfficeStaffHomePage() {
+  const [view, setView] = useDashboardView();
+  return (
+    <div className="w-full space-y-6">
+      <div className="sm:flex sm:justify-end"><DashboardViewSwitch value={view} onChange={setView} /></div>
+      {view === 'graphs' ? <CollegeGraphs /> : <OfficeStaffOverview />}
+    </div>
+  );
+}
+
+function OfficeStaffOverview() {
   const user = storedUser();
   const userKey = `${user?.school_id ?? 'me'}.OFFICE_STAFF`;
   const [checklist, setChecklist] = useState({ loading: true, error: false, setup: null });

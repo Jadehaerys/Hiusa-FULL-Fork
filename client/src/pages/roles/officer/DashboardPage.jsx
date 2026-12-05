@@ -4,6 +4,9 @@ import { useEffect, useState } from 'react';
 import { getOfficerDashboard } from '../../../services/adminDashboardService';
 import HomeList, { HomeRow } from '../../../components/dashboard/HomeList';
 import { EmptyState, ErrorState, Skeleton, Stat, StatusBadge } from '../../../components/ui';
+import DashboardViewSwitch from '../../../components/dashboard/DashboardViewSwitch';
+import useDashboardView from '../../../components/dashboard/useDashboardView';
+import OfficerGraphs from './OfficerGraphs';
 
 const TASKS_PATH = '/dashboard/tasks/assigned-tasks';
 const EVENTS_PATH = '/dashboard/events/activity-calendar';
@@ -37,7 +40,7 @@ function LoadingHome() {
   );
 }
 
-export default function DashboardPage() {
+function OfficerOverview() {
   const [state, setState] = useState({ loading: true, error: false, data: null });
   const [attempt, setAttempt] = useState(0);
 
@@ -120,6 +123,17 @@ export default function DashboardPage() {
           )}
         </div>
       )}
+    </div>
+  );
+}
+
+export default function DashboardPage() {
+  const [view, setView] = useDashboardView();
+
+  return (
+    <div className="mx-auto w-full max-w-[1280px] space-y-6">
+      <div className="sm:flex sm:justify-end"><DashboardViewSwitch value={view} onChange={setView} /></div>
+      {view === 'graphs' ? <OfficerGraphs /> : <OfficerOverview />}
     </div>
   );
 }

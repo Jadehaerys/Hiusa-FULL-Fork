@@ -3,13 +3,16 @@ import { ChevronRight } from 'lucide-react';
 import { getBriefing } from '../../../services/dashboardService';
 import { getElections } from '../../../services/electionService';
 import { getActiveAcademicPeriod, getSystemAgency } from '../../../services/systemAdministrationService';
+import DashboardViewSwitch from '../../../components/dashboard/DashboardViewSwitch';
 import { ListBlock, MetricCard, MetricRow } from '../../../components/dashboard/OversightBlocks';
 import ReviewInbox from '../../../components/dashboard/ReviewInbox';
+import useDashboardView from '../../../components/dashboard/useDashboardView';
 import { buildReviewAreas } from '../../../components/dashboard/reviewQueues';
 import { ProcessTracker } from '../../../components/process';
 import { Button, Skeleton } from '../../../components/ui';
 import useOversightBlock from '../../../hooks/useOversightBlock';
 import { unwrapList } from '../../../services/pagination';
+import SuperAdminGraphs from './SuperAdminGraphs';
 
 const ORGANIZATIONS_PATH = '/dashboard/super-admin/organizations';
 const LIFECYCLE_CARDS = [
@@ -62,7 +65,7 @@ function StateRow({ label, block, to, text }) {
   );
 }
 
-export default function SuperAdminHomePage() {
+function SuperAdminOverview() {
   const briefing = useOversightBlock(fetchBriefing);
   const agency = useOversightBlock(fetchAgency);
   const semester = useOversightBlock(fetchSemester);
@@ -93,6 +96,17 @@ export default function SuperAdminHomePage() {
           </ul>
         </ListBlock>
       </div>
+    </div>
+  );
+}
+
+export default function SuperAdminHomePage() {
+  const [view, setView] = useDashboardView();
+
+  return (
+    <div className="w-full space-y-6">
+      <div className="sm:flex sm:justify-end"><DashboardViewSwitch value={view} onChange={setView} /></div>
+      {view === 'graphs' ? <SuperAdminGraphs /> : <SuperAdminOverview />}
     </div>
   );
 }

@@ -10,8 +10,10 @@ use App\Models\Election;
 use App\Models\Event;
 use App\Models\Notification;
 use App\Models\Organization;
+use App\Models\OrganizationApplication;
 use App\Models\User;
 use App\Services\PasswordResetService;
+use App\Support\MonthWindow;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -29,6 +31,11 @@ class SystemAdministrationController extends Controller
 
     public function overview(Request $request)
     {
+        $request->validate(['graphs' => ['sometimes', 'boolean']]);
+        if ($request->boolean('graphs')) {
+            return response()->json(['graphs' => $this->overviewGraphs()]);
+        }
+
         $organizationId = $request->integer('organization_id') ?: null;
         $organizationIds = Organization::student()->pluck('id');
         if ($organizationId && ! $organizationIds->contains($organizationId)) {
@@ -71,6 +78,51 @@ class SystemAdministrationController extends Controller
                     ->get(),
             ],
         ]);
+    }
+
+    /** University-wide figures for the Graphs view; the organization filter of the overview does not apply. */
+    private function overviewGraphs(): array
+    {
+        $window = [MonthWindow::start(), MonthWindow::end()];
+
+        $lifecycle = Organization::student()->selectRaw('lifecycle_status, count(*) as total')->groupBy('lifecycle_status')->pluck('total', 'lifecycle_status');
+        $applications = OrganizationApplication::whereIn('status', OrganizationApplication::STATUSES)
+            ->whereBetween('submitted_at', $window)
+            ->selectRaw("SUBSTR(submitted_at, 1, 7) as period,
+                SUM(CASE WHEN status IN ('pending_dean', 'pending_sao') THEN 1 ELSE 0 END) as in_review,
+                SUM(CASE WHEN status = 'approved' THEN 1 ELSE 0 END) as approved,
+                SUM(CASE WHEN status IN ('returned', 'rejected') THEN 1 ELSE 0 END) as not_approved")
+            ->groupBy('period')
+            ->toBase()
+            ->get();
+        $colleges = Organization::student()
+            ->join('colleges', 'colleges.id', '=', 'organizations.college_id')
+            ->whereNull('colleges.deleted_at')
+            ->where('organizations.lifecycle_status', 'active')
+            ->selectRaw('colleges.id, colleges.name, colleges.code, count(*) as active')
+            ->groupBy('colleges.id', 'colleges.name', 'colleges.code')
+            ->orderByDesc('active')
+            ->orderBy('colleges.name')
+            ->limit(8)
+            ->get()
+            ->map(fn ($row) => ['id' => (int) $row->id, 'name' => $row->name, 'code' => $row->code, 'active' => (int) $row->active])
+            ->all();
+        $approvals = ApprovalRequest::where('required_role', 'SUPER_ADMIN')
+            ->whereBetween('requested_at', $window)
+            ->selectRaw('status, count(*) as total')
+            ->groupBy('status')
+            ->pluck('total', 'status');
+        $waiting = ApprovalRequest::where('required_role', 'SUPER_ADMIN')->where('status', 'pending')->count()
+            + OrganizationApplication::where('status', 'pending_sao')->count();
+
+        return [
+            'organizations_by_status' => collect(['pending', 'returned', 'active', 'archived'])->mapWithKeys(fn ($status) => [$status => (int) $lifecycle->get($status, 0)])->all(),
+            'colleges_total' => College::count(),
+            'applications_by_month' => MonthWindow::fill($applications, ['in_review', 'approved', 'not_approved'], MonthWindow::DEFAULT_MONTHS, null, counts: true),
+            'colleges' => $colleges,
+            'approvals_by_status' => collect(['pending', 'approved', 'rejected'])->mapWithKeys(fn ($status) => [$status => (int) $approvals->get($status, 0)])->all(),
+            'waiting' => $waiting,
+        ];
     }
 
     public function organizations(Request $request)

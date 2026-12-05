@@ -4,3 +4,4 @@ export { default as Donut } from './Donut';
 export { default as StackedBar } from './StackedBar';
 export { default as Meter } from './Meter';
 export * from './palette';
+export { default as ColumnChart } from './ColumnChart';

@@ -29,6 +29,7 @@ use App\Services\Finance\BudgetAllocationPreview;
 use App\Services\TaskDelegationService;
 use App\Support\FilterValues;
 use App\Support\FullNameSearch;
+use App\Support\MonthWindow;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\UniqueConstraintViolationException;
@@ -1326,6 +1327,7 @@ class EventController extends Controller
         $filters = $request->validate([
             'page' => ['nullable', 'integer', 'min:1'],
             'per_page' => ['nullable', 'integer', 'min:1', 'max:50'],
+            'graphs' => ['sometimes', 'boolean'],
         ]);
 
         $records = Attendance::query()
@@ -1339,7 +1341,7 @@ class EventController extends Controller
             ->orderByDesc('id')
             ->paginate($filters['per_page'] ?? 10);
 
-        return response()->json([
+        $response = [
             'summary' => [
                 'attended' => $attended,
                 'missed' => $missed,
@@ -1352,7 +1354,28 @@ class EventController extends Controller
                 'per_page' => $page->perPage(),
                 'total' => $page->total(),
             ],
-        ]);
+        ];
+
+        if ($request->boolean('graphs')) {
+            $response['graphs'] = ['by_month' => $this->personalAttendanceByMonth($request)];
+        }
+
+        return response()->json($response);
+    }
+
+    private function personalAttendanceByMonth(Request $request): array
+    {
+        $rows = Attendance::query()
+            ->join('events', 'events.id', '=', 'attendance.event_id')
+            ->where('attendance.user_id', $request->user()->school_id)
+            ->whereIn('events.organization_id', $request->user()->memberOrganizationIds())
+            ->whereIn('events.status', ['approved', 'ongoing', 'completed'])
+            ->whereBetween('events.start_time', [MonthWindow::start(), MonthWindow::end()])
+            ->selectRaw("SUBSTR(events.start_time, 1, 7) as period, SUM(CASE WHEN attendance.status IN ('present', 'late') THEN 1 ELSE 0 END) as attended, SUM(CASE WHEN attendance.status = 'absent' THEN 1 ELSE 0 END) as missed")
+            ->groupByRaw('SUBSTR(events.start_time, 1, 7)')
+            ->get();
+
+        return MonthWindow::fill($rows->map->getAttributes()->all(), ['attended', 'missed'], MonthWindow::DEFAULT_MONTHS, null, counts: true);
     }
 
     public function getAttendance(Request $request, $id)

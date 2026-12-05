@@ -24,7 +24,7 @@ export default function BarList({ items = [], max, valueFormat, title, descripti
               return (
                 <li key={item.label}>
                   <div className="mb-1 flex items-center justify-between gap-3 text-xs font-semibold text-ink">
-                    <span className="min-w-0 truncate" title={item.label}>{item.label}</span>
+                    <span className="min-w-0 truncate" title={item.title || item.label}>{item.label}</span>
                     <span className="shrink-0 tabular-nums">
                       {format(item.value)}
                       {item.secondaryValue !== undefined && (

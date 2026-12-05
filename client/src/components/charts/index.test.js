@@ -8,6 +8,7 @@ describe('charts barrel', () => {
     expect(typeof Charts.Donut).toBe('function');
     expect(typeof Charts.StackedBar).toBe('function');
     expect(typeof Charts.Meter).toBe('function');
+    expect(typeof Charts.ColumnChart).toBe('function');
     expect(Array.isArray(Charts.SERIES_COLORS)).toBe(true);
     expect(typeof Charts.seriesColor).toBe('function');
   });

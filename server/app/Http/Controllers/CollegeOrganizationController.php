@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\AcademicSemester;
 use App\Models\AccountProfile;
+use App\Models\ApprovalRequest;
 use App\Models\AuditLog;
 use App\Models\Budget;
 use App\Models\College;
@@ -12,8 +13,11 @@ use App\Models\Event;
 use App\Models\FinancialReport;
 use App\Models\FinancialReportDeadline;
 use App\Models\Organization;
+use App\Models\OrganizationApplication;
 use App\Models\OrganizationComplianceSubmission;
 use App\Models\User;
+use App\Support\AwaitingApprovals;
+use App\Support\MonthWindow;
 use App\Support\SemesterScope;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
@@ -27,6 +31,8 @@ use Illuminate\Support\Facades\DB;
  */
 class CollegeOrganizationController extends Controller
 {
+    private const WAITING_KINDS = ['event', 'budget', 'election', 'announcement', 'payment', 'financial_report'];
+
     public function index(Request $request)
     {
         $filters = $request->validate([
@@ -80,7 +86,8 @@ class CollegeOrganizationController extends Controller
      */
     public function dashboard(Request $request)
     {
-        $this->college($request->user());
+        $request->validate(['graphs' => ['sometimes', 'boolean']]);
+        $college = $this->college($request->user());
         $ids = $this->readableOrganizationIds($request);
         $organizations = Organization::student()->whereIn('id', $ids)->withCount(['accountProfiles as administrators_count' => fn ($query) => $query->activeAdministrators()])
             ->orderBy('name')->get(['id', 'name', 'acronym', 'lifecycle_status', 'is_active']);
@@ -113,7 +120,7 @@ class CollegeOrganizationController extends Controller
         $thisWeek = Event::whereIn('organization_id', $organizationIds)->whereIn('status', ['approved', 'ongoing'])
             ->where('start_time', '<=', $weekEnd)->whereRaw('coalesce(end_time, start_time) >= ?', [$weekStart]);
 
-        return response()->json([
+        $payload = [
             'organizations' => $organizations->map(fn (Organization $organization) => [
                 'id' => $organization->id,
                 'name' => $organization->name,
@@ -130,7 +137,40 @@ class CollegeOrganizationController extends Controller
                 'total' => (clone $thisWeek)->count(),
                 'next' => (clone $thisWeek)->orderBy('start_time')->limit(3)->get(['id', 'title', 'start_time', 'end_time', 'location']),
             ],
-        ]);
+        ];
+
+        if ($request->boolean('graphs')) {
+            $payload['graphs'] = $this->graphs($request, $college, $organizationIds, $ids);
+        }
+
+        return response()->json($payload);
+    }
+
+    /**
+     * The extra series the college graphs draw: approved events held each month, and what waits on this reviewer by kind.
+     * The waiting count uses the approvals list's own scope, so it adds up to what that list and the applications list hold.
+     */
+    private function graphs(Request $request, College $college, Collection $organizationIds, array $readableIds): array
+    {
+        $events = Event::whereIn('organization_id', $organizationIds)->whereIn('status', ['approved', 'ongoing', 'completed'])
+            ->whereBetween('start_time', [MonthWindow::start(), MonthWindow::end()])
+            ->selectRaw('SUBSTR(start_time, 1, 7) as period, count(*) as events')->groupBy('period')->get()->toArray();
+
+        $pending = ApprovalRequest::where('status', 'pending')->selectRaw('entity_type, count(*) as total')->groupBy('entity_type');
+        AwaitingApprovals::forCollegeReviewer($pending, $request->user(), $readableIds);
+        $byKind = $pending->pluck('total', 'entity_type');
+
+        $waiting = [];
+        foreach (self::WAITING_KINDS as $kind) {
+            $waiting[$kind] = (int) ($byKind[$kind] ?? 0);
+        }
+        $waiting['organization_application'] = $request->filled('organization_id') ? 0
+            : OrganizationApplication::where('college_id', $college->id)->where('status', 'pending_dean')->count();
+
+        return [
+            'events_by_month' => MonthWindow::fill($events, ['events'], 6, null, counts: true),
+            'waiting_by_kind' => $waiting,
+        ];
     }
 
     public function staff(Request $request)

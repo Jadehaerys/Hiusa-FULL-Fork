@@ -9,6 +9,9 @@ import { Button, ErrorState, Skeleton, StatusBadge } from '../../../components/u
 import { formatDisplayText } from '../../../utils/displayText.js';
 import { peso } from '../../../lib/format';
 import { viewsClosedSemester } from '../../../utils/academicPeriodStore';
+import DashboardViewSwitch from '../../../components/dashboard/DashboardViewSwitch';
+import useDashboardView from '../../../components/dashboard/useDashboardView';
+import StudentGraphs from './StudentGraphs';
 
 const LIST_LIMIT = 3;
 // Announcements share the feed with events and elections, so ask for a full page to still find three of them.
@@ -258,6 +261,16 @@ function ClosedSemesterHome() {
   );
 }
 
+function StudentCurrentHome() {
+  const [view, setView] = useDashboardView();
+  return (
+    <div className="w-full space-y-4 sm:space-y-5">
+      <div className="sm:flex sm:justify-end"><DashboardViewSwitch value={view} onChange={setView} /></div>
+      {view === 'graphs' ? <StudentGraphs /> : <CurrentSemesterHome />}
+    </div>
+  );
+}
+
 export default function StudentHomePage() {
-  return viewsClosedSemester('STUDENT') ? <ClosedSemesterHome /> : <CurrentSemesterHome />;
+  return viewsClosedSemester('STUDENT') ? <ClosedSemesterHome /> : <StudentCurrentHome />;
 }

@@ -8,6 +8,9 @@ import HomeList, { HomeRow } from '../../../components/dashboard/HomeList';
 import { ProcessTracker } from '../../../components/process';
 import { ENTITY_LABEL, describeApproval, entityLink, isFinalRefusal } from '../../../components/approvals/approvalStage';
 import { Button, ErrorState, Stat, StatusBadge } from '../../../components/ui';
+import DashboardViewSwitch from '../../../components/dashboard/DashboardViewSwitch';
+import useDashboardView from '../../../components/dashboard/useDashboardView';
+import AdminGraphs from './AdminGraphs';
 
 const SUBMISSIONS_PATH = '/dashboard/approvals?tab=submitted';
 
@@ -88,7 +91,7 @@ function summaryCards(data, loading) {
   ];
 }
 
-export default function AdminHomePage() {
+function AdminOverview() {
   const [dashboard, retryDashboard] = useRequest(loadDashboard);
   const [submissions, retrySubmissions] = useRequest(loadSubmissions);
   const rows = submissions.data ? submissionRows(unwrapList(submissions.data)).slice(0, 5) : [];
@@ -149,6 +152,17 @@ export default function AdminHomePage() {
           </ul>
         </HomeList>
       </div>
+    </div>
+  );
+}
+
+export default function AdminHomePage() {
+  const [view, setView] = useDashboardView();
+
+  return (
+    <div className="w-full space-y-6">
+      <div className="sm:flex sm:justify-end"><DashboardViewSwitch value={view} onChange={setView} /></div>
+      {view === 'graphs' ? <AdminGraphs /> : <AdminOverview />}
     </div>
   );
 }

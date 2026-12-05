@@ -24,6 +24,7 @@ use App\Services\EventFileReview;
 use App\Services\FinancialReportStatement;
 use App\Services\OrderFulfillmentService;
 use App\Services\OrganizationRecipients;
+use App\Support\AwaitingApprovals;
 use App\Support\FilterValues;
 use DomainException;
 use Illuminate\Database\Eloquent\Builder;
@@ -160,12 +161,10 @@ class ApprovalRequestController extends Controller
     /** Requests waiting on the caller's role, narrowed to the organizations the caller may read. */
     private function scopeToAwaiting(Builder $query, User $user, array $organizationIds): void
     {
-        $query->where('required_role', $user->approvalRole())
-            ->where(fn ($assigned) => $assigned->whereNull('assigned_approver')->orWhere('assigned_approver', $user->school_id));
-
         if ($user->role !== 'SUPER_ADMIN') {
-            $query->whereIn('organization_id', $organizationIds);
+            AwaitingApprovals::forCollegeReviewer($query, $user, $organizationIds);
         } else {
+            AwaitingApprovals::forReviewer($query, $user);
             $query->where(function ($allowed) {
                 $allowed->whereIn('entity_type', $this->superAdminReviewableEntityTypes())
                     ->orWhere(fn ($unified) => $unified->whereIn('entity_type', ['budget', 'election'])

@@ -33,6 +33,13 @@ describe('BarList', () => {
     expect(screen.getAllByText('12').length).toBeGreaterThan(0);
   });
 
+  it('shows an optional item title on the label and falls back to the label', () => {
+    render(<BarList title="Colleges" items={[{ label: 'CCS', title: 'College of Computer Studies', value: 4 }, { label: 'CBE', value: 2 }]} />);
+
+    expect(screen.getByTitle('College of Computer Studies')).toHaveTextContent('CCS');
+    expect(screen.getByTitle('CBE')).toHaveTextContent('CBE');
+  });
+
   it('keeps the sr-only fallback table from forcing horizontal overflow on narrow screens', () => {
     render(<BarList title="Orders" items={[{ label: 'A very long category label that keeps going', value: 1000 }]} />);
 
