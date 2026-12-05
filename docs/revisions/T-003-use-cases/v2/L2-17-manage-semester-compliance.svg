@@ -1,80 +1,80 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="650" height="650" viewBox="0 0 649.7 650.0">
+<svg xmlns="http://www.w3.org/2000/svg" width="622" height="650" viewBox="0 0 622.1 650.0">
 <rect width="100%" height="100%" fill="#fff"/>
-<rect x="149.7" y="10.0" width="488.0" height="630.0" rx="10.4" fill="#fff" stroke="#1D4066" stroke-width="3.96"/>
-<text x="393.7" y="34.0" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="19.0" font-weight="bold" fill="#000000" text-anchor="middle" dominant-baseline="central">Manage Semester Compliance</text>
-<line x1="93.7" y1="471.8" x2="169.7" y2="306.0" stroke="#384048" stroke-width="1.46"/>
-<line x1="93.7" y1="471.8" x2="169.7" y2="450.0" stroke="#384048" stroke-width="1.46"/>
-<line x1="93.7" y1="471.8" x2="169.7" y2="522.0" stroke="#384048" stroke-width="1.46"/>
-<line x1="93.7" y1="471.8" x2="169.7" y2="594.0" stroke="#384048" stroke-width="1.46"/>
-<line x1="93.7" y1="352.0" x2="169.7" y2="234.0" stroke="#384048" stroke-width="1.46"/>
-<line x1="93.7" y1="352.0" x2="169.7" y2="450.0" stroke="#384048" stroke-width="1.46"/>
-<line x1="93.7" y1="248.9" x2="169.7" y2="90.0" stroke="#384048" stroke-width="1.46"/>
-<line x1="93.7" y1="248.9" x2="169.7" y2="162.0" stroke="#384048" stroke-width="1.46"/>
-<line x1="93.7" y1="248.9" x2="169.7" y2="234.0" stroke="#384048" stroke-width="1.46"/>
-<line x1="93.7" y1="248.9" x2="169.7" y2="378.0" stroke="#384048" stroke-width="1.46"/>
-<line x1="93.7" y1="248.9" x2="169.7" y2="450.0" stroke="#384048" stroke-width="1.46"/>
-<line x1="343.7" y1="90.0" x2="443.7" y2="90.0" stroke="#384048" stroke-width="1.98" stroke-dasharray="9.6 5.4"/>
-<polygon points="443.7,90.0 432.9,94.6 432.9,85.4" fill="#384048"/>
-<line x1="443.7" y1="306.0" x2="343.7" y2="306.0" stroke="#384048" stroke-width="1.98" stroke-dasharray="9.6 5.4"/>
-<polygon points="343.7,306.0 354.6,301.4 354.6,310.6" fill="#384048"/>
-<line x1="443.7" y1="522.0" x2="343.7" y2="522.0" stroke="#384048" stroke-width="1.98" stroke-dasharray="9.6 5.4"/>
-<polygon points="343.7,522.0 354.6,517.4 354.6,526.6" fill="#384048"/>
-<ellipse cx="530.7" cy="90.0" rx="87.0" ry="29.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.81"/>
-<text x="530.7" y="90.0" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Check Semester Dates</text>
-<ellipse cx="256.7" cy="90.0" rx="87.0" ry="29.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.81"/>
-<text x="256.7" y="81.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Manage Academic</text>
-<text x="256.7" y="98.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Years and Semesters</text>
-<ellipse cx="256.7" cy="162.0" rx="87.0" ry="29.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.81"/>
-<text x="256.7" y="162.0" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Add Requirement Type</text>
-<ellipse cx="256.7" cy="234.0" rx="87.0" ry="29.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.81"/>
-<text x="256.7" y="225.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Send Compliance</text>
-<text x="256.7" y="242.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Reminder</text>
-<ellipse cx="530.7" cy="306.0" rx="87.0" ry="29.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.81"/>
-<text x="530.7" y="297.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Draft Semester</text>
-<text x="530.7" y="314.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Narrative with AI</text>
-<ellipse cx="256.7" cy="306.0" rx="87.0" ry="29.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.81"/>
-<text x="256.7" y="297.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Upload Compliance</text>
-<text x="256.7" y="314.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Document</text>
-<ellipse cx="256.7" cy="378.0" rx="87.0" ry="29.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.81"/>
-<text x="256.7" y="369.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Review Compliance</text>
-<text x="256.7" y="386.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Document</text>
-<ellipse cx="256.7" cy="450.0" rx="87.0" ry="29.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.81"/>
-<text x="256.7" y="450.0" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">View Compliance Status</text>
-<ellipse cx="530.7" cy="522.0" rx="87.0" ry="29.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.81"/>
-<text x="530.7" y="513.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Draft Handover</text>
-<text x="530.7" y="530.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Note with AI</text>
-<ellipse cx="256.7" cy="522.0" rx="87.0" ry="29.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.81"/>
-<text x="256.7" y="513.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Prepare Officer</text>
-<text x="256.7" y="530.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Handover</text>
-<ellipse cx="256.7" cy="594.0" rx="87.0" ry="29.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.81"/>
-<text x="256.7" y="594.0" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Acknowledge Handover</text>
-<text x="393.7" y="79.9" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="11.5" fill="#384048" text-anchor="middle" dominant-baseline="central">&lt;&lt;<tspan font-weight="bold">includes</tspan>&gt;&gt;</text>
-<text x="393.7" y="316.1" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="11.5" fill="#384048" text-anchor="middle" dominant-baseline="central">&lt;&lt;<tspan font-weight="bold">extends</tspan>&gt;&gt;</text>
-<text x="393.7" y="532.1" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="11.5" fill="#384048" text-anchor="middle" dominant-baseline="central">&lt;&lt;<tspan font-weight="bold">extends</tspan>&gt;&gt;</text>
+<rect x="122.1" y="10.0" width="488.0" height="630.0" rx="10.4" fill="#fff" stroke="#1D4066" stroke-width="3.96"/>
+<text x="366.1" y="34.0" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="19.0" font-weight="bold" fill="#000000" text-anchor="middle" dominant-baseline="central">Manage Semester Compliance</text>
+<line x1="66.1" y1="479.5" x2="142.1" y2="306.0" stroke="#384048" stroke-width="1.46"/>
+<line x1="66.1" y1="479.5" x2="142.1" y2="450.0" stroke="#384048" stroke-width="1.46"/>
+<line x1="66.1" y1="479.5" x2="142.1" y2="522.0" stroke="#384048" stroke-width="1.46"/>
+<line x1="66.1" y1="479.5" x2="142.1" y2="594.0" stroke="#384048" stroke-width="1.46"/>
+<line x1="66.1" y1="342.0" x2="142.1" y2="234.0" stroke="#384048" stroke-width="1.46"/>
+<line x1="66.1" y1="342.0" x2="142.1" y2="450.0" stroke="#384048" stroke-width="1.46"/>
+<line x1="66.1" y1="236.5" x2="142.1" y2="90.0" stroke="#384048" stroke-width="1.46"/>
+<line x1="66.1" y1="236.5" x2="142.1" y2="162.0" stroke="#384048" stroke-width="1.46"/>
+<line x1="66.1" y1="236.5" x2="142.1" y2="234.0" stroke="#384048" stroke-width="1.46"/>
+<line x1="66.1" y1="236.5" x2="142.1" y2="378.0" stroke="#384048" stroke-width="1.46"/>
+<line x1="66.1" y1="236.5" x2="142.1" y2="450.0" stroke="#384048" stroke-width="1.46"/>
+<line x1="316.1" y1="90.0" x2="416.1" y2="90.0" stroke="#384048" stroke-width="1.98" stroke-dasharray="9.6 5.4"/>
+<polygon points="416.1,90.0 405.3,94.6 405.3,85.4" fill="#384048"/>
+<line x1="416.1" y1="306.0" x2="316.1" y2="306.0" stroke="#384048" stroke-width="1.98" stroke-dasharray="9.6 5.4"/>
+<polygon points="316.1,306.0 326.9,301.4 326.9,310.6" fill="#384048"/>
+<line x1="416.1" y1="522.0" x2="316.1" y2="522.0" stroke="#384048" stroke-width="1.98" stroke-dasharray="9.6 5.4"/>
+<polygon points="316.1,522.0 326.9,517.4 326.9,526.6" fill="#384048"/>
+<ellipse cx="503.1" cy="90.0" rx="87.0" ry="29.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.81"/>
+<text x="503.1" y="90.0" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Check Semester Dates</text>
+<ellipse cx="229.1" cy="90.0" rx="87.0" ry="29.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.81"/>
+<text x="229.1" y="81.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Manage Academic</text>
+<text x="229.1" y="98.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Years and Semesters</text>
+<ellipse cx="229.1" cy="162.0" rx="87.0" ry="29.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.81"/>
+<text x="229.1" y="162.0" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Add Requirement Type</text>
+<ellipse cx="229.1" cy="234.0" rx="87.0" ry="29.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.81"/>
+<text x="229.1" y="225.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Send Compliance</text>
+<text x="229.1" y="242.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Reminder</text>
+<ellipse cx="503.1" cy="306.0" rx="87.0" ry="29.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.81"/>
+<text x="503.1" y="297.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Draft Semester</text>
+<text x="503.1" y="314.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Narrative with AI</text>
+<ellipse cx="229.1" cy="306.0" rx="87.0" ry="29.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.81"/>
+<text x="229.1" y="297.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Upload Compliance</text>
+<text x="229.1" y="314.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Document</text>
+<ellipse cx="229.1" cy="378.0" rx="87.0" ry="29.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.81"/>
+<text x="229.1" y="369.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Review Compliance</text>
+<text x="229.1" y="386.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Document</text>
+<ellipse cx="229.1" cy="450.0" rx="87.0" ry="29.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.81"/>
+<text x="229.1" y="450.0" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">View Compliance Status</text>
+<ellipse cx="503.1" cy="522.0" rx="87.0" ry="29.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.81"/>
+<text x="503.1" y="513.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Draft Handover</text>
+<text x="503.1" y="530.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Note with AI</text>
+<ellipse cx="229.1" cy="522.0" rx="87.0" ry="29.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.81"/>
+<text x="229.1" y="513.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Prepare Officer</text>
+<text x="229.1" y="530.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Handover</text>
+<ellipse cx="229.1" cy="594.0" rx="87.0" ry="29.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.81"/>
+<text x="229.1" y="594.0" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Acknowledge Handover</text>
+<text x="366.1" y="79.9" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="11.5" fill="#384048" text-anchor="middle" dominant-baseline="central">&lt;&lt;<tspan font-weight="bold">includes</tspan>&gt;&gt;</text>
+<text x="366.1" y="316.1" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="11.5" fill="#384048" text-anchor="middle" dominant-baseline="central">&lt;&lt;<tspan font-weight="bold">extends</tspan>&gt;&gt;</text>
+<text x="366.1" y="532.1" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="11.5" fill="#384048" text-anchor="middle" dominant-baseline="central">&lt;&lt;<tspan font-weight="bold">extends</tspan>&gt;&gt;</text>
 <g stroke="#384048" stroke-width="3.12" stroke-linecap="round" fill="none">
-<circle cx="76.5" cy="233.2" r="8.6" fill="#fff"/>
-<line x1="76.5" y1="241.8" x2="76.5" y2="263.8"/>
-<line x1="59.2" y1="248.9" x2="93.7" y2="248.9"/>
-<line x1="76.5" y1="263.8" x2="58.8" y2="289.3"/>
-<line x1="76.5" y1="263.8" x2="94.2" y2="289.3"/>
+<circle cx="48.9" cy="220.8" r="8.6" fill="#fff"/>
+<line x1="48.9" y1="229.4" x2="48.9" y2="251.3"/>
+<line x1="31.6" y1="236.5" x2="66.1" y2="236.5"/>
+<line x1="48.9" y1="251.3" x2="31.2" y2="276.9"/>
+<line x1="48.9" y1="251.3" x2="66.6" y2="276.9"/>
 </g>
-<text x="74.4" y="302.9" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">SAO</text>
+<text x="48.9" y="290.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">SAO</text>
 <g stroke="#384048" stroke-width="3.12" stroke-linecap="round" fill="none">
-<circle cx="76.5" cy="336.2" r="8.6" fill="#fff"/>
-<line x1="76.5" y1="344.9" x2="76.5" y2="366.8"/>
-<line x1="59.2" y1="352.0" x2="93.7" y2="352.0"/>
-<line x1="76.5" y1="366.8" x2="58.8" y2="392.3"/>
-<line x1="76.5" y1="366.8" x2="94.2" y2="392.3"/>
+<circle cx="48.9" cy="326.2" r="8.6" fill="#fff"/>
+<line x1="48.9" y1="334.9" x2="48.9" y2="356.9"/>
+<line x1="31.6" y1="342.0" x2="66.1" y2="342.0"/>
+<line x1="48.9" y1="356.9" x2="31.2" y2="382.4"/>
+<line x1="48.9" y1="356.9" x2="66.6" y2="382.4"/>
 </g>
-<text x="50.7" y="406.0" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Department</text>
-<text x="50.7" y="422.8" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Head</text>
+<text x="48.9" y="396.0" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Department</text>
+<text x="48.9" y="412.8" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Head</text>
 <g stroke="#384048" stroke-width="3.12" stroke-linecap="round" fill="none">
-<circle cx="76.5" cy="456.1" r="8.6" fill="#fff"/>
-<line x1="76.5" y1="464.7" x2="76.5" y2="486.7"/>
-<line x1="59.2" y1="471.8" x2="93.7" y2="471.8"/>
-<line x1="76.5" y1="486.7" x2="58.8" y2="512.2"/>
-<line x1="76.5" y1="486.7" x2="94.2" y2="512.2"/>
+<circle cx="48.9" cy="463.8" r="8.6" fill="#fff"/>
+<line x1="48.9" y1="472.4" x2="48.9" y2="494.4"/>
+<line x1="31.6" y1="479.5" x2="66.1" y2="479.5"/>
+<line x1="48.9" y1="494.4" x2="31.2" y2="519.9"/>
+<line x1="48.9" y1="494.4" x2="66.6" y2="519.9"/>
 </g>
-<text x="47.9" y="525.8" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Organization</text>
-<text x="47.9" y="542.6" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Admin</text>
+<text x="48.9" y="533.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Organization</text>
+<text x="48.9" y="550.3" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Admin</text>
 </svg>

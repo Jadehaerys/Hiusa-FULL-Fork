@@ -1,54 +1,54 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="683" height="464" viewBox="0 0 682.5 464.0">
+<svg xmlns="http://www.w3.org/2000/svg" width="635" height="464" viewBox="0 0 634.5 464.0">
 <rect width="100%" height="100%" fill="#fff"/>
-<rect x="190.5" y="10.0" width="480.0" height="444.0" rx="10.4" fill="#fff" stroke="#1D4066" stroke-width="3.96"/>
-<text x="430.5" y="34.0" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="19.0" font-weight="bold" fill="#000000" text-anchor="middle" dominant-baseline="central">View Announcements and Notifications</text>
-<line x1="134.5" y1="229.5" x2="210.5" y2="132.0" stroke="#384048" stroke-width="1.46"/>
-<line x1="134.5" y1="229.5" x2="210.5" y2="327.0" stroke="#384048" stroke-width="1.46"/>
-<line x1="374.6" y1="120.6" x2="486.5" y2="104.4" stroke="#384048" stroke-width="1.98" stroke-dasharray="9.6 5.4"/>
-<polygon points="486.5,104.4 476.5,110.5 475.1,101.4" fill="#384048"/>
-<line x1="486.5" y1="159.6" x2="374.6" y2="143.4" stroke="#384048" stroke-width="1.98" stroke-dasharray="9.6 5.4"/>
-<polygon points="374.6,143.4 386.0,140.4 384.6,149.5" fill="#384048"/>
-<line x1="498.9" y1="268.2" x2="362.2" y2="307.8" stroke="#384048" stroke-width="1.98" stroke-dasharray="9.6 5.4"/>
-<polygon points="362.2,307.8 371.3,300.3 373.9,309.1" fill="#384048"/>
-<line x1="480.5" y1="327.0" x2="380.5" y2="327.0" stroke="#384048" stroke-width="1.98" stroke-dasharray="9.6 5.4"/>
-<polygon points="380.5,327.0 391.4,322.4 391.4,331.6" fill="#384048"/>
-<line x1="498.9" y1="385.8" x2="362.2" y2="346.2" stroke="#384048" stroke-width="1.98" stroke-dasharray="9.6 5.4"/>
-<polygon points="362.2,346.2 373.9,344.9 371.3,353.7" fill="#384048"/>
-<ellipse cx="565.5" cy="93.0" rx="85.0" ry="31.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.81"/>
-<text x="565.5" y="84.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Record</text>
-<text x="565.5" y="101.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Announcement View</text>
-<ellipse cx="565.5" cy="171.0" rx="85.0" ry="31.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.81"/>
-<text x="565.5" y="171.0" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">React to Announcement</text>
-<ellipse cx="295.5" cy="132.0" rx="85.0" ry="31.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.81"/>
-<text x="295.5" y="123.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">View</text>
-<text x="295.5" y="140.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Announcement Feed</text>
-<ellipse cx="565.5" cy="249.0" rx="85.0" ry="31.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.81"/>
-<text x="565.5" y="240.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Mark Notifications</text>
-<text x="565.5" y="257.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">as Read</text>
-<ellipse cx="565.5" cy="327.0" rx="85.0" ry="31.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.81"/>
-<text x="565.5" y="318.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Set Notification</text>
-<text x="565.5" y="335.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Preferences</text>
-<ellipse cx="565.5" cy="405.0" rx="85.0" ry="31.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.81"/>
-<text x="565.5" y="405.0" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Open Linked Page</text>
-<ellipse cx="295.5" cy="327.0" rx="85.0" ry="31.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.81"/>
-<text x="295.5" y="327.0" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">View Notifications</text>
-<text x="428.3" y="96.9" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="11.5" fill="#384048" text-anchor="middle" dominant-baseline="central">&lt;&lt;<tspan font-weight="bold">includes</tspan>&gt;&gt;</text>
-<text x="428.3" y="166.8" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="11.5" fill="#384048" text-anchor="middle" dominant-baseline="central">&lt;&lt;<tspan font-weight="bold">extends</tspan>&gt;&gt;</text>
-<text x="436.2" y="307.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="11.5" fill="#384048" text-anchor="middle" dominant-baseline="central">&lt;&lt;<tspan font-weight="bold">extends</tspan>&gt;&gt;</text>
-<text x="430.5" y="337.1" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="11.5" fill="#384048" text-anchor="middle" dominant-baseline="central">&lt;&lt;<tspan font-weight="bold">extends</tspan>&gt;&gt;</text>
-<text x="424.9" y="385.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="11.5" fill="#384048" text-anchor="middle" dominant-baseline="central">&lt;&lt;<tspan font-weight="bold">extends</tspan>&gt;&gt;</text>
+<rect x="142.5" y="10.0" width="480.0" height="444.0" rx="10.4" fill="#fff" stroke="#1D4066" stroke-width="3.96"/>
+<text x="382.5" y="34.0" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="19.0" font-weight="bold" fill="#000000" text-anchor="middle" dominant-baseline="central">View Announcements and Notifications</text>
+<line x1="86.5" y1="260.5" x2="162.5" y2="132.0" stroke="#384048" stroke-width="1.46"/>
+<line x1="86.5" y1="260.5" x2="162.5" y2="327.0" stroke="#384048" stroke-width="1.46"/>
+<line x1="326.6" y1="120.6" x2="438.5" y2="104.4" stroke="#384048" stroke-width="1.98" stroke-dasharray="9.6 5.4"/>
+<polygon points="438.5,104.4 428.4,110.5 427.1,101.4" fill="#384048"/>
+<line x1="438.5" y1="159.6" x2="326.6" y2="143.4" stroke="#384048" stroke-width="1.98" stroke-dasharray="9.6 5.4"/>
+<polygon points="326.6,143.4 337.9,140.4 336.6,149.5" fill="#384048"/>
+<line x1="450.9" y1="268.2" x2="314.2" y2="307.8" stroke="#384048" stroke-width="1.98" stroke-dasharray="9.6 5.4"/>
+<polygon points="314.2,307.8 323.3,300.3 325.8,309.1" fill="#384048"/>
+<line x1="432.5" y1="327.0" x2="332.5" y2="327.0" stroke="#384048" stroke-width="1.98" stroke-dasharray="9.6 5.4"/>
+<polygon points="332.5,327.0 343.4,322.4 343.4,331.6" fill="#384048"/>
+<line x1="450.9" y1="385.8" x2="314.2" y2="346.2" stroke="#384048" stroke-width="1.98" stroke-dasharray="9.6 5.4"/>
+<polygon points="314.2,346.2 325.8,344.9 323.3,353.7" fill="#384048"/>
+<ellipse cx="517.5" cy="93.0" rx="85.0" ry="31.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.81"/>
+<text x="517.5" y="84.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Record</text>
+<text x="517.5" y="101.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Announcement View</text>
+<ellipse cx="517.5" cy="171.0" rx="85.0" ry="31.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.81"/>
+<text x="517.5" y="171.0" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">React to Announcement</text>
+<ellipse cx="247.5" cy="132.0" rx="85.0" ry="31.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.81"/>
+<text x="247.5" y="123.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">View</text>
+<text x="247.5" y="140.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Announcement Feed</text>
+<ellipse cx="517.5" cy="249.0" rx="85.0" ry="31.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.81"/>
+<text x="517.5" y="240.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Mark Notifications</text>
+<text x="517.5" y="257.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">as Read</text>
+<ellipse cx="517.5" cy="327.0" rx="85.0" ry="31.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.81"/>
+<text x="517.5" y="318.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Set Notification</text>
+<text x="517.5" y="335.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Preferences</text>
+<ellipse cx="517.5" cy="405.0" rx="85.0" ry="31.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.81"/>
+<text x="517.5" y="405.0" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Open Linked Page</text>
+<ellipse cx="247.5" cy="327.0" rx="85.0" ry="31.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.81"/>
+<text x="247.5" y="327.0" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">View Notifications</text>
+<text x="380.3" y="96.9" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="11.5" fill="#384048" text-anchor="middle" dominant-baseline="central">&lt;&lt;<tspan font-weight="bold">includes</tspan>&gt;&gt;</text>
+<text x="380.3" y="166.8" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="11.5" fill="#384048" text-anchor="middle" dominant-baseline="central">&lt;&lt;<tspan font-weight="bold">extends</tspan>&gt;&gt;</text>
+<text x="388.2" y="307.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="11.5" fill="#384048" text-anchor="middle" dominant-baseline="central">&lt;&lt;<tspan font-weight="bold">extends</tspan>&gt;&gt;</text>
+<text x="382.5" y="337.1" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="11.5" fill="#384048" text-anchor="middle" dominant-baseline="central">&lt;&lt;<tspan font-weight="bold">extends</tspan>&gt;&gt;</text>
+<text x="376.9" y="385.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="11.5" fill="#384048" text-anchor="middle" dominant-baseline="central">&lt;&lt;<tspan font-weight="bold">extends</tspan>&gt;&gt;</text>
 <g stroke="#384048" stroke-width="3.12" stroke-linecap="round" fill="none">
-<circle cx="117.3" cy="213.8" r="8.6" fill="#fff"/>
-<line x1="117.3" y1="222.4" x2="117.3" y2="244.3"/>
-<line x1="100.0" y1="229.5" x2="134.5" y2="229.5"/>
-<line x1="117.3" y1="244.3" x2="99.6" y2="269.9"/>
-<line x1="117.3" y1="244.3" x2="135.0" y2="269.9"/>
+<circle cx="69.3" cy="244.8" r="8.6" fill="#fff"/>
+<line x1="69.3" y1="253.4" x2="69.3" y2="275.4"/>
+<line x1="52.0" y1="260.5" x2="86.5" y2="260.5"/>
+<line x1="69.3" y1="275.4" x2="51.6" y2="300.9"/>
+<line x1="69.3" y1="275.4" x2="87.0" y2="300.9"/>
 </g>
-<text x="68.3" y="283.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">All Users</text>
-<text x="68.3" y="300.3" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">(Students, SBO</text>
-<text x="68.3" y="317.1" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Officers,</text>
-<text x="68.3" y="333.9" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Organization</text>
-<text x="68.3" y="350.7" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Admins,</text>
-<text x="68.3" y="367.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Department Heads,</text>
-<text x="68.3" y="384.3" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">and SAO)</text>
+<text x="69.3" y="314.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">All Users</text>
+<text x="69.3" y="331.3" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">(Students, SBO</text>
+<text x="69.3" y="348.1" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Officers,</text>
+<text x="69.3" y="364.9" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Organization</text>
+<text x="69.3" y="381.7" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Admins,</text>
+<text x="69.3" y="398.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Department Heads,</text>
+<text x="69.3" y="415.3" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">and SAO)</text>
 </svg>

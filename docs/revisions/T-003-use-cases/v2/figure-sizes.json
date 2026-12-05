@@ -4,83 +4,83 @@
   "height_in": 8.42
  },
  "L2-01-login-account.png": {
-  "width_in": 5.95,
-  "height_in": 4.13
+  "width_in": 5.63,
+  "height_in": 4.5
  },
  "L2-02-manage-profile.png": {
-  "width_in": 4.5,
-  "height_in": 2.35
+  "width_in": 4.18,
+  "height_in": 2.42
  },
  "L2-03-register-organization.png": {
-  "width_in": 4.89,
+  "width_in": 4.65,
   "height_in": 3.61
  },
  "L2-04-manage-accounts.png": {
-  "width_in": 5.37,
+  "width_in": 5.02,
   "height_in": 4.45
  },
  "L2-05-manage-transactions.png": {
-  "width_in": 4.28,
-  "height_in": 4.49
+  "width_in": 4.55,
+  "height_in": 4.5
  },
  "L2-06-manage-budgets.png": {
-  "width_in": 5.11,
+  "width_in": 4.76,
   "height_in": 4.39
  },
  "L2-07-manage-financial-reports.png": {
-  "width_in": 4.89,
-  "height_in": 3.76
+  "width_in": 4.54,
+  "height_in": 4.03
  },
  "L2-08-manage-events.png": {
-  "width_in": 4.89,
+  "width_in": 4.54,
   "height_in": 4.02
  },
  "L2-09-record-attendance.png": {
-  "width_in": 5.68,
-  "height_in": 3.64
+  "width_in": 5.81,
+  "height_in": 4.44
  },
  "L2-10-manage-elections.png": {
-  "width_in": 4.54,
-  "height_in": 4.55
+  "width_in": 5.23,
+  "height_in": 4.49
  },
  "L2-11-cast-vote.png": {
-  "width_in": 4.01,
-  "height_in": 4.25
+  "width_in": 4.04,
+  "height_in": 4.21
  },
  "L2-12-manage-merchandise-orders.png": {
-  "width_in": 4.44,
+  "width_in": 4.25,
   "height_in": 4.45
  },
  "L2-13-manage-tasks.png": {
-  "width_in": 6.0,
-  "height_in": 4.3
+  "width_in": 5.68,
+  "height_in": 4.47
  },
  "L2-14-manage-announcements.png": {
-  "width_in": 5.07,
+  "width_in": 5.1,
   "height_in": 4.54
  },
  "L2-15-view-announcements-and-notifications.png": {
-  "width_in": 4.55,
+  "width_in": 4.23,
   "height_in": 3.09
  },
  "L2-16-manage-approval-requests.png": {
-  "width_in": 4.01,
-  "height_in": 3.61
+  "width_in": 4.04,
+  "height_in": 4.33
  },
  "L2-17-manage-semester-compliance.png": {
-  "width_in": 4.33,
+  "width_in": 4.15,
   "height_in": 4.33
  },
  "L2-18-manage-clearance.png": {
-  "width_in": 4.01,
-  "height_in": 3.38
+  "width_in": 3.93,
+  "height_in": 3.93
  },
  "L2-19-file-grievance.png": {
-  "width_in": 4.01,
-  "height_in": 3.16
+  "width_in": 3.83,
+  "height_in": 3.45
  },
  "L2-20-use-ai-assistant.png": {
-  "width_in": 4.34,
-  "height_in": 4.13
+  "width_in": 4.02,
+  "height_in": 4.5
  }
 }

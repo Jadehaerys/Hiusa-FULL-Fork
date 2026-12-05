@@ -227,15 +227,94 @@ def fit_oval(names, OHm):
 
 
 def label_shift(side, lines, size, k):
-    """Offset of the label centre from the actor centre so the label stays clear of every association line:
-    lines leave the hand (23 k from the centre) away from the figure, the label sits on the far side of it."""
-    w = max(tw(x, size) for x in lines) + 3
-    if side == 'L':
-        return min(0.0, 23 * k - 4 - w / 2)
-    return max(0.0, w / 2 - 23 * k + 4)
+    """Labels sit centred under their stick figure; the collision check reports any line that crosses one."""
+    return 0.0
 
 
-def layout_l2(m, OHs=62, vgs=16, GAPs=84, kx=0, cap=None):
+def seg_box(p0, p1, bx_, pad):
+    """True when the segment p0-p1 touches the box grown by pad (Liang-Barsky clip)."""
+    x0, y0, x1, y1 = bx_[0] - pad, bx_[1] - pad, bx_[2] + pad, bx_[3] + pad
+    t0, t1 = 0.0, 1.0
+    dx, dy = p1[0] - p0[0], p1[1] - p0[1]
+    for p, q in ((-dx, p0[0] - x0), (dx, x1 - p0[0]), (-dy, p0[1] - y0), (dy, y1 - p0[1])):
+        if p == 0:
+            if q < 0:
+                return False
+        else:
+            r = q / p
+            if p < 0:
+                if r > t1:
+                    return False
+                t0 = max(t0, r)
+            else:
+                if r < t0:
+                    return False
+                t1 = min(t1, r)
+    return True
+
+
+def settle_actors(names, want, minsp, ylo, yhi, lines_of, box_of, step=3.0, pad=2.5, compact=False):
+    """Vertical positions for the actors of one side, in the given top to bottom order, so that no association
+    line of any actor runs through the (centred) label of any actor, its own included. Picks the placement with the
+    smallest total distance from `want` (the mean of the actor's mains), keeping `minsp(a)` between neighbours.
+    lines_of(a, y) -> [(p0, p1)], box_of(a, y) -> label box. compact also pulls the lowest actor up (a shorter
+    figure). Returns None when no placement is clear."""
+    n = len(names)
+
+    def cost_of(a, y):
+        return abs(y - want[a]) + (6.0 * y if compact and a == names[-1] else 0.0)
+    cands = {}
+    for a in names:
+        ys, y = [], ylo
+        while y <= yhi:
+            ys.append(y)
+            y += step
+        ys.append(min(max(want[a], ylo), yhi))
+        ok = []
+        for y in ys:
+            bb = box_of(a, y)
+            if not any(seg_box(p0, p1, bb, pad) for p0, p1 in lines_of(a, y)):
+                ok.append(y)
+        cands[a] = sorted(set(ok), key=lambda y: (cost_of(a, y), y))
+        if not cands[a]:
+            return None
+    memo = {}
+
+    def clear(a, ya, b, yb):
+        key = (a, ya, b, yb)
+        if key not in memo:
+            bb, la = box_of(b, yb), lines_of(a, ya)
+            memo[key] = not any(seg_box(p0, p1, bb, pad) for p0, p1 in la)
+        return memo[key]
+
+    best = [float('inf'), None]
+
+    def rec(i, placed, cost, live):
+        """live[j] = candidates of names[j] (j >= i) still compatible with everything placed so far."""
+        if i == n:
+            best[0], best[1] = cost, dict(placed)
+            return
+        a = names[i]
+        for y in live[i]:
+            c = cost + cost_of(a, y)
+            if c >= best[0]:
+                break
+            nl = {}
+            for j in range(i + 1, n):
+                b = names[j]
+                floor = y + minsp(a) if j == i + 1 else None
+                nl[j] = [yb for yb in live[j] if (floor is None or yb >= floor) and clear(a, y, b, yb) and clear(b, yb, a, y)]
+                if not nl[j]:
+                    break
+            else:
+                placed[a] = y
+                rec(i + 1, placed, c, nl)
+                del placed[a]
+    rec(0, {}, 0.0, {j: cands[names[j]] for j in range(n)})
+    return best[1]
+
+
+def layout_l2(m, OHs=62, vgs=16, GAPs=84, kx=0, cap=None, hg=HAND_GAP, lw=100, compact=False):
     sub = {s['id']: s for s in m['subcases']}
     order = [s['id'] for s in m['subcases']]
     rels = m['relations']
@@ -383,14 +462,14 @@ def layout_l2(m, OHs=62, vgs=16, GAPs=84, kx=0, cap=None):
     ncols = K + 1
     # actors: label wrapping and geometry
     def alabel(a):
-        ls = wrap(a, FS, 100) if tw(a, FS) > 100 else [a]
+        ls = wrap(a, FS, lw) if tw(a, FS) > lw else [a]
         if a in notes:
             ls += wrap('(' + notes[a] + ')', FS, 128)
         return ls
     ext = {}      # distance from the actor centre to the canvas edge on its side
     for sd in ('L', 'R'):
         al = [a for a in actors if aside[a] == sd]
-        ext[sd] = max([max(24 * ACT_K, max(tw(x, FS) for x in alabel(a)) + 3 - 19 * ACT_K) for a in al] + [0]) + 5 if al else 0
+        ext[sd] = max([max(24 * ACT_K, (max(tw(x, FS) for x in alabel(a)) + 3) / 2) for a in al] + [0]) + 5 if al else 0
 
     title_lines = wrap(m['name'], TITLE_FS, ncols * OW + (ncols - 1) * GAP - 20, True)
     colw = ncols * OW + (ncols - 1) * GAP
@@ -399,9 +478,9 @@ def layout_l2(m, OHs=62, vgs=16, GAPs=84, kx=0, cap=None):
     header = HEADER + (len(title_lines) - 1) * TITLE_FS * 1.2
     box_h = header + maxu * HR + BOXPADB
     lax = ext['L'] + 2                                  # left actor centre
-    bx = lax + 23 * ACT_K + HAND_GAP if ext['L'] else 12
+    bx = lax + 23 * ACT_K + hg if ext['L'] else 12
     by = 10
-    rax = bx + box_w + HAND_GAP + 23 * ACT_K            # right actor centre
+    rax = bx + box_w + hg + 23 * ACT_K            # right actor centre
     W = (rax + ext['R'] + 2) if ext['R'] else bx + box_w + 12
     oval = {}
     for v in ypos:
@@ -410,6 +489,7 @@ def layout_l2(m, OHs=62, vgs=16, GAPs=84, kx=0, cap=None):
 
     # actor positions (mean of their mains, stacked with a minimum spacing)
     apos = {}
+    clear = True
     canvas_bottom = 0
     for sd in ('L', 'R'):
         al = [a for a in actors if aside[a] == sd]
@@ -436,8 +516,24 @@ def layout_l2(m, OHs=62, vgs=16, GAPs=84, kx=0, cap=None):
             shift = max(shift, top + 34 * ACT_K - ys[al[0]])
             for a in al:
                 ys[a] += shift
+        # the labels stay centred, so the actors are moved until no association line runs through a label
+        axs = lax if sd == 'L' else rax
+        hxs = axs + 23 * ACT_K if sd == 'L' else axs - 23 * ACT_K
+        ends = {a: [((oval[u][0] + (-1 if sd == 'L' else 1) * OW / 2), oval[u][1]) for au, u in links if au == a]
+                for a in al}
+        if al:
+            ok = settle_actors(
+                al, want, lambda a: 54 * ACT_K + 7 + len(alabel(a)) * FS * 1.2 + 14 + 33 * ACT_K,
+                top + 34 * ACT_K, max(oval[u][1] for u in oval) + 160,
+                lambda a, y: [((hxs, y), e) for e in ends[a]],
+                lambda a, y: actor_label_box(axs, y, alabel(a), ACT_K, FS, label_shift(sd, alabel(a), FS, ACT_K)),
+                compact=compact)
+            if ok:
+                ys = ok
+            else:
+                clear = False
         for a in al:
-            apos[a] = (lax if sd == 'L' else rax, ys[a])
+            apos[a] = (axs, ys[a])
         if al:
             need_bottom = ys[al[-1]] + 54 * ACT_K + 7 + len(alabel(al[-1])) * FS * 1.2 + 8
             canvas_bottom = max(canvas_bottom, need_bottom + 8)
@@ -445,7 +541,34 @@ def layout_l2(m, OHs=62, vgs=16, GAPs=84, kx=0, cap=None):
     return dict(m=m, sub=sub, oval=oval, OW=OW, OH=OHm, W=W, H=H, bx=bx, by=by, box_w=box_w, box_h=box_h,
                 title_lines=title_lines, actors=actors, aside=aside, apos=apos, alabel=alabel, links=links,
                 rels=rels, col=col, moved=moved, K=K, pairs=pairs, mains=set(mains), mside=mside, olines=olines,
-                GAP=GAP)
+                GAP=GAP, clear=clear, hg=hg, lw=lw)
+
+
+# (hand gap, label wrap width) tried in turn: labels stay centred, so when no placement of the actors keeps every
+# association line off every label, the boundary moves away from the hands (flatter lines) before anything else
+CLEAR_STEPS = [(HAND_GAP, 100), (72, 100), (88, 100), (104, 100), (124, 100), (148, 100), (176, 100), (210, 100), (250, 100)]
+
+
+def layout_clear(m, OHs, vgs, GAPs, cap):
+    """First layout of CLEAR_STEPS whose actor labels no association line crosses and that fits the page (the
+    compact placement, lowest actor pulled up, is tried when the nearest placement is too tall); the smallest clear
+    one when none fits, the unmodified layout when none is clear (the collision check then reports it)."""
+    base = layout_l2(m, OHs, vgs, GAPs, 0, cap)
+    best = None
+    for hg, lw in CLEAR_STEPS:
+        c = base if (hg, lw) == (HAND_GAP, 100) else layout_l2(m, OHs, vgs, GAPs, 0, cap, hg, lw)
+        if c['W'] > MAX_W:
+            break
+        if c['clear'] and c['H'] > MAX_H:
+            alt = layout_l2(m, OHs, vgs, GAPs, 0, cap, hg, lw, True)
+            if alt['clear'] and alt['H'] < c['H']:
+                c = alt
+        if c['clear']:
+            if c['H'] <= MAX_H:
+                return c
+            if best is None or c['H'] < best['H']:
+                best = c
+    return best or base
 
 
 def draw_l2(L):
@@ -649,10 +772,31 @@ def draw_l1(d):
         if len(lst) == 1:
             return {lst[0]: (x, (a + b) / 2)}
         return {t: (x, a + i * (b - a) / (len(lst) - 1)) for i, t in enumerate(lst)}
+    LS = 8.2
+    alines = {a: (wrap(a, LS, 50) if tw(a, LS) > 50 else [a]) for a in list(left) + list(right)}
     apos = spread(left, ZONE / 2 - 4)
     apos.update(spread(right, bx + BOXW + ZONE / 2 + 4))
     side = {a: 'L' for a in left}
     side.update({a: 'R' for a in right})
+
+    # labels stay centred under the figure, so each side's actors slide until no association line runs through a label
+    def lines_of(a, y):
+        ax = apos[a][0]
+        if side[a] == 'L':
+            return [((ax + 23 * kk, y), (pos[u][0] - OW / 2, pos[u][1])) for b, u in l1['links'] if b == a]
+        return [((ax - 23 * kk, y), (pos[u][0] + OW / 2, pos[u][1])) for b, u in l1['links'] if b == a]
+    for lst in (left, right):
+        if not lst:
+            continue
+        ys = settle_actors(
+            list(lst), {a: apos[a][1] for a in lst},
+            lambda a: 54 * kk + 7 * kk + 1.2 * LS * len(alines[a]) + 6 + 33 * kk,
+            top + HEAD + 10, H - 54 * kk - 7 * kk - 1.2 * LS * 3 - 2,
+            lines_of, lambda a, y: actor_label_box(apos[a][0], y, alines[a], kk, LS, label_shift(side[a], alines[a], LS, kk)),
+            step=1.0)
+        if ys:
+            for a in lst:
+                apos[a] = (apos[a][0], ys[a])
     for a, u in l1['links']:
         ax, ay = apos[a]
         ox, oy = pos[u]
@@ -665,8 +809,6 @@ def draw_l1(d):
         x, y = pos[u['id']]
         svg.append(f'<ellipse cx="{x:.1f}" cy="{y:.1f}" rx="{OW / 2}" ry="{OHt / 2}" fill="{FILL}" stroke="{NAVY}" stroke-width="1.2"/>')
         svg.append(text_lines(x, y + 0.2, [u['name']], FS1))
-    LS = 8.2
-    alines = {a: (wrap(a, LS, 50) if tw(a, LS) > 50 else [a]) for a in apos}
     lboxes = {}
     for a, (x, y) in apos.items():
         ldx = label_shift(side[a], alines[a], LS, kk)
@@ -742,7 +884,7 @@ def main():
         L, best = None, None
         for cap in (None, 1):
             for OHs, vgs, GAPs in SETTINGS:
-                c = layout_l2(m, OHs, vgs, GAPs, 0, cap)
+                c = layout_clear(m, OHs, vgs, GAPs, cap)
                 over = max(c['W'] / MAX_W, c['H'] / MAX_H)
                 if best is None or over < best[0]:
                     best = (over, c)
@@ -761,7 +903,7 @@ def main():
         total['figs'] += 1
         sd = lambda s_: [a for a in L['actors'] if L['aside'][a] == s_]
         print(name, f'fig{m["figure"]}', int(L['W']), int(L['H']), f'print {L["W"] / PX_IN:.2f} x {L["H"] / PX_IN:.2f} in',
-              f'oval {L["OW"]}x{L["OH"]} text {FS * PT_PX:.2f}pt', f'cols={L["K"] + 1}', f'left={sd("L")} right={sd("R")}',
+              f'oval {L["OW"]}x{L["OH"]} text {FS * PT_PX:.2f}pt', f'cols={L["K"] + 1} gap={L["hg"]}', f'left={sd("L")} right={sd("R")}',
               'issues:', issues or 'none')
     print(f'CHECK: {total["n"]} collisions (line vs oval, line vs actor label, label vs label, text vs oval, size) over {total["figs"]} figures')
     json.dump(dict(sorted(sizes.items())), open(sizes_path, 'w', encoding='utf-8'), indent=1)

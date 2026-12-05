@@ -1,63 +1,63 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="651" height="620" viewBox="0 0 650.5 620.0">
+<svg xmlns="http://www.w3.org/2000/svg" width="603" height="676" viewBox="0 0 602.5 675.6">
 <rect width="100%" height="100%" fill="#fff"/>
-<rect x="190.5" y="10.0" width="448.0" height="600.0" rx="10.4" fill="#fff" stroke="#1D4066" stroke-width="3.96"/>
-<text x="414.5" y="34.0" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="19.0" font-weight="bold" fill="#000000" text-anchor="middle" dominant-baseline="central">Use AI Assistant</text>
-<line x1="134.5" y1="414.8" x2="210.5" y2="210.0" stroke="#384048" stroke-width="1.46"/>
-<line x1="134.5" y1="414.8" x2="210.5" y2="405.0" stroke="#384048" stroke-width="1.46"/>
-<line x1="134.5" y1="414.8" x2="210.5" y2="483.0" stroke="#384048" stroke-width="1.46"/>
-<line x1="134.5" y1="414.8" x2="210.5" y2="561.0" stroke="#384048" stroke-width="1.46"/>
-<line x1="338.2" y1="186.7" x2="490.9" y2="116.3" stroke="#384048" stroke-width="1.98" stroke-dasharray="9.6 5.4"/>
-<polygon points="490.9,116.3 483.0,125.0 479.1,116.7" fill="#384048"/>
-<line x1="359.5" y1="199.0" x2="469.6" y2="182.0" stroke="#384048" stroke-width="1.98" stroke-dasharray="9.6 5.4"/>
-<polygon points="469.6,182.0 459.6,188.2 458.2,179.2" fill="#384048"/>
-<line x1="469.6" y1="238.0" x2="359.5" y2="221.0" stroke="#384048" stroke-width="1.98" stroke-dasharray="9.6 5.4"/>
-<polygon points="359.5,221.0 370.9,218.2 369.5,227.2" fill="#384048"/>
-<line x1="490.9" y1="303.7" x2="338.2" y2="233.3" stroke="#384048" stroke-width="1.98" stroke-dasharray="9.6 5.4"/>
-<polygon points="338.2,233.3 350.0,233.7 346.1,242.0" fill="#384048"/>
-<line x1="464.5" y1="405.0" x2="364.5" y2="405.0" stroke="#384048" stroke-width="1.98" stroke-dasharray="9.6 5.4"/>
-<polygon points="364.5,405.0 375.4,400.4 375.4,409.6" fill="#384048"/>
-<ellipse cx="541.5" cy="93.0" rx="77.0" ry="31.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.81"/>
-<text x="541.5" y="84.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Accept Data</text>
-<text x="541.5" y="101.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Privacy Notice</text>
-<ellipse cx="541.5" cy="171.0" rx="77.0" ry="31.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.81"/>
-<text x="541.5" y="162.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Generate Text with</text>
-<text x="541.5" y="179.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Claude or Groq</text>
-<ellipse cx="541.5" cy="249.0" rx="77.0" ry="31.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.81"/>
-<text x="541.5" y="240.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Attach File</text>
-<text x="541.5" y="257.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">to Question</text>
-<ellipse cx="541.5" cy="327.0" rx="77.0" ry="31.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.81"/>
-<text x="541.5" y="327.0" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Propose Action</text>
-<ellipse cx="287.5" cy="210.0" rx="77.0" ry="31.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.81"/>
-<text x="287.5" y="210.0" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Ask AI Assistant</text>
-<ellipse cx="541.5" cy="405.0" rx="77.0" ry="31.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.81"/>
-<text x="541.5" y="396.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Cancel</text>
-<text x="541.5" y="413.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Proposed Action</text>
-<ellipse cx="287.5" cy="405.0" rx="77.0" ry="31.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.81"/>
-<text x="287.5" y="396.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Confirm</text>
-<text x="287.5" y="413.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Proposed Action</text>
-<ellipse cx="287.5" cy="483.0" rx="77.0" ry="31.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.81"/>
-<text x="287.5" y="474.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">View Conversation</text>
-<text x="287.5" y="491.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">History</text>
-<ellipse cx="287.5" cy="561.0" rx="77.0" ry="31.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.81"/>
-<text x="287.5" y="552.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Record Output</text>
-<text x="287.5" y="569.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Outcome</text>
-<text x="403.6" y="127.8" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="11.5" fill="#384048" text-anchor="middle" dominant-baseline="central">&lt;&lt;<tspan font-weight="bold">includes</tspan>&gt;&gt;</text>
-<text x="417.0" y="206.4" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="11.5" fill="#384048" text-anchor="middle" dominant-baseline="central">&lt;&lt;<tspan font-weight="bold">includes</tspan>&gt;&gt;</text>
-<text x="423.2" y="246.8" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="11.5" fill="#384048" text-anchor="middle" dominant-baseline="central">&lt;&lt;<tspan font-weight="bold">extends</tspan>&gt;&gt;</text>
-<text x="404.0" y="291.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="11.5" fill="#384048" text-anchor="middle" dominant-baseline="central">&lt;&lt;<tspan font-weight="bold">extends</tspan>&gt;&gt;</text>
-<text x="414.5" y="415.1" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="11.5" fill="#384048" text-anchor="middle" dominant-baseline="central">&lt;&lt;<tspan font-weight="bold">extends</tspan>&gt;&gt;</text>
+<rect x="142.5" y="10.0" width="448.0" height="600.0" rx="10.4" fill="#fff" stroke="#1D4066" stroke-width="3.96"/>
+<text x="366.5" y="34.0" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="19.0" font-weight="bold" fill="#000000" text-anchor="middle" dominant-baseline="central">Use AI Assistant</text>
+<line x1="86.5" y1="494.5" x2="162.5" y2="210.0" stroke="#384048" stroke-width="1.46"/>
+<line x1="86.5" y1="494.5" x2="162.5" y2="405.0" stroke="#384048" stroke-width="1.46"/>
+<line x1="86.5" y1="494.5" x2="162.5" y2="483.0" stroke="#384048" stroke-width="1.46"/>
+<line x1="86.5" y1="494.5" x2="162.5" y2="561.0" stroke="#384048" stroke-width="1.46"/>
+<line x1="290.2" y1="186.7" x2="442.9" y2="116.3" stroke="#384048" stroke-width="1.98" stroke-dasharray="9.6 5.4"/>
+<polygon points="442.9,116.3 434.9,125.0 431.1,116.7" fill="#384048"/>
+<line x1="311.5" y1="199.0" x2="421.6" y2="182.0" stroke="#384048" stroke-width="1.98" stroke-dasharray="9.6 5.4"/>
+<polygon points="421.6,182.0 411.6,188.2 410.2,179.2" fill="#384048"/>
+<line x1="421.6" y1="238.0" x2="311.5" y2="221.0" stroke="#384048" stroke-width="1.98" stroke-dasharray="9.6 5.4"/>
+<polygon points="311.5,221.0 322.9,218.2 321.5,227.2" fill="#384048"/>
+<line x1="442.9" y1="303.7" x2="290.2" y2="233.3" stroke="#384048" stroke-width="1.98" stroke-dasharray="9.6 5.4"/>
+<polygon points="290.2,233.3 302.0,233.7 298.1,242.0" fill="#384048"/>
+<line x1="416.5" y1="405.0" x2="316.5" y2="405.0" stroke="#384048" stroke-width="1.98" stroke-dasharray="9.6 5.4"/>
+<polygon points="316.5,405.0 327.4,400.4 327.4,409.6" fill="#384048"/>
+<ellipse cx="493.5" cy="93.0" rx="77.0" ry="31.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.81"/>
+<text x="493.5" y="84.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Accept Data</text>
+<text x="493.5" y="101.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Privacy Notice</text>
+<ellipse cx="493.5" cy="171.0" rx="77.0" ry="31.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.81"/>
+<text x="493.5" y="162.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Generate Text with</text>
+<text x="493.5" y="179.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Claude or Groq</text>
+<ellipse cx="493.5" cy="249.0" rx="77.0" ry="31.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.81"/>
+<text x="493.5" y="240.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Attach File</text>
+<text x="493.5" y="257.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">to Question</text>
+<ellipse cx="493.5" cy="327.0" rx="77.0" ry="31.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.81"/>
+<text x="493.5" y="327.0" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Propose Action</text>
+<ellipse cx="239.5" cy="210.0" rx="77.0" ry="31.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.81"/>
+<text x="239.5" y="210.0" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Ask AI Assistant</text>
+<ellipse cx="493.5" cy="405.0" rx="77.0" ry="31.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.81"/>
+<text x="493.5" y="396.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Cancel</text>
+<text x="493.5" y="413.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Proposed Action</text>
+<ellipse cx="239.5" cy="405.0" rx="77.0" ry="31.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.81"/>
+<text x="239.5" y="396.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Confirm</text>
+<text x="239.5" y="413.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Proposed Action</text>
+<ellipse cx="239.5" cy="483.0" rx="77.0" ry="31.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.81"/>
+<text x="239.5" y="474.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">View Conversation</text>
+<text x="239.5" y="491.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">History</text>
+<ellipse cx="239.5" cy="561.0" rx="77.0" ry="31.0" fill="#EDF5FD" stroke="#1D4066" stroke-width="2.81"/>
+<text x="239.5" y="552.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Record Output</text>
+<text x="239.5" y="569.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central">Outcome</text>
+<text x="355.6" y="127.8" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="11.5" fill="#384048" text-anchor="middle" dominant-baseline="central">&lt;&lt;<tspan font-weight="bold">includes</tspan>&gt;&gt;</text>
+<text x="369.0" y="206.4" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="11.5" fill="#384048" text-anchor="middle" dominant-baseline="central">&lt;&lt;<tspan font-weight="bold">includes</tspan>&gt;&gt;</text>
+<text x="375.1" y="246.8" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="11.5" fill="#384048" text-anchor="middle" dominant-baseline="central">&lt;&lt;<tspan font-weight="bold">extends</tspan>&gt;&gt;</text>
+<text x="355.9" y="291.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="11.5" fill="#384048" text-anchor="middle" dominant-baseline="central">&lt;&lt;<tspan font-weight="bold">extends</tspan>&gt;&gt;</text>
+<text x="366.5" y="415.1" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="11.5" fill="#384048" text-anchor="middle" dominant-baseline="central">&lt;&lt;<tspan font-weight="bold">extends</tspan>&gt;&gt;</text>
 <g stroke="#384048" stroke-width="3.12" stroke-linecap="round" fill="none">
-<circle cx="117.3" cy="399.0" r="8.6" fill="#fff"/>
-<line x1="117.3" y1="407.6" x2="117.3" y2="429.6"/>
-<line x1="100.0" y1="414.8" x2="134.5" y2="414.8"/>
-<line x1="117.3" y1="429.6" x2="99.6" y2="455.1"/>
-<line x1="117.3" y1="429.6" x2="135.0" y2="455.1"/>
+<circle cx="69.3" cy="478.8" r="8.6" fill="#fff"/>
+<line x1="69.3" y1="487.4" x2="69.3" y2="509.4"/>
+<line x1="52.0" y1="494.5" x2="86.5" y2="494.5"/>
+<line x1="69.3" y1="509.4" x2="51.6" y2="534.9"/>
+<line x1="69.3" y1="509.4" x2="87.0" y2="534.9"/>
 </g>
-<text x="68.3" y="468.8" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">All Users</text>
-<text x="68.3" y="485.6" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">(Students, SBO</text>
-<text x="68.3" y="502.4" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Officers,</text>
-<text x="68.3" y="519.1" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Organization</text>
-<text x="68.3" y="536.0" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Admins,</text>
-<text x="68.3" y="552.8" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Department Heads,</text>
-<text x="68.3" y="569.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">and SAO)</text>
+<text x="69.3" y="548.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">All Users</text>
+<text x="69.3" y="565.3" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">(Students, SBO</text>
+<text x="69.3" y="582.1" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Officers,</text>
+<text x="69.3" y="598.9" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Organization</text>
+<text x="69.3" y="615.7" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Admins,</text>
+<text x="69.3" y="632.5" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Department Heads,</text>
+<text x="69.3" y="649.3" font-family="Georgia, 'Noto Serif', 'Times New Roman', serif" font-size="14.0" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="central" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">and SAO)</text>
 </svg>
