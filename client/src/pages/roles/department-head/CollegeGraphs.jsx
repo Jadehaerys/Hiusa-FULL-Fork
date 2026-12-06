@@ -1,8 +1,9 @@
 import { useCallback, useMemo } from 'react';
 import { ColumnChart, Donut, Meter } from '../../../components/charts';
 import ChartPanel from '../../../components/dashboard/ChartPanel';
+import { SIX_MONTH_CAPTION } from '../../../components/dashboard/captions';
 import KpiTile, { KpiRow } from '../../../components/dashboard/KpiTile';
-import kpiChange from '../../../components/dashboard/kpiChange';
+import kpiChange, { PARTIAL_MONTH_PERIOD } from '../../../components/dashboard/kpiChange';
 import { ErrorState } from '../../../components/ui';
 import useActiveSubAccount from '../../../hooks/useActiveSubAccount';
 import useOversightBlock from '../../../hooks/useOversightBlock';
@@ -18,6 +19,7 @@ import {
   standingSummary,
   waitingPath,
   waitingSegments,
+  waitingContext,
   waitingSummary,
   waitingTotal,
 } from './collegeGraphData';
@@ -27,7 +29,7 @@ const APPLICATIONS_PATH = '/dashboard/organization-applications';
 
 const TITLES = {
   standing: 'Are my organizations in good standing?',
-  events: 'How many events did the college hold each month in the last 6 months?',
+  events: 'How many events did the college hold each month?',
   spending: 'Which organizations are spending their approved budget?',
   waiting: 'What is waiting on me?',
 };
@@ -62,11 +64,27 @@ export default function CollegeGraphs() {
   const spending = spendingRows(current);
   const waiting = waitingSegments(waitingByKind);
   const waitingCount = waitingTotal(waitingByKind);
+  const spentTotal = current.reduce((total, organization) => total + organization.budget_spent, 0);
+  const approvedTotal = current.reduce((total, organization) => total + organization.budget_allocated, 0);
   const panelStatus = loading ? 'loading' : 'ready';
 
   return (
     <>
       <KpiRow label="College figures">
+        <KpiTile
+          label="Waiting on you"
+          status={panelStatus}
+          value={waitingCount}
+          context={waitingContext(waiting)}
+          to={waitingPath(waitingByKind, APPROVALS_PATH, APPLICATIONS_PATH)}
+        />
+        <KpiTile
+          label="Spent of approved budget"
+          status={panelStatus}
+          value={peso(spentTotal)}
+          context={`of ${peso(approvedTotal)} approved${approvedTotal > 0 ? `, ${Math.round((spentTotal / approvedTotal) * 100)}%` : ''}`}
+          to="/dashboard/finance/budget-allocation"
+        />
         <KpiTile
           label="Active organizations"
           status={panelStatus}
@@ -78,48 +96,12 @@ export default function CollegeGraphs() {
           label="Events this month"
           status={panelStatus}
           value={thisMonth?.events ?? 0}
-          change={kpiChange(thisMonth?.events, lastMonth?.events, { higherIsBetter: null })}
+          change={kpiChange(thisMonth?.events, lastMonth?.events, { higherIsBetter: null, period: PARTIAL_MONTH_PERIOD })}
           to="/dashboard/events"
-        />
-        <KpiTile
-          label="Spent of approved budget"
-          status={panelStatus}
-          value={peso(current.reduce((total, organization) => total + organization.budget_spent, 0))}
-          context={`of ${peso(current.reduce((total, organization) => total + organization.budget_allocated, 0))} approved`}
-          to="/dashboard/finance/budget-allocation"
-        />
-        <KpiTile
-          label="Waiting on you"
-          status={panelStatus}
-          value={waitingCount}
-          to={waitingPath(waitingByKind, APPROVALS_PATH, APPLICATIONS_PATH)}
         />
       </KpiRow>
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <ChartPanel
-          title={TITLES.events}
-          status={panelStatus}
-          className="sm:col-span-2"
-          empty={events.every((row) => row.events === 0) ? 'No approved events were held in the last 6 months.' : null}
-          summary={events.length > 0 ? eventsSummary(events) : undefined}
-        >
-          <ColumnChart
-            columns={events.map((row) => ({ label: monthLabel(row.period), values: { events: row.events } }))}
-            series={[{ key: 'events', label: 'Events', tone: 'brand' }]}
-            integer
-          />
-        </ChartPanel>
-
-        <ChartPanel
-          title={TITLES.standing}
-          status={panelStatus}
-          empty={organizations.length === 0 ? 'No student organizations in this college yet.' : null}
-          summary={organizations.length > 0 ? standingSummary(standing) : undefined}
-        >
-          <Donut segments={standing} centerLabel="Total" />
-        </ChartPanel>
-
+      <div className="grid grid-cols-1 gap-4 sm:grid-flow-dense sm:grid-cols-2">
         <ChartPanel
           title={TITLES.waiting}
           status={panelStatus}
@@ -136,11 +118,36 @@ export default function CollegeGraphs() {
           empty={spending.length === 0 ? 'No organization has an approved budget yet.' : null}
           summary={spending.length > 0 ? spendingSummary(spending) : undefined}
         >
-          <ul className="space-y-4">
+          <ul className="grid gap-x-8 gap-y-4 sm:grid-cols-2">
             {spending.map((row) => (
               <li key={row.id}><Meter label={formatDisplayText(row.label)} value={row.spent} limit={row.allocated} format={peso} /></li>
             ))}
           </ul>
+        </ChartPanel>
+
+        <ChartPanel
+          title={TITLES.events}
+          caption={SIX_MONTH_CAPTION}
+          status={panelStatus}
+          className="sm:col-span-2"
+          empty={events.every((row) => row.events === 0) ? 'No approved events were held in the last 6 months.' : null}
+          summary={events.length > 0 ? eventsSummary(events) : undefined}
+        >
+          <ColumnChart
+            columns={events.map((row) => ({ label: monthLabel(row.period), values: { events: row.events } }))}
+            series={[{ key: 'events', label: 'Events', tone: 'brand' }]}
+            integer
+            showValues
+          />
+        </ChartPanel>
+
+        <ChartPanel
+          title={TITLES.standing}
+          status={panelStatus}
+          empty={organizations.length === 0 ? 'No student organizations in this college yet.' : null}
+          summary={organizations.length > 0 ? standingSummary(standing) : undefined}
+        >
+          <Donut segments={standing} centerLabel="Total" />
         </ChartPanel>
       </div>
     </>

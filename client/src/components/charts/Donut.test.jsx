@@ -70,3 +70,46 @@ describe('Donut', () => {
     expect(container.querySelector('[data-chart-tooltip]')).not.toBeInTheDocument();
   });
 });
+
+describe('Donut one category and small shares', () => {
+  it('says one sentence and keeps the legend row when one category holds everything, with no ring', () => {
+    const { container } = render(<Donut title="Organization status" segments={[{ label: 'Active', value: 5 }, { label: 'Pending', value: 0 }]} />);
+
+    expect(screen.getByText('Active: all 5')).toBeInTheDocument();
+    expect(container.querySelector('svg')).toBeNull();
+    expect(container.querySelectorAll('[role="img"]').length).toBe(0);
+    expect(screen.getAllByText('Active').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('100%').length).toBeGreaterThan(0);
+  });
+
+  it('reads as plain English for a count of 1 and for a singular label', () => {
+    const { unmount } = render(<Donut title="Organization status" segments={[{ label: 'Active', value: 1 }, { label: 'Pending', value: 0 }]} />);
+    expect(screen.getByText('Active: all 1')).toBeInTheDocument();
+    unmount();
+
+    render(<Donut title="Waiting on me" segments={[{ label: 'Event', value: 3 }, { label: 'Budget', value: 0 }]} />);
+    expect(screen.getByText('Event: all 3')).toBeInTheDocument();
+  });
+
+  it('still draws the ring for two nonzero categories', () => {
+    const { container } = render(<Donut title="Organization status" segments={[{ label: 'Active', value: 5 }, { label: 'Pending', value: 1 }]} />);
+
+    expect(container.querySelector('svg')).not.toBeNull();
+    expect(screen.queryByText(/: all /)).not.toBeInTheDocument();
+  });
+
+  it('prints <1% for a segment above zero that rounds to 0%', () => {
+    render(<Donut title="Income" segments={[{ label: 'Dues', value: 1000 }, { label: 'Tips', value: 1 }]} />);
+
+    expect(screen.getAllByText('<1%').length).toBeGreaterThan(0);
+    expect(screen.queryByText('0%')).not.toBeInTheDocument();
+    expect(screen.getByRole('img', { name: 'Tips, 1, <1%' })).toBeInTheDocument();
+  });
+
+  it('centres the ring and the legend in a stretched card', () => {
+    const { container } = render(<Donut title="Order status" segments={SEGMENTS} />);
+
+    expect(container.querySelector('.grid')).toHaveClass('items-center');
+    expect(container.querySelector('section')).toHaveClass('my-auto');
+  });
+});

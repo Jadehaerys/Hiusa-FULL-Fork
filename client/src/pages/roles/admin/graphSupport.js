@@ -1,14 +1,19 @@
 import { peso } from '../../../lib/format';
-import { TONE } from '../../../components/charts/palette';
-import kpiChange from '../../../components/dashboard/kpiChange';
+import { SIX_MONTH_CAPTION } from '../../../components/dashboard/captions';
+import kpiChange, { PARTIAL_MONTH_PERIOD } from '../../../components/dashboard/kpiChange';
 import { formatDisplayText } from '../../../utils/displayText.js';
 
+export const BUDGET_PATH = '/dashboard/finance/budget-allocation';
+export const FORECASTING_PATH = '/dashboard/finance/financial-insights';
+
 export const FINANCE_TITLES = {
-  money: 'How much came in and went out each month in the last 6 months?',
+  money: 'How much came in and went out each month?',
   budget: 'How much of the approved budget is used?',
   income: 'Where does the money come from?',
-  forecast: 'Is the forecast close to what happened?',
+  forecast: 'Predicted vs actual, month by month',
 };
+
+export { SIX_MONTH_CAPTION };
 
 export const MIN_FORECAST_MONTHS = 3;
 
@@ -53,10 +58,22 @@ export function incomeSummary(categories = []) {
   return `Income of ${peso(total)} over the last 6 months: ${categories.map((entry) => `${categoryLabel(entry.category)} ${peso(entry.total)}`).join(', ')}.`;
 }
 
-export function forecastSummary(rows = []) {
+// The rows the home forecast panel draws, from the one accuracy response. The month-by-month check needs three finished
+// months; until it has them the saved forecasts that are already over, each beside what the books show, are the evidence.
+export function forecastEvidence(block) {
+  const backtest = block?.backtest?.rows ?? [];
+  const saved = block?.saved ?? [];
+  const enough = Number(block?.backtest?.metrics?.income?.n) >= MIN_FORECAST_MONTHS;
+  const rows = enough ? backtest : saved;
+  const latest = new Map(rows.map((row) => [row.period, row]));
+  return { source: enough ? 'backtest' : saved.length > 0 ? 'saved' : null, rows: [...latest.values()].sort((a, b) => String(a.period).localeCompare(String(b.period))) };
+}
+
+export function forecastSummary(rows = [], source = 'backtest') {
   const last = rows[rows.length - 1];
   if (!last) return '';
-  return `Over the last ${rows.length} finished months the forecast and the books are compared. In ${monthLabel(last.period)} income was predicted at ${peso(last.predicted_income)} against ${peso(last.actual_income)} recorded, and expenses at ${peso(last.predicted_expense)} against ${peso(last.actual_expense)}.`;
+  const compared = source === 'saved' ? 'saved forecast' : 'forecast';
+  return `Over the last ${rows.length} finished months the ${compared} and the books are compared. In ${monthLabel(last.period)} income was predicted at ${peso(last.predicted_income)} against ${peso(last.actual_income)} recorded, and expenses at ${peso(last.predicted_expense)} against ${peso(last.actual_expense)}.`;
 }
 
 export function taskStateSummary(byStatus = {}) {
@@ -67,22 +84,6 @@ export function countSummary(rows = [], field, noun) {
   const now = rows[rows.length - 1];
   const was = (count) => `${count} ${noun}${count === 1 ? '' : 's'}`;
   return `This month so far: ${was(Number(now?.[field]) || 0)}. Over the last 6 months: ${was(sumOf(rows, field))}.`;
-}
-
-export function forecastSeries(rows) {
-  const line = (key, label, color, field, variant) => ({
-    key,
-    label,
-    color,
-    variant,
-    points: rows.map((row) => ({ x: row.period, y: Number(row[field]) || 0 })),
-  });
-  return [
-    line('predicted-income', 'Predicted income', TONE.success.fill, 'predicted_income', 'forecast'),
-    line('predicted-expense', 'Predicted expenses', TONE.danger.fill, 'predicted_expense', 'forecast'),
-    line('actual-income', 'Actual income', TONE.success.fill, 'actual_income', 'actual'),
-    line('actual-expense', 'Actual expenses', TONE.danger.fill, 'actual_expense', 'actual'),
-  ];
 }
 
 // The balance is a stock, not a flow: it is compared with what it closed at last month (today's balance less this
@@ -124,21 +125,22 @@ export function adminKpis(data) {
     balanceKpi(data.balance, rows),
     {
       key: 'income',
-      label: 'Income this month',
+      label: 'Income so far this month',
       value: peso(thisMonth(rows, 'income')),
-      change: kpiChange(thisMonth(rows, 'income'), lastMonth(rows, 'income'), { format: peso }),
+      change: kpiChange(thisMonth(rows, 'income'), lastMonth(rows, 'income'), { format: peso, period: PARTIAL_MONTH_PERIOD }),
     },
     {
       key: 'expense',
-      label: 'Expenses this month',
+      label: 'Expenses so far this month',
       value: peso(thisMonth(rows, 'expense')),
-      change: kpiChange(thisMonth(rows, 'expense'), lastMonth(rows, 'expense'), { higherIsBetter: false, format: peso }),
+      change: kpiChange(thisMonth(rows, 'expense'), lastMonth(rows, 'expense'), { higherIsBetter: false, format: peso, period: PARTIAL_MONTH_PERIOD }),
     },
     {
       key: 'budget',
       label: 'Budget used',
       value: used === null ? 'None' : `${used}%`,
       context: used === null ? 'No approved budget yet' : `${peso(budget.spent)} of ${peso(budget.allocated)} approved`,
+      to: BUDGET_PATH,
     },
   ];
 }

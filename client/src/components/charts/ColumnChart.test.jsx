@@ -115,3 +115,53 @@ describe('ColumnChart', () => {
     expect(screen.getByText('No data for this period yet')).toBeInTheDocument();
   });
 });
+
+describe('ColumnChart value labels, gap and empty series', () => {
+  const two = [{ key: 'a', label: 'Events', color: '#0B8ED0' }];
+  const make = (count) => Array.from({ length: count }, (_, index) => ({ label: `M${index + 1}`, values: { a: index + 1 } }));
+  const barLabels = (container) => [...container.querySelectorAll('span.text-\\[11px\\]')].map((node) => node.textContent);
+
+  it('prints the value above each bar at 12 bars and none at 13', () => {
+    const { container, rerender } = render(<ColumnChart columns={make(12)} series={two} showValues />);
+    expect(barLabels(container)).toHaveLength(12);
+
+    rerender(<ColumnChart columns={make(13)} series={two} showValues />);
+    expect(barLabels(container)).toHaveLength(0);
+  });
+
+  it('counts columns times series against the limit', () => {
+    const both = [...two, { key: 'b', label: 'Other', color: '#16A34A' }];
+    const { container, rerender } = render(<ColumnChart columns={make(6)} series={both} showValues />);
+    expect(barLabels(container)).toHaveLength(12);
+
+    rerender(<ColumnChart columns={make(7)} series={both} showValues />);
+    expect(barLabels(container)).toHaveLength(0);
+  });
+
+  it('prints nothing for a null bar and nothing at all unless asked', () => {
+    const columns = [{ label: 'Oct', values: { a: 4 } }, { label: 'Nov', values: { a: null } }];
+    const { container, rerender } = render(<ColumnChart columns={columns} series={two} showValues valueFormat={(v) => `n${v}`} />);
+    expect(barLabels(container)).toEqual(['n4']);
+
+    rerender(<ColumnChart columns={columns} series={two} />);
+    expect(barLabels(container)).toHaveLength(0);
+  });
+
+  it('keeps 12px between the heading and the plot', () => {
+    const { container } = render(<ColumnChart title="Events" columns={make(3)} series={two} />);
+
+    expect(container.querySelector('.pt-3')).not.toBeNull();
+  });
+
+  it('leaves an all-zero series out of the legend only when asked, and keeps it in the table', () => {
+    const series = [...two, { key: 'z', label: 'Absent', color: '#16A34A' }];
+    const columns = [{ label: 'Oct', values: { a: 4, z: 0 } }, { label: 'Nov', values: { a: 2, z: null } }];
+    const { rerender } = render(<ColumnChart title="Attendance" columns={columns} series={series} hideEmptySeries />);
+
+    expect(within(screen.getByRole('list')).queryByText('Absent')).not.toBeInTheDocument();
+    expect(within(screen.getByRole('table', { hidden: true })).getByText('Absent')).toBeInTheDocument();
+
+    rerender(<ColumnChart title="Attendance" columns={columns} series={series} />);
+    expect(within(screen.getByRole('list')).getByText('Absent')).toBeInTheDocument();
+  });
+});

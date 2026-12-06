@@ -58,8 +58,8 @@ export default function AllocationRecommendation({ amount, eventId, onUseRecomme
   } else if (preview.forecast_status === 'missing') {
     body = (
       <div className="space-y-3">
-        <p className="text-sm text-ink-muted-strong">No forecast yet. Generate one in Forecasting to see a recommended allocation.</p>
-        {onOpenForecasting && <Button type="button" size="sm" variant="secondary" onClick={onOpenForecasting}>Open Forecasting</Button>}
+        <p className="text-sm text-ink-muted-strong">No forecast yet. Generate one on the Forecast page to see a recommended allocation.</p>
+        {onOpenForecasting && <Button type="button" size="sm" variant="secondary" onClick={onOpenForecasting}>Open Forecast</Button>}
       </div>
     );
   } else {

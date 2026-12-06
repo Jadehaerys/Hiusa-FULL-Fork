@@ -27,7 +27,7 @@ export default function AdminGraphs() {
           ? [0, 1, 2, 3].map((index) => <KpiTile key={index} status="loading" />)
           : adminKpis(data).map(({ key, ...tile }) => <KpiTile key={key} {...tile} />)}
       </KpiRow>
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 sm:grid-flow-dense sm:grid-cols-2">
         <FinanceGraphs finance={data?.graphs?.finance} budget={data?.budget} loading={loading} />
       </div>
     </div>

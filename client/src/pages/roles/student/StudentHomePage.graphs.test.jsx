@@ -48,7 +48,7 @@ describe('StudentHomePage view switch', () => {
   it('opens on the graphs from the address and leaves the overview unmounted', async () => {
     renderHome('/dashboard?view=graphs');
 
-    expect(await screen.findByRole('region', { name: 'How often have I attended events?' })).toBeInTheDocument();
+    expect(await screen.findByRole('region', { name: 'Which months did I attend events?' })).toBeInTheDocument();
     expect(screen.getByRole('radio', { name: 'Graphs' })).toBeChecked();
     expect(screen.queryByText('Your orders')).not.toBeInTheDocument();
     expect(getPersonalAttendance).toHaveBeenCalledWith({ graphs: 1, per_page: 1 });
@@ -62,7 +62,7 @@ describe('StudentHomePage view switch', () => {
 
     fireEvent.click(screen.getByRole('radio', { name: 'Graphs' }));
 
-    expect(await screen.findByRole('region', { name: 'Which months did I attend events in the last 6 months?' })).toBeInTheDocument();
+    expect(await screen.findByRole('region', { name: 'Which months did I attend events?' })).toBeInTheDocument();
     expect(screen.queryByText('Your orders')).not.toBeInTheDocument();
     expect(screen.getByTestId('where')).toHaveTextContent('?view=graphs');
     expect(localStorage.getItem(DASHBOARD_VIEW_STORAGE_KEY)).toBe('graphs');
@@ -70,7 +70,7 @@ describe('StudentHomePage view switch', () => {
     fireEvent.click(screen.getByRole('radio', { name: 'Overview' }));
 
     expect(await screen.findByText('Your orders')).toBeInTheDocument();
-    expect(screen.queryByRole('region', { name: 'How often have I attended events?' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('region', { name: 'Which months did I attend events?' })).not.toBeInTheDocument();
     expect(localStorage.getItem(DASHBOARD_VIEW_STORAGE_KEY)).toBe('overview');
   });
 
@@ -78,7 +78,7 @@ describe('StudentHomePage view switch', () => {
     localStorage.setItem(DASHBOARD_VIEW_STORAGE_KEY, 'graphs');
     renderHome();
 
-    expect(await screen.findByRole('region', { name: 'How often have I attended events?' })).toBeInTheDocument();
+    expect(await screen.findByRole('region', { name: 'Which months did I attend events?' })).toBeInTheDocument();
   });
 
   describe('in a closed semester', () => {
@@ -93,7 +93,7 @@ describe('StudentHomePage view switch', () => {
 
       expect(await screen.findByText(/This semester is read only/)).toBeInTheDocument();
       expect(screen.queryByRole('radiogroup')).not.toBeInTheDocument();
-      expect(screen.queryByRole('region', { name: 'How often have I attended events?' })).not.toBeInTheDocument();
+      expect(screen.queryByRole('region', { name: 'Which months did I attend events?' })).not.toBeInTheDocument();
       expect(getPersonalAttendance).not.toHaveBeenCalled();
       expect(getInvoices).not.toHaveBeenCalled();
       expect(getStudentFeed).not.toHaveBeenCalled();

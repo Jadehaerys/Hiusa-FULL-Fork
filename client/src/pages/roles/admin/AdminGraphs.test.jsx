@@ -49,7 +49,7 @@ describe('AdminGraphs', () => {
 
     await waitFor(() => expect(mocks.getAdminDashboard).toHaveBeenCalledWith({ graphs: 1 }));
     expect(mocks.getAdminDashboard).toHaveBeenCalledTimes(1);
-    expect(screen.getByText('Loading How much came in and went out each month in the last 6 months?')).toBeInTheDocument();
+    expect(screen.getByText('Loading How much came in and went out each month?')).toBeInTheDocument();
     expect(screen.getByText('Loading How much of the approved budget is used?')).toBeInTheDocument();
     expect(screen.getByText('Loading Where does the money come from?')).toBeInTheDocument();
   });
@@ -60,19 +60,39 @@ describe('AdminGraphs', () => {
     await screen.findByText('₱12,500.50');
 
     expect(summary.getByText('Balance').parentElement).toHaveTextContent('+₱1,100.00 (10%)vs end of last month');
-    expect(summary.getByText('Income this month').parentElement).toHaveTextContent('₱1,500.00+50%vs last month');
-    expect(summary.getByText('Expenses this month').parentElement).toHaveTextContent('₱400.00-20%vs last month');
+    expect(summary.getByText('Income so far this month').parentElement).toHaveTextContent('₱1,500.00+50%so far, vs all of last month');
+    expect(summary.getByText('Expenses so far this month').parentElement).toHaveTextContent('₱400.00-20%so far, vs all of last month');
     expect(summary.getByText('Budget used').parentElement).toHaveTextContent('25%₱2,500.00 of ₱10,000.00 approved');
+  });
+
+  it('links the Budget used tile to the budget page', async () => {
+    renderGraphs();
+    const summary = within(await screen.findByRole('region', { name: 'Organization summary' }));
+
+    expect(summary.getByText('Budget used').closest('a')).toHaveAttribute('href', '/dashboard/finance/budget-allocation');
+  });
+
+  it('gives every tile a line under its figure, even when nothing can be compared', async () => {
+    mocks.getAdminDashboard.mockResolvedValue({ data: emptyPayload });
+    renderGraphs();
+    const summary = within(await screen.findByRole('region', { name: 'Organization summary' }));
+    await screen.findByText('No approved budget yet. A budget counts once it is approved.');
+
+    ['Balance', 'Income so far this month', 'Expenses so far this month', 'Budget used'].forEach((label) => {
+      const tile = summary.getByText(label).parentElement;
+      expect(tile.children.length).toBeGreaterThan(2);
+      expect(tile.lastElementChild.textContent.trim()).not.toBe('');
+    });
   });
 
   it('draws the money, budget, income and forecast panels from the real figures', async () => {
     renderGraphs();
 
     expect(await screen.findByRole('img', { name: 'Dec: Income ₱1,500.00, Expense ₱400.00' })).toBeInTheDocument();
-    expect(screen.getByRole('meter', { name: 'All approved budgets' })).toHaveAttribute('aria-valuenow', '2500');
+    expect(screen.queryByRole('meter', { name: 'All approved budgets' })).not.toBeInTheDocument();
     expect(screen.getByRole('meter', { name: 'Foundation Day' })).toHaveAttribute('aria-valuenow', '1000');
     expect(screen.getByRole('img', { name: 'Dues, ₱4,000.00, 89%' })).toBeInTheDocument();
-    expect(await screen.findAllByText('Predicted income')).not.toHaveLength(0);
+    expect(await within(screen.getByRole('region', { name: 'Predicted vs actual, month by month' })).findByRole('region', { name: 'Income' })).toBeInTheDocument();
     expect(screen.queryByText('No money was recorded in the last 6 months.')).not.toBeInTheDocument();
   });
 

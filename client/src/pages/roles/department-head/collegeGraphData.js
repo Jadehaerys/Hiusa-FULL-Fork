@@ -48,6 +48,13 @@ export function waitingPath(waitingByKind = {}, approvalsPath, applicationsPath)
   return waitingTotal(waitingByKind) - applications > 0 || applications === 0 ? approvalsPath : applicationsPath;
 }
 
+// The one line under the Waiting tile: the two biggest kinds of request, so the number is never bare.
+export function waitingContext(segments = []) {
+  if (segments.length === 0) return 'Nothing waiting';
+  const named = [...segments].sort((a, b) => b.value - a.value).slice(0, 2).map((segment) => `${segment.value} ${segment.label.toLowerCase()}${segment.value === 1 ? '' : 's'}`);
+  return `${named.join(', ')}${segments.length > 2 ? ' and others' : ''}`;
+}
+
 export function spendingRows(organizations) {
   return organizations
     .filter((organization) => organization.budget_allocated > 0)

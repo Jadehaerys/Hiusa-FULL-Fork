@@ -11,5 +11,7 @@ describe('charts barrel', () => {
     expect(typeof Charts.ColumnChart).toBe('function');
     expect(Array.isArray(Charts.SERIES_COLORS)).toBe(true);
     expect(typeof Charts.seriesColor).toBe('function');
+    expect(Charts.FORECAST_COLORS).toEqual({ predicted: '#0F2F62', actual: '#0B8ED0' });
+    expect(Charts.SPENT_COLOR).toBe('#64748B');
   });
 });

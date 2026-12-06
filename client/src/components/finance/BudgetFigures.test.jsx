@@ -18,6 +18,14 @@ describe('BudgetFigures', () => {
     expect(screen.getByText('50,000.00 allocated - 13,500.00 spent + 43,500.00 income = 80,000.00 remaining')).toBeInTheDocument();
   });
 
+  it('leaves the arithmetic line out when showFormula is false and keeps the four figures', () => {
+    render(<BudgetFigures budget={released} showFormula={false} />);
+
+    expect(screen.queryByText(/allocated -/)).not.toBeInTheDocument();
+    expect(screen.getByText('Spent').nextSibling).toHaveTextContent('₱13,500.00');
+    expect(screen.getByText('Remaining').nextSibling).toHaveTextContent('₱80,000.00');
+  });
+
   it('reads money the server sends as two-decimal strings', () => {
     render(<BudgetFigures budget={{ ...released, allocated_amount: '25000.00', spent_amount: '3800.00', income_amount: '0.00', remaining_amount: '21200.00' }} />);
 

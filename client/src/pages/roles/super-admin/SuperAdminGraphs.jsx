@@ -1,13 +1,22 @@
 import { BarList, ColumnChart, Donut, TONE } from '../../../components/charts';
 import ChartPanel from '../../../components/dashboard/ChartPanel';
 import KpiTile, { KpiRow } from '../../../components/dashboard/KpiTile';
-import kpiChange from '../../../components/dashboard/kpiChange';
+import { SIX_MONTH_CAPTION } from '../../../components/dashboard/captions';
+import kpiChange, { PARTIAL_MONTH_PERIOD } from '../../../components/dashboard/kpiChange';
 import { ErrorState } from '../../../components/ui';
 import useOversightBlock from '../../../hooks/useOversightBlock';
 import { getSystemOverview } from '../../../services/systemAdministrationService';
 import { applicationsSummary, applicationTotal, approvalsSummary, collegesSummary, monthLabel, organizationsSummary, sumValues } from './superAdminGraphSummaries';
 
 const ORGANIZATIONS_PATH = '/dashboard/super-admin/organizations';
+const APPLICATIONS_PATH = '/dashboard/organization-applications';
+const APPROVALS_PATH = '/dashboard/super-admin/organization-approvals';
+const TITLES = {
+  applications: 'Are applications arriving and getting through?',
+  states: 'How many organizations are in each state?',
+  colleges: 'Which colleges have the most active organizations?',
+  approvals: 'How did the SAO approvals go?',
+};
 const APPLICATION_SERIES = [
   { key: 'in_review', label: 'In review', tone: 'warning' },
   { key: 'approved', label: 'Approved', tone: 'success' },
@@ -40,10 +49,10 @@ function LoadingGraphs() {
         {[0, 1, 2, 3].map((key) => <KpiTile key={key} status="loading" />)}
       </KpiRow>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <ChartPanel title="Are applications arriving and getting through in the last 6 months?" status="loading" className="sm:col-span-2" />
-        <ChartPanel title="How many organizations are in each state?" status="loading" />
-        <ChartPanel title="Which colleges have the most active organizations?" status="loading" />
-        <ChartPanel title="How did the SAO approvals go in the last 6 months?" status="loading" />
+        <ChartPanel title={TITLES.applications} status="loading" className="sm:col-span-2" />
+        <ChartPanel title={TITLES.states} status="loading" />
+        <ChartPanel title={TITLES.colleges} status="loading" />
+        <ChartPanel title={TITLES.approvals} status="loading" />
       </div>
     </div>
   );
@@ -65,19 +74,29 @@ export default function SuperAdminGraphs() {
   const thisMonth = applicationTotal(months.at(-1));
   const lastMonth = applicationTotal(months.at(-2));
   const noApplications = months.every((month) => applicationTotal(month) === 0);
+  // The graphs data does not split applications by stage, so any application still in review sends the SAO to the
+  // applications page; otherwise what waits is approval requests, and the queue for those is the better first stop.
+  const applicationsInReview = months.reduce((total, month) => total + month.in_review, 0);
+  const leading = colleges[0];
 
   return (
     <div className="space-y-6">
       <KpiRow label="Key figures">
+        <KpiTile
+          label="Waiting on the SAO"
+          value={waiting}
+          context={waiting === 0 ? 'Nothing waiting' : 'applications and approvals'}
+          to={applicationsInReview > 0 ? APPLICATIONS_PATH : APPROVALS_PATH}
+        />
         <KpiTile label="Active organizations" value={organizations.active} context={`of ${sumValues(organizations)} organizations`} to={`${ORGANIZATIONS_PATH}?status=active`} />
-        <KpiTile label="Applications this month" value={thisMonth} change={kpiChange(thisMonth, lastMonth, { higherIsBetter: null })} to="/dashboard/organization-applications" />
-        <KpiTile label="Waiting on the SAO" value={waiting} context={waiting === 0 ? 'Nothing waiting' : undefined} to="/dashboard/super-admin?view=overview" />
-        <KpiTile label="Colleges" value={collegesTotal} to="/dashboard/super-admin/colleges" />
+        <KpiTile label="Applications this month" value={thisMonth} change={kpiChange(thisMonth, lastMonth, { higherIsBetter: null, period: PARTIAL_MONTH_PERIOD })} to={APPLICATIONS_PATH} />
+        <KpiTile label="Colleges" value={collegesTotal} context={leading ? `${leading.code} leads, ${leading.active} active` : 'No active organizations yet'} to="/dashboard/super-admin/colleges" />
       </KpiRow>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <ChartPanel
-          title="Are applications arriving and getting through in the last 6 months?"
+          title={TITLES.applications}
+          caption={SIX_MONTH_CAPTION}
           className="sm:col-span-2"
           summary={applicationsSummary(months)}
           empty={noApplications ? 'No organization applications were submitted in the last 6 months.' : null}
@@ -86,27 +105,29 @@ export default function SuperAdminGraphs() {
         </ChartPanel>
 
         <ChartPanel
-          title="How many organizations are in each state?"
+          title={TITLES.states}
           summary={organizationsSummary(organizations)}
           empty={sumValues(organizations) === 0 ? 'No student organizations are registered yet.' : null}
         >
-          <Donut segments={organizationSegments(organizations)} centerLabel="Total" />
+          <Donut segments={organizationSegments(organizations)} centerLabel="Organizations" />
         </ChartPanel>
 
         <ChartPanel
-          title="Which colleges have the most active organizations?"
-          summary={colleges.length > 0 ? collegesSummary(colleges) : undefined}
-          empty={colleges.length === 0 ? 'No college has an active organization yet.' : null}
-        >
-          <BarList items={colleges.map((college) => ({ label: college.code, title: college.name, value: college.active, tone: 'brand' }))} />
-        </ChartPanel>
-
-        <ChartPanel
-          title="How did the SAO approvals go in the last 6 months?"
+          title={TITLES.approvals}
+          caption={SIX_MONTH_CAPTION}
           summary={approvalsSummary(approvals)}
           empty={sumValues(approvals) === 0 ? 'No approval requests reached the SAO in the last 6 months.' : null}
         >
           <Donut segments={approvalSegments(approvals)} centerLabel="Requests" />
+        </ChartPanel>
+
+        <ChartPanel
+          title={TITLES.colleges}
+          className="sm:col-span-2"
+          summary={colleges.length > 0 ? collegesSummary(colleges) : undefined}
+          empty={colleges.length === 0 ? 'No college has an active organization yet.' : null}
+        >
+          <BarList items={colleges.map((college) => ({ label: college.code, title: college.name, value: college.active, tone: 'brand' }))} />
         </ChartPanel>
       </div>
     </div>

@@ -20,7 +20,7 @@ export function budgetFigures(budget) {
   return { released, hasBreakdown: hasSpent && (released || hasEntries), hasEntries, allocated, spent, income, remaining };
 }
 
-export default function BudgetFigures({ budget, size = 'sm', className = '' }) {
+export default function BudgetFigures({ budget, size = 'sm', showFormula = true, className = '' }) {
   const figures = budgetFigures(budget);
   const items = figures.hasBreakdown
     ? [['Allocated', figures.allocated], ['Spent', figures.spent], ['Income', figures.income], ['Remaining', figures.remaining]]
@@ -42,7 +42,7 @@ export default function BudgetFigures({ budget, size = 'sm', className = '' }) {
           {figures.hasEntries ? 'Sent back for approval. Nothing more can be spent until it is approved again.' : 'Not released until approved. Nothing can be spent from it yet.'}
         </p>
       )}
-      {figures.hasBreakdown && (
+      {showFormula && figures.hasBreakdown && (
         <p className="mt-2 text-xs tabular-nums text-ink-muted">
           {`${plain(figures.allocated)} allocated - ${plain(figures.spent)} spent + ${plain(figures.income)} income = ${plain(figures.remaining)} remaining`}
         </p>

@@ -67,17 +67,26 @@ describe('SuperAdminGraphs', () => {
     expect(mocks.getSystemOverview).toHaveBeenCalledWith({ graphs: 1 });
   });
 
-  it('shows the four figures with their links and the change against last month', async () => {
+  it('shows the four figures, the SAO queue first, each with a line under it and the change against last month', async () => {
     renderGraphs();
 
     await loaded();
     const tiles = within(keyFigures()).getAllByRole('link');
     expect(tiles.map((tile) => [tile.textContent, tile.getAttribute('href')])).toEqual([
+      ['Waiting on the SAO3applications and approvals', '/dashboard/organization-applications'],
       ['Active organizations9of 15 organizations', '/dashboard/super-admin/organizations?status=active'],
-      ['Applications this month3-25%vs last month', '/dashboard/organization-applications'],
-      ['Waiting on the SAO3', '/dashboard/super-admin?view=overview'],
-      ['Colleges6', '/dashboard/super-admin/colleges'],
+      ['Applications this month3-25%so far, vs all of last month', '/dashboard/organization-applications'],
+      ['Colleges6CCS leads, 4 active', '/dashboard/super-admin/colleges'],
     ]);
+  });
+
+  it('sends the SAO to the approvals queue when no application is in review', async () => {
+    const settled = months.map((month) => ({ ...month, in_review: 0 }));
+    mocks.getSystemOverview.mockResolvedValue({ graphs: { ...graphs, applications_by_month: settled } });
+    renderGraphs();
+
+    await loaded();
+    expect(within(keyFigures()).getByRole('link', { name: /Waiting on the SAO/ })).toHaveAttribute('href', '/dashboard/super-admin/organization-approvals');
   });
 
   it('says nothing is waiting at zero', async () => {
@@ -88,6 +97,15 @@ describe('SuperAdminGraphs', () => {
     expect(within(keyFigures()).getByText('Nothing waiting')).toBeInTheDocument();
   });
 
+  it('says so under Colleges when none has an active organization', async () => {
+    mocks.getSystemOverview.mockResolvedValue({ graphs: empty });
+    renderGraphs();
+
+    await loaded();
+    expect(within(keyFigures()).getByText('No active organizations yet')).toBeInTheDocument();
+    within(keyFigures()).getAllByRole('link').forEach((tile) => expect(tile.lastElementChild.textContent.trim()).not.toBe(''));
+  });
+
   it('draws every chart from the endpoint data, each under its question', async () => {
     renderGraphs();
 
@@ -95,10 +113,11 @@ describe('SuperAdminGraphs', () => {
     const states = panel('How many organizations are in each state?');
     expect(within(states).getByRole('img', { name: 'Active, 9, 60%' })).toBeInTheDocument();
     expect(within(states).getByRole('img', { name: 'Archived, 3, 20%' })).toBeInTheDocument();
-    expect(within(states).getByText('Total')).toBeInTheDocument();
+    expect(within(states).getByText('Organizations')).toBeInTheDocument();
 
-    const applications = panel('Are applications arriving and getting through in the last 6 months?');
+    const applications = panel('Are applications arriving and getting through?');
     expect(applications).toHaveClass('sm:col-span-2');
+    expect(within(applications).getByText('Last 6 months. The latest month is so far.')).toBeInTheDocument();
     expect(within(applications).getByRole('img', { name: 'Dec: In review 2, Approved 1, Not approved 0' })).toBeInTheDocument();
     expect(within(applications).getByRole('img', { name: 'Aug: In review 0, Approved 0, Not approved 0' })).toBeInTheDocument();
     expect(within(applications).getAllByRole('img')).toHaveLength(6);
@@ -110,9 +129,17 @@ describe('SuperAdminGraphs', () => {
     expect(bars).toHaveLength(2);
     bars.forEach((bar) => expect(bar.style.backgroundColor).toBe('rgb(11, 142, 208)'));
 
-    const approvals = panel('How did the SAO approvals go in the last 6 months?');
+    const approvals = panel('How did the SAO approvals go?');
     expect(within(approvals).getByRole('img', { name: 'Approved, 5, 63%' })).toBeInTheDocument();
     expect(within(approvals).getByText('Requests')).toBeInTheDocument();
+  });
+
+  it('keeps the six months out of every title and says it once in a caption', async () => {
+    renderGraphs();
+
+    await loaded();
+    screen.getAllByRole('heading', { level: 2 }).forEach((heading) => expect(heading.textContent).not.toMatch(/last 6 months/i));
+    expect(screen.getAllByText('Last 6 months. The latest month is so far.')).toHaveLength(2);
   });
 
   it('carries a summary sentence in each panel that names the month so far', async () => {

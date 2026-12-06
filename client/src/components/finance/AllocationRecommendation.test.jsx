@@ -71,14 +71,14 @@ describe('AllocationRecommendation', () => {
     expect(getAllocationPreview).toHaveBeenCalledWith({ amount: 12, event_id: '4' });
   });
 
-  it('says there is no forecast and sends the reader to Forecasting', async () => {
+  it('says there is no forecast and sends the reader to the Forecast page', async () => {
     vi.mocked(getAllocationPreview).mockResolvedValue(preview({ forecast_status: 'missing', forecast_period: null }));
     const { onOpenForecasting } = renderPanel();
     await settle();
 
-    expect(screen.getByText('No forecast yet. Generate one in Forecasting to see a recommended allocation.')).toBeInTheDocument();
+    expect(screen.getByText('No forecast yet. Generate one on the Forecast page to see a recommended allocation.')).toBeInTheDocument();
     expect(screen.queryByText('Use recommended amount')).not.toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: 'Open Forecasting' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Open Forecast' }));
     expect(onOpenForecasting).toHaveBeenCalledTimes(1);
   });
 

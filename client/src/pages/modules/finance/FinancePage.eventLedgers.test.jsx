@@ -153,14 +153,14 @@ describe('Budgets tab', () => {
     await waitFor(() => expect(within(strip).getByText('₱1,300.00')).toBeInTheDocument());
   });
 
-  it('shows the four figures and the arithmetic on a budget card', async () => {
+  it('shows the four figures on a budget card and leaves the arithmetic to the detail', async () => {
     renderPage('budgets');
 
     const general = await screen.findByRole('list', { name: 'General budgets' });
     const figures = within(general.querySelector('dl'));
     expect(figures.getByText('Spent').nextSibling).toHaveTextContent('₱13,500.00');
     expect(figures.getByText('Income').nextSibling).toHaveTextContent('₱43,500.00');
-    expect(within(general).getByText('50,000.00 allocated - 13,500.00 spent + 43,500.00 income = 80,000.00 remaining')).toBeInTheDocument();
+    expect(within(general).queryByText(/allocated - /)).not.toBeInTheDocument();
   });
 
   it('shows a pending budget as not released, with Remaining equal to Allocated', async () => {

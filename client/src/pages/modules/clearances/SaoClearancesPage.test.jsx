@@ -66,6 +66,19 @@ describe('SaoClearancesPage', () => {
     expect(await screen.findByText('1 of 2')).toBeInTheDocument();
   });
 
+  it('shows no Near limit word on the progress meter when every student is cleared', async () => {
+    mocks.getClearancePeriods.mockResolvedValue(envelope([PERIOD]));
+    mocks.getClearancePeriodStudents.mockResolvedValue(envelope([
+      { student_id: 1, student_name: 'Maria Santos', organization_id: 3, is_complete: true, signatures: [] },
+      { student_id: 2, student_name: 'Juan Cruz', organization_id: 3, is_complete: true, signatures: [] },
+    ]));
+
+    render(<MemoryRouter><SaoClearancesPage /></MemoryRouter>);
+    expect(await screen.findByText('2 of 2')).toBeInTheDocument();
+    expect(screen.getByRole('meter', { name: 'Students fully cleared' })).toBeInTheDocument();
+    expect(screen.queryByText(/Near limit|Over/)).not.toBeInTheDocument();
+  });
+
   it('marks a period of an archived year with an Archived badge and leaves the live one unmarked', async () => {
     mocks.getClearancePeriods.mockResolvedValue(envelope([
       { ...PERIOD, id: 2, title: 'New finals', archived: false },

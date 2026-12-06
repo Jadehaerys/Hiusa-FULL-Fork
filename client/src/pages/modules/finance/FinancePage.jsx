@@ -145,6 +145,18 @@ function groupForecastsByOrganization(forecasts) {
   return [...groups.values()];
 }
 
+// The budgets list carries organization_id but not the organization itself. A Department Head sees several
+// organizations, so the budget chart borrows each name from the college list the page already holds; a budget
+// that arrives with its own organization keeps it.
+function withOrganizations(budgets, organizations) {
+  if (!organizations.length) return budgets;
+  const byId = new Map(organizations.map((organization) => [String(organization.id), organization]));
+  return budgets.map((budget) => {
+    const organization = budget.organization ? null : byId.get(String(budget.organization_id));
+    return organization ? { ...budget, organization: { id: organization.id, name: organization.name } } : budget;
+  });
+}
+
 // A forecast built from no ledger months has nothing to report: its zero balance and zero safe spend are
 // absent data, not results.
 function hasProjection(forecast) {
@@ -1562,8 +1574,8 @@ export default function FinancePage({ initialTab = 'transactions', startBudgetPr
     const adviceStale = b.advice_stale === true;
     const adviceInputs = adviceDetail?.advice?.inputs;
     return (
-      <div className="flex flex-col gap-4 xl:flex-row xl:items-start xl:justify-between">
-        <div className="min-w-0">
+      <div className="flex items-start justify-between gap-3">
+        <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
             <button type="button" onClick={() => setRecordId(b.id)} className="rounded-control text-left text-sm font-semibold text-ink hover:underline">{formatDisplayText(b.title)}</button>
             {/* Approved is the default state of a budget, so only the others carry a badge. */}
@@ -1571,7 +1583,7 @@ export default function FinancePage({ initialTab = 'transactions', startBudgetPr
           </div>
           {b.event && !inEvent && <p className="mt-1 text-xs text-ink-muted">{formatDisplayText(b.event.title)}</p>}
           {b.financial_semester && <p className="mt-1 text-xs text-ink-muted">Semester: {formatDisplayText(b.financial_semester.name)}</p>}
-          <BudgetFigures budget={b} className="mt-3" />
+          <BudgetFigures budget={b} showFormula={false} className="mt-3" />
           {b.overspending_risk && (
             <p className={`mt-2 text-xs font-medium ${b.overspending_risk === 'high' ? 'text-danger-strong' : b.overspending_risk === 'medium' ? 'text-warning-strong' : 'text-success-strong'}`}>
               {sentence(b.overspending_risk)} overspending risk
@@ -1583,10 +1595,8 @@ export default function FinancePage({ initialTab = 'transactions', startBudgetPr
               The advice from {manilaDate(b.advice_generated_at)} is out of date because this budget&apos;s balance changed.{canGenerateBudgetAdvice && b.submission_status === 'approved' ? ' Use Get advice to refresh it.' : ''}
             </p>
           )}
-          {!adviceStale && b.recommended_allocation != null && (
-            <p className="mt-1 text-xs text-ink-muted">
-              Recommended allocation {fmt(b.recommended_allocation)} · Safe spending ceiling {fmt(b.safe_spending_limit)}
-            </p>
+          {!adviceStale && b.recommended_allocation != null && b.safe_spending_limit != null && (
+            <p className="mt-1 text-xs text-ink-muted">Safe spending ceiling {fmt(b.safe_spending_limit)}</p>
           )}
           {!adviceStale && b.advice_generated_at && <p className="mt-1 text-xs text-ink-muted">Advice from {manilaDate(b.advice_generated_at)}</p>}
           {!adviceStale && b.advisory_note && <p className="mt-1 max-w-3xl text-xs text-ink-muted">{b.advisory_note}</p>}
@@ -1604,9 +1614,7 @@ export default function FinancePage({ initialTab = 'transactions', startBudgetPr
                 {adviceDetail.advice.allocation_status && (
                   <StatusBadge tone={allocationStatusTone[adviceDetail.advice.allocation_status] || 'neutral'} label={allocationStatusLabel[adviceDetail.advice.allocation_status] || adviceDetail.advice.allocation_status} />
                 )}
-                {adviceDetail.advice.xai_model && (
-                  <span className="text-xs text-ink-muted">Explained by {adviceDetail.advice.xai_model}</span>
-                )}
+                {adviceDetail.advice.xai_model && <span className="text-xs text-ink-muted">Explained by AI</span>}
                 {adviceDetail.advice.xai_status === 'unavailable' && (
                   <span className="text-xs font-medium text-warning-strong">The written explanation is unavailable. The figures and advice are calculated from your ledger; use Get advice to retry.</span>
                 )}
@@ -1958,7 +1966,7 @@ export default function FinancePage({ initialTab = 'transactions', startBudgetPr
         </section>
       )}
 
-      {activeTab === 'budgets' && !requestFlow && !error && <BudgetForecastChart budgets={budgets} status={loading ? 'loading' : 'ready'} />}
+      {activeTab === 'budgets' && !requestFlow && !error && <BudgetForecastChart budgets={withOrganizations(budgets, isDepartmentHead ? collegeOrganizations : [])} status={loading ? 'loading' : 'ready'} onOpenForecasting={canGenerateForecast ? () => setActiveTab('forecasting') : undefined} />}
 
       {activeTab === 'budgets' && !requestFlow && !error && (
         <section aria-label="Budgets" className="overflow-hidden rounded-card border border-line bg-surface">
@@ -2006,7 +2014,7 @@ export default function FinancePage({ initialTab = 'transactions', startBudgetPr
       {activeTab === 'forecasting' && !error && (
         <section aria-label="Forecast" className="grid gap-6 xl:grid-cols-[1.5fr_1fr]">
           {canViewForecasts && <ForecastAccuracy organizationId={isDepartmentHead ? organizationFilter : ''} className="xl:col-span-2" />}
-          <div className="rounded-card border border-line bg-surface p-4 sm:p-5">
+          <div className="self-start rounded-card border border-line bg-surface p-4 sm:p-5">
             {forecastGenError && (
               <div className="mb-4 flex flex-wrap items-center justify-between gap-3 text-sm font-medium text-danger-strong">
                 <span className="flex items-start gap-1.5"><AlertTriangle size={16} className="mt-0.5 shrink-0" aria-hidden="true" />{forecastGenError}</span>
@@ -2104,7 +2112,7 @@ export default function FinancePage({ initialTab = 'transactions', startBudgetPr
                   {(overallSummary.by_category || []).map((cat) => (
                     <tr key={cat.category + cat.type} className="border-b border-line-soft last:border-b-0">
                       <td className="py-2.5 font-normal text-ink">{cat.category}</td>
-                      <td className={`py-2.5 text-xs ${cat.type === 'income' ? 'text-success-strong' : 'text-ink-muted'}`}>{sentence(cat.type)}</td>
+                      <td className="py-2.5 text-xs text-ink"><StatusBadge tone={cat.type === 'income' ? 'success' : 'neutral'} label={cat.type === 'income' ? 'Income' : 'Expense'} /></td>
                       <td className="py-2.5 text-right tabular-nums text-ink">{fmt(cat.total)}</td>
                     </tr>
                   ))}

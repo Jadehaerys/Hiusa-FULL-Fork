@@ -1,6 +1,10 @@
 import { useState } from 'react';
 import { PAGE_TINT, seriesColor } from './palette';
 
+// A share above zero never reads as 0%.
+const percentText = (percentage) => (percentage > 0 && Math.round(percentage) === 0 ? '<1%' : `${Math.round(percentage)}%`);
+
+// One category holding everything is a sentence and its legend row, not a full ring. The sentence is read as plain text.
 export default function Donut({ segments = [], centerValue, centerLabel, title, description, valueFormat, centerFormat }) {
   const [activeIndex, setActiveIndex] = useState(null);
   const format = valueFormat || ((amount) => amount.toLocaleString());
@@ -31,13 +35,58 @@ export default function Donut({ segments = [], centerValue, centerLabel, title, 
 
   const activeSegment = activeIndex !== null ? ring[activeIndex] : null;
 
+  const legendNode = (
+    <dl className="space-y-2.5">
+      {ring.map((segment) => (
+        <div key={segment.label} className="flex items-center gap-2.5">
+          <span className="h-3 w-3 shrink-0 rounded-sm" style={{ backgroundColor: segment.color }} aria-hidden="true" />
+          <dt className="min-w-0 flex-1 truncate text-xs font-semibold text-ink-muted" title={segment.label}>{segment.label}</dt>
+          <dd className="shrink-0 text-right text-sm font-semibold tabular-nums text-ink">
+            {format(segment.value)}
+            <span className="ml-1.5 text-xs font-semibold text-ink-muted">{percentText(segment.percentage)}</span>
+          </dd>
+        </div>
+      ))}
+    </dl>
+  );
+
+  const tableNode = (
+    <table className="sr-only table-fixed">
+      <caption>{title}</caption>
+      <thead>
+        <tr>
+          <th>Label</th>
+          <th>Value</th>
+          <th>Percent</th>
+        </tr>
+      </thead>
+      <tbody>
+        {ring.map((segment) => (
+          <tr key={segment.label}>
+            <td>{segment.label}</td>
+            <td>{format(segment.value)}</td>
+            <td>{percentText(segment.percentage)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+
+  const only = ring.length === 1 ? ring[0] : null;
+
   return (
-    <section aria-label={title}>
+    <section aria-label={title} className="my-auto">
       {title && <h3 className="text-sm font-semibold text-ink">{title}</h3>}
       {description && <p className="mt-0.5 text-xs text-ink-muted">{description}</p>}
 
       {total === 0 ? (
         <p className="py-8 text-center text-sm font-medium text-ink-muted">No data for this period yet</p>
+      ) : only ? (
+        <div className={`space-y-3 ${title || description ? 'mt-4' : ''}`}>
+          <p className="text-sm font-medium text-ink">{`${only.label}: all ${format(only.value)}`}</p>
+          {legendNode}
+          {tableNode}
+        </div>
       ) : (
         <div className={`grid items-center gap-5 sm:grid-cols-[180px_minmax(0,1fr)] ${title || description ? 'mt-4' : ''}`}>
           <div className="relative mx-auto h-40 w-40">
@@ -58,7 +107,7 @@ export default function Donut({ segments = [], centerValue, centerLabel, title, 
                   transform="rotate(-90 80 80)"
                   tabIndex={0}
                   role="img"
-                  aria-label={`${segment.label}, ${format(segment.value)}, ${Math.round(segment.percentage)}%`}
+                  aria-label={`${segment.label}, ${format(segment.value)}, ${percentText(segment.percentage)}`}
                   onMouseEnter={() => setActiveIndex(index)}
                   onMouseLeave={() => setActiveIndex(null)}
                   onFocus={() => setActiveIndex(index)}
@@ -67,7 +116,7 @@ export default function Donut({ segments = [], centerValue, centerLabel, title, 
               ))}
             </svg>
             <div className="absolute inset-0 grid place-content-center text-center">
-              <p className="text-2xl font-semibold tabular-nums text-ink">{(centerFormat || format)(centerValue ?? total)}</p>
+              <p className="text-lg font-semibold tabular-nums text-ink">{(centerFormat || format)(centerValue ?? total)}</p>
               {centerLabel && <p className="max-w-20 text-xs font-semibold leading-4 text-ink-muted">{centerLabel}</p>}
             </div>
             {activeSegment && (
@@ -79,42 +128,13 @@ export default function Donut({ segments = [], centerValue, centerLabel, title, 
                 <p className="font-semibold">{activeSegment.label}</p>
                 <p className="tabular-nums">
                   {format(activeSegment.value)}
-                  <span className="ml-1 text-ink-muted">({Math.round(activeSegment.percentage)}%)</span>
+                  <span className="ml-1 text-ink-muted">({percentText(activeSegment.percentage)})</span>
                 </p>
               </div>
             )}
           </div>
-          <dl className="space-y-2.5">
-            {ring.map((segment) => (
-              <div key={segment.label} className="flex items-center gap-2.5">
-                <span className="h-3 w-3 shrink-0 rounded-sm" style={{ backgroundColor: segment.color }} aria-hidden="true" />
-                <dt className="min-w-0 flex-1 truncate text-xs font-semibold text-ink-muted" title={segment.label}>{segment.label}</dt>
-                <dd className="shrink-0 text-right text-sm font-semibold tabular-nums text-ink">
-                  {format(segment.value)}
-                  <span className="ml-1.5 text-xs font-semibold text-ink-muted">{Math.round(segment.percentage)}%</span>
-                </dd>
-              </div>
-            ))}
-          </dl>
-          <table className="sr-only table-fixed">
-            <caption>{title}</caption>
-            <thead>
-              <tr>
-                <th>Label</th>
-                <th>Value</th>
-                <th>Percent</th>
-              </tr>
-            </thead>
-            <tbody>
-              {ring.map((segment) => (
-                <tr key={segment.label}>
-                  <td>{segment.label}</td>
-                  <td>{format(segment.value)}</td>
-                  <td>{Math.round(segment.percentage)}%</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          {legendNode}
+          {tableNode}
         </div>
       )}
     </section>

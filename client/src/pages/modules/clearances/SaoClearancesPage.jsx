@@ -175,7 +175,7 @@ export default function SaoClearancesPage() {
                   </div>
                   <div className="w-full lg:w-64 lg:shrink-0">
                     {stats ? (
-                      <Meter value={stats.cleared} limit={stats.total} label="Students fully cleared" format={(value) => `${value}`} tone={stats.total > 0 && stats.cleared === stats.total ? 'success' : 'neutral'} />
+                      <Meter value={stats.cleared} limit={stats.total} label="Students fully cleared" format={(value) => `${value}`} tone={stats.total > 0 && stats.cleared === stats.total ? 'success' : 'neutral'} showState={false} />
                     ) : (
                       <p className="text-xs text-ink-muted">Calculating progress</p>
                     )}

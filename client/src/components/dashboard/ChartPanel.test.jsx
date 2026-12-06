@@ -41,6 +41,51 @@ describe('ChartPanel', () => {
   });
 });
 
+describe('ChartPanel caption and empty action', () => {
+  it('shows a caption under the title, and none when it is not given', () => {
+    const { rerender } = render(<ChartPanel title="Events per month" caption="Last 6 months. The latest month is so far."><p>chart</p></ChartPanel>);
+    const caption = screen.getByText('Last 6 months. The latest month is so far.');
+    expect(caption).toHaveClass('text-xs', 'text-ink-muted', 'mt-0.5');
+    expect(caption.previousElementSibling).toBe(screen.getByRole('heading', { name: 'Events per month' }));
+
+    rerender(<ChartPanel title="Events per month"><p>chart</p></ChartPanel>);
+    expect(screen.queryByText('Last 6 months. The latest month is so far.')).not.toBeInTheDocument();
+  });
+
+  it('draws a hidden 36px icon and the action under the empty reason', () => {
+    const { container } = render(
+      <ChartPanel title="Events per month" empty="No events yet." emptyAction={<a href="/dashboard/events">Plan an event</a>}><p>chart</p></ChartPanel>,
+    );
+
+    const icon = container.querySelector('svg');
+    expect(icon).toHaveAttribute('aria-hidden', 'true');
+    expect(icon).toHaveAttribute('width', '36');
+    const reason = screen.getByText('No events yet.');
+    expect(reason).toHaveClass('text-sm');
+    expect(reason.parentElement).toHaveClass('py-6');
+    expect(reason.nextElementSibling).toContainElement(screen.getByRole('link', { name: 'Plan an event' }));
+  });
+
+  it('wraps the empty action so the centring column places it, not the action own alignment', () => {
+    render(
+      <ChartPanel title="Events per month" empty="No events yet." emptyAction={<a href="/dashboard/events" className="self-start">Plan an event</a>}><p>chart</p></ChartPanel>,
+    );
+
+    const link = screen.getByRole('link', { name: 'Plan an event' });
+    const column = screen.getByText('No events yet.').parentElement;
+    expect(column).toHaveClass('items-center');
+    expect(link.parentElement).not.toBe(column);
+    expect(link.parentElement.parentElement).toBe(column);
+  });
+
+  it('shows no action or icon when the panel is not empty', () => {
+    const { container } = render(<ChartPanel title="Events per month" emptyAction={<a href="/x">Plan</a>}><p>chart</p></ChartPanel>);
+
+    expect(screen.queryByRole('link', { name: 'Plan' })).not.toBeInTheDocument();
+    expect(container.querySelector('svg')).toBeNull();
+  });
+});
+
 describe('kpiChange', () => {
   it('gives the percent change and a good tone when a higher figure is better', () => {
     expect(kpiChange(150, 100)).toEqual({ delta: '+50%', deltaDirection: 'up', deltaTone: 'positive', period: 'vs last month' });

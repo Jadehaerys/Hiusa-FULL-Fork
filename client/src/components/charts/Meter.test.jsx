@@ -30,6 +30,35 @@ describe('Meter', () => {
     expect(screen.getByText('100%')).toHaveStyle({ color: '#B91C1C' });
   });
 
+  it('says Near limit in words from 80 percent, not by colour alone', () => {
+    const { rerender } = render(<Meter value={79} limit={100} label="Usage" />);
+    expect(screen.queryByText('Near limit')).not.toBeInTheDocument();
+    expect(screen.queryByText('Over')).not.toBeInTheDocument();
+
+    rerender(<Meter value={80} limit={100} label="Usage" />);
+    expect(screen.getByText('Near limit')).toBeInTheDocument();
+    expect(screen.queryByText('Over')).not.toBeInTheDocument();
+
+    rerender(<Meter value={100} limit={100} label="Usage" />);
+    expect(screen.getByText('Near limit')).toBeInTheDocument();
+    expect(screen.queryByText('Over')).not.toBeInTheDocument();
+  });
+
+  it('says Over above the limit', () => {
+    render(<Meter value={122} limit={100} label="Usage" />);
+
+    expect(screen.getByText('Over')).toBeInTheDocument();
+    expect(screen.getByText('122%')).toBeInTheDocument();
+    expect(screen.queryByText('Near limit')).not.toBeInTheDocument();
+  });
+
+  it('leaves the state word off a progress meter when asked', () => {
+    render(<Meter value={95} limit={100} label="Paid" showState={false} />);
+
+    expect(screen.getByText('95%')).toBeInTheDocument();
+    expect(screen.queryByText('Near limit')).not.toBeInTheDocument();
+  });
+
   it('formats the value and limit line with a given formatter', () => {
     render(<Meter value={38200} limit={60000} label="Budget used" format={(n) => `₱${n.toLocaleString()}`} />);
 

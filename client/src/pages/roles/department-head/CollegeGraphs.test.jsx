@@ -51,9 +51,9 @@ describe('CollegeGraphs', () => {
     expect(within(figures).getByRole('link', { name: /Active organizations/ })).toHaveTextContent('2of 3 organizations');
     const events = within(figures).getByRole('link', { name: /Events this month/ });
     expect(events).toHaveTextContent('3');
-    expect(events).toHaveTextContent('+50%');
+    expect(events).toHaveTextContent('+50%so far, vs all of last month');
     expect(events).toHaveAttribute('href', '/dashboard/events');
-    expect(within(figures).getByRole('link', { name: /Spent of approved budget/ })).toHaveTextContent('₱1,400.00of ₱3,000.00 approved');
+    expect(within(figures).getByRole('link', { name: /Spent of approved budget/ })).toHaveTextContent('₱1,400.00of ₱3,000.00 approved, 47%');
     const waiting = within(figures).getByRole('link', { name: /Waiting on you/ });
     expect(waiting).toHaveTextContent('4');
     expect(waiting).toHaveAttribute('href', '/dashboard/department-head/approvals');
@@ -70,9 +70,11 @@ describe('CollegeGraphs', () => {
     expect(within(standing).getByText('Total')).toBeInTheDocument();
     expect(within(standing).getByText('4 student organizations in the college: 2 active, 1 pending, 1 archived.')).toBeInTheDocument();
 
-    const events = panel('How many events did the college hold each month in the last 6 months?');
+    const events = panel('How many events did the college hold each month?');
     expect(within(events).getAllByRole('img', { name: /Events/ })).toHaveLength(6);
     expect(within(events).getByText(/December is the month so far/)).toBeInTheDocument();
+    expect(within(events).getByText('Last 6 months. The latest month is so far.')).toBeInTheDocument();
+    expect(events).toHaveClass('sm:col-span-2');
     expect(within(events).queryByText('No data for this period yet')).not.toBeInTheDocument();
 
     const spending = panel('Which organizations are spending their approved budget?');
@@ -85,6 +87,44 @@ describe('CollegeGraphs', () => {
     expect(within(waiting).getByTitle('Event').closest('div')).toHaveTextContent('2');
     expect(within(waiting).getByTitle('Application').closest('div')).toHaveTextContent('1');
     expect(within(waiting).getByText('4 items wait on you: 2 event, 1 budget, 1 application.')).toBeInTheDocument();
+  });
+
+  it('lists the figures as Waiting on you, Spent, Active organizations, Events this month', async () => {
+    renderGraphs();
+
+    const figures = await screen.findByRole('region', { name: 'College figures' });
+    const labels = within(figures).getAllByRole('link').map((link) => link.querySelector('p').textContent);
+    expect(labels).toEqual(['Waiting on you', 'Spent of approved budget', 'Active organizations', 'Events this month']);
+  });
+
+  it('says what is waiting under the number, and gives every figure a line under it', async () => {
+    renderGraphs();
+
+    const figures = await screen.findByRole('region', { name: 'College figures' });
+    expect(within(figures).getByRole('link', { name: /Waiting on you/ })).toHaveTextContent('42 events, 1 budget and others');
+    within(figures).getAllByRole('link').forEach((tile) => expect(tile.lastElementChild.textContent.trim()).not.toBe(''));
+  });
+
+  it('orders the panels waiting and spending first, then events, then standing, with no title naming the six months', async () => {
+    renderGraphs();
+    await screen.findByRole('region', { name: 'College figures' });
+
+    const headings = screen.getAllByRole('heading', { level: 2 }).map((heading) => heading.textContent);
+    expect(headings).toEqual([
+      'What is waiting on me?',
+      'Which organizations are spending their approved budget?',
+      'How many events did the college hold each month?',
+      'Are my organizations in good standing?',
+    ]);
+    headings.forEach((heading) => expect(heading).not.toMatch(/last 6 months/i));
+  });
+
+  it('lays the spending meters out in two columns so the bars are not stretched across the page', async () => {
+    renderGraphs();
+    await screen.findByRole('region', { name: 'College figures' });
+
+    const list = within(panel('Which organizations are spending their approved budget?')).getAllByRole('listitem')[0].parentElement;
+    expect(list).toHaveClass('grid', 'gap-x-8', 'gap-y-4', 'sm:grid-cols-2');
   });
 
   it('sends the dean to the applications when only applications wait', async () => {
@@ -104,6 +144,7 @@ describe('CollegeGraphs', () => {
     expect(screen.getByText('Nothing is waiting on you.')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /Spent of approved budget/ })).toHaveTextContent('₱0.00of ₱0.00 approved');
     expect(screen.getByRole('link', { name: /Waiting on you/ })).toHaveAttribute('href', '/dashboard/department-head/approvals');
+    expect(screen.getByRole('link', { name: /Waiting on you/ })).toHaveTextContent('0Nothing waiting');
   });
 
   it('shows one error for the whole view and loads again on Try again', async () => {

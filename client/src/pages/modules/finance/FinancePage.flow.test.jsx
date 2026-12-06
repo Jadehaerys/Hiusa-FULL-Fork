@@ -158,23 +158,28 @@ describe('FinancePage budget lifecycle', () => {
     renderPage('ADMIN', BUDGETS, { initialTab: 'budgets' });
 
     const [general, merchandise] = cardRows(await screen.findByRole('list', { name: 'General budgets' }));
-    const graphOf = (card) => within(within(card).getByRole('region', { name: 'Predicted, allocated and spent' }).querySelector('table')).getAllByRole('row').slice(1).map((row) => row.textContent);
-    expect(graphOf(general)).toEqual(['Predicted₱42,000.00', 'Allocated₱50,000.00', 'Spent₱13,500.00']);
-    expect(graphOf(merchandise)).toEqual(['Allocated₱30,000.00', 'Spent₱3,750.00']);
+    const graphOf = (card) => within(within(card).getByRole('region', { name: 'Predicted allocation, allocated and spent' }).querySelector('table')).getAllByRole('row').slice(1).map((row) => row.textContent);
+    expect(graphOf(general)).toEqual(['Predicted allocation₱42,000.00', 'Allocated (actual)₱50,000.00', 'Spent₱13,500.00']);
+    expect(graphOf(merchandise)).toEqual(['Allocated (actual)₱30,000.00', 'Spent₱3,750.00']);
     expect(within(merchandise).getByText('No forecast yet')).toBeInTheDocument();
-    expect(within(general).getByText(/Recommended allocation ₱42,000\.00/)).toBeInTheDocument();
+    expect(within(general).queryByText(/Recommended allocation/)).not.toBeInTheDocument();
+    expect(within(general).getByText('Safe spending ceiling ₱30,000.00')).toBeInTheDocument();
   });
 
-  it('explains a Remaining figure that sits above Allocated with the arithmetic', async () => {
-    financeMocks.getBudgets.mockResolvedValue({ data: [
+  it('keeps the arithmetic off the card and in the detail, where it explains a Remaining figure above Allocated', async () => {
+    const rows = [
       budget({ id: 7, title: 'General operations', allocated_amount: 50000, spent_amount: 13500, income_amount: 43500, remaining_amount: 80000, approval_status: 'approved', submission_status: 'approved', is_released: true }),
       budget({ id: 8, title: 'Merchandise fund', allocated_amount: 30000, spent_amount: 3750, income_amount: 0, remaining_amount: 26250, approval_status: 'approved', submission_status: 'approved', is_released: true }),
-    ] });
-    renderPage('ADMIN', BUDGETS, { initialTab: 'budgets' });
+    ];
+    financeMocks.getBudgets.mockResolvedValue({ data: rows });
+    renderPage('ADMIN', `${BUDGETS}?record=7`, { initialTab: 'budgets' });
 
-    const [general, merchandise] = cardRows(await screen.findByRole('list', { name: 'General budgets' }));
-    expect(within(general).getByText('50,000.00 allocated - 13,500.00 spent + 43,500.00 income = 80,000.00 remaining')).toBeInTheDocument();
-    expect(within(merchandise).getByText('30,000.00 allocated - 3,750.00 spent + 0.00 income = 26,250.00 remaining')).toBeInTheDocument();
+    const drawer = await screen.findByRole('dialog', { name: 'General operations' });
+    expect(within(drawer).getByText('50,000.00 allocated - 13,500.00 spent + 43,500.00 income = 80,000.00 remaining')).toBeInTheDocument();
+    const [general, merchandise] = cardRows(screen.getByRole('list', { name: 'General budgets' }));
+    expect(within(general).getByText('Remaining').nextSibling).toHaveTextContent('₱80,000.00');
+    expect(within(general).queryByText(/allocated - /)).not.toBeInTheDocument();
+    expect(within(merchandise).queryByText(/allocated - /)).not.toBeInTheDocument();
   });
 
   it('opens the detail from a row, puts the budget in ?record= and closes it again', async () => {
@@ -416,5 +421,78 @@ describe('FinancePage audit tab', () => {
     expect(financeMocks.getAuditLogs).not.toHaveBeenCalled();
     expect(screen.queryByText('Admin Audit Logs')).not.toBeInTheDocument();
     expect(screen.queryByText('No audit activity recorded.')).not.toBeInTheDocument();
+  });
+});
+
+describe('FinancePage T-051 polish', () => {
+  const approvedBudget = (overrides) => budget({ allocated_amount: 50000, spent_amount: 13500, income_amount: 0, remaining_amount: 36500, approval_status: 'approved', submission_status: 'approved', is_released: true, ...overrides });
+
+  it('puts the kebab menu in the same row as the title and lets the content column fill the card', async () => {
+    financeMocks.getBudgets.mockResolvedValue({ data: [approvedBudget({ id: 7, title: 'General operations' })] });
+    renderPage('ADMIN', BUDGETS, { initialTab: 'budgets' });
+
+    const [card] = cardRows(await screen.findByRole('list', { name: 'General budgets' }));
+    const layout = card.firstElementChild;
+    expect(layout).toHaveClass('flex', 'items-start', 'justify-between');
+    expect(layout).not.toHaveClass('flex-col');
+    expect(layout.firstElementChild).toHaveClass('min-w-0', 'flex-1');
+    expect(within(layout.lastElementChild).getByRole('button', { name: 'Actions for General operations' })).toBeInTheDocument();
+  });
+
+  it('shows Explained by AI, never the model id, and nothing when there is no model', async () => {
+    const advice = (extra) => ({ engine: 'php-fallback', advice: { allocation_status: 'within_limit', rules_applied: [], ...extra } });
+    financeMocks.getBudgets.mockResolvedValue({ data: [
+      approvedBudget({ id: 7, title: 'General operations', advice_details: advice({ xai_model: 'qwen-secret-7b-v3', xai_status: 'ok' }) }),
+      approvedBudget({ id: 8, title: 'Merchandise fund', advice_details: advice({}) }),
+    ] });
+    renderPage('ADMIN', BUDGETS, { initialTab: 'budgets' });
+
+    const [explained, plain] = cardRows(await screen.findByRole('list', { name: 'General budgets' }));
+    expect(within(explained).getByText('Explained by AI')).toBeInTheDocument();
+    expect(within(plain).queryByText(/Explained by/)).not.toBeInTheDocument();
+    expect(document.body.textContent).not.toContain('qwen-secret-7b-v3');
+  });
+
+  it('offers Open Forecast under the chart to someone who can generate forecasts, and it opens the forecast tab', async () => {
+    financeMocks.getBudgets.mockResolvedValue({ data: [approvedBudget({ id: 7, title: 'General operations' })] });
+    renderPage('ADMIN', BUDGETS, { initialTab: 'budgets' });
+
+    expect(await screen.findByText('No forecast yet for 1 budget.')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Open Forecast' }));
+
+    expect(await screen.findByRole('heading', { name: 'Predicted vs actual, month by month' })).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Predicted vs actual allocation by budget' })).not.toBeInTheDocument();
+  });
+
+  it('says No forecast yet in words only to someone who cannot generate forecasts', async () => {
+    financeMocks.getBudgets.mockResolvedValue({ data: [approvedBudget({ id: 7, title: 'General operations' })] });
+    renderPage('SBO_OFFICER', BUDGETS, { initialTab: 'budgets' });
+
+    expect(await screen.findByText('No forecast yet for 1 budget.')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Open Forecast' })).not.toBeInTheDocument();
+  });
+
+  it('does not stretch the empty forecast card to the height of the category summary', async () => {
+    financeMocks.getTransactionSummary.mockResolvedValue({ data: { total_income: 900, total_expense: 100, net_balance: 800, by_category: [{ category: 'Membership fees', type: 'income', total: 900 }] } });
+    renderPage('ADMIN', '/dashboard/finance/financial-insights', { initialTab: 'forecasting' });
+
+    const empty = await screen.findByText('No forecasts yet');
+    expect(empty.closest('.rounded-card')).toHaveClass('self-start');
+  });
+
+  it('writes the category type as an Income or Expense badge in readable text', async () => {
+    financeMocks.getTransactionSummary.mockResolvedValue({ data: { total_income: 900, total_expense: 100, net_balance: 800, by_category: [
+      { category: 'Membership fees', type: 'income', total: 900 },
+      { category: 'Supplies', type: 'expense', total: 100 },
+    ] } });
+    renderPage('ADMIN', '/dashboard/finance/financial-insights', { initialTab: 'forecasting' });
+
+    const table = await screen.findByRole('table', { name: 'Totals by category' });
+    const income = within(table).getByText('Income');
+    const expense = within(table).getByText('Expense');
+    expect(income).toHaveClass('rounded', 'text-xs', 'font-medium', 'bg-green-50');
+    expect(expense).toHaveClass('rounded', 'text-xs', 'font-medium');
+    expect(expense.closest('td')).toHaveClass('text-ink');
+    expect(expense.closest('td')).not.toHaveClass('text-ink-muted');
   });
 });

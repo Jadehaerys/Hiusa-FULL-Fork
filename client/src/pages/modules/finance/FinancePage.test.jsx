@@ -447,8 +447,8 @@ describe('FinancePage transaction search', () => {
 
     render(<FinancePage initialTab="forecasting" />);
 
-    expect(await screen.findByRole('heading', { name: 'How close the forecast comes' })).toBeInTheDocument();
-    expect(await screen.findByText('Not enough finished months to measure accuracy yet.')).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Predicted vs actual, month by month' })).toBeInTheDocument();
+    expect(await screen.findByText(/Accuracy shows after three finished months/)).toBeInTheDocument();
     expect(financeMocks.getForecastAccuracy).toHaveBeenCalledWith({});
   });
 
@@ -929,6 +929,22 @@ describe('FinancePage organization scope', () => {
     expect(financeMocks.getFinancialReports).toHaveBeenLastCalledWith(expect.objectContaining({ organization_id: '7' }));
   });
 
+  it('names each organization in the budget picker for same-title budgets the server sends with organization_id only', async () => {
+    localStorage.setItem('user', JSON.stringify({ role: 'DEPARTMENT_HEAD' }));
+    const budget = { title: 'Operations', allocated_amount: 5000, remaining_amount: 4000, spent_amount: 1000, income_amount: 0, submission_status: 'approved', is_released: true };
+    financeMocks.getBudgets.mockResolvedValue({ data: [
+      { ...budget, id: 1, organization_id: 7 },
+      { ...budget, id: 2, organization_id: 8 },
+    ] });
+
+    render(<FinancePage initialTab="budgets" />);
+
+    const picker = await screen.findByLabelText('Budget to show');
+    expect(await within(picker).findByRole('option', { name: 'Operations (Chess Club)' })).toBeInTheDocument();
+    expect(within(picker).getByRole('option', { name: 'Operations (Drama Guild)' })).toBeInTheDocument();
+    expect(within(picker).queryByRole('option', { name: 'Operations (2)' })).not.toBeInTheDocument();
+  });
+
   it('does not offer the organization select or load the college for other roles', async () => {
     localStorage.setItem('user', JSON.stringify({ role: 'SBO_OFFICER' }));
     render(<FinancePage initialTab="transactions" />);
@@ -1179,6 +1195,7 @@ describe('FinancePage finance AI results', () => {
 
     expect(await screen.findByText(/is out of date because this budget's balance changed/)).toBeInTheDocument();
     expect(screen.queryByText('The projection is stable.')).not.toBeInTheDocument();
+    expect(screen.queryByText(/Safe spending ceiling/)).not.toBeInTheDocument();
     expect(screen.queryByText(/Recommended allocation/)).not.toBeInTheDocument();
   });
 

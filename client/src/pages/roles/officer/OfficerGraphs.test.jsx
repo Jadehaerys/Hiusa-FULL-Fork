@@ -23,20 +23,21 @@ const financeBlock = {
 
 const overview = {
   tasks: { open: 6, overdue: 1, due_soon: [] },
-  events: { total: 4, items: [] },
+  events: { total: 4, items: [{ id: 1, title: 'Foundation Day', starts_at: '2099-12-09T02:00:00Z', location: 'Gym' }] },
   finance: { balance: 4200, payments_to_verify: 3 },
 };
 
 const respond = (graphs, extra = {}) => mocks.getOfficerDashboard.mockResolvedValue({ data: { ...overview, ...extra, graphs } });
 const renderGraphs = () => render(<MemoryRouter><OfficerGraphs /></MemoryRouter>);
 
-const TASK_TITLES = ['What is the state of my tasks?', 'How many tasks did I finish each month in the last 6 months?'];
-const EVENT_TITLE = 'How many events did I handle each month in the last 6 months?';
-const MONEY_TITLE = 'How much came in and went out each month in the last 6 months?';
+const TASK_TITLES = ['What is the state of my tasks?', 'How many tasks did I finish each month?'];
+const EVENT_TITLE = 'How many events did I handle each month?';
+const MONEY_TITLE = 'How much came in and went out each month?';
 
 describe('OfficerGraphs', () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    sessionStorage.clear();
     mocks.getForecastAccuracy.mockResolvedValue({ data: { data: [] } });
   });
 
@@ -55,9 +56,11 @@ describe('OfficerGraphs', () => {
 
     expect(summary.getByText('Your open tasks').closest('a')).toHaveAttribute('href', '/dashboard/tasks/assigned-tasks');
     expect(summary.getByText('Your open tasks').closest('a')).toHaveTextContent('1 overdue');
-    expect(summary.getByText('Completed this month').parentElement).toHaveTextContent('3+50%vs last month');
+    expect(summary.getByText('Completed this month').parentElement).toHaveTextContent('3+50%so far, vs all of last month');
+    expect(summary.getByText('Completed this month').closest('a')).toHaveAttribute('href', '/dashboard/tasks/assigned-tasks');
     expect(summary.getByText('Upcoming events').closest('a')).toHaveAttribute('href', '/dashboard/events/activity-calendar');
-    expect(summary.getByText('Upcoming events').closest('a')).toHaveTextContent('4');
+    expect(summary.getByText('Upcoming events').closest('a')).toHaveTextContent('4Next on Dec 9');
+    expect(summary.getByText('Upcoming events').closest('a')).not.toHaveTextContent('30 days');
     expect(summary.getByText('Balance').parentElement).toHaveTextContent('₱4,200.00');
     expect(screen.getByRole('img', { name: 'Pending, 2, 22%' })).toBeInTheDocument();
     expect(screen.getByRole('img', { name: 'Dec: Tasks finished 3' })).toBeInTheDocument();
@@ -66,6 +69,80 @@ describe('OfficerGraphs', () => {
     expect(screen.getByRole('meter', { name: 'Foundation Day' })).toBeInTheDocument();
     expect(screen.queryByRole('meter', { name: 'All approved budgets' })).not.toBeInTheDocument();
     expect(await screen.findByText('Not enough finished months to compare yet.')).toBeInTheDocument();
+  });
+
+  it('puts the money panels and the balance first for an officer who works in finance', async () => {
+    respond({ tasks: tasksBlock, events: eventsBlock, finance: financeBlock });
+    renderGraphs();
+    await screen.findByRole('region', { name: 'Work summary' });
+    await screen.findByText('Not enough finished months to compare yet.');
+
+    expect(screen.getByRole('region', { name: 'Work summary' }).firstElementChild).toHaveTextContent('Balance');
+    const headings = screen.getAllByRole('heading', { level: 2 }).map((heading) => heading.textContent);
+    expect(headings).toEqual([
+      MONEY_TITLE,
+      'How much of the approved budget is used?',
+      'Predicted vs actual, month by month',
+      'Where does the money come from?',
+      ...TASK_TITLES,
+      EVENT_TITLE,
+    ]);
+  });
+
+  it('links the budget panel to the budget page and draws no aggregate meter', async () => {
+    respond({ tasks: null, events: null, finance: financeBlock }, { tasks: null, events: null });
+    renderGraphs();
+
+    expect(await screen.findByRole('link', { name: 'See predicted vs actual' })).toHaveAttribute('href', '/dashboard/finance/budget-allocation');
+    expect(screen.queryByRole('meter', { name: 'All approved budgets' })).not.toBeInTheDocument();
+    await screen.findByText('Not enough finished months to compare yet.');
+  });
+
+  it('draws as many skeleton tiles as the last visit drew, and four on a first visit', async () => {
+    mocks.getOfficerDashboard.mockReturnValue(new Promise(() => {}));
+    const first = renderGraphs();
+    expect(screen.getByRole('region', { name: 'Loading work summary' }).children).toHaveLength(4);
+    first.unmount();
+
+    respond({ tasks: tasksBlock, events: eventsBlock, finance: null }, { finance: null });
+    const visit = renderGraphs();
+    const row = await screen.findByRole('region', { name: 'Work summary' });
+    expect(row.children).toHaveLength(3);
+    expect(row).toHaveClass('lg:grid-cols-3');
+    visit.unmount();
+
+    mocks.getOfficerDashboard.mockReturnValue(new Promise(() => {}));
+    renderGraphs();
+    expect(screen.getByRole('region', { name: 'Loading work summary' }).children).toHaveLength(3);
+  });
+
+  it('gives every tile a line under its figure', async () => {
+    respond({ tasks: tasksBlock, events: eventsBlock, finance: financeBlock }, { events: { total: 0, items: [] } });
+    renderGraphs();
+    const summary = await screen.findByRole('region', { name: 'Work summary' });
+
+    expect(summary.children).toHaveLength(4);
+    [...summary.children].forEach((node) => {
+      expect(node.lastElementChild.textContent.trim()).not.toBe('');
+      expect(node.children.length).toBeGreaterThan(2);
+    });
+    expect(within(summary).getByText('None scheduled')).toBeInTheDocument();
+  });
+
+  it('says a scheduled event is under way instead of naming a date in the past', async () => {
+    respond({ tasks: null, events: eventsBlock, finance: null }, { tasks: null, finance: null, events: { total: 1, items: [{ id: 1, title: 'Fair', starts_at: '2020-01-01T00:00:00Z', location: 'Gym' }] } });
+    renderGraphs();
+
+    expect(await screen.findByText('One is under way')).toBeInTheDocument();
+  });
+
+  it('keeps the six months out of every officer title and says it in a caption', async () => {
+    respond({ tasks: tasksBlock, events: eventsBlock, finance: null }, { finance: null });
+    renderGraphs();
+    await screen.findByRole('region', { name: 'Work summary' });
+
+    screen.getAllByRole('heading', { level: 2 }).forEach((heading) => expect(heading.textContent).not.toMatch(/last 6 months/i));
+    expect(screen.getAllByText('Last 6 months. The latest month is so far.')).toHaveLength(2);
   });
 
   it('leaves out the finance panels and the balance for an officer without finance', async () => {

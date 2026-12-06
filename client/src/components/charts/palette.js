@@ -1,5 +1,10 @@
 export const SERIES_COLORS = ['#0F2F62', '#0B8ED0', '#16C7F3', '#16A34A', '#F59E0B'];
 
+// Predicted vs actual reads the same on every screen: predicted is Dashboard Navy, actual is what the books say.
+// Spent is slate, because amber already means Warning.
+export const FORECAST_COLORS = { predicted: '#0F2F62', actual: '#0B8ED0' };
+export const SPENT_COLOR = '#64748B';
+
 export const TEXT_STRONG = '#0F172A';
 export const TEXT_MUTED = '#64748B';
 export const GRID_LINE = '#E5EDF3';

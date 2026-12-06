@@ -22,9 +22,15 @@ describe('BudgetMiniGraph', () => {
   it('draws Predicted, Allocated and Spent with peso values while the advice is current', () => {
     render(<BudgetMiniGraph budget={approved({ recommended_allocation: 8500 })} />);
 
-    expect(bars()).toEqual([['Predicted', '₱8,500.00'], ['Allocated', '₱10,000.00'], ['Spent', '₱4,000.00']]);
-    expect(screen.getByRole('region', { name: 'Predicted, allocated and spent' })).toBeInTheDocument();
+    expect(bars()).toEqual([['Predicted allocation', '₱8,500.00'], ['Allocated (actual)', '₱10,000.00'], ['Spent', '₱4,000.00']]);
+    expect(screen.getByRole('region', { name: 'Predicted allocation, allocated and spent' })).toBeInTheDocument();
     expect(screen.queryByText('No forecast yet')).not.toBeInTheDocument();
+  });
+
+  it('colours Predicted navy, Allocated blue and Spent slate', () => {
+    const { container } = render(<BudgetMiniGraph budget={approved({ recommended_allocation: 8500 })} />);
+
+    expect([...container.querySelectorAll('li .h-full')].map((bar) => bar.style.backgroundColor)).toEqual(['rgb(15, 47, 98)', 'rgb(11, 142, 208)', 'rgb(100, 116, 139)']);
   });
 
   it('puts the three bars on one scale', () => {
@@ -36,14 +42,14 @@ describe('BudgetMiniGraph', () => {
   it('shows Allocated and Spent and says "No forecast yet" when the budget has no advice', () => {
     render(<BudgetMiniGraph budget={approved()} />);
 
-    expect(bars()).toEqual([['Allocated', '₱10,000.00'], ['Spent', '₱4,000.00']]);
+    expect(bars()).toEqual([['Allocated (actual)', '₱10,000.00'], ['Spent', '₱4,000.00']]);
     expect(screen.getByText('No forecast yet')).toBeInTheDocument();
   });
 
   it('leaves out advice that is out of date and says so', () => {
     render(<BudgetMiniGraph budget={approved({ recommended_allocation: 9000, advice_stale: true })} />);
 
-    expect(bars().map((row) => row[0])).toEqual(['Allocated', 'Spent']);
+    expect(bars().map((row) => row[0])).toEqual(['Allocated (actual)', 'Spent']);
     expect(screen.getByText(/Forecast out of date/)).toBeInTheDocument();
     expect(screen.queryByText('No forecast yet')).not.toBeInTheDocument();
   });
@@ -57,7 +63,7 @@ describe('BudgetMiniGraph', () => {
   it('shows only Allocated for a budget not yet released and with nothing spent', () => {
     render(<BudgetMiniGraph budget={{ id: 2, title: 'Draft', submission_status: 'pending_department_head', allocated_amount: 3000 }} />);
 
-    expect(bars()).toEqual([['Allocated', '₱3,000.00']]);
+    expect(bars()).toEqual([['Allocated (actual)', '₱3,000.00']]);
     expect(screen.getByText('No forecast yet')).toBeInTheDocument();
   });
 });

@@ -6,15 +6,14 @@ import { getPersonalAttendance } from '../../../services/eventService';
 import { Button } from '../../../components/ui';
 import ChartPanel from '../../../components/dashboard/ChartPanel';
 import KpiTile, { KpiRow } from '../../../components/dashboard/KpiTile';
+import { SIX_MONTH_CAPTION } from '../../../components/dashboard/captions';
 import kpiChange from '../../../components/dashboard/kpiChange';
-import { ColumnChart, Donut, Meter } from '../../../components/charts';
+import { ColumnChart, Meter } from '../../../components/charts';
 import { formatDisplayText } from '../../../utils/displayText.js';
 import { peso } from '../../../lib/format';
 import { attendanceSummary, feesSummary, formatCloseDate, hasAttendance, monthLabel, monthlyRates, monthsSummary } from './studentGraphsModel';
 
 const FEED_PAGE_SIZE = 20;
-const ATTENDED_COLOR = '#16A34A';
-const MISSED_COLOR = '#DC2626';
 
 const sum = (rows, field) => rows.reduce((total, row) => total + (Number(row[field]) || 0), 0);
 
@@ -62,25 +61,45 @@ function useBlock(load) {
 }
 
 const percentText = (value) => `${value}%`;
+const pointsText = (value) => `${value} pts`;
 
-function attendanceTile(attendance, retry) {
-  if (attendance.status !== 'ready') return { status: attendance.status, onRetry: retry };
-  const { rate, byMonth } = attendance.data;
-  const rates = monthlyRates(byMonth);
+function feesTile(fees, retry) {
+  if (fees.status !== 'ready') return { status: fees.status, onRetry: retry };
+  const { owed, paid } = fees.data;
   return {
-    value: rate === null ? 'No events yet' : percentText(rate),
-    change: rates ? kpiChange(rates.current, rates.previous, { format: percentText }) : {},
+    value: peso(owed),
+    context: paid + owed > 0 ? `${peso(paid)} paid of ${peso(paid + owed)} charged` : 'No fees charged',
   };
 }
 
+// The rate moved by points, never a percent of a percent. With no earlier month to compare, a line says what the rate is made of.
+function attendanceTile(attendance, retry) {
+  if (attendance.status !== 'ready') return { status: attendance.status, onRetry: retry };
+  const { rate, attended, missed, byMonth } = attendance.data;
+  const rates = monthlyRates(byMonth);
+  const change = rates ? kpiChange(rates.current, rates.previous, { format: pointsText, absolute: true }) : {};
+  return {
+    value: rate === null ? 'No events yet' : percentText(rate),
+    change,
+    context: change.delta ? undefined : (rate === null ? 'No attendance recorded yet' : `${attended} of ${attended + missed} recorded events`),
+  };
+}
+
+// An open election the student has not voted in is the one thing to do here, so its tile goes straight to the ballot.
 function electionTile(election, retry) {
   if (election.status !== 'ready') return { status: election.status, onRetry: retry };
   const open = election.data;
   if (!open) return { value: 'None', context: 'No election is open' };
   const closes = formatCloseDate(open.end_time);
   const title = formatDisplayText(open.title);
-  return { value: 'Open', context: closes ? `${title}. Voting closes ${closes}` : title };
+  return {
+    value: 'Open',
+    context: closes ? `${title}. Voting closes ${closes}` : title,
+    to: open.has_voted ? undefined : votePath(open),
+  };
 }
+
+const votePath = (election) => `/elections/${election.id}/vote`;
 
 function VotePanel({ election, retry }) {
   const open = election.status === 'ready' ? election.data : null;
@@ -98,7 +117,7 @@ function VotePanel({ election, retry }) {
           {closes && <p className="text-sm text-ink-muted">Voting closes {closes}</p>}
           {open.has_voted
             ? <p className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-success-strong"><ShieldCheck size={16} aria-hidden="true" /> Vote submitted</p>
-            : <Button to={`/elections/${open.id}/vote`} className="w-full sm:w-auto">Cast vote</Button>}
+            : <Button to={votePath(open)} className="w-full sm:w-auto">Cast vote</Button>}
         </div>
       )}
     </ChartPanel>
@@ -115,23 +134,22 @@ export default function StudentGraphs() {
   const data = attendance.status === 'ready' ? attendance.data : null;
   const attendanceEmpty = data && data.attended + data.missed === 0;
   const monthsEmpty = data && !hasAttendance(data.byMonth);
+  const monthsReason = attendanceEmpty ? 'No attendance has been recorded for you yet.' : monthsEmpty ? 'No events with attendance in the last 6 months.' : null;
+  const voteWaiting = election.status === 'ready' && Boolean(election.data) && !election.data.has_voted;
+
+  const votePanel = <VotePanel key="vote" election={election} retry={retryElection} />;
 
   return (
     <div className="space-y-4 sm:space-y-5">
       <KpiRow label="Your figures at a glance">
-        <KpiTile
-          label="Fees owed"
-          status={fees.status}
-          onRetry={retryFees}
-          value={peso(owed)}
-          to="/dashboard/finance/statement-of-account"
-        />
-        <KpiTile label="Fees paid" status={fees.status} onRetry={retryFees} value={peso(paid)} />
+        <KpiTile label="Fees owed" {...feesTile(fees, retryFees)} to="/dashboard/finance/statement-of-account" />
         <KpiTile label="Attendance rate" {...attendanceTile(attendance, retryAttendance)} />
         <KpiTile label="Election" {...electionTile(election, retryElection)} />
       </KpiRow>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        {voteWaiting && votePanel}
+
         <ChartPanel
           title="How much of my fees have I paid?"
           status={fees.status}
@@ -139,40 +157,25 @@ export default function StudentGraphs() {
           summary={feesSummary({ paid, owed })}
           onRetry={retryFees}
         >
-          <Meter label="Paid so far" value={paid} limit={paid + owed} format={peso} tone={owed <= 0.005 ? 'success' : 'neutral'} />
+          <Meter label="Paid so far" value={paid} limit={paid + owed} format={peso} tone={owed <= 0.005 ? 'success' : 'neutral'} showState={false} />
         </ChartPanel>
 
-        <ChartPanel
-          title="How often have I attended events?"
-          status={attendance.status}
-          empty={attendanceEmpty ? 'No attendance has been recorded for you yet.' : null}
-          summary={data && !attendanceEmpty ? attendanceSummary({ attended: data.attended, missed: data.missed, rate: data.rate }) : undefined}
-          onRetry={retryAttendance}
-        >
-          {data && (
-            <Donut
-              centerValue={percentText(data.rate ?? 0)}
-              centerLabel="Attended"
-              segments={[
-                { label: 'Attended', value: data.attended, color: ATTENDED_COLOR },
-                { label: 'Missed', value: data.missed, color: MISSED_COLOR },
-              ]}
-            />
-          )}
-        </ChartPanel>
+        {!voteWaiting && votePanel}
 
         <ChartPanel
-          title="Which months did I attend events in the last 6 months?"
+          title="Which months did I attend events?"
+          caption={SIX_MONTH_CAPTION}
           className="sm:col-span-2"
           status={attendance.status}
-          empty={monthsEmpty ? 'No events with attendance in the last 6 months.' : null}
-          summary={data && !monthsEmpty ? monthsSummary(data.byMonth) : undefined}
+          empty={monthsReason}
+          summary={data && !monthsReason ? `${attendanceSummary({ attended: data.attended, missed: data.missed, rate: data.rate })} ${monthsSummary(data.byMonth)}` : undefined}
           onRetry={retryAttendance}
         >
           {data && (
             <ColumnChart
-              stacked
               integer
+              showValues
+              hideEmptySeries
               columns={data.byMonth.map((month) => ({ label: monthLabel(month.period), values: { attended: month.attended, missed: month.missed } }))}
               series={[
                 { key: 'attended', label: 'Attended', tone: 'success' },
@@ -181,8 +184,6 @@ export default function StudentGraphs() {
             />
           )}
         </ChartPanel>
-
-        <VotePanel election={election} retry={retryElection} />
       </div>
     </div>
   );

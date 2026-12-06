@@ -59,7 +59,7 @@ export default function PillarPulse({ pillars = {}, order = [] }) {
               <p className="mt-0.5 text-xs leading-5 text-ink-muted">{data.context}</p>
               {data.meter && (
                 <div className="mt-2 w-full max-w-56">
-                  <Meter value={data.meter.value} limit={data.meter.limit} label={pillar?.shortLabel || data.label} format={meterFormat(data.unit)} />
+                  <Meter value={data.meter.value} limit={data.meter.limit} label={pillar?.shortLabel || data.label} format={meterFormat(data.unit)} showState={false} />
                 </div>
               )}
             </div>

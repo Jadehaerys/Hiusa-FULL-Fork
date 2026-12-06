@@ -3,6 +3,8 @@ import { TONE, seriesColor } from './palette';
 
 const PLOT_HEIGHT = 176;
 const LINE_COLOR = '#0F2F62';
+// Above this many bars the value labels would crowd each other, so the tooltip and the table carry the figures.
+const MAX_LABELLED_BARS = 12;
 
 // Rounds the top of the axis up to 1, 2 or 5 times a power of ten so the gridline labels read as round figures.
 function axisMax(value) {
@@ -28,7 +30,10 @@ const toAmount = (value) => (value === null ? null : Math.max(0, Number(value) |
 // A series value of `null` draws no bar and reads `missingLabel` instead of an amount.
 // `axisFormat` shortens the gridline labels (money axes read better compact); the tooltip and table keep `valueFormat`.
 // `integer` is for counts: every gridline label is a whole number.
-export default function ColumnChart({ columns = [], series = [], line, stacked = false, integer = false, valueFormat, axisFormat, missingLabel = 'No forecast yet', title, description }) {
+// `showValues` prints the compact value above each bar when there are 12 bars or fewer (a null bar prints nothing; not for stacked).
+// With two or more series the labels show from the sm breakpoint up, where each bar is wide enough to carry one.
+// `hideEmptySeries` leaves a series whose every value is 0 or null out of the legend; its figures stay in the table.
+export default function ColumnChart({ columns = [], series = [], line, stacked = false, integer = false, valueFormat, axisFormat, missingLabel = 'No forecast yet', title, description, showValues = false, hideEmptySeries = false }) {
   const [activeIndex, setActiveIndex] = useState(null);
   const formatAmount = valueFormat || ((amount) => String(amount));
   const format = (amount) => (amount === null ? missingLabel : formatAmount(amount));
@@ -47,6 +52,8 @@ export default function ColumnChart({ columns = [], series = [], line, stacked =
   );
   const top = integer ? integerAxisMax(tallest) : axisMax(tallest);
   const hasData = tallest > 0;
+  const labelBars = showValues && !stacked && rows.length * colored.length <= MAX_LABELLED_BARS;
+  const legendSeries = hideEmptySeries ? colored.filter((_, index) => rows.some((row) => (row.amounts[index] ?? 0) > 0)) : colored;
   const percent = (amount) => `${(amount / top) * 100}%`;
   const linePoints = lineValues.map((amount, index) => `${((index + 0.5) / rows.length) * 100},${100 - (amount / top) * 100}`).join(' ');
 
@@ -64,7 +71,7 @@ export default function ColumnChart({ columns = [], series = [], line, stacked =
         <p className="py-8 text-center text-sm font-medium text-ink-muted">No data for this period yet</p>
       ) : (
         <>
-          <div className={`flex gap-2 ${title || description ? 'mt-4' : ''}`}>
+          <div className={`flex gap-2 pt-3 ${title || description ? 'mt-1' : ''}`}>
             <div className="relative min-w-14 shrink-0 text-right text-xs font-medium tabular-nums text-ink-muted" style={{ height: PLOT_HEIGHT }} aria-hidden="true">
               {[1, 0.5, 0].map((share) => (
                 <span key={share} className="absolute right-0 -translate-y-1/2 bg-surface pl-1" style={{ top: `${(1 - share) * 100}%` }}>{formatAxis(top * share)}</span>
@@ -86,13 +93,17 @@ export default function ColumnChart({ columns = [], series = [], line, stacked =
                       onFocus={() => setActiveIndex(rowIndex)}
                       onBlur={() => setActiveIndex(null)}
                     >
-                      <div className={`flex h-full w-full max-w-14 items-end ${stacked ? 'flex-col-reverse justify-start' : 'gap-0.5'}`}>
+                      <div className={`flex h-full w-full ${labelBars && colored.length > 1 ? 'max-w-24' : 'max-w-14'} items-end ${stacked ? 'flex-col-reverse justify-start' : 'gap-0.5'}`}>
                         {colored.map((entry, index) => (
                           <span
                             key={entry.key}
-                            className={`block rounded-t-[2px] ${stacked ? 'w-full' : 'min-w-0 flex-1'}`}
+                            className={`relative block rounded-t-[2px] ${stacked ? 'w-full' : 'min-w-0 flex-1'}`}
                             style={{ height: percent(row.amounts[index] ?? 0), backgroundColor: entry.color }}
-                          />
+                          >
+                            {labelBars && row.amounts[index] !== null && (
+                              <span className={`pointer-events-none absolute bottom-full left-1/2 mb-0.5 -translate-x-1/2 whitespace-nowrap text-[11px] font-semibold tabular-nums text-ink ${colored.length > 1 ? 'hidden sm:block' : ''}`} aria-hidden="true">{formatAxis(row.amounts[index])}</span>
+                            )}
+                          </span>
                         ))}
                       </div>
                       {activeIndex === rowIndex && (
@@ -129,7 +140,7 @@ export default function ColumnChart({ columns = [], series = [], line, stacked =
           </div>
 
           <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-2">
-            {colored.map((entry) => (
+            {legendSeries.map((entry) => (
               <li key={entry.key} className="flex items-center gap-1.5 text-xs font-semibold text-ink">
                 <i className="h-2.5 w-2.5 shrink-0 rounded-sm" style={{ backgroundColor: entry.color }} aria-hidden="true" />
                 {entry.label}
