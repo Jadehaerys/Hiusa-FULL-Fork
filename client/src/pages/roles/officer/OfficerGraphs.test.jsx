@@ -212,6 +212,8 @@ describe('OfficerGraphs', () => {
     expect(await screen.findByText('You have no tasks yet.')).toBeInTheDocument();
     expect(screen.getByText('You finished no tasks in the last 6 months.')).toBeInTheDocument();
     expect(screen.getByText('No events you handle in the last 6 months.')).toBeInTheDocument();
+    expect(screen.getAllByRole('link', { name: 'Open my tasks' })).toHaveLength(2);
+    expect(screen.getByRole('link', { name: 'Open calendar' })).toHaveAttribute('href', '/dashboard/events/activity-calendar');
   });
 
   it('shows one error for the view and loads again on retry', async () => {

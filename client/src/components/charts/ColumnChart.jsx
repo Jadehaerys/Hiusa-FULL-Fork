@@ -32,7 +32,7 @@ const toAmount = (value) => (value === null ? null : Math.max(0, Number(value) |
 // `integer` is for counts: every gridline label is a whole number.
 // `showValues` prints the compact value above each bar when there are 12 bars or fewer (a null bar prints nothing; not for stacked).
 // With two or more series the labels show from the sm breakpoint up, where each bar is wide enough to carry one.
-// `hideEmptySeries` leaves a series whose every value is 0 or null out of the legend; its figures stay in the table.
+// `hideEmptySeries` leaves a series whose every value is 0 or null out of the legend and the plot; its figures stay in the table.
 export default function ColumnChart({ columns = [], series = [], line, stacked = false, integer = false, valueFormat, axisFormat, missingLabel = 'No forecast yet', title, description, showValues = false, hideEmptySeries = false }) {
   const [activeIndex, setActiveIndex] = useState(null);
   const formatAmount = valueFormat || ((amount) => String(amount));
@@ -52,8 +52,9 @@ export default function ColumnChart({ columns = [], series = [], line, stacked =
   );
   const top = integer ? integerAxisMax(tallest) : axisMax(tallest);
   const hasData = tallest > 0;
-  const labelBars = showValues && !stacked && rows.length * colored.length <= MAX_LABELLED_BARS;
-  const legendSeries = hideEmptySeries ? colored.filter((_, index) => rows.some((row) => (row.amounts[index] ?? 0) > 0)) : colored;
+  const isDrawn = (index) => !hideEmptySeries || rows.some((row) => (row.amounts[index] ?? 0) > 0);
+  const legendSeries = colored.filter((_, index) => isDrawn(index));
+  const labelBars = showValues && !stacked && rows.length * legendSeries.length <= MAX_LABELLED_BARS;
   const percent = (amount) => `${(amount / top) * 100}%`;
   const linePoints = lineValues.map((amount, index) => `${((index + 0.5) / rows.length) * 100},${100 - (amount / top) * 100}`).join(' ');
 
@@ -93,15 +94,15 @@ export default function ColumnChart({ columns = [], series = [], line, stacked =
                       onFocus={() => setActiveIndex(rowIndex)}
                       onBlur={() => setActiveIndex(null)}
                     >
-                      <div className={`flex h-full w-full ${labelBars && colored.length > 1 ? 'max-w-24' : 'max-w-14'} items-end ${stacked ? 'flex-col-reverse justify-start' : 'gap-0.5'}`}>
-                        {colored.map((entry, index) => (
+                      <div className={`flex h-full w-full ${labelBars && legendSeries.length > 1 ? 'max-w-24' : 'max-w-14'} items-end ${stacked ? 'flex-col-reverse justify-start' : 'gap-0.5'}`}>
+                        {colored.map((entry, index) => isDrawn(index) && (
                           <span
                             key={entry.key}
                             className={`relative block rounded-t-[2px] ${stacked ? 'w-full' : 'min-w-0 flex-1'}`}
                             style={{ height: percent(row.amounts[index] ?? 0), backgroundColor: entry.color }}
                           >
                             {labelBars && row.amounts[index] !== null && (
-                              <span className={`pointer-events-none absolute bottom-full left-1/2 mb-0.5 -translate-x-1/2 whitespace-nowrap text-[11px] font-semibold tabular-nums text-ink ${colored.length > 1 ? 'hidden sm:block' : ''}`} aria-hidden="true">{formatAxis(row.amounts[index])}</span>
+                              <span className={`pointer-events-none absolute bottom-full left-1/2 mb-0.5 -translate-x-1/2 whitespace-nowrap text-[11px] font-semibold tabular-nums text-ink ${legendSeries.length > 1 ? 'hidden sm:block' : ''}`} aria-hidden="true">{formatAxis(row.amounts[index])}</span>
                             )}
                           </span>
                         ))}

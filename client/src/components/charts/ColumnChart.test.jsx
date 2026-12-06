@@ -164,4 +164,16 @@ describe('ColumnChart value labels, gap and empty series', () => {
     rerender(<ColumnChart title="Attendance" columns={columns} series={series} />);
     expect(within(screen.getByRole('list')).getByText('Absent')).toBeInTheDocument();
   });
+
+  it('draws no bar and no value label for a series left out by hideEmptySeries', () => {
+    const series = [...two, { key: 'z', label: 'Absent', color: '#16A34A' }];
+    const columns = [{ label: 'Oct', values: { a: 4, z: 0 } }, { label: 'Nov', values: { a: 2, z: 0 } }];
+    const { container, rerender } = render(<ColumnChart title="Attendance" columns={columns} series={series} hideEmptySeries showValues />);
+    const bars = () => container.querySelectorAll('span.block.rounded-t-\\[2px\\]');
+
+    expect(bars()).toHaveLength(2);
+
+    rerender(<ColumnChart title="Attendance" columns={columns} series={series} showValues />);
+    expect(bars()).toHaveLength(4);
+  });
 });

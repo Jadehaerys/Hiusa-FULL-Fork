@@ -161,6 +161,8 @@ describe('SuperAdminGraphs', () => {
     expect(screen.getByText('No organization applications were submitted in the last 6 months.')).toBeInTheDocument();
     expect(screen.getByText('No college has an active organization yet.')).toBeInTheDocument();
     expect(screen.getByText('No approval requests reached the SAO in the last 6 months.')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Open applications' })).toHaveAttribute('href', '/dashboard/organization-applications');
+    expect(screen.getByRole('link', { name: 'Open approvals' })).toHaveAttribute('href', '/dashboard/super-admin/organization-approvals');
     expect(screen.queryByRole('img')).not.toBeInTheDocument();
     expect(within(keyFigures()).getByText('Active organizations')).toBeInTheDocument();
   });

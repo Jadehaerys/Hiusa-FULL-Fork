@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { ColumnChart, Donut, TONE } from '../../../components/charts';
 import ChartPanel from '../../../components/dashboard/ChartPanel';
+import PanelLink from '../../../components/dashboard/PanelLink';
 import { SIX_MONTH_CAPTION } from '../../../components/dashboard/captions';
 import kpiChange, { PARTIAL_MONTH_PERIOD } from '../../../components/dashboard/kpiChange';
 import KpiTile, { KpiRow } from '../../../components/dashboard/KpiTile';
@@ -126,6 +127,7 @@ export default function OfficerGraphs() {
             <ChartPanel
               title="What is the state of my tasks?"
               empty={states.some((state) => state.value > 0) ? null : 'You have no tasks yet.'}
+              emptyAction={<PanelLink to="/dashboard/tasks/assigned-tasks">Open my tasks</PanelLink>}
               summary={taskStateSummary(tasks.by_status)}
             >
               <Donut segments={states} centerLabel="Tasks" />
@@ -134,6 +136,7 @@ export default function OfficerGraphs() {
               title="How many tasks did I finish each month?"
               caption={SIX_MONTH_CAPTION}
               empty={hasAnyAmount(completed, ['completed']) ? null : 'You finished no tasks in the last 6 months.'}
+              emptyAction={<PanelLink to="/dashboard/tasks/assigned-tasks">Open my tasks</PanelLink>}
               summary={countSummary(completed, 'completed', 'task')}
             >
               <ColumnChart columns={monthColumns(completed, ['completed'])} series={COMPLETED} integer showValues />
@@ -145,6 +148,7 @@ export default function OfficerGraphs() {
             title="How many events did I handle each month?"
             caption={SIX_MONTH_CAPTION}
             empty={hasAnyAmount(handled, ['events']) ? null : 'No events you handle in the last 6 months.'}
+            emptyAction={<PanelLink to="/dashboard/events/activity-calendar">Open calendar</PanelLink>}
             summary={countSummary(handled, 'events', 'event')}
             className="sm:col-span-2"
           >

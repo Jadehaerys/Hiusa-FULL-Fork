@@ -13,6 +13,18 @@ describe('KpiRow', () => {
     expect(screen.getByRole('region', { name: 'Summary' })).not.toHaveClass('lg:grid-cols-4');
   });
 
+  it('lets the third tile span both columns below the wide layout so no cell is left empty', () => {
+    render(<MemoryRouter><KpiRow label="Summary">{[tile('A'), tile('B'), tile('C')]}</KpiRow></MemoryRouter>);
+
+    expect(screen.getByRole('region', { name: 'Summary' })).toHaveClass('max-lg:[&>:last-child]:col-span-2');
+  });
+
+  it('does not stretch the last of four tiles', () => {
+    render(<MemoryRouter><KpiRow label="Summary">{[tile('A'), tile('B'), tile('C'), tile('D')]}</KpiRow></MemoryRouter>);
+
+    expect(screen.getByRole('region', { name: 'Summary' })).not.toHaveClass('max-lg:[&>:last-child]:col-span-2');
+  });
+
   it('uses four columns for four tiles', () => {
     render(<MemoryRouter><KpiRow label="Summary">{[tile('A'), tile('B'), tile('C'), tile('D')]}</KpiRow></MemoryRouter>);
 

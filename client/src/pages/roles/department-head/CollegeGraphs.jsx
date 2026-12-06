@@ -1,6 +1,7 @@
 import { useCallback, useMemo } from 'react';
 import { ColumnChart, Donut, Meter } from '../../../components/charts';
 import ChartPanel from '../../../components/dashboard/ChartPanel';
+import PanelLink from '../../../components/dashboard/PanelLink';
 import { SIX_MONTH_CAPTION } from '../../../components/dashboard/captions';
 import KpiTile, { KpiRow } from '../../../components/dashboard/KpiTile';
 import kpiChange, { PARTIAL_MONTH_PERIOD } from '../../../components/dashboard/kpiChange';
@@ -118,7 +119,7 @@ export default function CollegeGraphs() {
           empty={spending.length === 0 ? 'No organization has an approved budget yet.' : null}
           summary={spending.length > 0 ? spendingSummary(spending) : undefined}
         >
-          <ul className="grid gap-x-8 gap-y-4 sm:grid-cols-2">
+          <ul className={`grid gap-x-8 gap-y-4 ${spending.length > 1 ? 'sm:grid-cols-2' : ''}`}>
             {spending.map((row) => (
               <li key={row.id}><Meter label={formatDisplayText(row.label)} value={row.spent} limit={row.allocated} format={peso} /></li>
             ))}
@@ -131,6 +132,7 @@ export default function CollegeGraphs() {
           status={panelStatus}
           className="sm:col-span-2"
           empty={events.every((row) => row.events === 0) ? 'No approved events were held in the last 6 months.' : null}
+          emptyAction={<PanelLink to="/dashboard/events">Open calendar</PanelLink>}
           summary={events.length > 0 ? eventsSummary(events) : undefined}
         >
           <ColumnChart

@@ -1,5 +1,6 @@
 import { BarList, ColumnChart, Donut, TONE } from '../../../components/charts';
 import ChartPanel from '../../../components/dashboard/ChartPanel';
+import PanelLink from '../../../components/dashboard/PanelLink';
 import KpiTile, { KpiRow } from '../../../components/dashboard/KpiTile';
 import { SIX_MONTH_CAPTION } from '../../../components/dashboard/captions';
 import kpiChange, { PARTIAL_MONTH_PERIOD } from '../../../components/dashboard/kpiChange';
@@ -100,6 +101,7 @@ export default function SuperAdminGraphs() {
           className="sm:col-span-2"
           summary={applicationsSummary(months)}
           empty={noApplications ? 'No organization applications were submitted in the last 6 months.' : null}
+          emptyAction={<PanelLink to="/dashboard/organization-applications">Open applications</PanelLink>}
         >
           <ColumnChart stacked integer series={APPLICATION_SERIES} columns={months.map((month) => ({ label: monthLabel(month.period), values: month }))} />
         </ChartPanel>
@@ -117,6 +119,7 @@ export default function SuperAdminGraphs() {
           caption={SIX_MONTH_CAPTION}
           summary={approvalsSummary(approvals)}
           empty={sumValues(approvals) === 0 ? 'No approval requests reached the SAO in the last 6 months.' : null}
+          emptyAction={<PanelLink to="/dashboard/super-admin/organization-approvals">Open approvals</PanelLink>}
         >
           <Donut segments={approvalSegments(approvals)} centerLabel="Requests" />
         </ChartPanel>

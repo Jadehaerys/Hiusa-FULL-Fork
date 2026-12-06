@@ -127,6 +127,15 @@ describe('CollegeGraphs', () => {
     expect(list).toHaveClass('grid', 'gap-x-8', 'gap-y-4', 'sm:grid-cols-2');
   });
 
+  it('keeps a single spending meter in one column so it does not leave half the panel empty', async () => {
+    mocks.getCollegeDashboard.mockResolvedValue({ data: payload({ organizations: [organization(1, 'PSITS', 'active', 1000, 900)] }) });
+    renderGraphs();
+    await screen.findByRole('region', { name: 'College figures' });
+
+    const list = within(panel('Which organizations are spending their approved budget?')).getAllByRole('listitem')[0].parentElement;
+    expect(list).not.toHaveClass('sm:grid-cols-2');
+  });
+
   it('sends the dean to the applications when only applications wait', async () => {
     mocks.getCollegeDashboard.mockResolvedValue({ data: payload({ graphs: { events_by_month: months([0, 0, 0, 0, 0, 0]), waiting_by_kind: { ...noWaiting, organization_application: 2 } } }) });
     renderGraphs();
@@ -140,6 +149,7 @@ describe('CollegeGraphs', () => {
 
     expect(await screen.findByText('No student organizations in this college yet.')).toBeInTheDocument();
     expect(screen.getByText('No approved events were held in the last 6 months.')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Open calendar' })).toHaveAttribute('href', '/dashboard/events');
     expect(screen.getByText('No organization has an approved budget yet.')).toBeInTheDocument();
     expect(screen.getByText('Nothing is waiting on you.')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /Spent of approved budget/ })).toHaveTextContent('₱0.00of ₱0.00 approved');

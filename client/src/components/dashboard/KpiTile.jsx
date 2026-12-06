@@ -17,8 +17,8 @@ export default function KpiTile({ label, status = 'ready', value, change = {}, c
   return <Stat className="min-h-28 p-3! sm:p-4!" label={label} value={value} {...change} context={change.context ?? context} to={to} />;
 }
 
-// Three tiles fill a wide row in thirds; any other count uses four columns.
+// Three tiles fill a wide row in thirds, and on two columns the third spans both so no cell is left empty; any other count uses four columns.
 export function KpiRow({ label, children }) {
-  const columns = Children.toArray(children).length === 3 ? 'lg:grid-cols-3' : 'lg:grid-cols-4';
+  const columns = Children.toArray(children).length === 3 ? 'lg:grid-cols-3 max-lg:[&>:last-child]:col-span-2' : 'lg:grid-cols-4';
   return <section aria-label={label} className={`grid grid-cols-2 gap-2 sm:gap-4 ${columns}`}>{children}</section>;
 }
