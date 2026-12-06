@@ -143,4 +143,41 @@ describe('ForecastAccuracy', () => {
     expect(screen.queryByRole('heading', { name: 'Business Circle' })).not.toBeInTheDocument();
     expect(screen.getAllByRole('table', { name: /income and expenses for each finished month/ })).toHaveLength(1);
   });
+
+  describe('saved forecasts against the books', () => {
+    const SAVED = [
+      { ...row('2026-10', 20500, 21000, 9800, 10200), engine: 'php-fallback' },
+      { ...row('2026-11', 19800, 18000, 10500, 8500), engine: 'php-fallback' },
+    ];
+    const withSaved = (saved, overrides) => ({ ...block(1, 'Computing Society', overrides), saved });
+
+    it('draws predicted and actual income and expenses for each saved forecast whose month is over', async () => {
+      getForecastAccuracy.mockResolvedValue({ data: { data: [withSaved(SAVED)] } });
+      render(<ForecastAccuracy />);
+
+      expect(await screen.findByRole('heading', { name: 'Saved forecasts against the books' })).toBeInTheDocument();
+      const income = screen.getByRole('region', { name: 'Income, predicted and actual' });
+      expect(within(income).getByRole('img', { name: 'Oct 2026: Predicted ₱20,500.00, Actual ₱21,000.00' })).toBeInTheDocument();
+      const expenses = screen.getByRole('region', { name: 'Expenses, predicted and actual' });
+      expect(within(expenses).getByRole('img', { name: 'Nov 2026: Predicted ₱10,500.00, Actual ₱8,500.00' })).toBeInTheDocument();
+    });
+
+    it('shows the saved comparison even when too few months exist for the accuracy measure, and says no more than what is missing', async () => {
+      getForecastAccuracy.mockResolvedValue({ data: { data: [withSaved(SAVED, { rows: [], metrics: { income: metrics({ n: 0 }), expense: metrics({ n: 0 }) }, latest_holdout: null })] } });
+      render(<ForecastAccuracy />);
+
+      expect(await screen.findByRole('heading', { name: 'Saved forecasts against the books' })).toBeInTheDocument();
+      expect(screen.getByText('Not enough finished months to measure accuracy yet.')).toBeInTheDocument();
+      expect(screen.queryByText(/This fills in once/)).not.toBeInTheDocument();
+    });
+
+    it('names what is missing when there is nothing at all to compare', async () => {
+      getForecastAccuracy.mockResolvedValue({ data: { data: [withSaved([], { rows: [], metrics: { income: metrics({ n: 0 }), expense: metrics({ n: 0 }) }, latest_holdout: null })] } });
+      render(<ForecastAccuracy />);
+
+      expect(await screen.findByText('Not enough finished months to measure accuracy yet.')).toBeInTheDocument();
+      expect(screen.getByText(/saved forecast's month is over .* about 5 different months/)).toBeInTheDocument();
+      expect(screen.queryByRole('heading', { name: 'Saved forecasts against the books' })).not.toBeInTheDocument();
+    });
+  });
 });

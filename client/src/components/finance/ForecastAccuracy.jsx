@@ -1,13 +1,22 @@
 import { useEffect, useState } from 'react';
 import { ErrorState, SkeletonTable } from '../ui';
 import TrendChart from '../charts/TrendChart';
+import ColumnChart from '../charts/ColumnChart';
 import { TONE } from '../charts/palette';
-import { peso } from '../../lib/format';
+import { compactPeso, peso } from '../../lib/format';
 import { getForecastAccuracy } from '../../services/financeService';
 import { getApiErrorMessage } from '../../utils/apiError';
 import { formatDisplayText } from '../../utils/displayText.js';
 
 const MIN_MONTHS = 3;
+const PREDICTED = '#0F2F62';
+const ACTUAL = '#0B8ED0';
+const SAVED_COLUMN_WIDTH = 72;
+
+const NOTHING_TO_COMPARE = [
+  'Not enough finished months to measure accuracy yet.',
+  "This fills in once a saved forecast's month is over (generate one in Forecasting and let that month end), or once the ledger has recorded transactions in about 5 different months before this one.",
+];
 
 function monthName(period, style = 'short') {
   const [year, month] = String(period).split('-').map(Number);
@@ -48,14 +57,49 @@ function chartSeries(rows) {
   ];
 }
 
+// The forecasts this organization saved whose month is over, each beside what that month turned out to hold.
+function SavedAgainstActual({ saved }) {
+  const columns = (predictedKey, actualKey) => saved.map((row) => ({
+    label: monthName(row.period),
+    values: { predicted: row[predictedKey], actual: row[actualKey] },
+  }));
+  const series = [{ key: 'predicted', label: 'Predicted', color: PREDICTED }, { key: 'actual', label: 'Actual', color: ACTUAL }];
+  const chart = (title, predictedKey, actualKey) => (
+    <div className="overflow-x-auto">
+      <div style={{ minWidth: `${saved.length * SAVED_COLUMN_WIDTH + 72}px` }}>
+        <ColumnChart title={title} columns={columns(predictedKey, actualKey)} series={series} valueFormat={peso} axisFormat={compactPeso} />
+      </div>
+    </div>
+  );
+
+  return (
+    <div className="space-y-4">
+      <div>
+        <h3 className="text-sm font-semibold text-ink">Saved forecasts against the books</h3>
+        <p className="mt-0.5 text-xs text-ink-muted">Each forecast saved for a month that is now over, beside the income and expenses recorded for that month.</p>
+      </div>
+      <div className="grid gap-6 lg:grid-cols-2">
+        {chart('Income, predicted and actual', 'predicted_income', 'actual_income')}
+        {chart('Expenses, predicted and actual', 'predicted_expense', 'actual_expense')}
+      </div>
+    </div>
+  );
+}
+
 function AccuracyBlock({ block, name }) {
   const { rows, metrics, latest_holdout: latest } = block.backtest;
+  const saved = block.saved ?? [];
+  const measured = metrics.income.n >= MIN_MONTHS;
 
   return (
     <div className="space-y-4">
       {name && <h3 className="text-sm font-semibold text-ink">{formatDisplayText(name)}</h3>}
-      {metrics.income.n < MIN_MONTHS ? (
-        <p className="text-sm text-ink-muted">Not enough finished months to measure accuracy yet.</p>
+      {saved.length > 0 && <SavedAgainstActual saved={saved} />}
+      {!measured ? (
+        <div className="space-y-1 text-sm text-ink-muted">
+          <p>{NOTHING_TO_COMPARE[0]}</p>
+          {saved.length === 0 && <p>{NOTHING_TO_COMPARE[1]}</p>}
+        </div>
       ) : (
         <>
           {latest && (

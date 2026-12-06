@@ -19,17 +19,20 @@ const integerAxisMax = (value) => {
   return top % 2 === 0 ? top : top + 1;
 };
 
-const toAmount =(value) => Math.max(0, Number(value) || 0);
+// An explicit null is a value that does not exist (no bar, `missingLabel` in the tooltip, label and table); a missing key or a bad number is zero.
+const toAmount = (value) => (value === null ? null : Math.max(0, Number(value) || 0));
 
 // Columns per period, drawn as plain blocks so axis text never scales with the screen. Each `column` is
 // { label, values: { [seriesKey]: number } }. `stacked` piles the series; otherwise they stand side by side.
 // `line` ({ label, values: number[] }, one value per column) draws one trend over the columns on the same scale.
+// A series value of `null` draws no bar and reads `missingLabel` instead of an amount.
 // `axisFormat` shortens the gridline labels (money axes read better compact); the tooltip and table keep `valueFormat`.
 // `integer` is for counts: every gridline label is a whole number.
-export default function ColumnChart({ columns = [], series = [], line, stacked = false, integer = false, valueFormat, axisFormat, title, description }) {
+export default function ColumnChart({ columns = [], series = [], line, stacked = false, integer = false, valueFormat, axisFormat, missingLabel = 'No forecast yet', title, description }) {
   const [activeIndex, setActiveIndex] = useState(null);
-  const format = valueFormat || ((amount) => String(amount));
-  const formatAxis = axisFormat || format;
+  const formatAmount = valueFormat || ((amount) => String(amount));
+  const format = (amount) => (amount === null ? missingLabel : formatAmount(amount));
+  const formatAxis = axisFormat || formatAmount;
   const colored = series.map((entry, index) => ({ ...entry, color: (entry.tone && TONE[entry.tone]?.fill) || entry.color || seriesColor(index) }));
   const rows = columns.map((column) => ({
     ...column,
@@ -39,7 +42,7 @@ export default function ColumnChart({ columns = [], series = [], line, stacked =
 
   const tallest = Math.max(
     0,
-    ...rows.map((row) => (stacked ? row.amounts.reduce((sum, amount) => sum + amount, 0) : Math.max(0, ...row.amounts))),
+    ...rows.map((row) => (stacked ? row.amounts.reduce((sum, amount) => sum + (amount ?? 0), 0) : Math.max(0, ...row.amounts.map((amount) => amount ?? 0)))),
     ...lineValues,
   );
   const top = integer ? integerAxisMax(tallest) : axisMax(tallest);
@@ -88,7 +91,7 @@ export default function ColumnChart({ columns = [], series = [], line, stacked =
                           <span
                             key={entry.key}
                             className={`block rounded-t-[2px] ${stacked ? 'w-full' : 'min-w-0 flex-1'}`}
-                            style={{ height: percent(row.amounts[index]), backgroundColor: entry.color }}
+                            style={{ height: percent(row.amounts[index] ?? 0), backgroundColor: entry.color }}
                           />
                         ))}
                       </div>

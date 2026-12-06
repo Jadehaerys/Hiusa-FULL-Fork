@@ -76,6 +76,7 @@ import TransactionHistoryModal from '../../../components/finance/TransactionHist
 import BudgetFigures from '../../../components/finance/BudgetFigures';
 import AllocationRecommendation from '../../../components/finance/AllocationRecommendation';
 import BudgetForecastChart from '../../../components/finance/BudgetForecastChart';
+import BudgetMiniGraph from '../../../components/finance/BudgetMiniGraph';
 import EventLedgersPanel, { EventBudgetsList, EventLedgerHeader } from '../../../components/finance/EventLedgersPanel';
 import ReportDetailDrawer, { withDraftDefault } from '../../../components/finance/ReportDetailDrawer';
 import { Button, DataTable, Drawer, EmptyState, ErrorState, Field, FlowStepper, Input, PageHeader, SegmentedControl, SkeletonTable, StatusBadge, Textarea } from '../../../components/ui';
@@ -1589,6 +1590,7 @@ export default function FinancePage({ initialTab = 'transactions', startBudgetPr
           )}
           {!adviceStale && b.advice_generated_at && <p className="mt-1 text-xs text-ink-muted">Advice from {manilaDate(b.advice_generated_at)}</p>}
           {!adviceStale && b.advisory_note && <p className="mt-1 max-w-3xl text-xs text-ink-muted">{b.advisory_note}</p>}
+          <BudgetMiniGraph budget={b} className="mt-3 max-w-md" />
           {canGenerateBudgetAdvice && budgetAdviceErrors[b.id] && (
             <div className="mt-2 flex max-w-3xl flex-wrap items-center justify-between gap-3 text-xs font-medium text-danger-strong">
               <span className="flex items-start gap-1.5"><AlertTriangle size={14} className="mt-0.5 shrink-0" aria-hidden="true" />{budgetAdviceErrors[b.id]}</span>
@@ -2003,6 +2005,7 @@ export default function FinancePage({ initialTab = 'transactions', startBudgetPr
 
       {activeTab === 'forecasting' && !error && (
         <section aria-label="Forecast" className="grid gap-6 xl:grid-cols-[1.5fr_1fr]">
+          {canViewForecasts && <ForecastAccuracy organizationId={isDepartmentHead ? organizationFilter : ''} className="xl:col-span-2" />}
           <div className="rounded-card border border-line bg-surface p-4 sm:p-5">
             {forecastGenError && (
               <div className="mb-4 flex flex-wrap items-center justify-between gap-3 text-sm font-medium text-danger-strong">
@@ -2110,7 +2113,6 @@ export default function FinancePage({ initialTab = 'transactions', startBudgetPr
             )}
           </div>
 
-          {canViewForecasts && <ForecastAccuracy organizationId={isDepartmentHead ? organizationFilter : ''} className="xl:col-span-2" />}
         </section>
       )}
 

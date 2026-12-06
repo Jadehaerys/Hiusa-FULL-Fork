@@ -452,6 +452,23 @@ describe('FinancePage transaction search', () => {
     expect(financeMocks.getForecastAccuracy).toHaveBeenCalledWith({});
   });
 
+  it('puts the predicted against actual comparison first on the forecasting tab, with the saved forecasts that have a finished month', async () => {
+    localStorage.setItem('user', JSON.stringify({ role: 'SBO_OFFICER' }));
+    const metric = { n: 0, mae: null, mape: null, mape_months: 0, mape_excluded: 0, wape: null, baseline_last_mae: null, baseline_mean_mae: null };
+    financeMocks.getForecastAccuracy.mockResolvedValueOnce({ data: { data: [{
+      organization: { id: 2, name: 'Computing Society', acronym: null },
+      saved: [{ period: '2026-10', predicted_income: 20500, actual_income: 21000, income_error: -500, predicted_expense: 9800, actual_expense: 10200, expense_error: -400, engine: 'php-fallback' }],
+      backtest: { rows: [], metrics: { income: metric, expense: metric }, latest_holdout: null },
+    }] } });
+
+    render(<FinancePage initialTab="forecasting" />);
+
+    const accuracy = await screen.findByRole('region', { name: 'Forecast accuracy' });
+    expect(within(accuracy).getByRole('img', { name: 'Oct 2026: Predicted ₱20,500.00, Actual ₱21,000.00' })).toBeInTheDocument();
+    const summary = screen.getByRole('heading', { name: 'Summary by category' });
+    expect(accuracy.compareDocumentPosition(summary) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
   it('loads the ledger for an officer ticked for Finance only, even though the events are refused', async () => {
     localStorage.setItem('user', JSON.stringify({ role: 'SBO_OFFICER', modules: ['finance'] }));
     getEvents.mockRejectedValueOnce({ response: { status: 403 } });

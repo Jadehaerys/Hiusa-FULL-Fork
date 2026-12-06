@@ -84,4 +84,34 @@ describe('ColumnChart', () => {
     render(<ColumnChart columns={[{ label: 'Jan', values: { income: -5, expense: 'x' } }]} series={SERIES} />);
     expect(screen.getByText('No data for this period yet')).toBeInTheDocument();
   });
+
+  it('draws no bar for a null value and says "No forecast yet" in its label, tooltip and table, not zero', () => {
+    const columns = [{ label: 'Seminar', values: { income: null, expense: 400 } }];
+    const { container } = render(<ColumnChart columns={columns} series={SERIES} valueFormat={peso} />);
+
+    const group = screen.getByRole('img', { name: 'Seminar: Income No forecast yet, Expense P400.00' });
+    const [incomeBar, expenseBar] = group.querySelectorAll('span.block');
+    expect(incomeBar.style.height).toBe('0%');
+    expect(expenseBar.style.height).toBe('80%');
+    fireEvent.focus(group);
+    expect(container.querySelector('[data-chart-tooltip]')).toHaveTextContent('Income No forecast yet');
+    const table = within(screen.getByRole('table', { hidden: true }));
+    expect(table.getByText('No forecast yet')).toBeInTheDocument();
+    expect(table.queryByText('P0.00')).not.toBeInTheDocument();
+  });
+
+  it('reads a custom missingLabel for a null value', () => {
+    render(<ColumnChart columns={[{ label: 'Jan', values: { income: null, expense: 5 } }]} series={SERIES} missingLabel="Not recorded" />);
+    expect(screen.getByRole('img', { name: 'Jan: Income Not recorded, Expense 5' })).toBeInTheDocument();
+  });
+
+  it('still reads a missing key as zero, only an explicit null is "no value"', () => {
+    render(<ColumnChart columns={[{ label: 'Jan', values: { expense: 5 } }]} series={SERIES} valueFormat={peso} />);
+    expect(screen.getByRole('img', { name: 'Jan: Income P0.00, Expense P5.00' })).toBeInTheDocument();
+  });
+
+  it('shows the quiet empty line when every value is null', () => {
+    render(<ColumnChart columns={[{ label: 'Jan', values: { income: null, expense: null } }]} series={SERIES} />);
+    expect(screen.getByText('No data for this period yet')).toBeInTheDocument();
+  });
 });

@@ -95,12 +95,15 @@ function renderPage(tab) {
   );
 }
 
+// A budget card now holds a graph with its own list, so only the card rows themselves are counted.
+const cardRows = (list) => within(list).getAllByRole('listitem').filter((item) => item.parentElement === list);
+
 describe('Budgets tab', () => {
   it('lists every event under Event budgets, with No budget yet where an event has none', async () => {
     renderPage('budgets');
 
     const list = await screen.findByRole('list', { name: 'Event budgets' });
-    const rows = within(list).getAllByRole('listitem');
+    const rows = cardRows(list);
     expect(rows).toHaveLength(3);
     expect(within(rows[0]).getByText('Leadership Seminar 2024')).toBeInTheDocument();
     expect(within(rows[0]).getByText('Seminar budget')).toBeInTheDocument();
@@ -114,7 +117,7 @@ describe('Budgets tab', () => {
     renderPage('budgets');
 
     const general = await screen.findByRole('list', { name: 'General budgets' });
-    expect(within(general).getAllByRole('listitem')).toHaveLength(1);
+    expect(cardRows(general)).toHaveLength(1);
     expect(within(general).getByText('General Operations Fund')).toBeInTheDocument();
     expect(within(screen.getByRole('list', { name: 'Event budgets' })).queryByText('General Operations Fund')).not.toBeInTheDocument();
   });
@@ -126,11 +129,11 @@ describe('Budgets tab', () => {
     ] });
     renderPage('budgets');
 
-    const rows = within(await screen.findByRole('list', { name: 'Event budgets' })).getAllByRole('listitem');
+    const rows = cardRows(await screen.findByRole('list', { name: 'Event budgets' }));
     expect(within(rows[0]).getByText('Seminar budget')).toBeInTheDocument();
     expect(within(rows[0]).getByText('Seminar snacks budget')).toBeInTheDocument();
     const general = screen.getByRole('list', { name: 'General budgets' });
-    expect(within(general).getAllByRole('listitem')).toHaveLength(1);
+    expect(cardRows(general)).toHaveLength(1);
     expect(within(general).queryByText('Seminar snacks budget')).not.toBeInTheDocument();
   });
 
@@ -154,15 +157,16 @@ describe('Budgets tab', () => {
     renderPage('budgets');
 
     const general = await screen.findByRole('list', { name: 'General budgets' });
-    expect(within(general).getByText('Spent').nextSibling).toHaveTextContent('₱13,500.00');
-    expect(within(general).getByText('Income').nextSibling).toHaveTextContent('₱43,500.00');
+    const figures = within(general.querySelector('dl'));
+    expect(figures.getByText('Spent').nextSibling).toHaveTextContent('₱13,500.00');
+    expect(figures.getByText('Income').nextSibling).toHaveTextContent('₱43,500.00');
     expect(within(general).getByText('50,000.00 allocated - 13,500.00 spent + 43,500.00 income = 80,000.00 remaining')).toBeInTheDocument();
   });
 
   it('shows a pending budget as not released, with Remaining equal to Allocated', async () => {
     renderPage('budgets');
 
-    const rows = within(await screen.findByRole('list', { name: 'Event budgets' })).getAllByRole('listitem');
+    const rows = cardRows(await screen.findByRole('list', { name: 'Event budgets' }));
     expect(within(rows[1]).getByText('Remaining').nextSibling).toHaveTextContent('₱25,000.00');
     expect(within(rows[1]).getByText('Not released until approved. Nothing can be spent from it yet.')).toBeInTheDocument();
     expect(within(rows[1]).queryByText('Spent')).not.toBeInTheDocument();
@@ -171,7 +175,7 @@ describe('Budgets tab', () => {
   it('opens the budget form with that event preselected from Create budget', async () => {
     renderPage('budgets');
 
-    const rows = within(await screen.findByRole('list', { name: 'Event budgets' })).getAllByRole('listitem');
+    const rows = cardRows(await screen.findByRole('list', { name: 'Event budgets' }));
     fireEvent.click(within(rows[2]).getByRole('button', { name: 'Create budget' }));
 
     const dialog = await screen.findByRole('dialog', { name: 'Propose budget' });
@@ -182,7 +186,7 @@ describe('Budgets tab', () => {
     localStorage.setItem('user', JSON.stringify({ role: 'SBO_OFFICER', can_handle_finance: false }));
     renderPage('budgets');
 
-    const rows = within(await screen.findByRole('list', { name: 'Event budgets' })).getAllByRole('listitem');
+    const rows = cardRows(await screen.findByRole('list', { name: 'Event budgets' }));
     expect(within(rows[2]).getByText('No budget yet')).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Create budget' })).not.toBeInTheDocument();
   });
@@ -191,7 +195,7 @@ describe('Budgets tab', () => {
     financeMocks.getEventLedgers.mockRejectedValue(new Error('down'));
     renderPage('budgets');
 
-    const rows = within(await screen.findByRole('list', { name: 'Event budgets' })).getAllByRole('listitem');
+    const rows = cardRows(await screen.findByRole('list', { name: 'Event budgets' }));
     expect(rows).toHaveLength(3);
     expect(within(rows[0]).getByText('Seminar budget')).toBeInTheDocument();
     expect(within(rows[2]).getByText('No budget yet')).toBeInTheDocument();

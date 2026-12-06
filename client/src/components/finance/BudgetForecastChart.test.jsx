@@ -117,4 +117,52 @@ describe('BudgetForecastChart', () => {
     fireEvent.click(screen.getByRole('button', { name: /try again|retry/i }));
     expect(onRetry).toHaveBeenCalledTimes(1);
   });
+
+  describe('focus picker', () => {
+    const choose = (name) => fireEvent.change(screen.getByLabelText('Budget to show'), { target: { value: name } });
+
+    it('starts on All budgets and lists every budget by name', () => {
+      render(<BudgetForecastChart budgets={[WITH_ADVICE, WITHOUT_ADVICE]} />);
+
+      const picker = screen.getByLabelText('Budget to show');
+      expect(picker).toHaveValue('all');
+      expect([...picker.options].map((option) => option.textContent)).toEqual(['All budgets', 'Intramurals', 'Seminar']);
+      expect(screen.getByRole('img', { name: /^Intramurals:/ })).toBeInTheDocument();
+      expect(screen.getByRole('img', { name: /^Seminar:/ })).toBeInTheDocument();
+    });
+
+    it('narrows the chart, the phone list and the summary to the one budget picked', () => {
+      render(<BudgetForecastChart budgets={[WITH_ADVICE, WITHOUT_ADVICE]} />);
+      choose('2');
+
+      expect(screen.getByRole('img', { name: 'Seminar: Allocated ₱5,000.00, Spent ₱1,250.00' })).toBeInTheDocument();
+      expect(screen.queryByRole('img', { name: /^Intramurals:/ })).not.toBeInTheDocument();
+      expect(within(screen.getByRole('list', { name: 'Predicted, allocated and spent by budget' })).getAllByRole('listitem')).toHaveLength(1);
+      expect(screen.getByText(/1 budget compared\. Seminar:/)).toHaveClass('sr-only');
+      expect(screen.getByText(/No forecast yet: Seminar\./)).toBeInTheDocument();
+    });
+
+    it('goes back to every budget when All budgets is picked again', () => {
+      render(<BudgetForecastChart budgets={[WITH_ADVICE, WITHOUT_ADVICE]} />);
+      choose('1');
+      expect(screen.queryByRole('img', { name: /^Seminar:/ })).not.toBeInTheDocument();
+      choose('all');
+
+      expect(screen.getByRole('img', { name: /^Seminar:/ })).toBeInTheDocument();
+      expect(screen.getByRole('img', { name: /^Intramurals:/ })).toBeInTheDocument();
+    });
+
+    it('shows All budgets again if the budget focused on is no longer in the list', () => {
+      const { rerender } = render(<BudgetForecastChart budgets={[WITH_ADVICE, WITHOUT_ADVICE]} />);
+      choose('1');
+      rerender(<BudgetForecastChart budgets={[WITHOUT_ADVICE]} />);
+
+      expect(screen.getByRole('img', { name: /^Seminar:/ })).toBeInTheDocument();
+    });
+
+    it('has no picker when there is only one budget to compare', () => {
+      render(<BudgetForecastChart budgets={[WITH_ADVICE]} />);
+      expect(screen.queryByLabelText('Budget to show')).not.toBeInTheDocument();
+    });
+  });
 });

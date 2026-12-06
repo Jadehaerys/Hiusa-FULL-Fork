@@ -1,5 +1,7 @@
+import { useState } from 'react';
 import { ColumnChart } from '../charts';
 import ChartPanel from '../dashboard/ChartPanel';
+import { Field, Select } from '../ui';
 import { compactPeso, peso } from '../../lib/format';
 import { formatDisplayText } from '../../utils/displayText.js';
 import { budgetFigures } from './BudgetFigures';
@@ -8,12 +10,19 @@ export const BUDGET_FORECAST_TITLE = 'How do the predicted allocations compare w
 
 // Predicted is Dashboard Navy, Allocated Primary Blue and Spent Warning, whatever the budget's standing; the legend and
 // the figures name them in words, so the colour is never the only cue.
-const COLORS = { predicted: '#0F2F62', allocated: '#0B8ED0', spent: '#F59E0B' };
+export const BUDGET_COLORS = { predicted: '#0F2F62', allocated: '#0B8ED0', spent: '#F59E0B' };
 const COLUMN_WIDTH = 96;
 
-// ColumnChart draws a missing value as zero. This figure is far below a centavo, so its bar has no height and the
-// tooltip reads "No forecast yet" instead of claiming a predicted amount of zero.
-const NO_FORECAST = 0.0001;
+// What the forecast advice says for one budget. The recommendation counts only while its advice is current; this is the
+// rule the budget card and the chart share. `predicted` is null when there is nothing current to show, and `stale` says
+// the advice exists but is out of date.
+export function budgetAdvice(budget) {
+  const advised = budget.recommended_allocation != null && budget.advice_stale !== true;
+  return {
+    predicted: advised ? Math.max(0, Number(budget.recommended_allocation) || 0) : null,
+    stale: budget.recommended_allocation != null && budget.advice_stale === true,
+  };
+}
 
 // One row per budget the cards show: what the forecast advice recommended, what was allocated and what has been spent.
 // A budget not released and with no entries has nothing spent to compare, so it is left out until it is approved. The
@@ -26,12 +35,10 @@ export function budgetForecastRows(budgets = []) {
     const base = formatDisplayText(budget.title) || 'Untitled budget';
     const count = (seen.get(base) ?? 0) + 1;
     seen.set(base, count);
-    const advised = budget.recommended_allocation != null && budget.advice_stale !== true;
     return [{
       id: budget.id,
       label: count > 1 ? `${base} (${count})` : base,
-      predicted: advised ? Math.max(0, Number(budget.recommended_allocation) || 0) : null,
-      stale: budget.recommended_allocation != null && budget.advice_stale === true,
+      ...budgetAdvice(budget),
       allocated: Math.max(0, figures.allocated),
       spent: Math.max(0, figures.spent),
     }];
@@ -70,7 +77,7 @@ function MobileList({ rows }) {
                     </div>
                     {value != null && (
                       <div className="mt-1 h-2 w-full rounded-sm bg-subtle" aria-hidden="true">
-                        <div className="h-full rounded-sm" style={{ width: `${widest > 0 ? (value / widest) * 100 : 0}%`, backgroundColor: COLORS[key] }} />
+                        <div className="h-full rounded-sm" style={{ width: `${widest > 0 ? (value / widest) * 100 : 0}%`, backgroundColor: BUDGET_COLORS[key] }} />
                       </div>
                     )}
                   </div>
@@ -87,35 +94,45 @@ function MobileList({ rows }) {
 // The Budgets tab's chart: for each budget, the forecast's recommended allocation next to what was allocated and spent.
 // It reads the budgets the page already holds, so it adds no request of its own.
 export default function BudgetForecastChart({ budgets, status = 'ready', onRetry, className = '' }) {
-  const rows = budgetForecastRows(budgets);
+  const [focus, setFocus] = useState('all');
+  const allRows = budgetForecastRows(budgets);
+  const focused = focus === 'all' ? null : allRows.find((row) => String(row.id) === focus);
+  const rows = focused ? [focused] : allRows;
   const withForecast = rows.some((row) => row.predicted != null);
   const missing = rows.filter((row) => row.predicted == null && !row.stale);
   const stale = rows.filter((row) => row.stale);
 
   const series = [
-    ...(withForecast ? [{ key: 'predicted', label: 'Predicted', color: COLORS.predicted }] : []),
-    { key: 'allocated', label: 'Allocated', color: COLORS.allocated },
-    { key: 'spent', label: 'Spent', color: COLORS.spent },
+    ...(withForecast ? [{ key: 'predicted', label: 'Predicted', color: BUDGET_COLORS.predicted }] : []),
+    { key: 'allocated', label: 'Allocated', color: BUDGET_COLORS.allocated },
+    { key: 'spent', label: 'Spent', color: BUDGET_COLORS.spent },
   ];
   const columns = rows.map((row) => ({
     label: row.label,
-    values: { predicted: row.predicted == null ? NO_FORECAST : row.predicted, allocated: row.allocated, spent: row.spent },
+    values: { predicted: row.predicted, allocated: row.allocated, spent: row.spent },
   }));
-  const valueFormat = (amount) => (amount === NO_FORECAST ? 'No forecast yet' : peso(amount));
 
   return (
     <ChartPanel
       title="Predicted vs actual by budget"
       status={status}
-      empty={rows.length === 0 ? 'No budgets to compare yet. A budget shows here once it is approved.' : null}
+      empty={allRows.length === 0 ? 'No budgets to compare yet. A budget shows here once it is approved.' : null}
       summary={summaryOf(rows)}
       onRetry={onRetry}
       className={className}
     >
       <p className="text-xs text-ink-muted">{BUDGET_FORECAST_TITLE}</p>
-      <div className="mt-3 hidden overflow-x-auto sm:block">
+      {allRows.length > 1 && (
+        <Field label="Budget to show" className="mt-3 max-w-sm [&>div>div:first-child]:min-h-11">
+          <Select value={focused ? String(focused.id) : 'all'} onChange={(event) => setFocus(event.target.value)}>
+            <option value="all">All budgets</option>
+            {allRows.map((row) => <option key={row.id} value={String(row.id)}>{row.label}</option>)}
+          </Select>
+        </Field>
+      )}
+      <div className="mt-3 hidden overflow-x-auto pt-2 sm:block">
         <div style={{ minWidth: `${rows.length * COLUMN_WIDTH + 72}px` }}>
-          <ColumnChart columns={columns} series={series} valueFormat={valueFormat} axisFormat={compactPeso} />
+          <ColumnChart columns={columns} series={series} valueFormat={peso} axisFormat={compactPeso} missingLabel="No forecast yet" />
         </div>
       </div>
       <div className="mt-3">
