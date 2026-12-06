@@ -1060,7 +1060,7 @@ describe('FinancePage forecast delete and approved budgets', () => {
     ] });
     render(<FinancePage initialTab="budgets" />);
 
-    expect(await screen.findByText('Approved Budget')).toBeInTheDocument();
+    expect(await screen.findByRole('button', { name: 'Actions for Approved Budget' })).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Actions for Approved Budget' }));
     expect(screen.queryByRole('menuitem', { name: 'Delete budget' })).not.toBeInTheDocument();
     expect(await findRowAction('Delete budget', 'Draft Budget')).toBeInTheDocument();
@@ -1145,7 +1145,7 @@ describe('FinancePage finance AI results', () => {
     ] });
     render(<FinancePage initialTab="budgets" />);
 
-    await screen.findByText('Approved Budget');
+    await screen.findByRole('button', { name: 'Actions for Approved Budget' });
     expect(await findRowAction('Get advice', 'Approved Budget')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Actions for Draft Budget' }));
     expect(screen.queryByRole('menuitem', { name: 'Get advice' })).not.toBeInTheDocument();

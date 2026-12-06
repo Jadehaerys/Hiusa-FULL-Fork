@@ -75,6 +75,7 @@ import ReceiptFileField, { RECEIPT_REQUIRED_MESSAGE } from '../../../components/
 import TransactionHistoryModal from '../../../components/finance/TransactionHistoryModal';
 import BudgetFigures from '../../../components/finance/BudgetFigures';
 import AllocationRecommendation from '../../../components/finance/AllocationRecommendation';
+import BudgetForecastChart from '../../../components/finance/BudgetForecastChart';
 import EventLedgersPanel, { EventBudgetsList, EventLedgerHeader } from '../../../components/finance/EventLedgersPanel';
 import ReportDetailDrawer, { withDraftDefault } from '../../../components/finance/ReportDetailDrawer';
 import { Button, DataTable, Drawer, EmptyState, ErrorState, Field, FlowStepper, Input, PageHeader, SegmentedControl, SkeletonTable, StatusBadge, Textarea } from '../../../components/ui';
@@ -1954,6 +1955,8 @@ export default function FinancePage({ initialTab = 'transactions', startBudgetPr
           <Button variant="secondary" to={BUDGETS_PATH}>View budgets</Button>
         </section>
       )}
+
+      {activeTab === 'budgets' && !requestFlow && !error && <BudgetForecastChart budgets={budgets} status={loading ? 'loading' : 'ready'} />}
 
       {activeTab === 'budgets' && !requestFlow && !error && (
         <section aria-label="Budgets" className="overflow-hidden rounded-card border border-line bg-surface">
