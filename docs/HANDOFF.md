@@ -1,7 +1,7 @@
 # Handoff: HIUSA post-defense system graphs and paper figures (2026-12-06, 20:00 PHT)
 
 ## State in one line
-Prod https://13.228.227.182 runs 6d981c07 (budget focus picker, per-card budget graphs, forecast predicted vs actual, T-051 polish pass reviewed CLEAN and walked) (dashboard Overview | Graphs switch on every role, follow-up fixes, predicted vs actual by budget chart); every commit pushed to the personal fork only; the server's origin now points at github.com/Jadehaerys/hiusa-full-fork; the paper's use case labels are centred (699 pages) and staged for Jade's Drive upload.
+Prod https://13.228.227.182 runs 31d78c93 (Overview | Visualization switch in the title row) (budget focus picker, per-card budget graphs, forecast predicted vs actual, T-051 polish pass reviewed CLEAN and walked) (dashboard Overview | Graphs switch on every role, follow-up fixes, predicted vs actual by budget chart); every commit pushed to the personal fork only; the server's origin now points at github.com/Jadehaerys/hiusa-full-fork; the paper's use case labels are centred (699 pages) and staged for Jade's Drive upload.
 
 ## Task ledger
 - T-001 [Pending verification] Paper: Rationale local situationer answers the six Chairman questions
@@ -28,7 +28,7 @@ Prod https://13.228.227.182 runs 6d981c07 (budget focus picker, per-card budget 
 - T-048 [Pending verification] System: predicted vs actual by budget chart (live 9d2d3434; review and rendered check owed)
 - T-050 [Pending verification] System: budget focus picker, per-card budget graph, forecast predicted vs actual (live 4bd48ce2; review and rendered check owed)
 - T-052 [Planned] Demo data: fill empty panels (officer tasks and events, SAO applications and approvals, merge Merchandise categories); prod data, Jade decides
-- Closed this session: T-051 (6d981c07, review CLEAN, rendered walk), T-049 (4bd48ce2), T-046 (d674651a, draw_v2.py CHECK 0 collisions over 21 figures; working.docx sha 6aeeef0e, PDF 1af977fb 699 pages, no caption moved)
+- Closed this session: T-053 (31d78c93), T-051 (6d981c07, review CLEAN, rendered walk), T-049 (4bd48ce2), T-046 (d674651a, draw_v2.py CHECK 0 collisions over 21 figures; working.docx sha 6aeeef0e, PDF 1af977fb 699 pages, no caption moved)
 
 ## Asks reviewed
 | # | Quote | T-ID or 'not a task' |
@@ -65,14 +65,14 @@ Prod https://13.228.227.182 runs 6d981c07 (budget focus picker, per-card budget 
 - T-047 and T-048 are live but unreviewed in their last round and not walked in a browser on prod.
 
 ## The very next action
-Dispatch one Opus `reviewer` over `git -C C:/BSIT/React/Hiusa-FULL diff f6b6a6e5..4bd48ce2 (T-051 after it was reviewed CLEAN) -- client/src server` against docs/revisions/T-047-dashboard-graphs-spec.md plus the T-048 brief in docs/TASKS.md, and in parallel a Playwright walk of every role's Graphs view and the Budgets page on https://13.228.227.182 at 1440 and 390.
+Dispatch one Opus `reviewer` over `git -C C:/BSIT/React/Hiusa-FULL diff f6b6a6e5..4bd48ce2 (T-051 after it was reviewed CLEAN) -- client/src server` against docs/revisions/T-047-dashboard-graphs-spec.md plus the T-048 brief in docs/TASKS.md, and in parallel a Playwright walk of every role's Visualization view and the Budgets page on https://13.228.227.182 at 1440 and 390.
 
 ## Commands to get back to green
 ```bash
 npm --prefix C:/BSIT/React/Hiusa-FULL/client run test:unit -- src/pages/roles src/components src/pages/modules/finance --maxWorkers=4   # all pass (2029 + 360 at last run)
 npm --prefix C:/BSIT/React/Hiusa-FULL/client run lint   # exit 0
 curl -s -o /dev/null -w "%{http_code}\n" https://13.228.227.182/up   # 200
-ssh -i ~/.ssh/hiusa-lightsail.pem ubuntu@13.228.227.182 'git -C /var/www/hiusa log -1 --format=%h'   # 6d981c07
+ssh -i ~/.ssh/hiusa-lightsail.pem ubuntu@13.228.227.182 'git -C /var/www/hiusa log -1 --format=%h'   # 31d78c93
 ```
 
 ## Decisions already made, do not relitigate
@@ -107,7 +107,7 @@ Read first: docs/HANDOFF.md, then docs/TASKS.md rows T-047, T-048, T-049, then d
 Objective: the system answers every panel comment, live on https://13.228.227.182, and the paper reflects it.
 
 Tasks in order:
-1. T-047 + T-048 [Pending verification]: one Opus reviewer over git diff f6b6a6e5..4bd48ce2 (T-051 after it was reviewed CLEAN) -- client/src server; in parallel a builder (Playwright) walks every role's Graphs view (SAO 990001, dean, office staff, org Admin, finance officer, officer without finance, student) and /dashboard/finance/budget-allocation on prod at 1440 and 390, read-only, screenshots to D:/Claude/scratch/hiusa-t047-prod. Fix gaps, push to fork only, deploy per HANDOFF.
+1. T-047 + T-048 [Pending verification]: one Opus reviewer over git diff f6b6a6e5..4bd48ce2 (T-051 after it was reviewed CLEAN) -- client/src server; in parallel a builder (Playwright) walks every role's Visualization view (SAO 990001, dean, office staff, org Admin, finance officer, officer without finance, student) and /dashboard/finance/budget-allocation on prod at 1440 and 390, read-only, screenshots to D:/Claude/scratch/hiusa-t047-prod. Fix gaps, push to fork only, deploy per HANDOFF.
 2. T-050 [Pending verification]: include it in the same review and prod walk (Budgets focus picker, card graphs, Forecast predicted vs actual).
 3. T-028: refresh the paper's dashboard and budget screenshots from prod.
 4. T-043: ask Jade whether he uploaded the staged files; close with Drive links.
@@ -115,3 +115,6 @@ Tasks in order:
 
 Never: push to origin (prodoc-zen); touch the prod DB from tests or agents; git add -A; em or en dashes; a done-claim without a check that can fail.
 ```
+
+
+Side note (not HIUSA): the group's Literature 101 e-portfolio plan is at C:/Users/JM/Downloads/Lit11 Group Plan (draft).docx (roles, works, task split, group agreement). Its rules forbid AI-written outputs; offered research notes and Part 3 lens guides, not the graded writing. Start it in a fresh session.
