@@ -112,7 +112,7 @@ function ForecastPanel() {
   );
 }
 
-// The money panels of the Graphs view, shared by the Admin and a finance officer, in the order of the money story:
+// The money panels of the Visualization view, shared by the Admin and a finance officer, in the order of the money story:
 // what moved each month, what the budgets used, whether the forecast held, then where income comes from. `budget`
 // (allocated, spent) is the Admin's approved-budget total, shown by the Budget used tile; an officer's response has
 // none. Every budget is one meter, and the panel links to the page that sets predicted beside actual. The parent grid

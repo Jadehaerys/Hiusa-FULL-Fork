@@ -13,7 +13,7 @@ export default function AdminGraphs() {
   if (status === 'error') {
     return (
       <div role="alert" className="rounded-card border border-line bg-surface px-4">
-        <ErrorState title="Your graphs could not load" description="Check your connection and try again." onRetry={reload} />
+        <ErrorState title="Your visualizations could not load" description="Check your connection and try again." onRetry={reload} />
       </div>
     );
   }

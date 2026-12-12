@@ -40,16 +40,16 @@ describe('StudentHomePage view switch', () => {
 
     expect(await screen.findByRole('region', { name: 'Your account at a glance' })).toBeInTheDocument();
     expect(screen.getByRole('radio', { name: 'Overview' })).toBeChecked();
-    expect(screen.getByRole('radio', { name: 'Graphs' })).not.toBeChecked();
+    expect(screen.getByRole('radio', { name: 'Visualization' })).not.toBeChecked();
     expect(screen.getByText('Your orders')).toBeInTheDocument();
     expect(getPersonalAttendance).not.toHaveBeenCalled();
   });
 
   it('opens on the graphs from the address and leaves the overview unmounted', async () => {
-    renderHome('/dashboard?view=graphs');
+    renderHome('/dashboard?view=visualization');
 
     expect(await screen.findByRole('region', { name: 'Which months did I attend events?' })).toBeInTheDocument();
-    expect(screen.getByRole('radio', { name: 'Graphs' })).toBeChecked();
+    expect(screen.getByRole('radio', { name: 'Visualization' })).toBeChecked();
     expect(screen.queryByText('Your orders')).not.toBeInTheDocument();
     expect(getPersonalAttendance).toHaveBeenCalledWith({ graphs: 1, per_page: 1 });
     expect(getOrders).not.toHaveBeenCalled();
@@ -60,12 +60,12 @@ describe('StudentHomePage view switch', () => {
     renderHome();
     await screen.findByText('Your orders');
 
-    fireEvent.click(screen.getByRole('radio', { name: 'Graphs' }));
+    fireEvent.click(screen.getByRole('radio', { name: 'Visualization' }));
 
     expect(await screen.findByRole('region', { name: 'Which months did I attend events?' })).toBeInTheDocument();
     expect(screen.queryByText('Your orders')).not.toBeInTheDocument();
-    expect(screen.getByTestId('where')).toHaveTextContent('?view=graphs');
-    expect(localStorage.getItem(DASHBOARD_VIEW_STORAGE_KEY)).toBe('graphs');
+    expect(screen.getByTestId('where')).toHaveTextContent('?view=visualization');
+    expect(localStorage.getItem(DASHBOARD_VIEW_STORAGE_KEY)).toBe('visualization');
 
     fireEvent.click(screen.getByRole('radio', { name: 'Overview' }));
 
@@ -75,7 +75,7 @@ describe('StudentHomePage view switch', () => {
   });
 
   it('remembers the last choice on the next visit', async () => {
-    localStorage.setItem(DASHBOARD_VIEW_STORAGE_KEY, 'graphs');
+    localStorage.setItem(DASHBOARD_VIEW_STORAGE_KEY, 'visualization');
     renderHome();
 
     expect(await screen.findByRole('region', { name: 'Which months did I attend events?' })).toBeInTheDocument();
@@ -84,12 +84,12 @@ describe('StudentHomePage view switch', () => {
   describe('in a closed semester', () => {
     beforeEach(() => {
       localStorage.setItem(PERIOD_KEY, JSON.stringify({ id: 2, status: 'completed', number: 2, academic_year: { label: '2025-2026' } }));
-      localStorage.setItem(DASHBOARD_VIEW_STORAGE_KEY, 'graphs');
+      localStorage.setItem(DASHBOARD_VIEW_STORAGE_KEY, 'visualization');
     });
     afterEach(() => localStorage.removeItem(PERIOD_KEY));
 
     it('shows the read only notice with no switch and makes no graphs request', async () => {
-      renderHome('/dashboard?view=graphs');
+      renderHome('/dashboard?view=visualization');
 
       expect(await screen.findByText(/This semester is read only/)).toBeInTheDocument();
       expect(screen.queryByRole('radiogroup')).not.toBeInTheDocument();

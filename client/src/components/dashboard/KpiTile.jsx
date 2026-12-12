@@ -1,7 +1,7 @@
 import { Children } from 'react';
 import { Button, SkeletonStat, Stat } from '../ui';
 
-// One big figure of the Graphs view, with its own loading and error, so one failing source never blanks the row.
+// One big figure of the Visualization view, with its own loading and error, so one failing source never blanks the row.
 // `change` is the result of kpiChange(), spread onto the Stat as delta, deltaDirection, deltaTone, period or context.
 export default function KpiTile({ label, status = 'ready', value, change = {}, context, to, onRetry }) {
   if (status === 'loading') return <SkeletonStat className="min-h-28 p-3! sm:p-4!" />;

@@ -172,7 +172,7 @@ describe('SuperAdminGraphs', () => {
     renderGraphs();
 
     const alert = await screen.findByRole('alert');
-    expect(within(alert).getByText('Your graphs could not load')).toBeInTheDocument();
+    expect(within(alert).getByText('Your visualizations could not load')).toBeInTheDocument();
     expect(screen.getAllByRole('alert')).toHaveLength(1);
     expect(screen.queryByRole('region', { name: 'Key figures' })).not.toBeInTheDocument();
 

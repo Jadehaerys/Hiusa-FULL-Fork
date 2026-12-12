@@ -45,7 +45,7 @@ describe('OfficerGraphs', () => {
     mocks.getOfficerDashboard.mockReturnValue(new Promise(() => {}));
     renderGraphs();
 
-    expect(screen.getByText('Loading your graphs')).toBeInTheDocument();
+    expect(screen.getByText('Loading your visualizations')).toBeInTheDocument();
     return waitFor(() => expect(mocks.getOfficerDashboard).toHaveBeenCalledWith({ graphs: 1 }));
   });
 
@@ -222,7 +222,7 @@ describe('OfficerGraphs', () => {
     renderGraphs();
 
     const alert = await screen.findByRole('alert');
-    expect(alert).toHaveTextContent('Your graphs could not load');
+    expect(alert).toHaveTextContent('Your visualizations could not load');
 
     fireEvent.click(within(alert).getByRole('button', { name: /try again/i }));
 

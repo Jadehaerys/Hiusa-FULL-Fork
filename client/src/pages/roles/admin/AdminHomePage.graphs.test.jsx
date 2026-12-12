@@ -47,26 +47,43 @@ describe('AdminHomePage view switch', () => {
     expect(mocks.getForecastAccuracy).not.toHaveBeenCalled();
   });
 
-  it('shows the graphs for ?view=graphs and leaves the overview requests alone', async () => {
-    renderPage('/?view=graphs');
+  it('shows the graphs for ?view=visualization and leaves the overview requests alone', async () => {
+    renderPage('/?view=visualization');
 
     expect(await screen.findByRole('region', { name: 'Where does the money come from?' })).toBeInTheDocument();
-    expect(screen.getByRole('radio', { name: 'Graphs' })).toHaveAttribute('aria-checked', 'true');
+    expect(screen.getByRole('radio', { name: 'Visualization' })).toHaveAttribute('aria-checked', 'true');
     expect(screen.queryByTestId('process-tracker')).not.toBeInTheDocument();
     expect(mocks.getSubmittedApprovals).not.toHaveBeenCalled();
     expect(graphCalls()).toEqual([[{ graphs: 1 }]]);
     expect(window.localStorage.getItem('hiusa.dashboardView')).toBeNull();
   });
 
+  it('still opens the visualization for a shared ?view=graphs link', async () => {
+    renderPage('/?view=graphs');
+
+    expect(await screen.findByRole('region', { name: 'Where does the money come from?' })).toBeInTheDocument();
+    expect(screen.getByRole('radio', { name: 'Visualization' })).toHaveAttribute('aria-checked', 'true');
+    expect(window.localStorage.getItem('hiusa.dashboardView')).toBeNull();
+  });
+
+  it('puts the switch in the page header beside the title', async () => {
+    renderPage();
+    await screen.findByText('Payments to verify');
+
+    const heading = screen.getByRole('heading', { level: 1, name: 'Dashboard' });
+    const header = heading.closest('div.flex-wrap');
+    expect(header).toContainElement(screen.getByRole('radiogroup', { name: 'Dashboard view' }));
+  });
+
   it('switches to the graphs and back, keeping the overview content as it was', async () => {
     renderPage();
     await screen.findByText('Payments to verify');
 
-    fireEvent.click(screen.getByRole('radio', { name: 'Graphs' }));
+    fireEvent.click(screen.getByRole('radio', { name: 'Visualization' }));
 
     expect(await screen.findByRole('region', { name: 'Where does the money come from?' })).toBeInTheDocument();
-    expect(screen.getByTestId('where')).toHaveTextContent('view=graphs');
-    expect(window.localStorage.getItem('hiusa.dashboardView')).toBe('graphs');
+    expect(screen.getByTestId('where')).toHaveTextContent('view=visualization');
+    expect(window.localStorage.getItem('hiusa.dashboardView')).toBe('visualization');
     expect(screen.queryByText('Payments to verify')).not.toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('radio', { name: 'Overview' }));
@@ -77,7 +94,7 @@ describe('AdminHomePage view switch', () => {
   });
 
   it('remembers the last choice on a visit with no view in the address', async () => {
-    window.localStorage.setItem('hiusa.dashboardView', 'graphs');
+    window.localStorage.setItem('hiusa.dashboardView', 'visualization');
     renderPage();
 
     expect(await screen.findByRole('region', { name: 'Where does the money come from?' })).toBeInTheDocument();

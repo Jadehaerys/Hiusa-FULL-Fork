@@ -2,7 +2,7 @@ import { useId } from 'react';
 import { ChartColumn } from 'lucide-react';
 import { ErrorState, Skeleton } from '../ui';
 
-// The frame every chart of the Graphs view sits in. The title is a plain question the chart answers; the four states
+// The frame every chart of the Visualization view sits in. The title is a plain question the chart answers; the four states
 // (loading, error, empty with a one-line reason, ready) are the same everywhere. The chart inside is given no title of
 // its own. `summary` is one sentence with the chart's key numbers, read aloud before the chart's own table.
 // `caption` is one short line under the title (what the period is). `emptyAction` is a link or button under the empty reason.

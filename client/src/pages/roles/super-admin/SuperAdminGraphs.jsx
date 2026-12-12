@@ -66,7 +66,7 @@ export default function SuperAdminGraphs() {
   if (graphs.status === 'error' || !graphs.data) {
     return (
       <div role="alert" className="rounded-card border border-line bg-surface px-4">
-        <ErrorState title="Your graphs could not load" description="Check your connection and try again." onRetry={graphs.reload} />
+        <ErrorState title="Your visualizations could not load" description="Check your connection and try again." onRetry={graphs.reload} />
       </div>
     );
   }

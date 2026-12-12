@@ -113,7 +113,7 @@ describe('AdminGraphs', () => {
     renderGraphs();
 
     const alert = await screen.findByRole('alert');
-    expect(alert).toHaveTextContent('Your graphs could not load');
+    expect(alert).toHaveTextContent('Your visualizations could not load');
     expect(screen.getAllByRole('alert')).toHaveLength(1);
 
     fireEvent.click(within(alert).getByRole('button', { name: /try again/i }));

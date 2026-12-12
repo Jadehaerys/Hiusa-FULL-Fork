@@ -1,4 +1,5 @@
 import DashboardViewSwitch from '../../../components/dashboard/DashboardViewSwitch';
+import PageHeader from '../../../components/ui/PageHeader';
 import useDashboardView from '../../../components/dashboard/useDashboardView';
 import { ProcessTracker } from '../../../components/process';
 import CollegeGraphs from './CollegeGraphs';
@@ -8,8 +9,8 @@ export default function DepartmentHeadHomePage() {
   const [view, setView] = useDashboardView();
   return (
     <div className="w-full space-y-6">
-      <div className="sm:flex sm:justify-end"><DashboardViewSwitch value={view} onChange={setView} /></div>
-      {view === 'graphs' ? <CollegeGraphs /> : (
+      <PageHeader actions={<DashboardViewSwitch value={view} onChange={setView} />} actionsClassName="w-full sm:w-auto" />
+      {view === 'visualization' ? <CollegeGraphs /> : (
         <div className="w-full space-y-6">
           <ProcessTracker />
           <CollegeOversightHome />

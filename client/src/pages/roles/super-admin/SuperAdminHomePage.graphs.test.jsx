@@ -56,11 +56,11 @@ describe('SuperAdminHomePage view switch', () => {
   });
 
   it('opens on the graphs from the address and leaves the overview requests alone', async () => {
-    renderPage('/?view=graphs');
+    renderPage('/?view=visualization');
 
     await graphsLoaded();
     expect(screen.getByRole('region', { name: 'How many organizations are in each state?' })).toBeInTheDocument();
-    expect(screen.getByRole('radio', { name: 'Graphs' })).toBeChecked();
+    expect(screen.getByRole('radio', { name: 'Visualization' })).toBeChecked();
     expect(mocks.getSystemOverview).toHaveBeenCalledWith({ graphs: 1 });
     expect(mocks.getBriefing).not.toHaveBeenCalled();
     expect(mocks.getSystemAgency).not.toHaveBeenCalled();
@@ -71,11 +71,11 @@ describe('SuperAdminHomePage view switch', () => {
     renderPage();
     await screen.findByRole('heading', { name: 'Needs your action' });
 
-    fireEvent.click(screen.getByRole('radio', { name: 'Graphs' }));
+    fireEvent.click(screen.getByRole('radio', { name: 'Visualization' }));
     await graphsLoaded();
     expect(screen.getByRole('region', { name: 'Key figures' })).toBeInTheDocument();
     expect(screen.queryByRole('heading', { name: 'Needs your action' })).not.toBeInTheDocument();
-    expect(window.localStorage.getItem('hiusa.dashboardView')).toBe('graphs');
+    expect(window.localStorage.getItem('hiusa.dashboardView')).toBe('visualization');
 
     fireEvent.click(screen.getByRole('radio', { name: 'Overview' }));
     expect(await screen.findByRole('heading', { name: 'Needs your action' })).toBeInTheDocument();
@@ -85,7 +85,7 @@ describe('SuperAdminHomePage view switch', () => {
   });
 
   it('remembers the last choice when the address names none', async () => {
-    window.localStorage.setItem('hiusa.dashboardView', 'graphs');
+    window.localStorage.setItem('hiusa.dashboardView', 'visualization');
     renderPage();
 
     await graphsLoaded();

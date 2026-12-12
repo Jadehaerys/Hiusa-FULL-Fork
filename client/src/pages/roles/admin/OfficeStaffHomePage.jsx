@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { getBriefing } from '../../../services/dashboardService';
 import DashboardViewSwitch from '../../../components/dashboard/DashboardViewSwitch';
+import PageHeader from '../../../components/ui/PageHeader';
 import SetupChecklist from '../../../components/dashboard/SetupChecklist';
 import { readSetupHidden, shapeSetup, writeSetupHidden } from '../../../components/dashboard/setupSteps.js';
 import useDashboardView from '../../../components/dashboard/useDashboardView';
@@ -16,8 +17,8 @@ export default function OfficeStaffHomePage() {
   const [view, setView] = useDashboardView();
   return (
     <div className="w-full space-y-6">
-      <div className="sm:flex sm:justify-end"><DashboardViewSwitch value={view} onChange={setView} /></div>
-      {view === 'graphs' ? <CollegeGraphs /> : <OfficeStaffOverview />}
+      <PageHeader actions={<DashboardViewSwitch value={view} onChange={setView} />} actionsClassName="w-full sm:w-auto" />
+      {view === 'visualization' ? <CollegeGraphs /> : <OfficeStaffOverview />}
     </div>
   );
 }

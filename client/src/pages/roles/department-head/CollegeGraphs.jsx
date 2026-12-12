@@ -37,7 +37,7 @@ const TITLES = {
 
 const noun = (total) => (total === 1 ? 'organization' : 'organizations');
 
-// The dean's Graphs view, and the one office staff share: the same college numbers the Overview shows, drawn as
+// The dean's Visualization view, and the one office staff share: the same college numbers the Overview shows, drawn as
 // charts. One request feeds every tile and panel, so a failure is one error for the whole view.
 export default function CollegeGraphs() {
   const { subAccountId } = useActiveSubAccount();
@@ -53,7 +53,7 @@ export default function CollegeGraphs() {
   if (status === 'error') {
     return (
       <div role="alert" className="rounded-card border border-line bg-surface px-4">
-        <ErrorState title="Your graphs could not load" description="Check your connection and try again." onRetry={reload} />
+        <ErrorState title="Your visualizations could not load" description="Check your connection and try again." onRetry={reload} />
       </div>
     );
   }

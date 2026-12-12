@@ -5,6 +5,7 @@ import { getOfficerDashboard } from '../../../services/adminDashboardService';
 import HomeList, { HomeRow } from '../../../components/dashboard/HomeList';
 import { EmptyState, ErrorState, Skeleton, Stat, StatusBadge } from '../../../components/ui';
 import DashboardViewSwitch from '../../../components/dashboard/DashboardViewSwitch';
+import PageHeader from '../../../components/ui/PageHeader';
 import useDashboardView from '../../../components/dashboard/useDashboardView';
 import OfficerGraphs from './OfficerGraphs';
 
@@ -132,8 +133,8 @@ export default function DashboardPage() {
 
   return (
     <div className="mx-auto w-full max-w-[1280px] space-y-6">
-      <div className="sm:flex sm:justify-end"><DashboardViewSwitch value={view} onChange={setView} /></div>
-      {view === 'graphs' ? <OfficerGraphs /> : <OfficerOverview />}
+      <PageHeader actions={<DashboardViewSwitch value={view} onChange={setView} />} actionsClassName="w-full sm:w-auto" />
+      {view === 'visualization' ? <OfficerGraphs /> : <OfficerOverview />}
     </div>
   );
 }

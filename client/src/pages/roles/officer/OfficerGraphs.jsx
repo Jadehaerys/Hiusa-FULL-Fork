@@ -85,7 +85,7 @@ function LoadingGraphs() {
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         {[0, 1].map((index) => <Skeleton key={index} className="h-56 w-full" />)}
       </div>
-      <span className="sr-only">Loading your graphs</span>
+      <span className="sr-only">Loading your visualizations</span>
     </div>
   );
 }
@@ -96,7 +96,7 @@ export default function OfficerGraphs() {
   if (status === 'error') {
     return (
       <div role="alert" className="rounded-card border border-line bg-surface px-4">
-        <ErrorState title="Your graphs could not load" description="Check your connection and try again." onRetry={reload} />
+        <ErrorState title="Your visualizations could not load" description="Check your connection and try again." onRetry={reload} />
       </div>
     );
   }

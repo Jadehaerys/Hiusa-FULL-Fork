@@ -4,6 +4,7 @@ import { getBriefing } from '../../../services/dashboardService';
 import { getElections } from '../../../services/electionService';
 import { getActiveAcademicPeriod, getSystemAgency } from '../../../services/systemAdministrationService';
 import DashboardViewSwitch from '../../../components/dashboard/DashboardViewSwitch';
+import PageHeader from '../../../components/ui/PageHeader';
 import { ListBlock, MetricCard, MetricRow } from '../../../components/dashboard/OversightBlocks';
 import ReviewInbox from '../../../components/dashboard/ReviewInbox';
 import useDashboardView from '../../../components/dashboard/useDashboardView';
@@ -105,8 +106,8 @@ export default function SuperAdminHomePage() {
 
   return (
     <div className="w-full space-y-6">
-      <div className="sm:flex sm:justify-end"><DashboardViewSwitch value={view} onChange={setView} /></div>
-      {view === 'graphs' ? <SuperAdminGraphs /> : <SuperAdminOverview />}
+      <PageHeader actions={<DashboardViewSwitch value={view} onChange={setView} />} actionsClassName="w-full sm:w-auto" />
+      {view === 'visualization' ? <SuperAdminGraphs /> : <SuperAdminOverview />}
     </div>
   );
 }

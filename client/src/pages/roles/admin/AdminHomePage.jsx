@@ -9,6 +9,7 @@ import { ProcessTracker } from '../../../components/process';
 import { ENTITY_LABEL, describeApproval, entityLink, isFinalRefusal } from '../../../components/approvals/approvalStage';
 import { Button, ErrorState, Stat, StatusBadge } from '../../../components/ui';
 import DashboardViewSwitch from '../../../components/dashboard/DashboardViewSwitch';
+import PageHeader from '../../../components/ui/PageHeader';
 import useDashboardView from '../../../components/dashboard/useDashboardView';
 import AdminGraphs from './AdminGraphs';
 
@@ -161,8 +162,8 @@ export default function AdminHomePage() {
 
   return (
     <div className="w-full space-y-6">
-      <div className="sm:flex sm:justify-end"><DashboardViewSwitch value={view} onChange={setView} /></div>
-      {view === 'graphs' ? <AdminGraphs /> : <AdminOverview />}
+      <PageHeader actions={<DashboardViewSwitch value={view} onChange={setView} />} actionsClassName="w-full sm:w-auto" />
+      {view === 'visualization' ? <AdminGraphs /> : <AdminOverview />}
     </div>
   );
 }

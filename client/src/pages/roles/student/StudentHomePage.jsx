@@ -10,6 +10,7 @@ import { formatDisplayText } from '../../../utils/displayText.js';
 import { peso } from '../../../lib/format';
 import { viewsClosedSemester } from '../../../utils/academicPeriodStore';
 import DashboardViewSwitch from '../../../components/dashboard/DashboardViewSwitch';
+import PageHeader from '../../../components/ui/PageHeader';
 import useDashboardView from '../../../components/dashboard/useDashboardView';
 import StudentGraphs from './StudentGraphs';
 
@@ -265,8 +266,8 @@ function StudentCurrentHome() {
   const [view, setView] = useDashboardView();
   return (
     <div className="w-full space-y-4 sm:space-y-5">
-      <div className="sm:flex sm:justify-end"><DashboardViewSwitch value={view} onChange={setView} /></div>
-      {view === 'graphs' ? <StudentGraphs /> : <CurrentSemesterHome />}
+      <PageHeader actions={<DashboardViewSwitch value={view} onChange={setView} />} actionsClassName="w-full sm:w-auto" />
+      {view === 'visualization' ? <StudentGraphs /> : <CurrentSemesterHome />}
     </div>
   );
 }

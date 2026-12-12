@@ -227,7 +227,7 @@ export default function AskAiSpotlight({ role = 'STUDENT' }) {
           <div>
             <h2 className="text-sm font-semibold text-ink">Ask AI</h2>
             <p className="text-xs text-ink-muted-strong">
-              Check what needs action today, who hasn&apos;t submitted requirements, or view formatted graphs and rows.
+              Check what needs action today, who hasn&apos;t submitted requirements, or view formatted visualizations and rows.
             </p>
           </div>
         </div>

@@ -41,10 +41,10 @@ describe('DepartmentHeadHomePage graphs switch', () => {
   });
 
   it('shows the graphs from the address and leaves the overview requests unmade', async () => {
-    renderPage('/?view=graphs');
+    renderPage('/?view=visualization');
 
     expect(await screen.findByRole('heading', { name: 'Are my organizations in good standing?' })).toBeInTheDocument();
-    expect(screen.getByRole('radio', { name: 'Graphs' })).toBeChecked();
+    expect(screen.getByRole('radio', { name: 'Visualization' })).toBeChecked();
     expect(screen.queryByTestId('process-tracker')).not.toBeInTheDocument();
     expect(mocks.getCollegeDashboard).toHaveBeenCalledWith({ graphs: 1 });
     expect(mocks.getApprovalRequests).not.toHaveBeenCalled();
@@ -55,10 +55,10 @@ describe('DepartmentHeadHomePage graphs switch', () => {
     renderPage();
     await screen.findByRole('heading', { name: 'Your organizations' });
 
-    fireEvent.click(screen.getByRole('radio', { name: 'Graphs' }));
+    fireEvent.click(screen.getByRole('radio', { name: 'Visualization' }));
     expect(await screen.findByRole('heading', { name: 'Are my organizations in good standing?' })).toBeInTheDocument();
     expect(screen.queryByRole('heading', { name: 'Your organizations' })).not.toBeInTheDocument();
-    expect(localStorage.getItem('hiusa.dashboardView')).toBe('graphs');
+    expect(localStorage.getItem('hiusa.dashboardView')).toBe('visualization');
 
     fireEvent.click(screen.getByRole('radio', { name: 'Overview' }));
     expect(await screen.findByRole('heading', { name: 'Your organizations' })).toBeInTheDocument();

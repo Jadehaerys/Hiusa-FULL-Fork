@@ -35,6 +35,7 @@ export function PageHeaderView({
   lead,
   actions,
   primary,
+  actionsClassName = '',
   meta,
   stepper,
   nextStep,
@@ -50,7 +51,7 @@ export function PageHeaderView({
           {meta && <div className="mt-3 flex flex-wrap items-center gap-3">{meta}</div>}
         </div>
         {(actions || primary) && (
-          <div className="flex max-w-full shrink-0 flex-wrap items-center gap-2">
+          <div className={`flex max-w-full shrink-0 flex-wrap items-center gap-2 ${actionsClassName}`}>
             {actions}
             {primary}
           </div>
@@ -66,7 +67,7 @@ export function PageHeaderView({
 // shows only when the page passes one of them; pageMeta no longer supplies it. `actions` holds
 // secondary buttons; `primary` is the one filled button and always renders last. Breadcrumbs and
 // title fall back to pageMeta for the current route, so a page only passes them to say something
-// different.
+// different. `actionsClassName` widens the actions block, for a page that wants it full width on a phone.
 export default function PageHeader(props) {
   return useInRouterContext() ? <RoutedPageHeader {...props} /> : <PageHeaderBare {...props} />;
 }

@@ -2,10 +2,10 @@ import { useRef } from 'react';
 
 const OPTIONS = [
   { value: 'overview', label: 'Overview' },
-  { value: 'graphs', label: 'Graphs' },
+  { value: 'visualization', label: 'Visualization' },
 ];
 
-// Two views of one home page, never two pages: "Overview" is the page as it always was, "Graphs" is the same
+// Two views of one home page, never two pages: "Overview" is the page as it always was, "Visualization" is the same
 // numbers drawn over time. A radio group because exactly one is chosen and the arrow keys move between them.
 export default function DashboardViewSwitch({ value, onChange, className = '' }) {
   const refs = useRef([]);

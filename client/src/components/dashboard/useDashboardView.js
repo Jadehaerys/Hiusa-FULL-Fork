@@ -3,14 +3,16 @@ import { useSearchParams } from 'react-router-dom';
 
 export const DASHBOARD_VIEW_STORAGE_KEY = 'hiusa.dashboardView';
 export const DEFAULT_DASHBOARD_VIEW = 'overview';
-const VIEWS = ['overview', 'graphs'];
+const VIEWS = ['overview', 'visualization'];
+// The visualization view was first called "graphs"; links shared and choices stored under that word still open it.
+const LEGACY_VIEWS = { graphs: 'visualization' };
 
 const isView = (value) => VIEWS.includes(value);
+const toView = (value) => (isView(value) ? value : (Object.hasOwn(LEGACY_VIEWS, value) ? LEGACY_VIEWS[value] : null));
 
 function readStoredView() {
   try {
-    const stored = window.localStorage.getItem(DASHBOARD_VIEW_STORAGE_KEY);
-    return isView(stored) ? stored : null;
+    return toView(window.localStorage.getItem(DASHBOARD_VIEW_STORAGE_KEY));
   } catch {
     return null;
   }
@@ -28,8 +30,7 @@ function storeView(view) {
 // this browser made, then the overview. Only a switch click writes the choice, so opening a link never changes it.
 export default function useDashboardView() {
   const [params, setParams] = useSearchParams();
-  const fromUrl = params.get('view');
-  const view = isView(fromUrl) ? fromUrl : (readStoredView() ?? DEFAULT_DASHBOARD_VIEW);
+  const view = toView(params.get('view')) ?? readStoredView() ?? DEFAULT_DASHBOARD_VIEW;
 
   const setView = useCallback((next) => {
     if (!isView(next)) return;

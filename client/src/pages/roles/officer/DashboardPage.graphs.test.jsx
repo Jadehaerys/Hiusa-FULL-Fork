@@ -43,8 +43,8 @@ describe('Officer DashboardPage view switch', () => {
     expect(graphCalls()).toHaveLength(0);
   });
 
-  it('shows the graphs for ?view=graphs without storing the choice', async () => {
-    renderPage('/?view=graphs');
+  it('shows the graphs for ?view=visualization without storing the choice', async () => {
+    renderPage('/?view=visualization');
 
     expect(await screen.findByRole('region', { name: 'What is the state of my tasks?' })).toBeInTheDocument();
     expect(screen.queryByText('Your tasks')).not.toBeInTheDocument();
@@ -56,11 +56,11 @@ describe('Officer DashboardPage view switch', () => {
     renderPage();
     await screen.findByText('Your tasks');
 
-    fireEvent.click(screen.getByRole('radio', { name: 'Graphs' }));
+    fireEvent.click(screen.getByRole('radio', { name: 'Visualization' }));
 
     expect(await screen.findByRole('region', { name: 'What is the state of my tasks?' })).toBeInTheDocument();
-    expect(screen.getByTestId('where')).toHaveTextContent('view=graphs');
-    expect(window.localStorage.getItem('hiusa.dashboardView')).toBe('graphs');
+    expect(screen.getByTestId('where')).toHaveTextContent('view=visualization');
+    expect(window.localStorage.getItem('hiusa.dashboardView')).toBe('visualization');
 
     fireEvent.click(screen.getByRole('radio', { name: 'Overview' }));
 
